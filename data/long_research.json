@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-27T22:27:23.690921+00:00",
+  "generated_at": "2026-11-28T21:23:40.461904+00:00",
   "definition_hash": "ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9",
   "policy": {
     "version": "liq-momentum-forward-v2",
@@ -26,7 +26,7 @@
       "quality": {
         "market": "HK",
         "session": 20261127,
-        "valid": 184,
+        "valid": 191,
         "total": 218,
         "status": "ready"
       },
@@ -971,7 +971,7 @@
       "quality": {
         "market": "US",
         "session": 20261127,
-        "valid": 208,
+        "valid": 209,
         "total": 259,
         "status": "ready"
       },
@@ -3853,9 +3853,10 @@
             },
             {
               "code": "HK.06055",
-              "status": "missing_exit",
-              "return_pct": null,
-              "entry_price": 26.0
+              "status": "matured",
+              "return_pct": -6.270995,
+              "entry_price": 26.38,
+              "exit_price": 24.8
             },
             {
               "code": "HK.01199",
@@ -3901,9 +3902,10 @@
             },
             {
               "code": "HK.03738",
-              "status": "missing_exit",
-              "return_pct": null,
-              "entry_price": 2.45
+              "status": "matured",
+              "return_pct": -8.438363,
+              "entry_price": 2.45,
+              "exit_price": 2.25
             },
             {
               "code": "HK.02400",

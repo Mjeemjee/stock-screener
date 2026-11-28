@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-27T22:27:04.579371+00:00",
+  "generated_at": "2026-11-28T21:21:22.197744+00:00",
   "policy": {
     "version": "factor-study-v1",
     "pool_size": 40,
@@ -452,7 +452,7 @@
       "coverage": 1.0,
       "missing": {},
       "status": "ready",
-      "already_frozen": false
+      "already_frozen": true
     },
     {
       "market": "HK",
@@ -462,7 +462,7 @@
       "coverage": 1.0,
       "missing": {},
       "status": "ready",
-      "already_frozen": false
+      "already_frozen": true
     }
   ],
   "programs": [
@@ -93733,7 +93733,7 @@
     "provider": "DeepSeek",
     "model": "deepseek-flash",
     "connection": "verified",
-    "checked_at": "2026-11-27T22:27:08.576885+00:00",
+    "checked_at": "2026-11-28T21:21:25.374365+00:00",
     "max_calls": 6,
     "calls": [
       {
@@ -93752,7 +93752,7 @@
   "research_review": {
     "version": "research-review-v1",
     "mode": "read_only",
-    "source_generated_at": "2026-11-27T22:27:04.579371+00:00",
+    "source_generated_at": "2026-11-28T21:21:22.197744+00:00",
     "source_engine_version": "db7b29ce2b1976ad815c320dd80b11c4486dadabf2b6a6c81551b7bf91847db7",
     "source_policy_hash": "e46354853226b1044c026ba30ad08a8070d42c89e9533beb1321230268df34ab",
     "programs": [
