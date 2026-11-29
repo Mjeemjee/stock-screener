@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T17:00:24.455218+08:00",
+  "updated_at": "2026-11-29T17:05:04.129894+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 信用強弱",
+        "status": "snapshot",
+        "task": "HYG相對VCSH領先信號擇時SPY，開發36月20持16空，毛9.83%低於同倉15.07%，雙路一致，篩退。"
+      },
+      {
         "name": "港股 · 回購落檔時鐘",
         "status": "snapshot",
         "task": "11/30回購開盤保存原件後新增落檔完成時鐘；五類離線異常拒絕，原09:30窗口未開。"
@@ -16191,7 +16196,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T17:00:29.227796+08:00",
+    "checked_at": "2026-11-29T17:05:08.460904+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16423,7 +16428,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T17:00:26.452857+08:00",
+    "checked_at": "2026-11-29T17:05:05.740133+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16517,7 +16522,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "e6acab94cd98df5fd0d19adb46a216b0400e884e280fab900c835b6503c18a7d",
+    "mining_goal": "a1f7c60983ead4feebad97b5b9db6f1a6881c6756cf9b22f3fc309cb641c46f5",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -16905,7 +16910,8 @@
     "us_stock_bond_correlation": "f744abb60a007386d0264c68ad664d208a070e6c0e28872c9c532cc47c905906",
     "hk_03086_cash_continuity": "eaffec10a39c08236711b728fe734e050628aa9b059ea50e8c2563a134e63ed8",
     "hk_buyback_open_readback": "236d297b7000446b5cc4559c762b0ee858b5559aae61663335d739b4a237d236",
-    "hk_buyback_open_completion": "a516a242e8a2c5b08d7b1658d0c633b52ce285ebb462972237f5f92cf6657bae"
+    "hk_buyback_open_completion": "a516a242e8a2c5b08d7b1658d0c633b52ce285ebb462972237f5f92cf6657bae",
+    "us_credit_equity_lead": "1b05d4b38af2ba6f28beda8b2d3f7a378bb158de24d83e2f0d8bb3db7579ed9d"
   },
   "filing_event": {
     "sources": [
