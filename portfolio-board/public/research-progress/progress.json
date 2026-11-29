@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T13:52:33.560298+08:00",
+  "updated_at": "2026-11-29T13:57:38.087997+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 业绩申报后日内强弱",
+        "status": "snapshot",
+        "task": "美股業績申報後早段超額+0.391、晚段−0.493個百分點，52月全期−0.034，RankIC p=0.357，不晉級。"
+      },
+      {
         "name": "美股 · 营业利润率同比",
         "status": "snapshot",
         "task": "營業利潤率同比前組毛超額+0.319／+1.462個百分點，早段負，RankIC校正p=0.254／0.316，暫不晉級。"
@@ -16036,7 +16041,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T13:52:35.017613+08:00",
+    "checked_at": "2026-11-29T13:57:39.981992+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16268,7 +16273,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T13:52:34.096294+08:00",
+    "checked_at": "2026-11-29T13:57:38.712368+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16362,7 +16367,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "c4f363e3361e8eb06480f8a9bb8c1312d26084865249d908ba88445a645ea921",
+    "mining_goal": "36ac68265aadbcfe04d70eeb14a34ed67efe0b3d3942d3d1f2d396cb78840748",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -16719,7 +16724,8 @@
     "us_net_equity_cash_queue": "c03cc1291c75b25c37b289e3290b184644cdd23414e3344026c5675766ac0b66",
     "us_net_equity_cash_structured": "0e00c1f0680c9d9a1199de3a81c2828b0074f5e31f259fec37e5eee6b4eb4486",
     "us_net_equity_cash_expand": "bfaf498e49bb2be293f0aa0eac902fb24ae612543ed5e8fbf69b97d7e36671d8",
-    "us_operating_margin_pit": "11e98c19d8516c9dc575fed9b89877d9eebfa59dbb3cfb0348d77aadbe90723b"
+    "us_operating_margin_pit": "11e98c19d8516c9dc575fed9b89877d9eebfa59dbb3cfb0348d77aadbe90723b",
+    "us_earnings_reaction": "82881ecfaee17e3a489534157b520b02750770a1646201634cb7b64ef17871cd"
   },
   "filing_event": {
     "sources": [
