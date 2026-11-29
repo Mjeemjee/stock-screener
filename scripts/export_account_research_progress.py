@@ -4963,6 +4963,13 @@ def main():
         assert all(digest(hk_us_sp500_2026_wrapper.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_us_sp500_2026_wrapper']=hk_us_sp500_2026_wrapper
         current_work['owners'].insert(0,dict(name='港美 · 標普載體2026歷史',status='snapshot',task=review['site_summary']))
+    hk_03195_trend_hold_gap=MINING/'hk-03195-trend-hold-gap-20261130-v1042/RESEARCH-GATE-v1.json'
+    if hk_03195_trend_hold_gap.exists():
+        review=read(hk_03195_trend_hold_gap)
+        assert (review['orders'],review['new_forward'],review['cases'],review['static_leads'],review['independent_2026_pressure'])==(0,False,4,4,True)
+        assert all(digest(hk_03195_trend_hold_gap.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_03195_trend_hold_gap']=hk_03195_trend_hold_gap
+        current_work['owners'].insert(0,dict(name='港股 · 03195趨勢與同份數靜持',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
