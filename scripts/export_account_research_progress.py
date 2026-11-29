@@ -4865,6 +4865,13 @@ def main():
         assert all(digest(hk_03152_partial_execution.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_03152_partial_execution']=hk_03152_partial_execution
         current_work['owners'].insert(0,dict(name='港股 · 03152部分成交',status='snapshot',task=review['site_summary']))
+    hk_03152_economic_quantity_coverage=MINING/'hk-03152-economic-quantity-coverage-20261129-v1028/RESEARCH-GATE-v1.json'
+    if hk_03152_economic_quantity_coverage.exists():
+        review=read(hk_03152_economic_quantity_coverage)
+        assert (review['orders'],review['new_forward'],review['nov_windows'],review['oct_windows'],review['normal25'],review['miss10'])==(0,False,12,1,[5,5,5],[0,0,0])
+        assert all(digest(hk_03152_economic_quantity_coverage.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_03152_economic_quantity_coverage']=hk_03152_economic_quantity_coverage
+        current_work['owners'].insert(0,dict(name='港股 · 03152最低份數與競價',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
