@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T00:54:46.369320+08:00",
+  "updated_at": "2026-11-30T00:57:38.046708+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 03152有息現金2026延展",
+        "status": "snapshot",
+        "task": "03152同模型延至2026年10月交收，三檔半年各76個重疊窗皆勝儲蓄與一月定存。1萬對儲蓄中位多39.29港元，63場仍少19.10。"
+      },
+      {
         "name": "港股 · 03152有息現金門檻",
         "status": "snapshot",
         "task": "03152三檔126場壓力703個可核重疊窗皆勝歷史儲蓄及一月定期。2025一萬港幣對儲蓄中位只多24.52，63場反少22.83。"
@@ -16651,7 +16656,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T00:54:47.680217+08:00",
+    "checked_at": "2026-11-30T00:57:39.403286+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16883,7 +16888,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T00:54:46.824790+08:00",
+    "checked_at": "2026-11-30T00:57:38.539493+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16977,7 +16982,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "306df2a19876c1948d0a682f9c8c1e0d3bbe324a08c6c77c12738db5ae2ead2f",
+    "mining_goal": "6362d93b0014603dca4bc27374f1bd67eaa0067d249f6ae58f9d77fa4028abf8",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17457,7 +17462,8 @@
     "hk_03086_interest_benchmark": "ccec6dcf8890004fb982ecae0bb60c82556a346f7f5f044ef74dfae6498bb626",
     "hk_03086_cost_sensitivity": "017935aa6f341d58d6abd6f6aa3292f26dfaa32a55b1d744098c08cf42921e5c",
     "us_sector_market_down_days": "ce57e40afc3cde97d2ee0816aa1f6c50ad4fc2518b8e7191cb37b6eb8e8c3050",
-    "hk_03152_interest_hurdle": "803cc5a6c0ba651f41895de06b44e97408f10a141661052d4663d3efe9d77ee8"
+    "hk_03152_interest_hurdle": "803cc5a6c0ba651f41895de06b44e97408f10a141661052d4663d3efe9d77ee8",
+    "hk_03152_interest_2026": "2ec39b25ba1f86e06e00c3ec71d5e2c9ae960eec853c2745c728cc0e701206cc"
   },
   "filing_event": {
     "sources": [
