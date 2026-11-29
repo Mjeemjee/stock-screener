@@ -5311,6 +5311,13 @@ def main():
         assert all(digest(hk_cost_gap.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_nasdaq_cross_timezone']=hk_cost_gap
         current_work['owners'].insert(0,dict(name='港股 · 納指跨時區價差',status='snapshot',task=review['site_summary']))
+    vix_matched=MINING/'us-vix-equal-risk-static-20261130-v1089/RESEARCH-GATE-v1.json'
+    if vix_matched.exists():
+        review=read(vix_matched)
+        assert (review['orders'],review['new_forward'],review['cases'],review['holdout_scored'])==(0,False,36,False)
+        assert all(digest(vix_matched.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['us_vix_equal_risk_static']=vix_matched
+        current_work['owners'].insert(0,dict(name='美股 · VIX 同回撤對照',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
