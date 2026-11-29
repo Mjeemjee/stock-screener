@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T20:18:40.373871+08:00",
+  "updated_at": "2026-11-29T20:25:54.328856+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 財務因子行情補證",
+        "status": "snapshot",
+        "task": "财务因子数据补证：三只证券的分派口径补齐最多新增20／60场各12个晚段完整月，早段仍零；尚无新标签或收益。"
+      },
+      {
         "name": "美股 · 防禦行業利率輪換",
         "status": "snapshot",
         "task": "10年利率三月下降切XLU，开发47月轮换毛+40.08%低于同暴露+62.76%；下降组相对XLP也更弱，筛退。"
@@ -16381,7 +16386,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T20:18:45.192626+08:00",
+    "checked_at": "2026-11-29T20:25:59.171975+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16613,7 +16618,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T20:18:42.249320+08:00",
+    "checked_at": "2026-11-29T20:25:56.430796+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16707,7 +16712,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "1f9808f8ea689d44781ac82636caace36df75caba4cf728fd85cbb92ae7b64aa",
+    "mining_goal": "1b2535aa92b2609e91f2b7c4c90898aa2a27e46c52b3c8af5f42e0505afdb795",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17133,7 +17138,8 @@
     "hk_short_rate_spread": "7de0404efaa3914a4a5d1549464f4decf30a81a31d2f45cbf75a916c9633c6e6",
     "us_short_credit_horizons": "962f36c133bd3808dafd0db36f4881b44128a12ae39b51b1bc7117a6211b470a",
     "hk_dual_auction_participation": "a09015126fceabd7e5f82cc3b603c85a049ec882b183e3d6a6fa341af16cddb2",
-    "us_defensive_rate_rotation": "34f82b3ab06274652531c7b8570badaaba0c8912ccee02e4e23d6c7f6a739367"
+    "us_defensive_rate_rotation": "34f82b3ab06274652531c7b8570badaaba0c8912ccee02e4e23d6c7f6a739367",
+    "us_financial_label_repair": "5a1bd3ef5d80a782fbb205a173b505325b8a89944d0de3b8e844cd7d9402ebca"
   },
   "filing_event": {
     "sources": [
