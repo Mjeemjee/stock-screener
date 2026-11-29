@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T03:59:45.614431+08:00",
+  "updated_at": "2026-11-30T04:03:50.580969+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 03034 滑點餘量",
+        "status": "snapshot",
+        "task": "03034一萬檔原壓力淨+22.34港元，四筆各多三檔不利滑點轉−3.16；同份數靜持+755，不進紙面。"
+      },
+      {
         "name": "港股 · 新港元貨幣基金",
         "status": "snapshot",
         "task": "03421／03457／03471均一份一手；1萬檔40%預算五場容量分別4／2／1場，03152為4場；固定入場缺證，收益留空。"
@@ -16877,7 +16882,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T03:59:46.849021+08:00",
+    "checked_at": "2026-11-30T04:03:52.035256+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17109,7 +17114,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T03:59:46.063814+08:00",
+    "checked_at": "2026-11-30T04:03:51.122173+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17203,7 +17208,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "fc8b9bdb8da75b3913bda59862eb24a9fbf5ffd108c44353776a5037066f73e7",
+    "mining_goal": "9247d4a7fb4c77d166f85281133dff1f7184650dce513c0c6d8fa652fe451467",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17718,7 +17723,8 @@
     "hk_03086_capital_lot": "234cc703a9b1eed15de2065ecfdb13ff6e28871822a7ab217c88017da808baea",
     "us_qqqm_small": "52e2ba110f2d6061416a2f9eaaac7240b59856562a77b08cab49bfc2f5f67e6f",
     "us_icsh_regimes": "39ae5c51efd7597f2a59faa0e0613f40ca8d5370573eb45d43aa3beb22605538",
-    "hk_new_money_market": "c80b6c0c09fbc708bc5da78077b304640602b17e6a518ee1492ab6d4c2ec6ee0"
+    "hk_new_money_market": "c80b6c0c09fbc708bc5da78077b304640602b17e6a518ee1492ab6d4c2ec6ee0",
+    "hk_03034_slippage_margin": "b1f97d2f29530b15f661c580cf2f112264b613c5e2d020e0cf22dd66f33de663"
   },
   "filing_event": {
     "sources": [
