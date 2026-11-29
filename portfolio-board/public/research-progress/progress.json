@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T03:01:09.148075+08:00",
+  "updated_at": "2026-11-30T03:05:40.508020+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 低波季度切換",
+        "status": "snapshot",
+        "task": "USMV／VTI季換23季毛+42.54%，略輸固定混合+42.91%，回撤17.89%與半倉VTI相同；篩退。"
+      },
+      {
         "name": "美股 · 行業同季訊號",
         "status": "snapshot",
         "task": "13季同季強勢毛+25.71%，落後等權+28.74%和前季強勢+48.02%；RankIC −0.105，停止此規則。"
@@ -16827,7 +16832,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T03:01:10.459977+08:00",
+    "checked_at": "2026-11-30T03:05:41.958121+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17059,7 +17064,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T03:01:09.585843+08:00",
+    "checked_at": "2026-11-30T03:05:41.018117+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17153,7 +17158,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "c345fe16df98d49e441e8c3cdaf1a01445a02eb7e2d2d0e237e0b278314f9b84",
+    "mining_goal": "01d4febfd3b9b3e3cd2ca723e26723c526ed05f7465983c24e67645b5f21ab54",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17658,7 +17663,8 @@
     "hk_premia_frn": "432e11b57497de3680b461d6a58c217e1e471484768451ad8f7420f6ae6b39e9",
     "us_usfr_cash": "58e884b2559af2020554e318edcb67184a2e41699d0ae3b02d4d06f651ce86c9",
     "us_usfr_2026": "5038fd7703d77678d0000512f071e498088ac8bc71232f43d09776384ce768e8",
-    "us_sector_season": "257cffb15a002e0b0e66c3f44621e06204f1a395678334f67961435554bf11b5"
+    "us_sector_season": "257cffb15a002e0b0e66c3f44621e06204f1a395678334f67961435554bf11b5",
+    "us_min_vol_switch": "4502cda5155aaa83b68588e66edfe9bfd8cdf67efe559a92748bb8f3cf41d08c"
   },
   "filing_event": {
     "sources": [
