@@ -5060,6 +5060,13 @@ def main():
         assert all(digest(us_spy_intraday_recovery.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_spy_intraday_recovery']=us_spy_intraday_recovery
         current_work['owners'].insert(0,dict(name='美股 · SPY盤中下探收回',status='snapshot',task=review['site_summary']))
+    hk_nasdaq_lot_comparison=MINING/'hk-nasdaq-lot-comparison-20261130-v1055/RESEARCH-GATE-v1.json'
+    if hk_nasdaq_lot_comparison.exists():
+        review=read(hk_nasdaq_lot_comparison)
+        assert (review['orders'],review['new_forward'],review['products'],review['ordinary_auction'],review['independent'])==(0,False,3,0,True)
+        assert all(digest(hk_nasdaq_lot_comparison.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_nasdaq_lot_comparison']=hk_nasdaq_lot_comparison
+        current_work['owners'].insert(0,dict(name='港股 · 納指ETF整手對照',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
