@@ -4263,6 +4263,13 @@ def main():
         assert all(digest(hk_special_dividend_fx.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_special_dividend_fx']=hk_special_dividend_fx
         current_work['owners'].insert(0,dict(name='港股 · 01209外幣特息回放',status='snapshot',task=review['site_summary']))
+    sofr_effr=MINING/'us-sofr-effr-spy-20261129-v942/RESEARCH-GATE-v1.json'
+    if sofr_effr.exists():
+        review=read(sofr_effr)
+        assert (review['orders'],review['new_paper'],review['development_months'],review['cash_months'])==(0,False,46,0)
+        assert all(digest(sofr_effr.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['us_sofr_effr']=sofr_effr
+        current_work['owners'].insert(0,dict(name='美股 · 隔夜融資利差',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
