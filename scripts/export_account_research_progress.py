@@ -4466,6 +4466,13 @@ def main():
         assert all(digest(iwm_preholiday.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_iwm_preholiday_session']=iwm_preholiday
         current_work['owners'].insert(0,dict(name='美股 · IWM節前日內',status='snapshot',task=review['site_summary']))
+    buyback_breadth_audit=MINING/'hk-buyback-signal-breadth-audit-20261129-v971/RESEARCH-GATE-v1.json'
+    if buyback_breadth_audit.exists():
+        review=read(buyback_breadth_audit)
+        assert (review['orders'],review['new_paper'],review['counts'],review['minimum_after_deletion'])==(0,False,[170,200],25)
+        assert all(digest(buyback_breadth_audit.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_buyback_signal_breadth_audit']=buyback_breadth_audit
+        current_work['owners'].insert(0,dict(name='港股 · 回購成分核對',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
