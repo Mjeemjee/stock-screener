@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T14:41:47.239023+08:00",
+  "updated_at": "2026-11-29T14:45:47.571650+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · SPY上漲日集中度",
+        "status": "snapshot",
+        "task": "SPY 63日去最高三日：雙源46月開關一致，被剔除月份次月平均多1.90個百分點，毛累計11.73%低於同頻同暴露普通趨勢27.99%，開發篩退。"
+      },
+      {
         "name": "美股 · 離散度雙源覆核",
         "status": "snapshot",
         "task": "Nasdaq與發行人重建71個月信號全一致；僅用完整雙源開發子樣本，三檔延一場均輸固定半倉，3萬正常亦轉落後，現規則篩退。"
@@ -16086,7 +16091,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T14:41:48.715590+08:00",
+    "checked_at": "2026-11-29T14:45:49.098890+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16318,7 +16323,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T14:41:47.752839+08:00",
+    "checked_at": "2026-11-29T14:45:48.136522+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16412,7 +16417,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "e5f07db431c4fe100dd0542e3f081d587bce63250496e8d4d9f23f408442f9ed",
+    "mining_goal": "d7303ef746ba1af96cbb85009ada261600e459f9da7a04860f334b0a94cfce24",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -16779,7 +16784,8 @@
     "us_bond_nov27_source_bridge": "8f73e0a86d5818234cc0c7eb1229524fda8dc71f89949c154db142feb1c2be1b",
     "us_sector_dispersion": "95ced1471c64985ee2411e3ecdfdad1abd1b4ffe98b0e75682b162016ae64aa2",
     "us_sector_dispersion_matched": "92020821f211a0c10f2345909c99b80d4292b05d90f8e90deefe0bb1af229d3a",
-    "us_sector_dispersion_source": "93116085e09e364a7772a6fc41bc0ad73b9a3f640298500da795acd4e8656766"
+    "us_sector_dispersion_source": "93116085e09e364a7772a6fc41bc0ad73b9a3f640298500da795acd4e8656766",
+    "us_spy_return_concentration": "220a648f6b15aaa0dbf8f783bd0781e85b9724186d4e7fa0c8e9f8f9e049754c"
   },
   "filing_event": {
     "sources": [
