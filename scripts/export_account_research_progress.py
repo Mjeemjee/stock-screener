@@ -4529,6 +4529,13 @@ def main():
         assert all(digest(dividend_exit.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_03110_03152_exit_sensitivity']=dividend_exit
         current_work['owners'].insert(0,dict(name='港股 · 高息組合退出敏感性',status='snapshot',task=review['site_summary']))
+    dual_opening_regime=MINING/'hk-03110-03152-opening-regime-20261129-v980/RESEARCH-GATE-v1.json'
+    if dual_opening_regime.exists():
+        review=read(dual_opening_regime)
+        assert (review['orders'],review['new_paper'],review['planned'],review['scored'],review['branches'])==(0,False,4,1,12)
+        assert all(digest(dual_opening_regime.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_03110_03152_opening_regime']=dual_opening_regime
+        current_work['owners'].insert(0,dict(name='港股 · 高息組合競價容量',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
