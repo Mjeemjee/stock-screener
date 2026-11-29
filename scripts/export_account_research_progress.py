@@ -5528,6 +5528,13 @@ def main():
         assert all(digest(vig_matched.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_vig_spym_matched_exposure']=vig_matched
         current_work['owners'].insert(0,dict(name='美股 · VIG與SPYM同投入',status='snapshot',task=review['site_summary']))
+    anfci=MINING/'us-anfci-equity-20261130-v1120/RESEARCH-GATE-v1.json'
+    if anfci.exists():
+        review=read(anfci)
+        assert (review['orders'],review['new_forward'],review['months'],review['pass_screen'],review['revision_flips'])==(0,False,48,False,4)
+        assert all(digest(anfci.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['us_anfci_equity']=anfci
+        current_work['owners'].insert(0,dict(name='美股 · ANFCI金融條件防禦',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
