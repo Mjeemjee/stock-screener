@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T21:16:38.808080+08:00",
+  "updated_at": "2026-11-29T21:22:58.913256+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · SPYM分幣種現金基準",
+        "status": "snapshot",
+        "task": "SPYM半额仅兑换买入资金，三档省约50／99／149港币换汇。3万最弱非重叠窗仅赚4.88，单边加5bp换汇即亏，保留基准。"
+      },
+      {
         "name": "美股 · 行業殘差動量半額留存",
         "status": "snapshot",
         "task": "行业残差动量半额入场开发三档过，35月留存正常费后分别亏1625／926／644港币；六组均落后半额SPY，当前规则筛退。"
@@ -16421,7 +16426,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T21:16:43.203701+08:00",
+    "checked_at": "2026-11-29T21:23:02.598735+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16653,7 +16658,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T21:16:40.394912+08:00",
+    "checked_at": "2026-11-29T21:23:00.847737+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16747,7 +16752,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "7741d40465e474d1e4ed00a00db8907d8dfbc2ad6644a6c09d8f1433dd4c66a7",
+    "mining_goal": "eb7a02b56d8816cd5810572fb8af6233ab686436486472eeb88f6504a692f4d4",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17181,7 +17186,8 @@
     "us_financial_label_reassessment": "1be69001d7afadf7b37a6a8f57a9145a5b786e6f101cdf9779871b098d63f825",
     "us_sector_residual_momentum": "49573d7e49a5e824f168f296310cc738f7ad6117dbe4698372570eb99de7f61c",
     "us_sector_residual_accounts": "963322849758aba9a90dd2d5044c97135186b694de831ced45734cd1d2a030ce",
-    "us_sector_residual_half_budget": "43496dba1006bf5acc058b451e7002a07a22eaf67c679c8cb9bbbf51ba4e80f1"
+    "us_sector_residual_half_budget": "43496dba1006bf5acc058b451e7002a07a22eaf67c679c8cb9bbbf51ba4e80f1",
+    "us_spym_split_currency": "a0278b37fd0c6c0f10fdcecd6c40150366662850107ffc1cd515ad8f32b6156e"
   },
   "filing_event": {
     "sources": [
