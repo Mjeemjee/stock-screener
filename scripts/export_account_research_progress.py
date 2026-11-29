@@ -4613,6 +4613,13 @@ def main():
         assert all(digest(us_short_credit_horizons.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_short_credit_horizons']=us_short_credit_horizons
         current_work['owners'].insert(0,dict(name='美股 · 短債持有期成本',status='snapshot',task=review['site_summary']))
+    hk_dual_auction_participation=MINING/'hk-dual-auction-participation-20261129-v992/RESEARCH-GATE-v1.json'
+    if hk_dual_auction_participation.exists():
+        review=read(hk_dual_auction_participation)
+        assert (review['orders'],review['new_paper'],review['nov_windows'],review['oct_windows'])==(0,False,12,1)
+        assert all(digest(hk_dual_auction_participation.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_dual_auction_participation']=hk_dual_auction_participation
+        current_work['owners'].insert(0,dict(name='港股 · 雙ETF競價分得量',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,

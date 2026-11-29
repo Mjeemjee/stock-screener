@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T20:04:17.338161+08:00",
+  "updated_at": "2026-11-29T20:12:03.790302+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 雙ETF競價分得量",
+        "status": "snapshot",
+        "task": "03110／03152在11月可分量25%情景，正常两腿覆盖5／3／3窗，漏首1／0／0窗；减少均由03152单独失效。冻结前向照原。"
+      },
+      {
         "name": "美股 · 短債持有期成本",
         "status": "snapshot",
         "task": "VCSH约3/6个月每档196/183个配对，压测净收益中位全负；盈于VGSH的相对差不足以抵成本，三档筛退。"
@@ -16371,7 +16376,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T20:04:21.373829+08:00",
+    "checked_at": "2026-11-29T20:12:08.527565+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16603,7 +16608,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T20:04:18.950273+08:00",
+    "checked_at": "2026-11-29T20:12:05.427699+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16697,7 +16702,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "7302f00d19fc2cc5afc5e056fd1eb4c2ec67dbb4f9621c4656b340e5c2f44a9b",
+    "mining_goal": "680b13c66a264aa5c64b819e9a8dc38b93776228f964462fd379b15dfd4ac5e2",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17121,7 +17126,8 @@
     "hk_ah_premium_timing": "35b780997d86b7c6e6694d5524c881c98c224ba7e5312a56df51fd8cf49d50e0",
     "hk_ah_premium_fee_replay": "65e8d07397d1b460960c4fdaf8d2734253141ea6e328e86e5ced4cebe3672d10",
     "hk_short_rate_spread": "7de0404efaa3914a4a5d1549464f4decf30a81a31d2f45cbf75a916c9633c6e6",
-    "us_short_credit_horizons": "962f36c133bd3808dafd0db36f4881b44128a12ae39b51b1bc7117a6211b470a"
+    "us_short_credit_horizons": "962f36c133bd3808dafd0db36f4881b44128a12ae39b51b1bc7117a6211b470a",
+    "hk_dual_auction_participation": "a09015126fceabd7e5f82cc3b603c85a049ec882b183e3d6a6fa341af16cddb2"
   },
   "filing_event": {
     "sources": [
