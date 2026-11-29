@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T23:51:33.446489+08:00",
+  "updated_at": "2026-11-29T23:54:51.218595+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · XLE／XLU靜持帳戶",
+        "status": "snapshot",
+        "task": "XLE／XLU各四分一預算靜持，三檔壓力皆正但落後半倉SPY，正常與延一場回撤20.78%–23.20%。原規則淘汰，一萬獨核。"
+      },
+      {
         "name": "美股 · 行業已付分派增長",
         "status": "snapshot",
         "task": "九行業用已付分派增長選前二，15季毛+59.12%對股息率+65.47%及行業等權+60.99%。獨核一致，換手更多仍落後，篩退。"
@@ -16571,7 +16576,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T23:51:34.710975+08:00",
+    "checked_at": "2026-11-29T23:54:52.464881+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16803,7 +16808,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T23:51:33.888267+08:00",
+    "checked_at": "2026-11-29T23:54:51.642187+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16897,7 +16902,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "4aec1f91ec6758d9988399ae776fc6e4f81e147cec6575f51288a24ee2a1493b",
+    "mining_goal": "5cf98cbdd87ce183ffdd8a9250c80e2c3df7aa31d399c7899bf1796251bd0f2f",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17361,7 +17366,8 @@
     "hk_03152_economic_quantity_coverage": "756d8c586b8c367db7d95f211b13647f26240b9a067a86681c4b8346f75cc71d",
     "us_treasury_curve_xlf": "51dc1148d89c7bdb3342af68e37bd3507cb2b14cbb1bae47c64d16144d8c6071",
     "us_h10_yen_ewj": "9406dfed0c70eff88cdd9b65cc5e88f9d798ba76341b3c38d4d33ef20be3aa29",
-    "us_sector_paid_dividend_growth": "a3c4179a22d44add9d608ff5c7eaf32079fafcb51c8bbc97b69f0c8f63fa77c3"
+    "us_sector_paid_dividend_growth": "a3c4179a22d44add9d608ff5c7eaf32079fafcb51c8bbc97b69f0c8f63fa77c3",
+    "us_xle_xlu_static_account": "3e0b8e0b9f73e1299ed48c26eca909e6cc2c6b9aa5f94c7c15aa49ab6775d16b"
   },
   "filing_event": {
     "sources": [
