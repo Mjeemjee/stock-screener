@@ -5,6 +5,10 @@ export const freshness = (updatedAt, minutes = 15, now = Date.now()) => {
   if (!Number.isFinite(stamp) || age < -60000) return 'unknown'
   return age <= minutes * 60000 ? 'fresh' : 'stale'
 }
+export function captureWindowState(from, until, now = Date.now()) {
+  if (now < Date.parse(from)) return '待开窗'
+  return now < Date.parse(until) ? '时段开放' : '时段已结束'
+}
 export const exactMoney = value => {
   if (typeof value !== 'string' || !/^-?(?:0|[1-9]\d*)\.\d{2}$/.test(value)) return '—'
   const [whole, fraction] = value.split('.')
@@ -316,6 +320,11 @@ if (typeof document !== 'undefined') {
   }
   function updateFreshness() {
     if (!snapshot) return
+    for (const status of find('capture-windows').querySelectorAll('[data-from]')) {
+      const text = captureWindowState(status.dataset.from, status.dataset.until)
+      status.textContent = text
+      status.classList.toggle('capture-open', text === '时段开放')
+    }
     const state = freshness(snapshot.updated_at, snapshot.activity.fresh_for_minutes)
     const active = !failed && state === 'fresh' && snapshot.activity.active_at_snapshot
     document.body.classList.toggle('is-active', active)
@@ -327,8 +336,25 @@ if (typeof document !== 'undefined') {
         : '同步时间暂无法确认。活动动画已停止，历史结论仍按原期间显示。'
     find('activity-tag').textContent = active ? '同步时进行中' : state === 'fresh' ? '阶段快照' : '上次同步阶段'
   }
+  function renderCaptureCalendar(windows = []) {
+    find('capture-calendar').hidden = !windows.length
+    const list = find('capture-windows')
+    list.replaceChildren()
+    const format = value => value.slice(5, 16).replace('T', ' ') + (value.slice(17, 19) === '00' ? '' : value.slice(16, 19))
+    for (const window of windows) {
+      const item = element('li')
+      const when = element('time', `${format(window.from)} 至 ${format(window.until)} 前`)
+      when.dateTime = window.from
+      const status = element('span')
+      status.dataset.from = window.from
+      status.dataset.until = window.until
+      item.append(when, element('strong', window.title), status, element('p', window.detail))
+      list.append(item)
+    }
+  }
   function renderWork(data) {
     const work = data.current_work
+    renderCaptureCalendar(work?.capture_windows)
     find('goal-summary').hidden = !work?.goal_status
     find('goal-status').textContent = work?.goal_label ?? ''
     find('goal-milestone').textContent = work?.milestone_label ?? ''

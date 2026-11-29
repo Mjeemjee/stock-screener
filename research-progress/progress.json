@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T01:12:06.555896+08:00",
+  "updated_at": "2026-11-30T01:16:23.885194+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港美 · 紙面取證日程",
+        "status": "snapshot",
+        "task": "紙面取證日程已列出七個操作時段。11/30 10:00:30–10:02 是03053的90秒窄窗；16:30後處理03152／03440及03086登記。"
+      },
+      {
         "name": "美股 · 行業年度動量後段",
         "status": "snapshot",
         "task": "美股行業年度動量後段11季，2萬/3萬壓力淨+2,328.40/+3,965.32，均低於同半額SPY +6,498.77/+8,653.82；延一場仍輸，按原條件淘汰。"
@@ -11547,7 +11552,58 @@
         "task": "收盘后连接本机富途 OpenD 超时，11 月 19 日未取得完整日线。纸面最后确认到 11 月 18 日，盘前登记缺口保留。"
       }
     ],
-    "note": "历史候选交付是一项已完成里程碑，不代表总目标完成。工作分工只反映同步时观察，超过15分钟停动画；没有后台持续计算承诺。"
+    "note": "历史候选交付是一项已完成里程碑，不代表总目标完成。工作分工只反映同步时观察，超过15分钟停动画；没有后台持续计算承诺。",
+    "capture_windows": [
+      {
+        "id": "hk-buyback-open",
+        "title": "港股回购开盘",
+        "from": "2026-11-30T09:30:00+08:00",
+        "until": "2026-11-30T23:59:59+08:00",
+        "detail": "用公开行情核对 11 月 30 日开盘。这个窗口较长，先留出 03053 的短窗口。"
+      },
+      {
+        "id": "hk-03053-open",
+        "title": "03053 连续交易取证",
+        "from": "2026-11-30T10:00:30+08:00",
+        "until": "2026-11-30T10:02:00+08:00",
+        "detail": "只读富途公开报价。行情、存档和时间证明都要在截止前完成。"
+      },
+      {
+        "id": "hk-cash-register",
+        "title": "03152／03440 首场盘前登记",
+        "from": "2026-11-30T16:30:00+08:00",
+        "until": "2026-12-01T09:00:00+08:00",
+        "detail": "使用 11 月 30 日正式收盘数据，登记两只基金各自的纸面条件。"
+      },
+      {
+        "id": "hk-03086-reference",
+        "title": "03086 静持参照盘前登记",
+        "from": "2026-11-30T16:30:00+08:00",
+        "until": "2026-12-01T09:00:00+08:00",
+        "detail": "静持参照用同一月末合格收盘单独登记。原月度账按原规则续核。"
+      },
+      {
+        "id": "us-sgov-month",
+        "title": "SGOV 月末公开行情补证",
+        "from": "2026-12-01T05:30:00+08:00",
+        "until": "2026-12-01T22:00:00+08:00",
+        "detail": "核对两套行情与发行人分派，作为原账的补充诊断。"
+      },
+      {
+        "id": "hk-cash-capture",
+        "title": "03152／03440 首场开盘取证",
+        "from": "2026-12-01T09:22:00+08:00",
+        "until": "2026-12-01T09:35:00+08:00",
+        "detail": "须有有效盘前登记，再采只读逐笔行情。"
+      },
+      {
+        "id": "hk-cash-review",
+        "title": "03152／03440 首场盘后复核",
+        "from": "2026-12-01T16:30:00+08:00",
+        "until": "2026-12-02T09:00:00+08:00",
+        "detail": "要在第二场盘前截止前封存首场证据，供重试时绑定。"
+      }
+    ]
   },
   "evidence_updates": {
     "sgov_qii": {
@@ -16676,7 +16732,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T01:12:07.847140+08:00",
+    "checked_at": "2026-11-30T01:16:25.149053+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16908,7 +16964,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T01:12:07.008227+08:00",
+    "checked_at": "2026-11-30T01:16:24.313728+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17002,7 +17058,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "34bfd7738528781efd7d766f13357b563610b76be107ebde2076f8e40fd69a5d",
+    "mining_goal": "0625d7c55d52d3c2da51848f8a627fe2229f804b4ac78680880e7ac878e6a4a2",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17487,7 +17543,8 @@
     "hk_03152_forward_interest": "7b409417b73106affbbc81dfc64e604040026e6ed56b54c72b1a017d27d03bca",
     "us_sector_52week_high": "3490757c93e9e8c2682c783a10113d6736a3e4591bdfb2266e256aa0484eeec8",
     "us_sector_annual_momentum_accounts": "cb4ebb91db2d761f1d993acb55704deb66ee2294bcb0c7f109de3f57fc6974fc",
-    "us_sector_annual_momentum_holdout": "93f5cdead44559f6451454c2af736afdf93963d6fc1c2f0d582275453eacc7bd"
+    "us_sector_annual_momentum_holdout": "93f5cdead44559f6451454c2af736afdf93963d6fc1c2f0d582275453eacc7bd",
+    "paper_capture_calendar": "abb898d1ebab4db35300f4136cccb77865d1251a7bbc6e6c97cb0a240a24a819"
   },
   "filing_event": {
     "sources": [
