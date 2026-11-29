@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T03:17:24.611111+08:00",
+  "updated_at": "2026-11-30T03:22:31.798876+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 短債紙面月度計分",
+        "status": "snapshot",
+        "task": "03440／03152固定3／6／12／24月計分就緒，缺月及未確認開倉不計。兩通道尚無已核開盤。"
+      },
+      {
         "name": "美股 · 高分派費後復檢",
         "status": "snapshot",
         "task": "SCHD兩個歷史窗較高分派未抵銷跌價；192情景全負，後窗三萬壓力−453.02港元。"
@@ -16842,7 +16847,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T03:17:26.135287+08:00",
+    "checked_at": "2026-11-30T03:22:33.144466+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17074,7 +17079,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T03:17:25.180458+08:00",
+    "checked_at": "2026-11-30T03:22:32.276360+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17168,7 +17173,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "850ee4c4c232bca5759c8df6e59e55c8e71bb820b9f17790949d5357d54a2edb",
+    "mining_goal": "eca187fd530c8b2322e2a4ba8c72cca4e84c65db98603bd968a85dd4a4b29385",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17676,7 +17681,8 @@
     "us_sector_season": "257cffb15a002e0b0e66c3f44621e06204f1a395678334f67961435554bf11b5",
     "us_min_vol_switch": "4502cda5155aaa83b68588e66edfe9bfd8cdf67efe559a92748bb8f3cf41d08c",
     "hk_03053_minutes": "1bb3ee1986e30c4beb62e0e5549b57db7464551fc8f56ed2898ac812fa9d7717",
-    "us_schd_dividend": "b011e565cc021d7b318fb8d81b114584414d8fb5238a65689bbf5d44ee5e4869"
+    "us_schd_dividend": "b011e565cc021d7b318fb8d81b114584414d8fb5238a65689bbf5d44ee5e4869",
+    "hk_03440_monthly_scoring": "b4a7d3e1dfad80ed704185a435561d756087861facba2b1ccee995e92ff86676"
   },
   "filing_event": {
     "sources": [
