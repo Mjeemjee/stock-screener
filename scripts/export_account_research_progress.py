@@ -1459,7 +1459,7 @@ def main():
     quality=read(TEAM/'v106-sp500-development-source/SOURCE-QUALIFICATION-v1.json')
     baseline=read(TEAM/'v103-review/FINAL-REVIEW-v1.json')
     # This existing entry point is read-only and makes no new source request.
-    paper_run=subprocess.run([sys.executable,'-B','-X','utf8',str(TEAM/'candidate-packet/forward.py'),'status'],
+    paper_run=subprocess.run([sys.executable,'-B','-X','utf8',str(TEAM/'candidate-packet/forward_current.py'),'status'],
                              cwd=ROOT,capture_output=True,text=True,encoding='utf-8',check=True,timeout=20)
     paper= json.loads(paper_run.stdout)
     assert paper['actual_orders']==0
@@ -5395,6 +5395,13 @@ def main():
         assert all(digest(cash_settle.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_03152_settlement_calendar']=cash_settle
         current_work['owners'].insert(0,dict(name='港股 · 03152 交收日補正',status='snapshot',task=review['site_summary']))
+    trend_settle=MINING/'hk-03086-settlement-forward-20261130-v1101/RESEARCH-GATE-v1.json'
+    if trend_settle.exists():
+        review=read(trend_settle)
+        assert (review['orders'],review['new_forward'],review['tests'],review['legacy_events'])==(0,False,5,5)
+        assert all(digest(trend_settle.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_03086_settlement_forward']=trend_settle
+        current_work['owners'].insert(0,dict(name='港股 · 03086 紙面交收日',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
