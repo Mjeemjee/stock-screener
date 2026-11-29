@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T14:14:00.181312+08:00",
+  "updated_at": "2026-11-29T14:19:02.203829+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 月末前收盘及开盘准备",
+        "status": "snapshot",
+        "task": "03086 11月27日港交所收54.34，月末待11月30日。回購原計劃已驗，開盤取證精確同價與重試預驗通過。"
+      },
+      {
         "name": "美股 · SPYM 固定仓位",
         "status": "snapshot",
         "task": "SPYM固定六成，24月壓力正收益且回撤≤20%的起點41／48、40／48、40／48；2萬／3萬最差回撤20.71%／20.69%。"
@@ -16056,7 +16061,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T14:14:01.661650+08:00",
+    "checked_at": "2026-11-29T14:19:03.696705+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16288,7 +16293,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T14:14:00.732155+08:00",
+    "checked_at": "2026-11-29T14:19:02.766234+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16382,7 +16387,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "eb3d6779ebc64870bb0e6bd3c6482dcdc97a7a128139be21cfd075843afbab9f",
+    "mining_goal": "0991def4195f2250b60f4311b2199bc150243fbd8f65c90a7b23920cbfbd541d",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -16743,7 +16748,8 @@
     "us_earnings_reaction": "82881ecfaee17e3a489534157b520b02750770a1646201634cb7b64ef17871cd",
     "us_sector_breadth": "b71795fade0ca8a168875f31b26c1ac4c4dd5dcbb1ca82136283108ab09249ca",
     "us_sector_rotation": "c73b7d1f9f85da5cf8e08911f5abf775b92773a2483d95c2a3dfec2a30c7d50a",
-    "us_spym_exposure": "48b46c3e42fa08b86f487ad07d3f0acd8c7a777d5f459af1c017e7866d823db7"
+    "us_spym_exposure": "48b46c3e42fa08b86f487ad07d3f0acd8c7a777d5f459af1c017e7866d823db7",
+    "hk_nov30_preopen_check": "421d06b3c743be28ce6a125ee20674578f2cf14e431d34cb02b68fbc511a60c2"
   },
   "filing_event": {
     "sources": [
