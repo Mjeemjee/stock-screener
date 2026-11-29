@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T06:46:46.950793+08:00",
+  "updated_at": "2026-11-30T06:53:48.777391+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港美 · VIG紅利增長與貨基",
+        "status": "snapshot",
+        "task": "半倉VIG加港元貨幣基金384案。一萬弱窗+184港元，回撤9.18%低於SPYM12.63%，仍輸全額貨基+523，三檔不晉級。"
+      },
+      {
         "name": "美股 · IVV距前高月度門檻",
         "status": "snapshot",
         "task": "IVV前高回撤月度門檻36月23持，毛9.59%對固定半倉13.76%；月末回撤6.55%對12.32%。去最佳相對月後輸同平均倉位4.76%，篩退。"
@@ -17052,7 +17057,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T06:46:48.566007+08:00",
+    "checked_at": "2026-11-30T06:53:50.405922+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17284,7 +17289,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T06:46:47.561508+08:00",
+    "checked_at": "2026-11-30T06:53:49.388052+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17378,7 +17383,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "a07837248833e90a2ec50ebc15ec8e745d36572be86fd69755d59c8862affc57",
+    "mining_goal": "9e622ed946d000003c91e02b1de7a8e8ea87bfed3a29f644595201187e8d7367",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17928,7 +17933,8 @@
     "us_high_yield_oas_qqqm": "6371c2ffd61f261c86078bc3b541c6542cf4d170592e7176b9bb72f4d94e0cd5",
     "us_spym_hkd_reserve_risk": "599b67879dda51561f016ef2fb5f620d6c79241e288595960b63ed25078751b2",
     "hk_us_money_fund_carry": "eda03839e9278e2aa5ac4e49d3d5459c994d7eb7ff98b183695c06e1efde059b",
-    "us_ivv_peak_distance": "1165e9fc88d8dce9a5b3ce5df790e7ce44cf39df97b423b0041ebb4d3f0c0c07"
+    "us_ivv_peak_distance": "1165e9fc88d8dce9a5b3ce5df790e7ce44cf39df97b423b0041ebb4d3f0c0c07",
+    "us_vig_paid_reserve": "c1e78bbe90bbe9828077048f7268be0d8963432b5cde3fa4f9e207e15aa0017a"
   },
   "filing_event": {
     "sources": [
