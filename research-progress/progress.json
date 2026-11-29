@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T00:36:11.468560+08:00",
+  "updated_at": "2026-11-30T00:40:45.600891+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 美股收盤與03195",
+        "status": "snapshot",
+        "task": "美股SPYM收升至少1%後，03195開盤至第5場收盤平均毛收益+0.716%，對照+0.159%。扣壓力成本後，1／2／3萬港幣逐筆淨額合計皆負，淘汰。"
+      },
+      {
         "name": "港股 · 03195趨勢與同份數靜持",
         "status": "snapshot",
         "task": "03195原月度策略2026壓力−HK$148.68，同次入場持相同300份+239.13。差387.81由空倉後買貴285、滑點30、費72.81。原版維持淘汰。"
@@ -16626,7 +16631,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T00:36:12.790708+08:00",
+    "checked_at": "2026-11-30T00:40:46.866451+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16858,7 +16863,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T00:36:11.922722+08:00",
+    "checked_at": "2026-11-30T00:40:46.045164+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17427,7 +17432,8 @@
     "hk_us_sp500_wrapper": "a478a9fb429278372d5295b62ae08d17091f80ae2edca685102e419a6e89dac9",
     "hk_us_sp500_observed_fx": "2211d69696471a43f359e9ef252ac092a3882ecdb663cbd24090eb141cae056c",
     "hk_us_sp500_2026_wrapper": "e2e35f636e42bf7790d79214aa15814fbd32682906ed1da4a4f0e60c4700a31a",
-    "hk_03195_trend_hold_gap": "bd49bfbcaee1eed5a30ba6ba4d5d924f72ec4bd255c06c0a44773fee27a32cf2"
+    "hk_03195_trend_hold_gap": "bd49bfbcaee1eed5a30ba6ba4d5d924f72ec4bd255c06c0a44773fee27a32cf2",
+    "hk_03195_us_close_signal": "5fa6184d58ca702578c68622508f4a47594654a55046bdbf2fdb87c35523aed5"
   },
   "filing_event": {
     "sources": [
