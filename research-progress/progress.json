@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T16:23:44.186955+08:00",
+  "updated_at": "2026-11-29T16:31:46.907059+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 回購訊號時點",
+        "status": "snapshot",
+        "task": "回購廣度3/19歷史方向復算：早窗93個有港交所索引時點、另1個有原件與同期旁證，近期49個。93對49或94對49均維持原現金信號。"
+      },
+      {
         "name": "港股 · 回購近期二十日",
         "status": "snapshot",
         "task": "回購廣度3/19歷史信號：近期20份日報292筆、49碼皆有發布時點旁證；前20份和日報首發仍待驗。"
@@ -16161,7 +16166,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T16:23:48.004143+08:00",
+    "checked_at": "2026-11-29T16:31:48.901007+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16393,7 +16398,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T16:23:45.795869+08:00",
+    "checked_at": "2026-11-29T16:31:47.609948+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16487,7 +16492,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "32849266377e9c6e82a84b373ba47f88ff186f9d128354a563fa1254b18b2336",
+    "mining_goal": "a39a4e551f01e2ba1ffbc59092b11d787c1ef061d260e4bfa3e3eec4294fa75e",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -16869,7 +16874,8 @@
     "us_ivv_breadth_confirmation": "ffb10a27093805b7e6a7e893def70525f7d08acf5e9d2c2c6c56bee5b5b96fda",
     "hk_buyback_release_audit": "240148e29191cea3c10daa3047dc5e2653f71f488b34a144d374dbf3d8a110c1",
     "hk_buyback_release_batch": "1468d1b39f9b2c47c3ad28103f84cd0e53a98cf7ba36f9279425ee969a19adf9",
-    "hk_buyback_release_window": "c14acdf39e91ee685c00af3fb89c568214aef8897c0cad74e75ee7b9d64c3a8b"
+    "hk_buyback_release_window": "c14acdf39e91ee685c00af3fb89c568214aef8897c0cad74e75ee7b9d64c3a8b",
+    "hk_buyback_release_early": "82538a6df68783a09c2829c0fd0cccd698a083cc462eee1703328f13dd9af424"
   },
   "filing_event": {
     "sources": [
