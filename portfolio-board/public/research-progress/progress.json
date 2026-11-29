@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T22:09:26.110413+08:00",
+  "updated_at": "2026-11-29T22:13:44.059315+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 行業季度反轉扣費",
+        "status": "snapshot",
+        "task": "季度反轉半額壓力三檔雖費後淨正，各有超過20%回撤的執行路徑，也各有輸半額SPY的路徑。3萬正常多HK$93.44，延一場少HK$1,640.45。三檔篩退，留存未評。"
+      },
+      {
         "name": "美股 · 行業季度反轉",
         "status": "snapshot",
         "task": "美股行業季度反轉開發15季毛+99.51%，同頻等權+55.11%，RankIC +0.0812。滿倉季末回撤26.99%；凍結半額實際費用檢驗，留存與紙面未評。"
@@ -16461,7 +16466,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T22:09:27.394393+08:00",
+    "checked_at": "2026-11-29T22:13:48.573696+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16693,7 +16698,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T22:09:26.583914+08:00",
+    "checked_at": "2026-11-29T22:13:45.274713+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16787,7 +16792,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "5898179e04b5c264f5af4b2bc798938694e92502fd079cceb44a48f10c7643dc",
+    "mining_goal": "950b31910b538faa24ac04170dcea6d620b0ad2f684a227bc57a90e93ea91fd5",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17229,7 +17234,8 @@
     "us_spym_03053_execution_margin": "4a81224d20b7972eadc67bb8237a284e832457667a9dd07230b5042f3d6044e8",
     "hk_03053_capture_clock": "b24fb1e014e9a2534ff5d49813e4ee12d8ac07ad7f44219a7dec541cd03d28c4",
     "us_spym_03053_earning_cash": "a7aa1f78f3a97d16b6f2060c695f964889b920924f70f0e1b82659c134987278",
-    "us_sector_quarterly_reversal": "c4904140a9cf33d9768ebfb0f071f9b50ef9d37a1d298f884c114b215ed86a62"
+    "us_sector_quarterly_reversal": "c4904140a9cf33d9768ebfb0f071f9b50ef9d37a1d298f884c114b215ed86a62",
+    "us_sector_quarterly_reversal_accounts": "43644d2e496a759a862b777773203503b6f50f23e6c48808456d54c9eb8b336c"
   },
   "filing_event": {
     "sources": [
