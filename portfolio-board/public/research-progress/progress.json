@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T20:39:31.006438+08:00",
+  "updated_at": "2026-11-29T20:47:03.091024+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · BDX分派口徑",
+        "status": "snapshot",
+        "task": "BDX补齐21个总收益窗口，合并CMCSA及SPGI后完整月可至20场15/71、60场8/69；未重评原因子。"
+      },
+      {
         "name": "美股 · SPGI分派口徑",
         "status": "snapshot",
         "task": "SPGI补齐34个总收益窗口，合并CMCSA后两因子完整月可至20场13/71、60场4/69；冻结因子未重评。"
@@ -16396,7 +16401,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T20:39:35.613668+08:00",
+    "checked_at": "2026-11-29T20:47:07.906852+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16628,7 +16633,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T20:39:32.867429+08:00",
+    "checked_at": "2026-11-29T20:47:04.791909+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16722,7 +16727,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "c7a83d525ec9b86f23179f4678eb5437d78a4ca8d3d1ca91090b32bd31ddeb8a",
+    "mining_goal": "2f829fc7fa743e7033605815e2d8cd885b917c9210819598f2dac029d3852253",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17151,7 +17156,8 @@
     "us_defensive_rate_rotation": "34f82b3ab06274652531c7b8570badaaba0c8912ccee02e4e23d6c7f6a739367",
     "us_financial_label_repair": "5a1bd3ef5d80a782fbb205a173b505325b8a89944d0de3b8e844cd7d9402ebca",
     "us_cmcsa_dividend_basis": "bb80d9a9b1f10eef69f526f4a4cc85501ce49c4af17263fb73f6bf1861e6fea7",
-    "us_spgi_dividend_basis": "3c8093a644f63bf5a7834fbaed9efadaf9bea8f4304e6b02302a567f8604cf45"
+    "us_spgi_dividend_basis": "3c8093a644f63bf5a7834fbaed9efadaf9bea8f4304e6b02302a567f8604cf45",
+    "us_bdx_dividend_basis": "6e1403d2ea98817ee52c7574000472f0f69798ab7fdcdc49c1bc5d63f221e25b"
   },
   "filing_event": {
     "sources": [
