@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T21:31:50.979100+08:00",
+  "updated_at": "2026-11-29T21:38:37.265401+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 03053開盤競價容量",
+        "status": "snapshot",
+        "task": "03053近13日仅3日有同价普通竞价，各1份，低于三档4／8／12份；即使用全量也无覆盖，竞价入口暂不晋级。"
+      },
+      {
         "name": "港美 · SPYM及港元貨幣基金",
         "status": "snapshot",
         "task": "SPYM加03053货币ETF，两个条件历史区间三档均正；最弱窗日线压力+59／299／543港币，漏买货基全负，保留低换手候选。"
@@ -16431,7 +16436,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T21:31:56.422740+08:00",
+    "checked_at": "2026-11-29T21:38:40.670275+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16663,7 +16668,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T21:31:53.196998+08:00",
+    "checked_at": "2026-11-29T21:38:38.423769+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16757,7 +16762,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "b61ebdb0de4ea634f17ec39cbf064db6867273ca7f6daa2b9cf6de4289d35af5",
+    "mining_goal": "5b2263aa1f3eebbabfa4f62de28b070aa6b1ca2f46ab6ccb7cea7108cacdc8ce",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17193,7 +17198,8 @@
     "us_sector_residual_accounts": "963322849758aba9a90dd2d5044c97135186b694de831ced45734cd1d2a030ce",
     "us_sector_residual_half_budget": "43496dba1006bf5acc058b451e7002a07a22eaf67c679c8cb9bbbf51ba4e80f1",
     "us_spym_split_currency": "a0278b37fd0c6c0f10fdcecd6c40150366662850107ffc1cd515ad8f32b6156e",
-    "us_spym_hkd_fund_reserve": "b414363b81873a5eb4e22844c92d6e06bcc95fa9747940c243dbfc1e54b2e4ee"
+    "us_spym_hkd_fund_reserve": "b414363b81873a5eb4e22844c92d6e06bcc95fa9747940c243dbfc1e54b2e4ee",
+    "hk_03053_auction_capacity": "bd5e1f6ae03c3b822333e71e34d87d01b50753c65abb29646b987f1c8c2a25d8"
   },
   "filing_event": {
     "sources": [
