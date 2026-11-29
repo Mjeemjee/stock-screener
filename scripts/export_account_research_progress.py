@@ -4620,6 +4620,13 @@ def main():
         assert all(digest(hk_dual_auction_participation.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_dual_auction_participation']=hk_dual_auction_participation
         current_work['owners'].insert(0,dict(name='港股 · 雙ETF競價分得量',status='snapshot',task=review['site_summary']))
+    us_defensive_rate_rotation=MINING/'us-defensive-rate-rotation-20261129-v993/RESEARCH-GATE-v1.json'
+    if us_defensive_rate_rotation.exists():
+        review=read(us_defensive_rate_rotation)
+        assert (review['orders'],review['new_paper'],review['months'],review['passed'],review['holdout_scored'])==(0,False,47,False,False)
+        assert all(digest(us_defensive_rate_rotation.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['us_defensive_rate_rotation']=us_defensive_rate_rotation
+        current_work['owners'].insert(0,dict(name='美股 · 防禦行業利率輪換',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
