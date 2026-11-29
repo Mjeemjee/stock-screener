@@ -5040,6 +5040,19 @@ def main():
         assert all(digest(us_sector_annual_momentum_holdout.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_sector_annual_momentum_holdout']=us_sector_annual_momentum_holdout
         current_work['owners'].insert(0,dict(name='美股 · 行業年度動量後段',status='snapshot',task=review['site_summary']))
+    paper_capture_calendar=MINING/'paper-capture-calendar-20261130-v1053/RESEARCH-GATE-v1.json'
+    if paper_capture_calendar.exists():
+        review=read(paper_capture_calendar)
+        assert (review['orders'],review['new_forward'],review['windows'],review['independent'])==(0,False,7,True)
+        assert all(digest(paper_capture_calendar.parent/name)==expected for name,expected in review['pins'].items())
+        windows=read(paper_capture_calendar.parent/'WINDOWS-v1.json')
+        assert len(windows)==len({row['id'] for row in windows})==review['windows']
+        assert all(row['from'].endswith('+08:00') and row['until'].endswith('+08:00') and
+                   datetime.fromisoformat(row['from'])<datetime.fromisoformat(row['until']) for row in windows)
+        assert [row['from'] for row in windows]==sorted(row['from'] for row in windows)
+        current_work['capture_windows']=windows
+        extra_sources['paper_capture_calendar']=paper_capture_calendar
+        current_work['owners'].insert(0,dict(name='港美 · 紙面取證日程',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
