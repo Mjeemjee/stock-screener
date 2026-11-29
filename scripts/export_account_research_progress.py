@@ -4788,6 +4788,13 @@ def main():
         assert all(digest(us_sector_downside_variance.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_sector_downside_variance']=us_sector_downside_variance
         current_work['owners'].insert(0,dict(name='美股 · 行業下行波動佔比',status='snapshot',task=review['site_summary']))
+    us_sgov_month_end_source_provenance=MINING/'us-sgov-month-end-source-provenance-20261129-v1017/RESEARCH-GATE-v1.json'
+    if us_sgov_month_end_source_provenance.exists():
+        review=read(us_sgov_month_end_source_provenance)
+        assert (review['orders'],review['new_forward'],review['days'],review['matching_days'],review['future_payment_excluded'])==(0,False,19,19,True)
+        assert all(digest(us_sgov_month_end_source_provenance.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['us_sgov_month_end_source_provenance']=us_sgov_month_end_source_provenance
+        current_work['owners'].insert(0,dict(name='美股 · SGOV月末來源與分派',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
