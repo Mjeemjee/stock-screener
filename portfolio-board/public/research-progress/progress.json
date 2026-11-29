@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T22:21:17.633046+08:00",
+  "updated_at": "2026-11-29T22:25:49.507236+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 兩年利率輪動扣費",
+        "status": "snapshot",
+        "task": "兩年利率小盤輪動半額三檔壓力費後雖正，正常及延遲回撤皆超20%。2萬正常僅贏SPY HK$46.95、延一場轉輸；三檔篩退、留存未評。"
+      },
+      {
         "name": "美股 · 兩年利率與小盤輪動",
         "status": "snapshot",
         "task": "兩年美債利率降時選IWM，其餘SPY，19季開發毛+50.13%對季度等權+31.50%。刪最佳季仍勝等權5.58%，但輸SPY 12.73%。毛篩過，三檔實際費後未評。"
@@ -16471,7 +16476,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T22:21:18.785040+08:00",
+    "checked_at": "2026-11-29T22:25:50.706671+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16703,7 +16708,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T22:21:18.051100+08:00",
+    "checked_at": "2026-11-29T22:25:49.939432+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16797,7 +16802,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "8c1d42df1cb3d62a18213a4bf4d374fc39e10393aa998124895aa4b0bbe52b5f",
+    "mining_goal": "e7b6f7c6232619a9f2aaf339391c27ddfb9a45e68e7659bb67b24364f403e96c",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17241,7 +17246,8 @@
     "us_spym_03053_earning_cash": "a7aa1f78f3a97d16b6f2060c695f964889b920924f70f0e1b82659c134987278",
     "us_sector_quarterly_reversal": "c4904140a9cf33d9768ebfb0f071f9b50ef9d37a1d298f884c114b215ed86a62",
     "us_sector_quarterly_reversal_accounts": "43644d2e496a759a862b777773203503b6f50f23e6c48808456d54c9eb8b336c",
-    "us_front_end_small_caps": "43819c87618e628eb7eef12fe5fe0724ea1b51e008704d675bb128159e70343d"
+    "us_front_end_small_caps": "43819c87618e628eb7eef12fe5fe0724ea1b51e008704d675bb128159e70343d",
+    "us_front_end_small_caps_accounts": "c3fd3e53cbfac6a8ce02d79f312c01a1d5df8d6eb4771dc078d64e0dcbe1a182"
   },
   "filing_event": {
     "sources": [
