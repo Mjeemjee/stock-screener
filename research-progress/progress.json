@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T23:59:43.269405+08:00",
+  "updated_at": "2026-11-30T00:03:20.054395+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 03110八年入場對照",
+        "status": "snapshot",
+        "task": "03110半倉2018–25逐年重置，壓力各檔4正3負1未買；2024–25最好，漏首僅兩年能買。16開盤獨核，原紙面不改。"
+      },
+      {
         "name": "港股 · 股息ETF與黃金靜持",
         "status": "snapshot",
         "task": "03110／03081各25%做2022壓力測試。1萬兩腿整手均不足；2／3萬淨−HK$513.07／809.46，回撤8.05%／7.79%。原規則淘汰，黃金腿獨核。"
@@ -16581,7 +16586,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T23:59:44.653544+08:00",
+    "checked_at": "2026-11-30T00:03:21.533375+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16813,7 +16818,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T23:59:43.755567+08:00",
+    "checked_at": "2026-11-30T00:03:20.615981+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16907,7 +16912,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "9d9070b33407cec93e5bb8848987c8f2fab59cad3e3a47cf8f9f35a79fc15a45",
+    "mining_goal": "f529a3e34d0191109b7459427b907606f94693fecb64c17382bd6458be19f4df",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17373,7 +17378,8 @@
     "us_h10_yen_ewj": "9406dfed0c70eff88cdd9b65cc5e88f9d798ba76341b3c38d4d33ef20be3aa29",
     "us_sector_paid_dividend_growth": "a3c4179a22d44add9d608ff5c7eaf32079fafcb51c8bbc97b69f0c8f63fa77c3",
     "us_xle_xlu_static_account": "3e0b8e0b9f73e1299ed48c26eca909e6cc2c6b9aa5f94c7c15aa49ab6775d16b",
-    "hk_03110_gold_allocation": "6fba3ee58b966665260c91ea4af396fe64f8528e7d8d5dedba493de6e5b795ee"
+    "hk_03110_gold_allocation": "6fba3ee58b966665260c91ea4af396fe64f8528e7d8d5dedba493de6e5b795ee",
+    "hk_03110_annual_entry": "4a6064f5eaba959786d83ed02f7021a2ed25830d7aaa1746719bb6f8f4c9fd0b"
   },
   "filing_event": {
     "sources": [
