@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T07:33:39.330205+08:00",
+  "updated_at": "2026-11-30T07:38:20.116239+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 金油小額費後回放",
+        "status": "snapshot",
+        "task": "金油四分之一倉，1／2／3萬正常壓力費後虧1497／2228／2531港元，三檔輸GLD靜持。開發篩退，後段未評。"
+      },
+      {
         "name": "美股 · 金油變化與金礦股",
         "status": "snapshot",
         "task": "金油變化選GDX／GLD，32季毛+2.64%，去最佳季−29.92%，季末回撤55.97%。仍待風險預算及歷史版本，未評後段。"
@@ -17097,7 +17102,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T07:33:40.592659+08:00",
+    "checked_at": "2026-11-30T07:38:21.413647+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17329,7 +17334,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T07:33:39.784674+08:00",
+    "checked_at": "2026-11-30T07:38:20.596783+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17423,7 +17428,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "2fd1e58d6cbf8d1737168d483325c7863ee7f90f0a7ddb2730778d010872f4c8",
+    "mining_goal": "f72f36b9a9b729efc02b03a12e491ba6ff3927503c4a7fcee15cef042e31a1ff",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17982,7 +17987,8 @@
     "hk_03440_annual_execution": "7218ba9a175f2b5f3e106e8f9dcb10aaf905d7b0c2a8857038b83632aacf5537",
     "hk_03070_income_entry": "351cc2f4ebc7703a3ab2dcddf86c40b51d9acf87aee9f6bfc7f78c8b74b0f8ed",
     "hk_03070_annual_replay": "d11533a29dd12149c30721abb8c4779b11bf14b6a81b036447e0069c3625d716",
-    "us_gold_oil_miner_margin": "07a523e4ed85c4d4d8240011487a7d278353d6fc260a79de1d56e446484853f7"
+    "us_gold_oil_miner_margin": "07a523e4ed85c4d4d8240011487a7d278353d6fc260a79de1d56e446484853f7",
+    "us_gold_oil_small_wallet": "26082248f146bcfc45378fb05b8c977b17bd074699833e1f138718bac5b10b72"
   },
   "filing_event": {
     "sources": [
