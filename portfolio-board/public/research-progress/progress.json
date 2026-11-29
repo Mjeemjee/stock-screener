@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T05:51:30.139576+08:00",
+  "updated_at": "2026-11-30T05:58:49.851720+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 利率與成長／價值季度配置",
+        "status": "snapshot",
+        "task": "十年利率配置成長／價值，16季毛 +42.33% 勝同倉 +32.08%；整股三檔未通過延遲及回撤，不晉級。"
+      },
+      {
         "name": "美股 · 同公司股類折價初篩",
         "status": "snapshot",
         "task": "Fox／News Corp／Under Armour 三對股類，23個月末分別換0／1／1次；兩源一致，全未進入收益檢驗。"
@@ -16997,7 +17002,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T05:51:31.802795+08:00",
+    "checked_at": "2026-11-30T05:58:51.378015+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17229,7 +17234,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T05:51:30.773924+08:00",
+    "checked_at": "2026-11-30T05:58:50.390924+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17323,7 +17328,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "ad52d51dbf957c56d920498e88c12dc701bead042751ea44fc0fec49d60a5473",
+    "mining_goal": "5f9c805b66b27bcb7ebc7f8f17c230ae487539e3cef19c90f76bb1ba002b05c7",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17862,7 +17867,8 @@
     "hk_us_equity_paid_reserve": "995a5d8ea61c12cea139fcfc1fc135e885c206af069e40c7155f6bfdc4a307de",
     "us_credit_short_bond_quarter": "4cc6d72641c0010b7729c29980c22d4a8aa36f52a0f6f00900319dca8500dfa1",
     "us_alphabet_share_classes": "dfb52331d3a75ab9901782cb96e7d920dc1ac0c371bec26e8a7e6d8b2c164e70",
-    "us_share_class_cohort": "23f02a233252de7349cb641ec0789a8ef18fb4ed69b5d01c6a21b365c91f91fd"
+    "us_share_class_cohort": "23f02a233252de7349cb641ec0789a8ef18fb4ed69b5d01c6a21b365c91f91fd",
+    "us_rate_growth_value_quarter": "229b73658ba8d84b2c7774dd1cbd746fb369a6fad9e8589f1784266e05b6ea55"
   },
   "filing_event": {
     "sources": [
