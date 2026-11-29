@@ -4228,6 +4228,13 @@ def main():
         assert all(digest(hk_tech_gold_relative.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_tech_gold_relative']=hk_tech_gold_relative
         current_work['owners'].insert(0,dict(name='港股 · 恒科黃金季度輪換',status='snapshot',task=review['site_summary']))
+    hk_special_cash_dividend=MINING/'hk-special-cash-dividend-20261129-v937/RESEARCH-GATE-v1.json'
+    if hk_special_cash_dividend.exists():
+        review=read(hk_special_cash_dividend)
+        assert (review['orders'],review['new_paper'],review['forms_checked'],review['official_price_pairs'])==(0,False,125,0)
+        assert all(digest(hk_special_cash_dividend.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_special_cash_dividend']=hk_special_cash_dividend
+        current_work['owners'].insert(0,dict(name='港股 · 特別現金股息來源',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
