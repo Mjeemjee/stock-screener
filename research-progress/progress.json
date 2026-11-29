@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T07:07:56.446519+08:00",
+  "updated_at": "2026-11-30T07:12:45.169060+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 03440一年逐日回撤",
+        "status": "snapshot",
+        "task": "03440一年持有382組日估值，1/2/3萬最差觀察回撤2.00/2.16/2.06%；單日補點敏感不變，續跟2/3萬原紙面。"
+      },
+      {
         "name": "港股 · 03440約一年持有",
         "status": "snapshot",
         "task": "03440持252個港股交易日，壓力按本金1/2/3萬勝貨基45/132、125/126、124/124，中位差−35/+227/+374港元，樣本高度重疊。"
@@ -17072,7 +17077,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T07:07:58.119887+08:00",
+    "checked_at": "2026-11-30T07:12:46.619888+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17304,7 +17309,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T07:07:57.039427+08:00",
+    "checked_at": "2026-11-30T07:12:45.769161+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17398,7 +17403,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "1bebbe47e2b53b50e80a08ae648feba7409094ca79915b4db66febc59fa66bdf",
+    "mining_goal": "6c540d68ad82549ae3a789bce302a581fa39e479f8789cd4fed58463b93abd5a",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17952,7 +17957,8 @@
     "us_vig_paid_reserve": "c1e78bbe90bbe9828077048f7268be0d8963432b5cde3fa4f9e207e15aa0017a",
     "us_vig_spym_matched_exposure": "d42016361c6eeba3bad9481bdef76797960163ce18096e3f3806c3092e5cf7c5",
     "us_anfci_equity": "1f18b243a3d7e10f92e99dad86b2cb5ad935f384ae8180ebc40cc77618809bb8",
-    "hk_03440_annual_entry": "81daacc1403e1da2ceca1012eb6af990f02c73fdd84343001a3f8c9d1f79f714"
+    "hk_03440_annual_entry": "81daacc1403e1da2ceca1012eb6af990f02c73fdd84343001a3f8c9d1f79f714",
+    "hk_03440_annual_risk": "20b820b0136a4c1a47c0b5408dd5068340be88704dbeb3fdb88b126fe68a7b95"
   },
   "filing_event": {
     "sources": [
