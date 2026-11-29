@@ -4179,6 +4179,13 @@ def main():
         assert all(digest(hk_preopen.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_nov30_preopen_check']=hk_preopen
         current_work['owners'].insert(0,dict(name='港股 · 月末前收盘及开盘准备',status='snapshot',task=review['site_summary']))
+    bond_nov27=MINING/'us-vcsh-vgsh-nov27-20261129-v930/RESEARCH-GATE-v1.json'
+    if bond_nov27.exists():
+        review=read(bond_nov27)
+        assert (review['orders'],review['new_paper'],review['returns_computed'])==(0,False,False)
+        assert all(digest(bond_nov27.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['us_bond_nov27_evidence_gap']=bond_nov27
+        current_work['owners'].insert(0,dict(name='美股 · 债券ETF半日缺证',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
