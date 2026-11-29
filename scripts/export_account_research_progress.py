@@ -4956,6 +4956,13 @@ def main():
         assert all(digest(hk_us_sp500_observed_fx.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_us_sp500_observed_fx']=hk_us_sp500_observed_fx
         current_work['owners'].insert(0,dict(name='港美 · 標普載體與歷史匯率',status='snapshot',task=review['site_summary']))
+    hk_us_sp500_2026_wrapper=MINING/'hk-us-sp500-2026-wrapper-20261130-v1041/RESEARCH-GATE-v1.json'
+    if hk_us_sp500_2026_wrapper.exists():
+        review=read(hk_us_sp500_2026_wrapper)
+        assert (review['orders'],review['new_forward'],review['us_days'],review['corrected_marks'],review['h10_hk_leads'])==(0,False,220,1,6)
+        assert all(digest(hk_us_sp500_2026_wrapper.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_us_sp500_2026_wrapper']=hk_us_sp500_2026_wrapper
+        current_work['owners'].insert(0,dict(name='港美 · 標普載體2026歷史',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
