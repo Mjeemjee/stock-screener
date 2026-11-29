@@ -4998,6 +4998,13 @@ def main():
         assert all(digest(us_sector_market_down_days.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_sector_market_down_days']=us_sector_market_down_days
         current_work['owners'].insert(0,dict(name='美股 · 大盤下跌日的耐跌行業',status='snapshot',task=review['site_summary']))
+    hk_03152_interest_hurdle=MINING/'hk-03152-interest-hurdle-20261130-v1047/RESEARCH-GATE-v1.json'
+    if hk_03152_interest_hurdle.exists():
+        review=read(hk_03152_interest_hurdle)
+        assert (review['orders'],review['new_forward'],review['cases'],review['long_positive'],review['independent_2025'])==(0,False,36,703,True)
+        assert all(digest(hk_03152_interest_hurdle.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_03152_interest_hurdle']=hk_03152_interest_hurdle
+        current_work['owners'].insert(0,dict(name='港股 · 03152有息現金門檻',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
