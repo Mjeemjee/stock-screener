@@ -5196,6 +5196,14 @@ def main():
         assert all(digest(min_vol.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_min_vol_switch']=min_vol
         current_work['owners'].insert(0,dict(name='美股 · 低波季度切換',status='snapshot',task=review['site_summary']))
+    minute_03053=MINING/'hk-03053-minute-source-20261130-v1074/RESEARCH-GATE-v1.json'
+    if minute_03053.exists():
+        review=read(minute_03053)
+        assert (review['orders'],review['new_forward'],review['independent'],review['sessions'],
+                review['minute_capacity_qualified'])==(0,False,True,5,False)
+        assert all(digest(minute_03053.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_03053_minutes']=minute_03053
+        current_work['owners'].insert(0,dict(name='港股 · 03053 分鐘證據',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
