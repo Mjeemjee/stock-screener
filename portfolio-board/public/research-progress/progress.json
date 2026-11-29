@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T07:43:15.591455+08:00",
+  "updated_at": "2026-11-30T07:48:32.954034+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 製造訂單與庫存",
+        "status": "snapshot",
+        "task": "24份當時版，製造訂單／庫存12季毛+9.54%，輸固定XLI +16.67%、XLP +14.23%、同配+16.42%。雙源獨核，篩退。"
+      },
+      {
         "name": "美股 · 日本股票日元對沖擇時",
         "status": "snapshot",
         "task": "保留日本股票只換日元對沖，11季毛+6.00%，輸固定HEWJ +9.78%。第二行情源獨核同判，篩退，未評後段。"
@@ -17107,7 +17112,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T07:43:16.845534+08:00",
+    "checked_at": "2026-11-30T07:48:34.229618+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17339,7 +17344,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T07:43:16.058628+08:00",
+    "checked_at": "2026-11-30T07:48:33.420436+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17433,7 +17438,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "26655e19792093d440d341346dbd3d990b8c2ed79bd9b8c57e52704a7a9a6b2c",
+    "mining_goal": "4f0d4ba249572f7502b663064a4778a65c025c246e5bb6ffb7dd37cb8c68f4de",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17994,7 +17999,8 @@
     "hk_03070_annual_replay": "d11533a29dd12149c30721abb8c4779b11bf14b6a81b036447e0069c3625d716",
     "us_gold_oil_miner_margin": "07a523e4ed85c4d4d8240011487a7d278353d6fc260a79de1d56e446484853f7",
     "us_gold_oil_small_wallet": "26082248f146bcfc45378fb05b8c977b17bd074699833e1f138718bac5b10b72",
-    "us_yen_matched_equity_hedge": "a838ddc745d193140a342dda59b05ae982ecfee6a45ec7855435a50cf1a724c2"
+    "us_yen_matched_equity_hedge": "a838ddc745d193140a342dda59b05ae982ecfee6a45ec7855435a50cf1a724c2",
+    "us_manufacturing_order_inventory": "7dab8f71c2581f65e20f1bf11f4481cc63a2d3c544591d723e1cca3b0f379874"
   },
   "filing_event": {
     "sources": [
