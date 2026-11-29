@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T23:00:42.996254+08:00",
+  "updated_at": "2026-11-29T23:04:50.162878+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · BIL年初利率門檻",
+        "status": "snapshot",
+        "task": "BIL三個月期國債利率超成本才年初買。換匯2／3萬在0或US$1分派費均只買2023–25並淨正；1萬US$1只買2024且輸有息港幣。三個觸發年同屬高息段，無前向。"
+      },
+      {
         "name": "美股 · BIL低利率歷史",
         "status": "snapshot",
         "task": "BIL雙源核1,508場實價。2020–21已持美元、免固定分派費，三檔仍均虧；2025一萬換匯賬每次US$1由+58轉−35港元。BIL留作低息參照，無新增前向。"
@@ -16511,7 +16516,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T23:00:44.164456+08:00",
+    "checked_at": "2026-11-29T23:04:51.445049+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16743,7 +16748,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T23:00:43.416263+08:00",
+    "checked_at": "2026-11-29T23:04:50.603504+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16837,7 +16842,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "77f981079090e9ea673f5e68104a78f5ac31181e251d338631428d36f28ec08c",
+    "mining_goal": "a8d55802ba1b8da168ba246c3c1d6283df79d00bfbae7018abd5d8c91266dc17",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17289,7 +17294,8 @@
     "us_sector_downside_variance": "3fc4901b28f62154342bd13a96d2277cbc776ac60be4b93cfdacc6194c9feac5",
     "us_sgov_month_end_source_provenance": "ae485060e3674aaaa8596fda9d168073d6df50d7eea626be605384138f6e2f9b",
     "us_tbill_carrier_fee_screen": "2ed14272c7ecdbae266271a5bbfbd367c05f591059c232b76282666aad0de49b",
-    "us_bil_rate_regime_history": "c9235f010882661fc34395925c683c78f080a17a75cd3a672e20e15fc9b33ebd"
+    "us_bil_rate_regime_history": "c9235f010882661fc34395925c683c78f080a17a75cd3a672e20e15fc9b33ebd",
+    "us_bil_annual_yield_gate": "ef2c47880d3ec8a3595d43d56f9c9463b50d59a346b912d0f581e058a89bec9a"
   },
   "filing_event": {
     "sources": [
