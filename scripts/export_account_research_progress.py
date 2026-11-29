@@ -4984,6 +4984,13 @@ def main():
         assert all(digest(hk_03086_interest_benchmark.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['hk_03086_interest_benchmark']=hk_03086_interest_benchmark
         current_work['owners'].insert(0,dict(name='港股 · 03086對有息現金',status='snapshot',task=review['site_summary']))
+    hk_03086_cost_sensitivity=MINING/'hk-03086-cost-sensitivity-20261130-v1045/RESEARCH-GATE-v1.json'
+    if hk_03086_cost_sensitivity.exists():
+        review=read(hk_03086_cost_sensitivity)
+        assert (review['orders'],review['new_forward'],review['scenarios'],review['both_positive'],review['independent_cases'])==(0,False,30,20,6)
+        assert all(digest(hk_03086_cost_sensitivity.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['hk_03086_cost_sensitivity']=hk_03086_cost_sensitivity
+        current_work['owners'].insert(0,dict(name='港股 · 03086費用與滑點',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
