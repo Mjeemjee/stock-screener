@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T04:33:19.838864+08:00",
+  "updated_at": "2026-11-30T04:36:34.732644+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · VIX 避險集中度",
+        "status": "snapshot",
+        "task": "VIX移除2020年2–4月避險後，三檔均輸三成靜持且回撤更高；2021–23原規則三檔輸半倉，留歷史，不進紙面。"
+      },
+      {
         "name": "美股 · VIX 同回撤對照",
         "status": "snapshot",
         "task": "VIX過濾歷史同回撤三檔費後多1222／1983／2638港元；同段診斷，仍待獨立時期，未加紙面。"
@@ -16912,7 +16917,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T04:33:21.172487+08:00",
+    "checked_at": "2026-11-30T04:36:36.249327+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17144,7 +17149,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T04:33:20.314559+08:00",
+    "checked_at": "2026-11-30T04:36:35.324929+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17238,7 +17243,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "786e68c43ab02f109b56e4498806490d4999e254bc67cb6e7f79b1268b6d90b7",
+    "mining_goal": "de18e723fa79fc12e83a7fee06119522a642448ace798fb0f06b491448d7f66c",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17760,7 +17765,8 @@
     "us_sgov_official_chart": "00e0d72fbd046e5dc2affcf7c979905d526b599ef8b141876a11571a7264b23b",
     "us_spy_volume_filter": "faee8c0808c7eacd3a31e85e59da114c06f74b38508d229206221c35e3c5d65b",
     "hk_nasdaq_cross_timezone": "c8c2b59ba7303a15b366a84367917d81ed9922d88855bec7b631bb6e7673190f",
-    "us_vix_equal_risk_static": "b19f7ab674783fdffbc6f7009b6f70ccd637de2bc48f36f47d160df85e3fac63"
+    "us_vix_equal_risk_static": "b19f7ab674783fdffbc6f7009b6f70ccd637de2bc48f36f47d160df85e3fac63",
+    "us_vix_crisis_concentration": "5142c6f3acd716397e01cf70012b17e1494f514c6c8fd6bbc691e23a454bfed4"
   },
   "filing_event": {
     "sources": [
