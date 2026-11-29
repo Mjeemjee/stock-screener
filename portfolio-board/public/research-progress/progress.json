@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T19:23:50.937666+08:00",
+  "updated_at": "2026-11-29T19:31:43.066035+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · A/H執行資料",
+        "status": "snapshot",
+        "task": "02828每手200，期內12筆分派與同期公告對平，72個計畫月初雙源價量均有；A/H信號首發鐘仍待核。"
+      },
+      {
         "name": "港股 · A/H溢價來源",
         "status": "snapshot",
         "task": "A/H溢價公開序列與恒生月報7項對平；72月可計信號，02828以200份一手估算，1萬檔0次可買，收益待核。"
@@ -16346,7 +16351,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T19:23:52.278608+08:00",
+    "checked_at": "2026-11-29T19:31:44.417885+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16578,7 +16583,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T19:23:51.418292+08:00",
+    "checked_at": "2026-11-29T19:31:43.559866+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16672,7 +16677,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "b28de15f03114e0bf27b325591af9957c945a783b954acf824301b659ee7c8a9",
+    "mining_goal": "32dd062c887e5b5832db4364a572cdad6a98cb2f9d8f26dcfcf68b815821f828",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17091,7 +17096,8 @@
     "hk_03152_rolling_cash_horizon": "bd149b8007246bad3e90b58f7d3f8d27db2e7829c48503edb2b6df99e772bf72",
     "hk_cash_carrier_matched_horizon": "c2f551af07082ab0570375b3710ec50ccc6a928d37384da2a44f4d11ea8e4f8b",
     "us_sgov_month_end_public_capture": "a2db64ecc17c8a3f8e8c1e18f39b5fb4fe4cc7e2009a9b413498f172f162d9ff",
-    "hk_ah_premium_source": "150e186c494fdac8e4d59a4243bdb5fd148f7f76f3765317468cd6660cd391c4"
+    "hk_ah_premium_source": "150e186c494fdac8e4d59a4243bdb5fd148f7f76f3765317468cd6660cd391c4",
+    "hk_ah_premium_execution_inputs": "8d752a77d352fa188b8967f2bf8a31f727a00d121d4bb194adee2482e9aa5b9e"
   },
   "filing_event": {
     "sources": [
