@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T15:41:33.502554+08:00",
+  "updated_at": "2026-11-29T15:48:13.779237+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 回購廣度",
+        "status": "snapshot",
+        "task": "港股回購廣度2025擇時比同倉固定配置毛多0.98個百分點；逐一剔除區塊25次有7次轉負，最差−4.80點。原紙面待11/30開盤。"
+      },
+      {
         "name": "美股 · SPY盤中與隔夜",
         "status": "snapshot",
         "task": "SPY盤中相對隔夜，雙源46月開關一致，18持倉／28現金；策略毛13.51%低於同倉位22.81%，開發篩退。"
@@ -16131,7 +16136,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-29T15:41:34.898256+08:00",
+    "checked_at": "2026-11-29T15:48:17.322378+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -16363,7 +16368,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-29T15:41:34.022094+08:00",
+    "checked_at": "2026-11-29T15:48:15.255294+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -16457,7 +16462,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "5b121aa5a740ebbd024b5feee85dd709cf78e86ae032ec1fe91c55f1928693ff",
+    "mining_goal": "b26e0a34cdef6cbd0bc502e0eb47253d8166b21f7f10f632b8895d8b87a2bee2",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -16833,7 +16838,8 @@
     "hk_special_dividend_replay": "ae815556a0020cd9a5f173ec90a31c66daae06593cf7d6ae2821d111fcdca209",
     "hk_special_dividend_fx": "0af8af2bc6463d2bb16ceb9846d795dbd02e8ac6ca8b79286a10ce66299357d6",
     "us_sofr_effr": "d274a9cb4e99dec8524c6fef4caa356d30d6e0b54c41e5808f5d4e576a73d099",
-    "us_spy_session_lead": "5df97c7a2f8047f756efdaeb3296b43f167f8cf323194a9ff0afb03e30f9e103"
+    "us_spy_session_lead": "5df97c7a2f8047f756efdaeb3296b43f167f8cf323194a9ff0afb03e30f9e103",
+    "hk_buyback_exposure_influence": "6111495c0e1cb911bc8d41ac71b805246a5de3adda96c8c21c9f09cd9ec9436e"
   },
   "filing_event": {
     "sources": [
