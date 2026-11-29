@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T02:24:02.649880+08:00",
+  "updated_at": "2026-11-30T02:31:49.435772+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 小盤價值季確認",
+        "status": "snapshot",
+        "task": "AVUV／IWM 開發八季純價切換+9.28%，低於固定AVUV+12.86%。原分派和Nasdaq缺口待證，未開留出。"
+      },
+      {
         "name": "港股 · 03086穩定性核算",
         "status": "snapshot",
         "task": "03086 固定評估已接收益、回撤、趨勢及區塊重抽。原帳基準未齊，0合格月，穩定性未評。"
@@ -16797,7 +16802,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T02:24:03.938958+08:00",
+    "checked_at": "2026-11-30T02:31:51.246890+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17029,7 +17034,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T02:24:03.082009+08:00",
+    "checked_at": "2026-11-30T02:31:50.063251+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17123,7 +17128,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "60e84c6ebad8f4a8c56c3114b27480284593f4910f367e4e294439555c1763b2",
+    "mining_goal": "52d708222cb2164b53330d74953fd64885b8cae00adcd0258376ce3e56236f07",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -17622,7 +17627,8 @@
     "hk_03071_cash": "fe3d7f0630ea78b2bb063b050296655ba6b697689ae131fa33d8c9bc5f54c807",
     "hk_03086_score_evidence": "7503a4c75f15e3f569e33c4b46da60c1c67f02ec43c5048ae4197737f63f4df0",
     "hk_03086_month_end_public": "ea5ce7f0b38e2abfd1238ee745af8eb034321f4a72626b282f8b5439e904f46c",
-    "hk_03086_stability_score": "055ea0d033dbc694c327d9011c728ea41c31382e48f83cbbdaab4024f7bc374f"
+    "hk_03086_stability_score": "055ea0d033dbc694c327d9011c728ea41c31382e48f83cbbdaab4024f7bc374f",
+    "us_avuv_iwm": "6839fb051fb09c24f952cd8354775ace57fddbc7dc5bc98ad0efad5732dd0831"
   },
   "filing_event": {
     "sources": [
