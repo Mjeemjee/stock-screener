@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:41:14.505553+08:00",
+  "updated_at": "2026-11-30T10:44:52.272259+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,16 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 恆指季度期貨到期後反轉",
+        "status": "snapshot",
+        "task": "恒指季度期貨末日後買03115，7對毛優勢+0.5659個百分點，去最佳−0.6943。1/2/3萬壓力+81/−217/−386港元，篩退。"
+      },
+      {
+        "name": "美股 · 澳元兌日元季度擇時",
+        "status": "snapshot",
+        "task": "11個開發季度。澳元兌日元擇時毛虧6.92%，同平均股票倉位靜態對照賺8.99%，雙源篩退。"
+      },
+      {
         "name": "美股 · 放量雙源分歧歸因",
         "status": "snapshot",
         "task": "交叉核算證明6.02個百分點差異來自兩個月的入選決策。價格替換幾乎無影響，保留淘汰結論。"
@@ -17157,7 +17167,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T10:41:16.331256+08:00",
+    "checked_at": "2026-11-30T10:44:54.106144+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17389,7 +17399,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T10:41:15.164952+08:00",
+    "checked_at": "2026-11-30T10:44:52.935862+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18054,7 +18064,9 @@
     "hk_buyback_first_close": "3cde6c917ee1e3313684eda10819dfd40a589118e5d2f3c58df4ac7a3f0b10d3",
     "hk_buyback_first_block_ledger": "6367f9c6c3b556bc8c954ff7c0f4cbe77df45ac9116da015635bbf18791fbcd0",
     "us_sector_abnormal_volume": "88edbbaaba7fedeeb186b45e7db3fd758562d72e1a8f420514ed83d44afa4740",
-    "us_sector_volume_source_attribution": "5059591346bf86368403528fe674815abad15fa0e775e4c72356640d51421347"
+    "us_sector_volume_source_attribution": "5059591346bf86368403528fe674815abad15fa0e775e4c72356640d51421347",
+    "us_aud_jpy_quarter": "ee0bca87c45e61d944b8dcc0b1fd325f50c6a3350d7bdb2a4306154aa8e697d6",
+    "hk_hsi_expiry_reversal": "d6cb82186d79b8ce3624d6fd1d61b29122c1aa6d75d982ad97c763b71b3324f1"
   },
   "filing_event": {
     "sources": [
