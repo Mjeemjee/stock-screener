@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:55:32.614525+08:00",
+  "updated_at": "2026-11-30T10:56:59.418823+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 到期債券整股成本",
+        "status": "snapshot",
+        "task": "公司債到期單例，1／2／3萬壓力零預扣仍虧64／97／130港元，實際清算費與預扣未知。未晉級。"
+      },
+      {
         "name": "港股 · 董事個人買入公布日",
         "status": "snapshot",
         "task": "港股董事個人場內買入來源：歷史一週5個公布日全部缺，近期一日78式證實公布日晚於提交。三檔均未計收益。"
@@ -17182,7 +17187,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T10:55:34.455875+08:00",
+    "checked_at": "2026-11-30T10:57:01.226736+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17414,7 +17419,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T10:55:33.287429+08:00",
+    "checked_at": "2026-11-30T10:57:00.084329+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18084,7 +18089,8 @@
     "hk_hsi_expiry_reversal": "d6cb82186d79b8ce3624d6fd1d61b29122c1aa6d75d982ad97c763b71b3324f1",
     "hk_03440_annual_coverage": "8961890a6e8914c49dffdc05434e7f662a421e185792b7941cc50b833bc98b07",
     "us_term_bond_case": "7018c990f731fdcf5d2b6f396799604f6d0dcf25cd1656c6ddc9fc7180493812",
-    "hk_director_publication_clock": "c5b2faf49ce0ff21464bb51b2207049862e14002e17af2452010358458bc97df"
+    "hk_director_publication_clock": "c5b2faf49ce0ff21464bb51b2207049862e14002e17af2452010358458bc97df",
+    "us_term_bond_case_wallet": "952e34c76f7bd9cb1f2212cc21e4d6e7f8b579a8245d04471c5b488370d58e13"
   },
   "filing_event": {
     "sources": [
