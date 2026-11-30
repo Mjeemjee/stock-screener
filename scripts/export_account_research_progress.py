@@ -5720,6 +5720,19 @@ def main():
             assert all(digest(gate.parent/file)==expected for file,expected in review['pins'].items())
             extra_sources[key]=gate
             current_work['owners'].insert(0,dict(name=name,status='snapshot',task=review['site_summary']))
+    next_research = (
+        ('us_tip_gldm_defense', 'us-next-mechanism-20261130-v1147', '美股 · 通脹保值債與黃金配置', 192),
+        ('hk_gold_real_yield', 'hk-next-mechanism-20261130-v1148', '港股 · 實質利率與黃金', 11),
+        ('hk_03053_second_book', 'hk-03053-second-capacity-window-20261130-v1149', '港股 · 03053第二次盘口', 5),
+    )
+    for key, directory, name, checks in next_research:
+        gate = MINING/directory/'WEBSITE-GATE-v1.json'
+        if gate.exists():
+            review=read(gate)
+            assert (review['orders'],review['new_forward'],review['checks'])==(0,False,checks)
+            assert all(digest(gate.parent/file)==expected for file,expected in review['pins'].items())
+            extra_sources[key]=gate
+            current_work['owners'].insert(0,dict(name=name,status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,

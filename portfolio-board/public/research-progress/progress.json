@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:04:51.919243+08:00",
+  "updated_at": "2026-11-30T11:12:42.647338+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,21 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 03053第二次盘口",
+        "status": "snapshot",
+        "task": "12/1 10:00:30–10:02前第二次只讀盘口，須先及時封存雙源前收。離線五項通過，原11/30仍缺。"
+      },
+      {
+        "name": "港股 · 實質利率與黃金",
+        "status": "snapshot",
+        "task": "11季實質利率擇金：三檔壓力淨虧558／904／1,257港元，均輸半倉靜持，篩退。"
+      },
+      {
+        "name": "美股 · 通脹保值債與黃金配置",
+        "status": "snapshot",
+        "task": "兩個開發窗、三檔192情景均落後零息港元現金。2022年3萬壓力淨虧1,581港元，篩退。"
+      },
+      {
         "name": "港股 · 內地長假後A股ETF",
         "status": "snapshot",
         "task": "02823內地長假後延續：10次開發窗、5次入場，1／2／3萬壓力淨虧1,052／1,692／2,398港元，篩退。"
@@ -17202,7 +17217,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:04:53.825386+08:00",
+    "checked_at": "2026-11-30T11:12:44.398709+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17434,7 +17449,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:04:52.622354+08:00",
+    "checked_at": "2026-11-30T11:12:43.275800+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17530,7 +17545,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9fe84a2df5496632a07183f0972710c1a4dd8add60067afa6315f2b6c7d7c91e",
+    "mining_team": "d720f5a6c1e458a712502e8d604f3915ded2721a2b03636c4f52e436d317ae8d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18108,7 +18123,10 @@
     "us_term_bond_case_wallet": "952e34c76f7bd9cb1f2212cc21e4d6e7f8b579a8245d04471c5b488370d58e13",
     "us_term_bond_fx_attribution": "44e2fd2a3c33c661eff488c5bfc751c8dbacf364e78543bab12492d392e9fc97",
     "us_inventory_sales_rank": "325e61d816eda54259fbdb914f2e9f715daf18534befdc6416c3011ee008dc2e",
-    "hk_a_share_holiday_reopen": "2f057535e44f61029f4b889a01c6ffec63d025c7baf429321750836742afeb6e"
+    "hk_a_share_holiday_reopen": "2f057535e44f61029f4b889a01c6ffec63d025c7baf429321750836742afeb6e",
+    "us_tip_gldm_defense": "f4e5929419e1b80bf1f366984a342da750ceab07e7dfdfc643d43266f2558aae",
+    "hk_gold_real_yield": "3986feefe3987f882eb7ab68acdd2bb3327997d36f0e5d0c2e0f742b18fe4440",
+    "hk_03053_second_book": "917850820a80ad04f1b9a9d5a598e0c413db8ff0cd76a3ec626c1e105dda0133"
   },
   "filing_event": {
     "sources": [
