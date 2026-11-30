@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:33:24.459515+08:00",
+  "updated_at": "2026-11-30T11:41:59.271483+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,26 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 03086靜持競價取證",
+        "status": "snapshot",
+        "task": "03086靜持須另行登記；12/1 09:22至12:30前競價取證，封存核驗與日曆已接，仍待實價。"
+      },
+      {
+        "name": "港股 · 回購首日收益歸因",
+        "status": "snapshot",
+        "task": "回購切換與靜持03115六對開盤完全相同；首日只核市場暴露及成本，不能辨識擇時增益。"
+      },
+      {
+        "name": "港股 · 03110分派整手再投資",
+        "status": "snapshot",
+        "task": "03110已付分派整手再投資，2／3萬比持有增1,373／1,189港元，皆僅一次追加；1萬買不起。歷史可行、穩定性待證。"
+      },
+      {
+        "name": "美股 · 正向拆股事件",
+        "status": "snapshot",
+        "task": "8個合格拆股事件，後60場毛均−3.58%，同期SPY +2.71%，篩退。"
+      },
+      {
         "name": "美股 · 一月反彈整股費後",
         "status": "snapshot",
         "task": "虧損行業一月反彈整股費後24情景全虧。一次換匯壓力三檔淨虧1,456／2,237／3,038港元，停止；後段未評。"
@@ -12129,6 +12149,13 @@
         "from": "2026-12-01T09:22:00+08:00",
         "until": "2026-12-01T09:35:00+08:00",
         "detail": "须有有效盘前登记，再采只读逐笔行情。"
+      },
+      {
+        "id": "hk-03086-static-auction",
+        "title": "03086 静持参照竞价取证",
+        "from": "2026-12-01T09:22:00+08:00",
+        "until": "2026-12-01T12:30:00+08:00",
+        "detail": "先有09:00前单独封存的静持计划，再取竞价同价逐笔及原证据封存。"
       },
       {
         "id": "hk-03053-second-capture",
@@ -17273,7 +17300,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:33:26.134910+08:00",
+    "checked_at": "2026-11-30T11:42:00.934499+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17505,7 +17532,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:33:25.052677+08:00",
+    "checked_at": "2026-11-30T11:41:59.873800+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17601,7 +17628,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "fa8bf1eb9331b0a917f2e15455941d5de1d8e9019317b4c9b859dd0efa72e02f",
+    "mining_team": "840105de9ca3a99b344f1d975d61108da748a0cb9ff36cbf4d583e2705866899",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18189,7 +18216,11 @@
     "us_january_sector_losses": "55150772db482b4760137ff952d33eb3c10794bac5e4ebb4f8fb440a87559676",
     "hk_03033_overnight": "a3896338846cc037a2d3a42f30d75b42c1ab3e97425ae3d356ca4af2ea11fc82",
     "hk_03053_capture_readiness": "297ce7eddfba537bc9263e40b2aee318835fb6ecf1b1d2c530e30fbd1c4245d1",
-    "us_january_sector_costs": "212402fd95d418645a62831d5a867950624a4733c18ed93c70273e6f3e7fb947"
+    "us_january_sector_costs": "212402fd95d418645a62831d5a867950624a4733c18ed93c70273e6f3e7fb947",
+    "us_forward_split_event": "d7ea3afa0f2e8c5472a076428ceed69e844511d64eef848c736894a6ca79d315",
+    "hk_dividend_reinvest": "0357e39b861b6b6dbadaddb647660546de63f2b8ef91003eab6bf3eff0023c3c",
+    "hk_buyback_open_attribution": "d1d926161b7c07c3cd58819dea26f63859b62f46a5241ec18ddf5c49a0f784ed",
+    "hk_03086_auction_seal": "92023c23a56a7196e655bc4f51e6a36c3ecfa7be09ce498ef8413ad8366e557f"
   },
   "filing_event": {
     "sources": [
