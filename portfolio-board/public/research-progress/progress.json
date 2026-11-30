@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:59:29.738959+08:00",
+  "updated_at": "2026-11-30T12:08:06.333399+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,26 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · AVUV分派費敏感度",
+        "status": "snapshot",
+        "task": "補9筆分派金額後，2萬正常相對IWM：每筆服務費US$0時+59港元、US$1時−11港元，仍是歷史情景。"
+      },
+      {
+        "name": "美股 · AVUV同實付對照",
+        "status": "snapshot",
+        "task": "同實付美元縮放IWM，後段原零分派AVUV正常三檔落後269／590／879港元。"
+      },
+      {
+        "name": "美股 · AVUV分派原件",
+        "status": "snapshot",
+        "task": "AVUV後段9筆不涉跨期拆分的確認毛額US$3.4520/股；支付、實扣與早窗仍有缺。"
+      },
+      {
+        "name": "港股 · 訂單庫存與02823",
+        "status": "snapshot",
+        "task": "訂單擴張、庫存回落17窗毛篩過；僅3筆可買，三檔壓力淨虧407／733／1,041港元，篩退。"
+      },
+      {
         "name": "美股 · AVUV有息現金對照",
         "status": "snapshot",
         "task": "用美聯儲三月期利率做代理。2023–25 AVUV相對同匯兌有息現金三檔−28／+221／+255港元；仍待實際可得淨息與分派。"
@@ -17335,7 +17355,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:59:31.013113+08:00",
+    "checked_at": "2026-11-30T12:08:07.547995+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17567,7 +17587,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:59:30.210426+08:00",
+    "checked_at": "2026-11-30T12:08:06.775545+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18262,7 +18282,11 @@
     "us_avuv_static_later": "6ef4e18411e462e1d54995670f75d1b74371d724edf83a70670403ffb78abc2f",
     "hk_nov30_close_sequence": "5e954971373e2f068717aba1efa0868570651f5a2f8f7e6ed07971458060b707",
     "us_avuv_distribution_hurdle": "5ea6441454f0fd3238363bbb3417b908d11ea3fa14b812b871a0a168507ad2b5",
-    "us_avuv_tbill_opportunity": "6d61d7e01b27c8b89a84d0062467fc3a55d94219c31fa0cb8709c1da3b45b79c"
+    "us_avuv_tbill_opportunity": "6d61d7e01b27c8b89a84d0062467fc3a55d94219c31fa0cb8709c1da3b45b79c",
+    "hk_pmi_order_inventory": "061ee4fa6fcb2d77a8811031349fbc86230eb42c41f04f5d569c060a338b7502",
+    "us_avuv_distribution_sources": "41deea03a65e2191383b17e303fb0e41f05fe381cb55cfe1fe56768b9d102c51",
+    "us_avuv_equal_spend": "1dd1b8eb9713f60db0a038eef52bd1dd5207a1928b60610215db427364955641",
+    "us_avuv_confirmed_amount_sensitivity": "9f7987b26db12fd9a0736d0fc16d6eb92adf5e53fbc5b5f504c1a1fe05220213"
   },
   "filing_event": {
     "sources": [

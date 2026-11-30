@@ -5825,6 +5825,20 @@ def main():
         assert all(digest(cash_rate_ref.parent/file)==expected for file,expected in review['pins'].items())
         extra_sources['us_avuv_tbill_opportunity']=cash_rate_ref
         current_work['owners'].insert(0,dict(name='美股 · AVUV有息現金對照',status='snapshot',task=review['site_summary']))
+    avuv_evidence_updates = (
+        ('hk_pmi_order_inventory', 'hk-next-mechanism-20261130-v1168', '港股 · 訂單庫存與02823'),
+        ('us_avuv_distribution_sources', 'us-avuv-distribution-source-20261130-v1167', '美股 · AVUV分派原件'),
+        ('us_avuv_equal_spend', 'us-avuv-same-invested-basis-20261130-v1170', '美股 · AVUV同實付對照'),
+        ('us_avuv_confirmed_amount_sensitivity', 'us-avuv-confirmed-amount-sensitivity-20261130-v1171', '美股 · AVUV分派費敏感度'),
+    )
+    for key, folder, title in avuv_evidence_updates:
+        gate=MINING/folder/'WEBSITE-GATE-v1.json'
+        if gate.exists():
+            result=read(gate)
+            assert (result['orders'],result['new_forward'])==(0,False)
+            assert all(digest(gate.parent/file)==expected for file,expected in result['pins'].items())
+            extra_sources[key]=gate
+            current_work['owners'].insert(0,dict(name=title,status='snapshot',task=result['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
