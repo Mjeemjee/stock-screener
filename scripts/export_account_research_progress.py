@@ -5847,6 +5847,10 @@ def main():
         ('us_angl_threshold_audit', 'us-angl-threshold-audit-20261130-v1186', '美股 · ANGL臨界信號複核'),
         ('hk_03110_liquidity_concentration', 'hk-next-mechanism-20261130-v1187', '港股 · 03110成交集中度'),
         ('us_angl_holdout', 'us-angl-holdout-20261130-v1185', '美股 · ANGL留存期'),
+        ('us_cms_humana_revision', 'us-next-mechanism-20261130-v1190', '美股 · Humana政策支付'),
+        ('hk_03110_volume_stress', 'hk-03110-volume-entry-stress-20261130-v1191', '港股 · 03110限價壓力'),
+        ('hk_03110_volume_cash', 'hk-03110-volume-cash-20261130-v1192', '港股 · 03110成交因子現金對照'),
+        ('hk_03110_volume_holdout', 'hk-03110-volume-holdout-20261130-v1189', '港股 · 03110成交集中度留存期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
