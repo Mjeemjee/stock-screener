@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:31:25.513912+08:00",
+  "updated_at": "2026-11-30T10:34:54.223556+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 行業ETF異常成交量",
+        "status": "snapshot",
+        "task": "11隻行業ETF、44個月。RankIC約+0.07，兩源對等權的勝負相反；剔除最佳月後皆落後，初篩淘汰。"
+      },
+      {
         "name": "港股 · 回購首區塊逐日帳",
         "status": "snapshot",
         "task": "回購18帳逐日估值，七個後續交易日取證入口通過離線複核。03115分派按除息確認應收；首日實價仍等16:30。"
@@ -17147,7 +17152,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T10:31:27.404201+08:00",
+    "checked_at": "2026-11-30T10:35:02.437950+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17379,7 +17384,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T10:31:26.163894+08:00",
+    "checked_at": "2026-11-30T10:34:56.474819+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18042,7 +18047,8 @@
     "us_rvx_vix_size_quarter": "44df5319eda8853b83995eea702a8cfa807a5813dceba09d311e3e664e9e689c",
     "hk_nov30_paper_opening": "d02077251501e0a82cd2bccfb2c58f99f24f64fe7c4d7a25e79ec4d51fce1c19",
     "hk_buyback_first_close": "3cde6c917ee1e3313684eda10819dfd40a589118e5d2f3c58df4ac7a3f0b10d3",
-    "hk_buyback_first_block_ledger": "6367f9c6c3b556bc8c954ff7c0f4cbe77df45ac9116da015635bbf18791fbcd0"
+    "hk_buyback_first_block_ledger": "6367f9c6c3b556bc8c954ff7c0f4cbe77df45ac9116da015635bbf18791fbcd0",
+    "us_sector_abnormal_volume": "88edbbaaba7fedeeb186b45e7db3fd758562d72e1a8f420514ed83d44afa4740"
   },
   "filing_event": {
     "sources": [
