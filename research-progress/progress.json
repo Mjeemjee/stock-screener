@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T13:58:01.623312+08:00",
+  "updated_at": "2026-11-30T14:08:43.212991+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 13:55 HKT",
+    "team_updated_at": "2026-11-30 14:06 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 認沽與認購權利金",
+        "status": "snapshot",
+        "task": "港股期權認沽／認購每張權利金比率搭配03110，開發毛+17.64%，但三檔漏首均虧，靜持限價無成交，壓力持續性篩退。"
+      },
+      {
+        "name": "美股 · CSD分拆股修復",
+        "status": "snapshot",
+        "task": "分拆股CSD跨4年6次持倉毛+36.70%；剔2020Q2后−3.60%，改首場開盤仍−0.03%輸計息現金+2.56%，初篩退。"
+      },
+      {
+        "name": "美股 · HRB報稅旺季",
+        "status": "snapshot",
+        "task": "H&R Block 报税季 11 年只有 5 次跑赢 VTI，旺季复合 +1.82%，同期宽基 +41.62%、现金 +2.13%。去掉最佳年 HRB 亏 30.54%；前后期方向反转，原日历规则封存。"
+      },
       {
         "name": "美股 · 典當訊號留存覆蓋",
         "status": "snapshot",
@@ -17545,7 +17560,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T13:58:02.947873+08:00",
+    "checked_at": "2026-11-30T14:08:45.103703+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17777,7 +17792,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T13:58:02.104706+08:00",
+    "checked_at": "2026-11-30T14:08:43.895527+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17873,7 +17888,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "780bbff88f8f0071bd33c3301eb3e2a3ed54e8d8cf5a2e2314500288b5b2b390",
+    "mining_team": "3ada38da345f85c315dd4fe370c63db50315b7addd4eaa58d71469f4a4ad9f8e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18514,7 +18529,10 @@
     "hk_03033_leader_breadth": "f208ecce68027a55351ae1a53bffe8040aa92763e4954f4f07228a21c2e4530e",
     "us_pawn_credit_standards": "b00c596617eeafd32ad60cbd8d7cff07c514f79d443d71bf3f246ec582633b30",
     "us_avdv_geographic_transfer": "6ccbec3dbb5286ef6f260e5885adfae9869d8a8bc03c9b134495968e8dbca3a3",
-    "us_pawn_signal_coverage": "3519fab9ec502529140beeb5403aaedfb7c15d0c6f232da21ceed08ee877390f"
+    "us_pawn_signal_coverage": "3519fab9ec502529140beeb5403aaedfb7c15d0c6f232da21ceed08ee877390f",
+    "us_hrb_tax_season": "cc2113e61c9a491a3727a082a224a10779b74a5aadfb9f892c04bb19d3707ec8",
+    "us_csd_spin_recovery": "b114dc42bbec92a9e6fb074f15f866ce6877fd661ac1677d9f59d22ca78af27f",
+    "hk_option_premium_ratio": "8b7b01e0dc9090bfdf233ba409dfe06c3fe2a2e7c5abfb99e807ecbd30626b00"
   },
   "filing_event": {
     "sources": [
