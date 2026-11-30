@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T13:22:28.900219+08:00",
+  "updated_at": "2026-11-30T13:30:24.170772+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 13:17 HKT",
+    "team_updated_at": "2026-11-30 13:23 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · AOR股債靜持",
+        "status": "snapshot",
+        "task": "AOR三年只買賣一次，前兩個歷史窗勝計息現金；2020–22三檔正常落後164／185／201港元，首場延遲結論相同，開發篩退。"
+      },
+      {
+        "name": "港股 · 03033募資佔比",
+        "status": "snapshot",
+        "task": "03033港股IPO募資相對成交換檔開發8季，一手壓力含費約712–1,713港元，策略毛−26.02%輸同倉−20.74%，毛篩退。"
+      },
+      {
+        "name": "美股 · XAR航空國防靜持",
+        "status": "snapshot",
+        "task": "美国航空航天 ETF（XAR）2012–22 年累计 +352.14%，高于全美宽基 +263.99%；但 2017–22 年落后宽基 1.38 个百分点，纯 ETF 曾回撤 46.37%。按预定规则封存。"
+      },
       {
         "name": "美股 · HUM醫保事件留存期",
         "status": "snapshot",
@@ -17475,7 +17490,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T13:22:30.228529+08:00",
+    "checked_at": "2026-11-30T13:30:25.375254+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17707,7 +17722,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T13:22:29.438734+08:00",
+    "checked_at": "2026-11-30T13:30:24.609342+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17803,7 +17818,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "75ffdb2deb89c634388f15d4e515cc32fb753990c7182b8770e7ebb1ecf61075",
+    "mining_team": "381ae90ff0508d57a436c89d32d4c6fcbeaa1bc4ccd5ddc35c7e32bd55a9a211",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18430,7 +18445,10 @@
     "hk_03110_volume_holdout": "e711902920519125eae68e86193e9f8c7ac481e540c5482a5213720d4ecbab41",
     "hk_hkex_short_turnover": "57334c65f48d6c2638371ee9c3a433c84952b522c7d16f4f5ce656b39ab50f28",
     "us_hum_xlv_exposure": "2e8e002aaac9f030909ff43767ff556472de3745fad426558cf0f48c8929641d",
-    "us_hum_cms_holdout": "04a079592ca1035aac25fbf0ae70e3c0f1c520c2ef462953bed911b26947f4ab"
+    "us_hum_cms_holdout": "04a079592ca1035aac25fbf0ae70e3c0f1c520c2ef462953bed911b26947f4ab",
+    "us_xar_aerospace_static": "3b2d792c57f393a9cadf9fb50b85d97f4e918b8178aa8711b5cf7a11df92bcc8",
+    "hk_03033_ipo_share": "5db5621231eeb16dc02291d1d149b6312d8cf3fecc29a1374fdb426069fa0a1a",
+    "us_aor_balanced_static": "3d1276f44021f8d887223f86e56de963887a7defcf5472f74a8a81f3442151c0"
   },
   "filing_event": {
     "sources": [
