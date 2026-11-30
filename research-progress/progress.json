@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:25:04.712379+08:00",
+  "updated_at": "2026-11-30T14:32:35.058332+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 14:09 HKT",
+    "team_updated_at": "2026-11-30 14:25 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · ITB房貸利率保留期",
+        "status": "snapshot",
+        "task": "美国房贷利率下降后买住宅建筑 ETF ITB，2022—2025 年仅触发四季。三万元压力模型四年净增 2,747 港元，同期按相同窗口买美股宽基净增 4,862 港元，计息现金净增 3,406 港元。三档本金均在正常、晚买及删最佳季度时落后于两项对照，历史保留期筛退。"
+      },
       {
         "name": "美股 · ITB房貸利率",
         "status": "snapshot",
@@ -17575,7 +17580,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T14:25:06.745561+08:00",
+    "checked_at": "2026-11-30T14:32:36.895180+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17807,7 +17812,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T14:25:05.456833+08:00",
+    "checked_at": "2026-11-30T14:32:35.725279+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17903,7 +17908,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "430e40baa1abe6a0ccdf2c102564a76a180162685051cc0d442ab26243796b25",
+    "mining_team": "d31fa52acbdfd8e0b2c987278a1930687b5d8a6bb703879bad301b23d73fe339",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18550,7 +18555,8 @@
     "hk_option_premium_ratio": "8b7b01e0dc9090bfdf233ba409dfe06c3fe2a2e7c5abfb99e807ecbd30626b00",
     "hk_02823_jump_volatility": "09907f4d3325543c3b2f6ea6f303cb14f00edb75555887b24fcf5cc617f83424",
     "us_cf_corn_planting": "0076248fe5e7485777da85a80fe4efea91e6027b5b73a264dca5d5be716e7a0a",
-    "us_itb_mortgage_cost": "aeb3d62582fefdf20ef0aac560e0c320f957611cd25c66616e4288e4a902d1cc"
+    "us_itb_mortgage_cost": "aeb3d62582fefdf20ef0aac560e0c320f957611cd25c66616e4288e4a902d1cc",
+    "us_itb_mortgage_holdout": "d4fb5709c86cdab6afdef60ffa269190cdf85821af70d9d0317a990e9653ef8f"
   },
   "filing_event": {
     "sources": [
