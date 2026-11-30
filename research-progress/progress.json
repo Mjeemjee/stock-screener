@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:51:34.229711+08:00",
+  "updated_at": "2026-11-30T10:55:32.614525+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,16 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 董事個人買入公布日",
+        "status": "snapshot",
+        "task": "港股董事個人場內買入來源：歷史一週5個公布日全部缺，近期一日78式證實公布日晚於提交。三檔均未計收益。"
+      },
+      {
+        "name": "美股 · 目標到期債券ETF",
+        "status": "snapshot",
+        "task": "2024單一到期案例，公司債毛回報0.8130%，同年國債0.7444%，差僅6.86個基點。待核成本和跨年。"
+      },
+      {
         "name": "港股 · 03440歷史覆蓋與競價容量",
         "status": "snapshot",
         "task": "03440雙重價格壓力下兩主檔月首各4/8已核領先，3場仍缺；用25%可見競價量時兩主檔13窗均無配對覆蓋。"
@@ -17172,7 +17182,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T10:51:36.361893+08:00",
+    "checked_at": "2026-11-30T10:55:34.455875+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17404,7 +17414,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T10:51:34.993873+08:00",
+    "checked_at": "2026-11-30T10:55:33.287429+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18072,7 +18082,9 @@
     "us_sector_volume_source_attribution": "5059591346bf86368403528fe674815abad15fa0e775e4c72356640d51421347",
     "us_aud_jpy_quarter": "ee0bca87c45e61d944b8dcc0b1fd325f50c6a3350d7bdb2a4306154aa8e697d6",
     "hk_hsi_expiry_reversal": "d6cb82186d79b8ce3624d6fd1d61b29122c1aa6d75d982ad97c763b71b3324f1",
-    "hk_03440_annual_coverage": "8961890a6e8914c49dffdc05434e7f662a421e185792b7941cc50b833bc98b07"
+    "hk_03440_annual_coverage": "8961890a6e8914c49dffdc05434e7f662a421e185792b7941cc50b833bc98b07",
+    "us_term_bond_case": "7018c990f731fdcf5d2b6f396799604f6d0dcf25cd1656c6ddc9fc7180493812",
+    "hk_director_publication_clock": "c5b2faf49ce0ff21464bb51b2207049862e14002e17af2452010358458bc97df"
   },
   "filing_event": {
     "sources": [
