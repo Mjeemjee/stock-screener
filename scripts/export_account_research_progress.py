@@ -5854,6 +5854,9 @@ def main():
         ('hk_hkex_short_turnover', 'hk-next-mechanism-20261130-v1194', '港股 · 交易所市場沽空比例'),
         ('us_hum_xlv_exposure', 'us-hum-xlv-exposure-20261130-v1195', '美股 · HUM和XLV投入敞口'),
         ('us_hum_cms_holdout', 'us-hum-cms-holdout-20261130-v1193', '美股 · HUM醫保事件留存期'),
+        ('us_xar_aerospace_static', 'us-next-mechanism-20261130-v1196', '美股 · XAR航空國防靜持'),
+        ('hk_03033_ipo_share', 'hk-next-mechanism-20261130-v1197', '港股 · 03033募資佔比'),
+        ('us_aor_balanced_static', 'us-aor-balanced-static-20261130-v1198', '美股 · AOR股債靜持'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
