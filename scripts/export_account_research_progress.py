@@ -5882,6 +5882,10 @@ def main():
         ('hk_02823_interest_source_bridge', 'hk-02823-interest-source-bridge-20261130-v1224', '港股 · 02823月報接續'),
         ('us_xrt_holiday_sales', 'us-next-mechanism-20261130-v1223', '美股 · XRT假日銷售'),
         ('hk_02823_dtop_holdout', 'hk-02823-interest-dtop-20261130-v1225', '港股 · 02823留存費後'),
+        ('hk_02823_2026_blind', 'hk-02823-2026-blind-20261130-v1226', '港股 · 02823季末訊號'),
+        ('hk_02823_paid_reserve', 'hk-02823-paid-reserve-20261130-v1227', '港股 · 02823計息儲備'),
+        ('hk_02823_2026_closed_cycle', 'hk-02823-2026-historical-20261130-v1228', '港股 · 02823 2026已完結一輪'),
+        ('hk_02823_pre_observation', 'hk-02823-forward-registration-20261130-v1229', '港股 · 02823前向預登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
