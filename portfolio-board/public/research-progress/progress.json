@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:15:44.640705+08:00",
+  "updated_at": "2026-11-30T12:21:21.624272+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-22 00:22 HKT",
+    "team_updated_at": "2026-11-30 12:17 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 金管局票據利差",
+        "status": "snapshot",
+        "task": "港元票據短端利差擴闊後半倉持有03110，15季開發毛收益−4.90%，同平均倉位−0.22%，開發篩退；後段僅核公告。"
+      },
+      {
+        "name": "美股 · AVUV早期分派來源",
+        "status": "snapshot",
+        "task": "2020–22 年，发行人逐笔证实五季共 1.7792 美元/股。另七季只有行情商逐笔数；用 SEC 财年每股汇总换算，全部十二季毛额约 2.9900–3.0200 美元/股，到账日及实扣仍待核实。"
+      },
       {
         "name": "美股 · AVUV閒置美元同口徑",
         "status": "snapshot",
@@ -17365,7 +17375,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T12:15:45.868880+08:00",
+    "checked_at": "2026-11-30T12:21:23.036070+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17597,7 +17607,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T12:15:45.078329+08:00",
+    "checked_at": "2026-11-30T12:21:22.152854+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17693,7 +17703,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9db5648cbf39f0aa589efdd41108ae64b344380f25f42824d177241e0c9fad4b",
+    "mining_team": "0e3ed9227ab07e5ad243798a54af5cc9d472dbbd1fac5b45de45c885cf506f63",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18298,7 +18308,9 @@
     "us_avuv_equal_spend": "1dd1b8eb9713f60db0a038eef52bd1dd5207a1928b60610215db427364955641",
     "us_avuv_confirmed_amount_sensitivity": "9f7987b26db12fd9a0736d0fc16d6eb92adf5e53fbc5b5f504c1a1fe05220213",
     "us_avuv_distribution_components": "e25a7352883f129d10f842741fe0a704c7c36294c4f4bfbac0c36d4817074f57",
-    "us_avuv_idle_matched_cash": "d8c7c3689a15bd5ab2536820d27c63bb160c1bd1fe449edc2baa6c9dab87d70f"
+    "us_avuv_idle_matched_cash": "d8c7c3689a15bd5ab2536820d27c63bb160c1bd1fe449edc2baa6c9dab87d70f",
+    "us_avuv_early_distributions": "95e78a842ab7397ec26323b4e76bcbef6b83d487657fc2f63d32d54bb6d68a14",
+    "hk_hkma_curve_steepening": "c9c931904a70ce02fad421d59d1f2bfd7d2c1d7ba4bd0d4145072a80702ff835"
   },
   "filing_event": {
     "sources": [

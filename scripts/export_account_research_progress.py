@@ -5832,6 +5832,8 @@ def main():
         ('us_avuv_confirmed_amount_sensitivity', 'us-avuv-confirmed-amount-sensitivity-20261130-v1171', '美股 · AVUV分派費敏感度'),
         ('us_avuv_distribution_components', 'us-avuv-distribution-components-20261130-v1172', '美股 · AVUV九月分派組件'),
         ('us_avuv_idle_matched_cash', 'us-avuv-idle-matched-cash-20261130-v1173', '美股 · AVUV閒置美元同口徑'),
+        ('us_avuv_early_distributions', 'us-avuv-early-distribution-archive-20261130-v1175', '美股 · AVUV早期分派來源'),
+        ('hk_hkma_curve_steepening', 'hk-hkma-curve-steepening-20261130-v1174', '港股 · 金管局票據利差'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
