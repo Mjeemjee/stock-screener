@@ -5612,6 +5612,13 @@ def main():
         assert all(digest(auction_wallet.parent/name)==expected for name,expected in review['pins'].items())
         extra_sources['us_auction_duration_cash_wallet']=auction_wallet
         current_work['owners'].insert(0,dict(name='美股 · 拍賣久期費後整股帳',status='snapshot',task=review['site_summary']))
+    auction_holdout=MINING/'us-auction-duration-history-holdout-20261130-v1132/RESEARCH-GATE-v1.json'
+    if auction_holdout.exists():
+        review=read(auction_holdout)
+        assert (review['orders'],review['new_forward'],review['history_scored'],review['accounts'])==(0,False,True,864)
+        assert all(digest(auction_holdout.parent/name)==expected for name,expected in review['pins'].items())
+        extra_sources['us_auction_duration_history_holdout']=auction_holdout
+        current_work['owners'].insert(0,dict(name='美股 · 拍賣久期2022–25後段',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
