@@ -5830,6 +5830,7 @@ def main():
         ('us_avuv_distribution_sources', 'us-avuv-distribution-source-20261130-v1167', '美股 · AVUV分派原件'),
         ('us_avuv_equal_spend', 'us-avuv-same-invested-basis-20261130-v1170', '美股 · AVUV同實付對照'),
         ('us_avuv_confirmed_amount_sensitivity', 'us-avuv-confirmed-amount-sensitivity-20261130-v1171', '美股 · AVUV分派費敏感度'),
+        ('us_avuv_distribution_components', 'us-avuv-distribution-components-20261130-v1172', '美股 · AVUV九月分派組件'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

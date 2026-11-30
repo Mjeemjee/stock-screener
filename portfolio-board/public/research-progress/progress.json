@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:08:06.333399+08:00",
+  "updated_at": "2026-11-30T12:09:46.875980+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · AVUV九月分派組件",
+        "status": "snapshot",
+        "task": "加入已核九月組件，毛US$4.5194/股。2萬相對IWM正常+122／+29港元（每筆費US$0／1）；實扣與前向待證。"
+      },
+      {
         "name": "美股 · AVUV分派費敏感度",
         "status": "snapshot",
         "task": "補9筆分派金額後，2萬正常相對IWM：每筆服務費US$0時+59港元、US$1時−11港元，仍是歷史情景。"
@@ -17355,7 +17360,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T12:08:07.547995+08:00",
+    "checked_at": "2026-11-30T12:09:50.331651+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17587,7 +17592,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T12:08:06.775545+08:00",
+    "checked_at": "2026-11-30T12:09:47.808381+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18286,7 +18291,8 @@
     "hk_pmi_order_inventory": "061ee4fa6fcb2d77a8811031349fbc86230eb42c41f04f5d569c060a338b7502",
     "us_avuv_distribution_sources": "41deea03a65e2191383b17e303fb0e41f05fe381cb55cfe1fe56768b9d102c51",
     "us_avuv_equal_spend": "1dd1b8eb9713f60db0a038eef52bd1dd5207a1928b60610215db427364955641",
-    "us_avuv_confirmed_amount_sensitivity": "9f7987b26db12fd9a0736d0fc16d6eb92adf5e53fbc5b5f504c1a1fe05220213"
+    "us_avuv_confirmed_amount_sensitivity": "9f7987b26db12fd9a0736d0fc16d6eb92adf5e53fbc5b5f504c1a1fe05220213",
+    "us_avuv_distribution_components": "e25a7352883f129d10f842741fe0a704c7c36294c4f4bfbac0c36d4817074f57"
   },
   "filing_event": {
     "sources": [
