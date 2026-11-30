@@ -5875,6 +5875,10 @@ def main():
         ('us_cf_corn_planting', 'us-next-mechanism-20261130-v1214', '美股 · CF玉米播種意向'),
         ('us_itb_mortgage_cost', 'us-itb-mortgage-cost-20261130-v1215', '美股 · ITB房貸利率'),
         ('us_itb_mortgage_holdout', 'us-itb-mortgage-holdout-20261130-v1217', '美股 · ITB房貸利率保留期'),
+        ('hk_02823_futures_interest', 'hk-next-mechanism-20261130-v1218', '港股 · 期指未平倉比例'),
+        ('us_ba_deliveries', 'us-next-mechanism-20261130-v1219', '美股 · 波音半年交機量'),
+        ('us_emb_relative', 'us-emb-sovereign-relative-20261130-v1220', '美股 · EMB相對抛售修復'),
+        ('hk_02823_limit_sensitivity', 'hk-02823-limit-sensitivity-20261130-v1221', '港股 · 02823限價情境'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
