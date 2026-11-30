@@ -5680,6 +5680,20 @@ def main():
         assert all(digest(treasury_coverage.parent/file)==expected for file,expected in review['pins'].items())
         extra_sources['hk_03440_annual_coverage']=treasury_coverage
         current_work['owners'].insert(0,dict(name='港股 · 03440歷史覆蓋與競價容量',status='snapshot',task=review['site_summary']))
+    maturity_case=MINING/'us-next-mechanism-20261130-v1141/WEBSITE-GATE-v1.json'
+    if maturity_case.exists():
+        review=read(maturity_case)
+        assert (review['orders'],review['new_forward'],review['events'])==(0,False,1)
+        assert all(digest(maturity_case.parent/file)==expected for file,expected in review['pins'].items())
+        extra_sources['us_term_bond_case']=maturity_case
+        current_work['owners'].insert(0,dict(name='美股 · 目標到期債券ETF',status='snapshot',task=review['site_summary']))
+    director_clock=MINING/'hk-next-mechanism-20261130-v1142/RESEARCH-GATE-v1.json'
+    if director_clock.exists():
+        review=read(director_clock)
+        assert (review['orders'],review['new_forward'],review['historical_daily_publication_dates_verified'])==(0,False,0)
+        assert all(digest(director_clock.parent/file)==expected for file,expected in review['pins'].items())
+        extra_sources['hk_director_publication_clock']=director_clock
+        current_work['owners'].insert(0,dict(name='港股 · 董事個人買入公布日',status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
