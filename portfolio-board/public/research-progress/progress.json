@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:03:13.397494+08:00",
+  "updated_at": "2026-11-30T11:04:51.919243+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,16 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 內地長假後A股ETF",
+        "status": "snapshot",
+        "task": "02823內地長假後延續：10次開發窗、5次入場，1／2／3萬壓力淨虧1,052／1,692／2,398港元，篩退。"
+      },
+      {
+        "name": "美股 · 銷售與存貨增速差",
+        "status": "snapshot",
+        "task": "銷售增幅減存貨增幅平均RankIC +0.0768，前20%平均毛回報4.49%，同池4.97%，篩退。"
+      },
+      {
         "name": "美股 · 到期債券換匯歸因",
         "status": "snapshot",
         "task": "雙向換匯主導港元壓力虧損。相同換匯的零息美元現金對照，公司債多11／53／96港元；有息美元現金追平淨年化0.66%／1.59%／1.90%。"
@@ -17192,7 +17202,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:03:15.326420+08:00",
+    "checked_at": "2026-11-30T11:04:53.825386+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17424,7 +17434,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:03:14.168935+08:00",
+    "checked_at": "2026-11-30T11:04:52.622354+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18096,7 +18106,9 @@
     "us_term_bond_case": "7018c990f731fdcf5d2b6f396799604f6d0dcf25cd1656c6ddc9fc7180493812",
     "hk_director_publication_clock": "c5b2faf49ce0ff21464bb51b2207049862e14002e17af2452010358458bc97df",
     "us_term_bond_case_wallet": "952e34c76f7bd9cb1f2212cc21e4d6e7f8b579a8245d04471c5b488370d58e13",
-    "us_term_bond_fx_attribution": "44e2fd2a3c33c661eff488c5bfc751c8dbacf364e78543bab12492d392e9fc97"
+    "us_term_bond_fx_attribution": "44e2fd2a3c33c661eff488c5bfc751c8dbacf364e78543bab12492d392e9fc97",
+    "us_inventory_sales_rank": "325e61d816eda54259fbdb914f2e9f715daf18534befdc6416c3011ee008dc2e",
+    "hk_a_share_holiday_reopen": "2f057535e44f61029f4b889a01c6ffec63d025c7baf429321750836742afeb6e"
   },
   "filing_event": {
     "sources": [

@@ -5708,6 +5708,18 @@ def main():
         assert all(digest(fx_attribution.parent/file)==expected for file,expected in review['pins'].items())
         extra_sources['us_term_bond_fx_attribution']=fx_attribution
         current_work['owners'].insert(0,dict(name='美股 · 到期債券換匯歸因',status='snapshot',task=review['site_summary']))
+    new_development = (
+        ('us_inventory_sales_rank', 'us-next-mechanism-20261130-v1144', '美股 · 銷售與存貨增速差', 11),
+        ('hk_a_share_holiday_reopen', 'hk-next-mechanism-20261130-v1145', '港股 · 內地長假後A股ETF', 10),
+    )
+    for key, directory, name, samples in new_development:
+        gate = MINING/directory/'WEBSITE-GATE-v1.json'
+        if gate.exists():
+            review=read(gate)
+            assert (review['orders'],review['new_forward'],review['samples'])==(0,False,samples)
+            assert all(digest(gate.parent/file)==expected for file,expected in review['pins'].items())
+            extra_sources[key]=gate
+            current_work['owners'].insert(0,dict(name=name,status='snapshot',task=review['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
