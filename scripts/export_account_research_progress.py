@@ -5837,6 +5837,9 @@ def main():
         ('forward_precision_planning', 'forward-precision-planning-20261130-v1178', '前向 · 獨立樣本精度'),
         ('hk_03110_post_payment_effect', 'hk-next-mechanism-20261130-v1176', '港股 · 03110派息後回流'),
         ('us_pkw_net_buyback_hold', 'us-next-mechanism-20261130-v1177', '美股 · PKW淨回購持有'),
+        ('us_bank_stress_disclosure', 'us-next-mechanism-20261130-v1180', '美股 · 銀行壓測結果'),
+        ('hk_03070_matched_cash', 'hk-03070-matched-cash-20261130-v1181', '港股 · 03070有息現金對照'),
+        ('hk_03110_coverage_quality', 'hk-next-mechanism-20261130-v1179', '港股 · 03110分派覆蓋'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
