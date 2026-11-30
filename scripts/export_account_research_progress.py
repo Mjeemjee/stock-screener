@@ -5834,6 +5834,9 @@ def main():
         ('us_avuv_idle_matched_cash', 'us-avuv-idle-matched-cash-20261130-v1173', '美股 · AVUV閒置美元同口徑'),
         ('us_avuv_early_distributions', 'us-avuv-early-distribution-archive-20261130-v1175', '美股 · AVUV早期分派來源'),
         ('hk_hkma_curve_steepening', 'hk-hkma-curve-steepening-20261130-v1174', '港股 · 金管局票據利差'),
+        ('forward_precision_planning', 'forward-precision-planning-20261130-v1178', '前向 · 獨立樣本精度'),
+        ('hk_03110_post_payment_effect', 'hk-next-mechanism-20261130-v1176', '港股 · 03110派息後回流'),
+        ('us_pkw_net_buyback_hold', 'us-next-mechanism-20261130-v1177', '美股 · PKW淨回購持有'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

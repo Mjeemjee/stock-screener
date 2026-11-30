@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:21:21.624272+08:00",
+  "updated_at": "2026-11-30T12:26:37.667828+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 12:17 HKT",
+    "team_updated_at": "2026-11-30 12:22 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · PKW淨回購持有",
+        "status": "snapshot",
+        "task": "持有净缩股 ETF PKW 八年总回报 +96.91%，同期美股全市场 +108.11%。首四年也落后价值对照，开发期筛退，后段保留。"
+      },
+      {
+        "name": "港股 · 03110派息後回流",
+        "status": "snapshot",
+        "task": "03110派息支付後五場半倉毛均−0.2635%，支付前同長窗口−1.4817%；6對勝4對，因支付後本身虧損而開發篩退。"
+      },
+      {
+        "name": "前向 · 獨立樣本精度",
+        "status": "snapshot",
+        "task": "03086 沿用已凍月評，SGOV 沿用三月分組。示例中 24 月如有 0.3 序列相關，約有 13.3 個獨立月的精度；無新增前向樣本或硬門檻。"
+      },
       {
         "name": "港股 · 金管局票據利差",
         "status": "snapshot",
@@ -17375,7 +17390,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T12:21:23.036070+08:00",
+    "checked_at": "2026-11-30T12:26:38.864873+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17607,7 +17622,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T12:21:22.152854+08:00",
+    "checked_at": "2026-11-30T12:26:38.094245+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17703,7 +17718,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0e3ed9227ab07e5ad243798a54af5cc9d472dbbd1fac5b45de45c885cf506f63",
+    "mining_team": "9e13d57f620a424acc3a34ac3e7b1a41c23500f2cc83d93f69269bb7ba93f497",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18310,7 +18325,10 @@
     "us_avuv_distribution_components": "e25a7352883f129d10f842741fe0a704c7c36294c4f4bfbac0c36d4817074f57",
     "us_avuv_idle_matched_cash": "d8c7c3689a15bd5ab2536820d27c63bb160c1bd1fe449edc2baa6c9dab87d70f",
     "us_avuv_early_distributions": "95e78a842ab7397ec26323b4e76bcbef6b83d487657fc2f63d32d54bb6d68a14",
-    "hk_hkma_curve_steepening": "c9c931904a70ce02fad421d59d1f2bfd7d2c1d7ba4bd0d4145072a80702ff835"
+    "hk_hkma_curve_steepening": "c9c931904a70ce02fad421d59d1f2bfd7d2c1d7ba4bd0d4145072a80702ff835",
+    "forward_precision_planning": "ce1677e21567a37c19f8bb42f2249616fd39308c5ae6241e9971d0cda0b0db59",
+    "hk_03110_post_payment_effect": "25c9c3e92ecbd6d7ada90176a3a704ae9a1904461521ba427630a306eb9b8c69",
+    "us_pkw_net_buyback_hold": "68328d7e03fadf22ec68b34e4ee1030fbad52e33417e70bc72978a7034a492bd"
   },
   "filing_event": {
     "sources": [
