@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:58:38.534909+08:00",
+  "updated_at": "2026-11-30T13:10:49.345888+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 12:57 HKT",
+    "team_updated_at": "2026-11-30 13:04 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03110成交集中度留存期",
+        "status": "snapshot",
+        "task": "03110成交集中度留存16季，三檔成本後+258.27／1,153.96／2,106.48港元，但毛收益+2.06%輸同倉+14.68%，留存篩退。"
+      },
+      {
+        "name": "港股 · 03110成交因子現金對照",
+        "status": "snapshot",
+        "task": "03110留存期若將閒資按同一港元貨基計息，刪除2025年下半年最佳一輪後，正常三檔落後234／328／315港元。"
+      },
+      {
+        "name": "港股 · 03110限價壓力",
+        "status": "snapshot",
+        "task": "03110原開發主盈利日多一跳仍可掛限價，多兩跳超限；重算三檔原淨額縮至−15／+240／+490港元。"
+      },
+      {
+        "name": "美股 · Humana政策支付",
+        "status": "snapshot",
+        "task": "美国医保付款方案上修的8次公告后，HUM相对医疗板块平均+4.81个百分点；三档压力净额+1,477／4,090／6,868港币。持续持有医疗ETF净额更高，且整户回撤约12.4%–12.6%。"
+      },
       {
         "name": "美股 · ANGL留存期",
         "status": "snapshot",
@@ -17440,7 +17460,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T12:58:39.764260+08:00",
+    "checked_at": "2026-11-30T13:10:50.549931+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17672,7 +17692,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T12:58:38.986052+08:00",
+    "checked_at": "2026-11-30T13:10:49.791611+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17768,7 +17788,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "e45f80fa95b395ba3d5b5fe4fe6deaf33c871aa3b93b0a92c1b1aa67a7033525",
+    "mining_team": "e07e43b28f4091888f06bea2b88608279f752252c8f83e6e2a6b5cf6b32fffc6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18388,7 +18408,11 @@
     "us_angl_issuer_cash": "15fe0a6a48cbcf6038b05e3ffbbcf9116cc048fb8a8e32b655d2141fd3897ff5",
     "us_angl_threshold_audit": "b9c825e96e02cbe29f80a96bb33152e373646181ed297c92ab2b7b38a7f8b703",
     "hk_03110_liquidity_concentration": "b934b6a0bb2605e7e8703ca9c1cd863b08805c59d16bf9104316f7d20504fd91",
-    "us_angl_holdout": "abfa3f9d2e10ef1eebbc816db7d0b33b8dd168171d4a96ee646b3d16157ebd92"
+    "us_angl_holdout": "abfa3f9d2e10ef1eebbc816db7d0b33b8dd168171d4a96ee646b3d16157ebd92",
+    "us_cms_humana_revision": "721914de99b94c9db229796f8684d2e562cfcbbc9bf1dcdedcd4a4bad284013b",
+    "hk_03110_volume_stress": "1a9270beca4c20e91defd3077d0a1a88ee0863466a2ef7ab7e23d8c1d96eedb0",
+    "hk_03110_volume_cash": "f588eb0d7057a8c4a52474fcc9c8af36fd55d9e19da190fe9174e7949e13e8a7",
+    "hk_03110_volume_holdout": "e711902920519125eae68e86193e9f8c7ac481e540c5482a5213720d4ecbab41"
   },
   "filing_event": {
     "sources": [
