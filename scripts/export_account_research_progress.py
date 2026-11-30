@@ -5857,6 +5857,9 @@ def main():
         ('us_xar_aerospace_static', 'us-next-mechanism-20261130-v1196', '美股 · XAR航空國防靜持'),
         ('hk_03033_ipo_share', 'hk-next-mechanism-20261130-v1197', '港股 · 03033募資佔比'),
         ('us_aor_balanced_static', 'us-aor-balanced-static-20261130-v1198', '美股 · AOR股債靜持'),
+        ('hk_03033_vcm_cluster', 'hk-next-mechanism-20261130-v1199', '港股 · 恒科冷靜期擴散'),
+        ('us_aor_cost_bridge', 'us-aor-cost-bridge-20261130-v1201', '美股 · AOR費用與分派'),
+        ('us_moat_development', 'us-next-mechanism-20261130-v1200', '美股 · MOAT開發期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
