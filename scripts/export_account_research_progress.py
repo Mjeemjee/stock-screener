@@ -5864,6 +5864,10 @@ def main():
         ('hk_03081_hstech_drawdown', 'hk-next-mechanism-20261130-v1203', '港股 · 恒科回撤與黃金'),
         ('us_mna_merger_spread', 'us-next-mechanism-20261130-v1204', '美股 · MNA併購價差'),
         ('us_amlp_midstream', 'us-midstream-cashflow-20261130-v1205', '美股 · AMLP管道現金流'),
+        ('hk_03033_leader_breadth', 'hk-next-mechanism-20261130-v1206', '港股 · 恒科龍頭背離'),
+        ('us_pawn_credit_standards', 'us-next-mechanism-20261130-v1207', '美股 · 信用收緊與典當'),
+        ('us_avdv_geographic_transfer', 'us-avdv-geographic-transfer-20261130-v1208', '美股 · AVDV非美小盤價值'),
+        ('us_pawn_signal_coverage', 'us-pawn-signal-coverage-20261130-v1209', '美股 · 典當訊號留存覆蓋'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

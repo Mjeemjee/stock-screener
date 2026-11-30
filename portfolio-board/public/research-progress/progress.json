@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T13:48:53.098102+08:00",
+  "updated_at": "2026-11-30T13:58:01.623312+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 13:48 HKT",
+    "team_updated_at": "2026-11-30 13:55 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 典當訊號留存覆蓋",
+        "status": "snapshot",
+        "task": "信用卡審批轉緊：ALFRED 2023–25首發12季零新觸發，2022Q4為舊跨年信號；留存無新獨立事件，未讀新股價。"
+      },
+      {
+        "name": "美股 · AVDV非美小盤價值",
+        "status": "snapshot",
+        "task": "AVDV非美小盤價值三年毛+7.65%勝非美小盤及寬基，2022少跌9.81個百分點、2020落後小盤6.70個百分點，雙源確認，未過開發。"
+      },
+      {
+        "name": "美股 · 信用收緊與典當",
+        "status": "snapshot",
+        "task": "银行信用卡审批净收紧后，典当股 EZPW 三个完整事件合计涨 23.37%，VTI 涨 15.55%；去最佳后仅涨 0.61%，现金涨 0.79%。两家公司同赢宽基及现金只有一窗，冻结规则筛退。"
+      },
+      {
+        "name": "港股 · 恒科龍頭背離",
+        "status": "snapshot",
+        "task": "恒科弱月龍頭背離23個開發窗僅一次觸發，毛−10.22%輸同平均弱月基準−1.40%；三檔未過HK$71最低顯費。"
+      },
       {
         "name": "美股 · AMLP管道現金流",
         "status": "snapshot",
@@ -17525,7 +17545,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T13:48:54.431286+08:00",
+    "checked_at": "2026-11-30T13:58:02.947873+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17757,7 +17777,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T13:48:53.567739+08:00",
+    "checked_at": "2026-11-30T13:58:02.104706+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17853,7 +17873,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "f2c96a5362d07f5760b4404abe169e112e0831f79b134649d196640ae3bc2d81",
+    "mining_team": "780bbff88f8f0071bd33c3301eb3e2a3ed54e8d8cf5a2e2314500288b5b2b390",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18490,7 +18510,11 @@
     "us_moat_holdout": "e6d994e83874907a7dab7b2cb49558ef0693a3d0f9b462d024a548e79347d100",
     "hk_03081_hstech_drawdown": "c71168c9efcfe67121f3e82da7c964d7416f6426eccf6ee0ef21718c8bf4b5c0",
     "us_mna_merger_spread": "2c4decb63197ce9711bdbcb407a29746f9c4f47546df267950ff4985c41db10e",
-    "us_amlp_midstream": "e9edbf19b5e4c4ee0e7639174e0e7972ba5f3749b7b71dc972faafef87cb2f13"
+    "us_amlp_midstream": "e9edbf19b5e4c4ee0e7639174e0e7972ba5f3749b7b71dc972faafef87cb2f13",
+    "hk_03033_leader_breadth": "f208ecce68027a55351ae1a53bffe8040aa92763e4954f4f07228a21c2e4530e",
+    "us_pawn_credit_standards": "b00c596617eeafd32ad60cbd8d7cff07c514f79d443d71bf3f246ec582633b30",
+    "us_avdv_geographic_transfer": "6ccbec3dbb5286ef6f260e5885adfae9869d8a8bc03c9b134495968e8dbca3a3",
+    "us_pawn_signal_coverage": "3519fab9ec502529140beeb5403aaedfb7c15d0c6f232da21ceed08ee877390f"
   },
   "filing_event": {
     "sources": [
