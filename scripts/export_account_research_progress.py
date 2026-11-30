@@ -5879,6 +5879,9 @@ def main():
         ('us_ba_deliveries', 'us-next-mechanism-20261130-v1219', '美股 · 波音半年交機量'),
         ('us_emb_relative', 'us-emb-sovereign-relative-20261130-v1220', '美股 · EMB相對抛售修復'),
         ('hk_02823_limit_sensitivity', 'hk-02823-limit-sensitivity-20261130-v1221', '港股 · 02823限價情境'),
+        ('hk_02823_interest_source_bridge', 'hk-02823-interest-source-bridge-20261130-v1224', '港股 · 02823月報接續'),
+        ('us_xrt_holiday_sales', 'us-next-mechanism-20261130-v1223', '美股 · XRT假日銷售'),
+        ('hk_02823_dtop_holdout', 'hk-02823-interest-dtop-20261130-v1225', '港股 · 02823留存費後'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

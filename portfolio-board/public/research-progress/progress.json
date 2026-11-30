@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:48:58.596340+08:00",
+  "updated_at": "2026-11-30T15:10:47.714197+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 14:33 HKT",
+    "team_updated_at": "2026-11-30 14:50 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 02823留存費後",
+        "status": "snapshot",
+        "task": "02823日終補齊12季，2%留存僅3萬過原門：正常淨3187、晚一日2934，貨基3083港元；正常贏105、晚入輸148。"
+      },
+      {
+        "name": "美股 · XRT假日銷售",
+        "status": "snapshot",
+        "task": "美国假日零售销售加速后的五次持有，零售 ETF XRT 累计毛亏 38.54%，同期全美市场亏 19.19%。即使单独剔除 2020 年，XRT 仍亏 3.90%，同期宽基赚 5.67%。历史开发筛退。"
+      },
+      {
+        "name": "港股 · 02823月報接續",
+        "status": "snapshot",
+        "task": "港交所原季報2/12；早期月報另補至11/12，2025Q2月報版次晚，日終證據另驗。"
+      },
       {
         "name": "港股 · 02823限價情境",
         "status": "snapshot",
@@ -17600,7 +17615,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T14:49:00.227314+08:00",
+    "checked_at": "2026-11-30T15:10:49.492411+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17832,7 +17847,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T14:48:59.173045+08:00",
+    "checked_at": "2026-11-30T15:10:48.382623+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17928,7 +17943,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "bdee3c758712407a8d01e495caba90dcc1ab3d449ca79403ed8c4fd5ad3f99f6",
+    "mining_team": "795688e56273b0031baae873df0ccb9eb1a484e4a697a4a703091cb4c0aa7711",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18580,7 +18595,10 @@
     "hk_02823_futures_interest": "0bd93c932cd61db846cb2729c0d98a949ab59e381cebd026209778dbf3e5726b",
     "us_ba_deliveries": "c2b5ae85b50f8378612441188cb019629e213d4ac2a5d971f81a54e58dfdbc30",
     "us_emb_relative": "92a32cf6bef991ba9ce22faf3eb2c93333f86963eafef397e33d8e10901bf214",
-    "hk_02823_limit_sensitivity": "df3c267bf5c3d43a7291fd8d05dd2f6030534f151308094d976b5e021d539cc5"
+    "hk_02823_limit_sensitivity": "df3c267bf5c3d43a7291fd8d05dd2f6030534f151308094d976b5e021d539cc5",
+    "hk_02823_interest_source_bridge": "b006f9725d364090b03cd09afc627bf29b0a7cb046294a557abcfe950464ea22",
+    "us_xrt_holiday_sales": "11c1bc18ed92979118d645306b031f743894341badaff687c01265b5047b27ef",
+    "hk_02823_dtop_holdout": "34d3fde66dd386d9f683e88ab28f6423360a849cd5b07a85f27978fc7c9a50bb"
   },
   "filing_event": {
     "sources": [
