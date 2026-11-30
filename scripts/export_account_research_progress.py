@@ -5860,6 +5860,7 @@ def main():
         ('hk_03033_vcm_cluster', 'hk-next-mechanism-20261130-v1199', '港股 · 恒科冷靜期擴散'),
         ('us_aor_cost_bridge', 'us-aor-cost-bridge-20261130-v1201', '美股 · AOR費用與分派'),
         ('us_moat_development', 'us-next-mechanism-20261130-v1200', '美股 · MOAT開發期'),
+        ('us_moat_holdout', 'us-moat-holdout-20261130-v1202', '美股 · MOAT保留期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
