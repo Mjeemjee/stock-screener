@@ -5868,6 +5868,9 @@ def main():
         ('us_pawn_credit_standards', 'us-next-mechanism-20261130-v1207', '美股 · 信用收緊與典當'),
         ('us_avdv_geographic_transfer', 'us-avdv-geographic-transfer-20261130-v1208', '美股 · AVDV非美小盤價值'),
         ('us_pawn_signal_coverage', 'us-pawn-signal-coverage-20261130-v1209', '美股 · 典當訊號留存覆蓋'),
+        ('us_hrb_tax_season', 'us-next-mechanism-20261130-v1211', '美股 · HRB報稅旺季'),
+        ('us_csd_spin_recovery', 'us-spin-recovery-20261130-v1212', '美股 · CSD分拆股修復'),
+        ('hk_option_premium_ratio', 'hk-next-mechanism-20261130-v1210', '港股 · 認沽與認購權利金'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
