@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:53:38.545173+08:00",
+  "updated_at": "2026-11-30T11:59:29.738959+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · AVUV有息現金對照",
+        "status": "snapshot",
+        "task": "用美聯儲三月期利率做代理。2023–25 AVUV相對同匯兌有息現金三檔−28／+221／+255港元；仍待實際可得淨息與分派。"
+      },
+      {
         "name": "美股 · AVUV分派追平門檻",
         "status": "snapshot",
         "task": "2023–25三檔正常追平IWM需每股累計淨分派US$4.6680／1.7300／7.7051；實際分派口徑待核。"
@@ -17330,7 +17335,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:53:39.846207+08:00",
+    "checked_at": "2026-11-30T11:59:31.013113+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17562,7 +17567,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:53:39.029433+08:00",
+    "checked_at": "2026-11-30T11:59:30.210426+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17658,7 +17663,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "840105de9ca3a99b344f1d975d61108da748a0cb9ff36cbf4d583e2705866899",
+    "mining_team": "6aacf938f3560d676d470d131e00e0e09bbf94fa81b700dbc22f9b8daa59d9ff",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18256,7 +18261,8 @@
     "hk_03110_reinvest_auction_source": "0326c7a1019bd65208fb26e776d0b1da2c466ce9c023a19d6634557979a80c73",
     "us_avuv_static_later": "6ef4e18411e462e1d54995670f75d1b74371d724edf83a70670403ffb78abc2f",
     "hk_nov30_close_sequence": "5e954971373e2f068717aba1efa0868570651f5a2f8f7e6ed07971458060b707",
-    "us_avuv_distribution_hurdle": "5ea6441454f0fd3238363bbb3417b908d11ea3fa14b812b871a0a168507ad2b5"
+    "us_avuv_distribution_hurdle": "5ea6441454f0fd3238363bbb3417b908d11ea3fa14b812b871a0a168507ad2b5",
+    "us_avuv_tbill_opportunity": "6d61d7e01b27c8b89a84d0062467fc3a55d94219c31fa0cb8709c1da3b45b79c"
   },
   "filing_event": {
     "sources": [
