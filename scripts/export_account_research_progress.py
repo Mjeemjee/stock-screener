@@ -5861,6 +5861,9 @@ def main():
         ('us_aor_cost_bridge', 'us-aor-cost-bridge-20261130-v1201', '美股 · AOR費用與分派'),
         ('us_moat_development', 'us-next-mechanism-20261130-v1200', '美股 · MOAT開發期'),
         ('us_moat_holdout', 'us-moat-holdout-20261130-v1202', '美股 · MOAT保留期'),
+        ('hk_03081_hstech_drawdown', 'hk-next-mechanism-20261130-v1203', '港股 · 恒科回撤與黃金'),
+        ('us_mna_merger_spread', 'us-next-mechanism-20261130-v1204', '美股 · MNA併購價差'),
+        ('us_amlp_midstream', 'us-midstream-cashflow-20261130-v1205', '美股 · AMLP管道現金流'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
