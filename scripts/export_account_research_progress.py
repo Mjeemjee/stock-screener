@@ -5851,6 +5851,9 @@ def main():
         ('hk_03110_volume_stress', 'hk-03110-volume-entry-stress-20261130-v1191', '港股 · 03110限價壓力'),
         ('hk_03110_volume_cash', 'hk-03110-volume-cash-20261130-v1192', '港股 · 03110成交因子現金對照'),
         ('hk_03110_volume_holdout', 'hk-03110-volume-holdout-20261130-v1189', '港股 · 03110成交集中度留存期'),
+        ('hk_hkex_short_turnover', 'hk-next-mechanism-20261130-v1194', '港股 · 交易所市場沽空比例'),
+        ('us_hum_xlv_exposure', 'us-hum-xlv-exposure-20261130-v1195', '美股 · HUM和XLV投入敞口'),
+        ('us_hum_cms_holdout', 'us-hum-cms-holdout-20261130-v1193', '美股 · HUM醫保事件留存期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
