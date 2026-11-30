@@ -5871,6 +5871,9 @@ def main():
         ('us_hrb_tax_season', 'us-next-mechanism-20261130-v1211', '美股 · HRB報稅旺季'),
         ('us_csd_spin_recovery', 'us-spin-recovery-20261130-v1212', '美股 · CSD分拆股修復'),
         ('hk_option_premium_ratio', 'hk-next-mechanism-20261130-v1210', '港股 · 認沽與認購權利金'),
+        ('hk_02823_jump_volatility', 'hk-next-mechanism-20261130-v1213', '港股 · 02823跳躍波動'),
+        ('us_cf_corn_planting', 'us-next-mechanism-20261130-v1214', '美股 · CF玉米播種意向'),
+        ('us_itb_mortgage_cost', 'us-itb-mortgage-cost-20261130-v1215', '美股 · ITB房貸利率'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

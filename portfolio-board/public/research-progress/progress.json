@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:08:43.212991+08:00",
+  "updated_at": "2026-11-30T14:25:04.712379+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 14:06 HKT",
+    "team_updated_at": "2026-11-30 14:09 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · ITB房貸利率",
+        "status": "snapshot",
+        "task": "房貸利率下降後持ITB，2012–21的9窗三檔壓力淨+2,255／5,213／8,138港元，晚入與剔最佳仍過；低倉靜持賺更多但回撤更高，保留期待驗。"
+      },
+      {
+        "name": "美股 · CF玉米播種意向",
+        "status": "snapshot",
+        "task": "美国玉米意向扩种触发六年，氮肥股 CF 同窗累计 +1.73%，材料板块 XLB +40.16%。前后两段平均都输板块，去最佳年 CF 亏 11.40%，按冻结规则封存。"
+      },
+      {
+        "name": "港股 · 02823跳躍波動",
+        "status": "snapshot",
+        "task": "02823跳躍波動代理15季有8持倉，三檔整手及順延均可，但只有兩次獨立入場低於三次事前門檻，先篩退未算收益。"
+      },
       {
         "name": "港股 · 認沽與認購權利金",
         "status": "snapshot",
@@ -17560,7 +17575,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T14:08:45.103703+08:00",
+    "checked_at": "2026-11-30T14:25:06.745561+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17792,7 +17807,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T14:08:43.895527+08:00",
+    "checked_at": "2026-11-30T14:25:05.456833+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17888,7 +17903,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "3ada38da345f85c315dd4fe370c63db50315b7addd4eaa58d71469f4a4ad9f8e",
+    "mining_team": "430e40baa1abe6a0ccdf2c102564a76a180162685051cc0d442ab26243796b25",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18532,7 +18547,10 @@
     "us_pawn_signal_coverage": "3519fab9ec502529140beeb5403aaedfb7c15d0c6f232da21ceed08ee877390f",
     "us_hrb_tax_season": "cc2113e61c9a491a3727a082a224a10779b74a5aadfb9f892c04bb19d3707ec8",
     "us_csd_spin_recovery": "b114dc42bbec92a9e6fb074f15f866ce6877fd661ac1677d9f59d22ca78af27f",
-    "hk_option_premium_ratio": "8b7b01e0dc9090bfdf233ba409dfe06c3fe2a2e7c5abfb99e807ecbd30626b00"
+    "hk_option_premium_ratio": "8b7b01e0dc9090bfdf233ba409dfe06c3fe2a2e7c5abfb99e807ecbd30626b00",
+    "hk_02823_jump_volatility": "09907f4d3325543c3b2f6ea6f303cb14f00edb75555887b24fcf5cc617f83424",
+    "us_cf_corn_planting": "0076248fe5e7485777da85a80fe4efea91e6027b5b73a264dca5d5be716e7a0a",
+    "us_itb_mortgage_cost": "aeb3d62582fefdf20ef0aac560e0c320f957611cd25c66616e4288e4a902d1cc"
   },
   "filing_event": {
     "sources": [
