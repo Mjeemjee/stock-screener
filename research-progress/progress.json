@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:37:39.894127+08:00",
+  "updated_at": "2026-11-30T12:49:54.746043+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 12:32 HKT",
+    "team_updated_at": "2026-11-30 12:42 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03110分派覆蓋留存期",
+        "status": "snapshot",
+        "task": "03110財報分派覆蓋留存六窗全部低於1倍，策略三檔0港元，錯過同期靜態半倉費後+3,071.53／6,270.41／9,527.03港元，留存篩退。"
+      },
+      {
+        "name": "港股 · 03110分派覆蓋現金對照",
+        "status": "snapshot",
+        "task": "03110開發期計港元貨基機會成本後，三檔完整路徑勝現金；去掉2020年9月一輪，落後142／73／8港元。"
+      },
+      {
+        "name": "美股 · 降級債壓力後持有",
+        "status": "snapshot",
+        "task": "美国降级债 ANGL 开发期 13 个活跃季、8 组。压力成本后相对计息现金，一万／两万／三万为 −145／+833／+1,842 港币；去掉最佳季为 −524／−36／+483。三万档待独立复核。"
+      },
       {
         "name": "港股 · 03110分派覆蓋",
         "status": "snapshot",
@@ -17405,7 +17420,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T12:37:41.138879+08:00",
+    "checked_at": "2026-11-30T12:49:55.957887+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17637,7 +17652,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T12:37:40.347367+08:00",
+    "checked_at": "2026-11-30T12:49:55.166276+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17733,7 +17748,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9715d2ddbf5718388b653805b2ed6bf3c30fc744b9e918313a1c07af0953f026",
+    "mining_team": "1f8b33806f01e30b57609fdf529db716c288a842114094db6af17b393ac1b605",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18346,7 +18361,10 @@
     "us_pkw_net_buyback_hold": "68328d7e03fadf22ec68b34e4ee1030fbad52e33417e70bc72978a7034a492bd",
     "us_bank_stress_disclosure": "b731b0c83b4742e104b573876bb02b07279e403537b21afbaa108434cd553be7",
     "hk_03070_matched_cash": "0144a9c0856873b3980294d3c6d382d1df1f0bb38f5c6f11ed4605f57691783d",
-    "hk_03110_coverage_quality": "ec30ed3e2cd68eaa04772f0d20c8b38ee83c69c72c15ca342421daa3bb51d56d"
+    "hk_03110_coverage_quality": "ec30ed3e2cd68eaa04772f0d20c8b38ee83c69c72c15ca342421daa3bb51d56d",
+    "us_angl_credit_rotation": "cc8687a9fb8d60f3a4cfc3fc93dc0ffef7ecd874cc08c45fdf7eeaf9cc4409b7",
+    "hk_03110_coverage_fund": "965d6370ede5f66c226d7567f821254b912392fe2ecd744a4019aff1e921879b",
+    "hk_03110_coverage_holdout": "5b8cd18f5e924bb80ad68515308332e2dfc6f98ae9e44e81dcff1991e6f4240e"
   },
   "filing_event": {
     "sources": [
