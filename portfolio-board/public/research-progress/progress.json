@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:51:08.108948+08:00",
+  "updated_at": "2026-11-30T11:53:38.545173+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,9 +9017,19 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · AVUV分派追平門檻",
+        "status": "snapshot",
+        "task": "2023–25三檔正常追平IWM需每股累計淨分派US$4.6680／1.7300／7.7051；實際分派口徑待核。"
+      },
+      {
         "name": "港股 · 11月30日盤後取證",
         "status": "snapshot",
         "task": "六個盤後入口已串接，16:30起按原窗核證，依賴港交所日報者等實際出刊；無新增行情。"
+      },
+      {
+        "name": "美股 · AVUV後段三檔",
+        "status": "snapshot",
+        "task": "2023–25三檔重置淨正；AVUV零分派對IWM毛分派，正常壓力落後181／148／957港元。原保守條件未重現。"
       },
       {
         "name": "港股 · 03110歷史競價原件",
@@ -17320,7 +17330,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:51:12.270070+08:00",
+    "checked_at": "2026-11-30T11:53:39.846207+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17552,7 +17562,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:51:09.283707+08:00",
+    "checked_at": "2026-11-30T11:53:39.029433+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18244,7 +18254,9 @@
     "hk_03110_reinvest_later": "3f70662cc42794e60bd659a85f1092eecdf0f1bf27b15a14c276117b6bb8bc85",
     "us_avuv_static_development": "06f31c0c506a26d894adaec5a443e2a4f2b999cf693cf3a852ee52d1c6d06e0a",
     "hk_03110_reinvest_auction_source": "0326c7a1019bd65208fb26e776d0b1da2c466ce9c023a19d6634557979a80c73",
-    "hk_nov30_close_sequence": "5e954971373e2f068717aba1efa0868570651f5a2f8f7e6ed07971458060b707"
+    "us_avuv_static_later": "6ef4e18411e462e1d54995670f75d1b74371d724edf83a70670403ffb78abc2f",
+    "hk_nov30_close_sequence": "5e954971373e2f068717aba1efa0868570651f5a2f8f7e6ed07971458060b707",
+    "us_avuv_distribution_hurdle": "5ea6441454f0fd3238363bbb3417b908d11ea3fa14b812b871a0a168507ad2b5"
   },
   "filing_event": {
     "sources": [
