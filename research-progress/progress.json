@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T13:41:58.952674+08:00",
+  "updated_at": "2026-11-30T13:48:53.098102+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 13:39 HKT",
+    "team_updated_at": "2026-11-30 13:48 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · AMLP管道現金流",
+        "status": "snapshot",
+        "task": "AMLP能源管道防守篩退：2016–19含息毛−2.02%獲第二源和發行人方向確認，2020–22單源資產回撤67.48%高於XLE的60.61%。"
+      },
+      {
+        "name": "美股 · MNA併購價差",
+        "status": "snapshot",
+        "task": "美股下跌且并购套利 ETF 落后现金后，9 次再进入的 MNA 合计 +4.83%，现金 +2.09%。删 2020Q2 后落后现金 2.24 个百分点；市场持续下跌的两窗落后现金 3.81 个百分点，按冻结标准封存。"
+      },
+      {
+        "name": "港股 · 恒科回撤與黃金",
+        "status": "snapshot",
+        "task": "恒科季末回撤後持黃金03081，開發毛+3.93%對同倉+1.89%；去最佳後落後0.20個百分點，兩次持金錨超限，毛篩退。"
+      },
       {
         "name": "美股 · MOAT保留期",
         "status": "snapshot",
@@ -17510,7 +17525,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T13:42:00.299656+08:00",
+    "checked_at": "2026-11-30T13:48:54.431286+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17742,7 +17757,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T13:41:59.445391+08:00",
+    "checked_at": "2026-11-30T13:48:53.567739+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17838,7 +17853,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "f2ce47276fb7e599584148e2bc699617ca8c4dbba5a3366461a12ddfaef11800",
+    "mining_team": "f2c96a5362d07f5760b4404abe169e112e0831f79b134649d196640ae3bc2d81",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18472,7 +18487,10 @@
     "hk_03033_vcm_cluster": "81d91428f6fa32f0d5a37a41372c9c33d5c47087c46f4fa2b25eb1147a915edc",
     "us_aor_cost_bridge": "a52c8c9d33877ee587271a9f7944084e5104bfaab770aaa03ffb5063d0ddcc56",
     "us_moat_development": "0f9d63898e2ca0471e22e4452bd512009ff87905e705bb17a49048fefc1db066",
-    "us_moat_holdout": "e6d994e83874907a7dab7b2cb49558ef0693a3d0f9b462d024a548e79347d100"
+    "us_moat_holdout": "e6d994e83874907a7dab7b2cb49558ef0693a3d0f9b462d024a548e79347d100",
+    "hk_03081_hstech_drawdown": "c71168c9efcfe67121f3e82da7c964d7416f6426eccf6ee0ef21718c8bf4b5c0",
+    "us_mna_merger_spread": "2c4decb63197ce9711bdbcb407a29746f9c4f47546df267950ff4985c41db10e",
+    "us_amlp_midstream": "e9edbf19b5e4c4ee0e7639174e0e7972ba5f3749b7b71dc972faafef87cb2f13"
   },
   "filing_event": {
     "sources": [
