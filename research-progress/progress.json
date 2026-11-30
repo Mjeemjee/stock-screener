@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:21:32.616728+08:00",
+  "updated_at": "2026-11-30T11:28:57.088826+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,21 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 下一輪取證日曆",
+        "status": "snapshot",
+        "task": "新增回購首日收盤及03053兩個窗口，共十窗。03053可在同窗核實原證後補最後回執，已驗檔案鎖。"
+      },
+      {
+        "name": "港股 · 恆科隔夜與盤中分歧",
+        "status": "snapshot",
+        "task": "恆科隔夜漲盤中跌：10季7信號，三檔壓力淨虧1,909／3,691／5,479港元，收盤回撤均超30%。"
+      },
+      {
+        "name": "美股 · 虧損行業一月反彈",
+        "status": "snapshot",
+        "task": "12個活躍一月，相對等權毛領先0.56點，去最佳剩0.09點；籃子本身平均僅+0.13%，進成本核算。"
+      },
+      {
         "name": "港股 · 03053盘口封存檢查",
         "status": "snapshot",
         "task": "12/1 03053正式取證改用核對過的封存入口，綁定盤前登記、拒遲到、顯式請求正常盘口；未觀察實價。"
@@ -12083,6 +12098,20 @@
         "detail": "静持参照用同一月末合格收盘单独登记。原月度账按原规则续核。"
       },
       {
+        "id": "hk-buyback-first-close",
+        "title": "港股回购首日收盘",
+        "from": "2026-11-30T16:30:00+08:00",
+        "until": "2026-12-01T09:00:00+08:00",
+        "detail": "核对两只ETF的当日收盘，为18个纸面账户估值。"
+      },
+      {
+        "id": "hk-03053-second-register",
+        "title": "03053 第二次观察登记",
+        "from": "2026-11-30T16:30:00+08:00",
+        "until": "2026-12-01T09:00:00+08:00",
+        "detail": "两源核对11月30日收盘后封存限价和份数。"
+      },
+      {
         "id": "us-sgov-month",
         "title": "SGOV 月末公开行情补证",
         "from": "2026-12-01T05:30:00+08:00",
@@ -12095,6 +12124,13 @@
         "from": "2026-12-01T09:22:00+08:00",
         "until": "2026-12-01T09:35:00+08:00",
         "detail": "须有有效盘前登记，再采只读逐笔行情。"
+      },
+      {
+        "id": "hk-03053-second-capture",
+        "title": "03053 第二次盘口观察",
+        "from": "2026-12-01T10:00:30+08:00",
+        "until": "2026-12-01T10:02:00+08:00",
+        "detail": "仅在前收已及时登记时读取正常盘口及同价自动对盘。"
       },
       {
         "id": "hk-cash-review",
@@ -17232,7 +17268,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:21:34.217455+08:00",
+    "checked_at": "2026-11-30T11:28:58.727120+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17464,7 +17500,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:21:33.198683+08:00",
+    "checked_at": "2026-11-30T11:28:57.661889+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17560,7 +17596,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a93775516e7248976fc8deb8af59ea890ef2b72bad96946c332c490e20203eda",
+    "mining_team": "fa8bf1eb9331b0a917f2e15455941d5de1d8e9019317b4c9b859dd0efa72e02f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18144,7 +18180,10 @@
     "hk_03053_second_book": "917850820a80ad04f1b9a9d5a598e0c413db8ff0cd76a3ec626c1e105dda0133",
     "us_nasdaq_annual_additions": "8395745370015b339574eaf930813294aeb476bc38f133a82462c01f7fe2146b",
     "hk_gold_tech_rebalance": "2c142e61280e56682099807f3c884ba1cde08392941734564ecc4a9004193a3a",
-    "hk_03053_durable_proof": "bf164e84e796c573459b66f307fdace0bf6c193020b3ad721b0fd80a1ed6743c"
+    "hk_03053_durable_proof": "bf164e84e796c573459b66f307fdace0bf6c193020b3ad721b0fd80a1ed6743c",
+    "us_january_sector_losses": "55150772db482b4760137ff952d33eb3c10794bac5e4ebb4f8fb440a87559676",
+    "hk_03033_overnight": "a3896338846cc037a2d3a42f30d75b42c1ab3e97425ae3d356ca4af2ea11fc82",
+    "hk_03053_capture_readiness": "297ce7eddfba537bc9263e40b2aee318835fb6ecf1b1d2c530e30fbd1c4245d1"
   },
   "filing_event": {
     "sources": [
