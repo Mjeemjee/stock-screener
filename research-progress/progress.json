@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T08:03:03.080342+08:00",
+  "updated_at": "2026-11-30T08:07:52.137427+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 大小盤隱含波動差",
+        "status": "snapshot",
+        "task": "RVX−VIX大小盤16季毛+30.75%，輸固定IVV +33.14%。去最佳季也輸同配置，34開盤獨核，篩退。"
+      },
+      {
         "name": "美股 · 拍賣久期2022–25後段",
         "status": "snapshot",
         "task": "拍賣久期2022–25三檔壓力虧1023／1228／1546港元，96個連續情景均輸VGSH。兩個重置段主壓力亦虧，獨核篩退。"
@@ -17127,7 +17132,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T08:03:04.314950+08:00",
+    "checked_at": "2026-11-30T08:07:53.429215+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17359,7 +17364,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T08:03:03.543033+08:00",
+    "checked_at": "2026-11-30T08:07:52.627540+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17453,7 +17458,7 @@
     "IPO_public_cash_terms": "807ce6ec6bbb6f80fd9cd44ebb30954a291a646ce60ebcd3fc2ae58290bbb3f0",
     "US_VTI_2025_cash_bridge": "ed3efc08b2b2ab3156ba7de9ef8df847f6261362600fd2443504592ce4217112",
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
-    "mining_goal": "d9620d893d9d3a2dded1b297a2769fe505c3c31f40a2af9c869f3560ed6b1054",
+    "mining_goal": "7f186946f8444cb746c9cacb2ef1cb50930d85cad265ec307191d02a8487ae08",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
     "mining_team": "92dc002703c46e4556b3320fc151cd944138cbe235eaf4d1b4b87cb86bd5f8e7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
@@ -18018,7 +18023,8 @@
     "us_manufacturing_order_inventory": "7dab8f71c2581f65e20f1bf11f4481cc63a2d3c544591d723e1cca3b0f379874",
     "us_auction_quarter_duration": "18ce8dc5152345b9ab4ae132e119738bee96df709ef198db197d175334120236",
     "us_auction_duration_cash_wallet": "ad15bf6e5c5c9e3bd9ec81b33bb91fcfe12a8bab8eee369521e64e3d08250506",
-    "us_auction_duration_history_holdout": "e2b490be556cd97c225c4c14a77e66aaddee35be59abfc53f6cb295b954eb622"
+    "us_auction_duration_history_holdout": "e2b490be556cd97c225c4c14a77e66aaddee35be59abfc53f6cb295b954eb622",
+    "us_rvx_vix_size_quarter": "44df5319eda8853b83995eea702a8cfa807a5813dceba09d311e3e664e9e689c"
   },
   "filing_event": {
     "sources": [
