@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:49:54.746043+08:00",
+  "updated_at": "2026-11-30T12:58:38.534909+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-11-30 12:42 HKT",
+    "team_updated_at": "2026-11-30 12:57 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · ANGL留存期",
+        "status": "snapshot",
+        "task": "2023–25 十二季唯一触发 2025Q2，ANGL 毛 +2.98% 对 HYG +3.51%。三万压力净额 +2,961 港币，其中计息现金 +2,922；比 HYG 少 53 港币，漏掉这季即全现金。"
+      },
+      {
+        "name": "港股 · 03110成交集中度",
+        "status": "snapshot",
+        "task": "03110成交量集中度開關14季開發期三檔費後+1,076.36／2,552.48／4,021.81港元；主要來自一輪，靜持超限未成交，未讀留存。"
+      },
+      {
+        "name": "美股 · ANGL臨界信號複核",
+        "status": "snapshot",
+        "task": "ANGL 两个历史临界信号由 Nasdaq 名义收盘与 iShares 分派独立重算，HYG 比 IEI 分别低 5.00 和 5.28 个基点，均延续原触发。只核该两窗信号。"
+      },
+      {
+        "name": "美股 · ANGL發行人分派",
+        "status": "snapshot",
+        "task": "VanEck 發行人原件覆蓋 ANGL 開發期29筆應計分派，換入精確金額後對三檔正常費後終值影響均小於1港元。"
+      },
       {
         "name": "港股 · 03110分派覆蓋留存期",
         "status": "snapshot",
@@ -17420,7 +17440,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T12:49:55.957887+08:00",
+    "checked_at": "2026-11-30T12:58:39.764260+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17652,7 +17672,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T12:49:55.166276+08:00",
+    "checked_at": "2026-11-30T12:58:38.986052+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -17748,7 +17768,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1f8b33806f01e30b57609fdf529db716c288a842114094db6af17b393ac1b605",
+    "mining_team": "e45f80fa95b395ba3d5b5fe4fe6deaf33c871aa3b93b0a92c1b1aa67a7033525",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18364,7 +18384,11 @@
     "hk_03110_coverage_quality": "ec30ed3e2cd68eaa04772f0d20c8b38ee83c69c72c15ca342421daa3bb51d56d",
     "us_angl_credit_rotation": "cc8687a9fb8d60f3a4cfc3fc93dc0ffef7ecd874cc08c45fdf7eeaf9cc4409b7",
     "hk_03110_coverage_fund": "965d6370ede5f66c226d7567f821254b912392fe2ecd744a4019aff1e921879b",
-    "hk_03110_coverage_holdout": "5b8cd18f5e924bb80ad68515308332e2dfc6f98ae9e44e81dcff1991e6f4240e"
+    "hk_03110_coverage_holdout": "5b8cd18f5e924bb80ad68515308332e2dfc6f98ae9e44e81dcff1991e6f4240e",
+    "us_angl_issuer_cash": "15fe0a6a48cbcf6038b05e3ffbbcf9116cc048fb8a8e32b655d2141fd3897ff5",
+    "us_angl_threshold_audit": "b9c825e96e02cbe29f80a96bb33152e373646181ed297c92ab2b7b38a7f8b703",
+    "hk_03110_liquidity_concentration": "b934b6a0bb2605e7e8703ca9c1cd863b08805c59d16bf9104316f7d20504fd91",
+    "us_angl_holdout": "abfa3f9d2e10ef1eebbc816db7d0b33b8dd168171d4a96ee646b3d16157ebd92"
   },
   "filing_event": {
     "sources": [

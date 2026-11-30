@@ -5843,6 +5843,10 @@ def main():
         ('us_angl_credit_rotation', 'us-next-mechanism-20261130-v1183', '美股 · 降級債壓力後持有'),
         ('hk_03110_coverage_fund', 'hk-03110-coverage-cash-20261130-v1184', '港股 · 03110分派覆蓋現金對照'),
         ('hk_03110_coverage_holdout', 'hk-03110-coverage-holdout-20261130-v1182', '港股 · 03110分派覆蓋留存期'),
+        ('us_angl_issuer_cash', 'us-angl-issuer-cash-20261130-v1188', '美股 · ANGL發行人分派'),
+        ('us_angl_threshold_audit', 'us-angl-threshold-audit-20261130-v1186', '美股 · ANGL臨界信號複核'),
+        ('hk_03110_liquidity_concentration', 'hk-next-mechanism-20261130-v1187', '港股 · 03110成交集中度'),
+        ('us_angl_holdout', 'us-angl-holdout-20261130-v1185', '美股 · ANGL留存期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
