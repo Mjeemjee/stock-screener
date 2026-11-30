@@ -5886,6 +5886,7 @@ def main():
         ('hk_02823_paid_reserve', 'hk-02823-paid-reserve-20261130-v1227', '港股 · 02823計息儲備'),
         ('hk_02823_2026_closed_cycle', 'hk-02823-2026-historical-20261130-v1228', '港股 · 02823 2026已完結一輪'),
         ('hk_02823_pre_observation', 'hk-02823-forward-registration-20261130-v1229', '港股 · 02823前向預登記'),
+        ('hk_02823_forward_sample_bound', 'hk-02823-forward-sample-bound-20261130-v1232', '港股 · 02823可完成的交易輪數'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
