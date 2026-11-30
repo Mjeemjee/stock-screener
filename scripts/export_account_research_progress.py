@@ -5874,6 +5874,7 @@ def main():
         ('hk_02823_jump_volatility', 'hk-next-mechanism-20261130-v1213', '港股 · 02823跳躍波動'),
         ('us_cf_corn_planting', 'us-next-mechanism-20261130-v1214', '美股 · CF玉米播種意向'),
         ('us_itb_mortgage_cost', 'us-itb-mortgage-cost-20261130-v1215', '美股 · ITB房貸利率'),
+        ('us_itb_mortgage_holdout', 'us-itb-mortgage-holdout-20261130-v1217', '美股 · ITB房貸利率保留期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
