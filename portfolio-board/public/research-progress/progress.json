@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:41:59.271483+08:00",
+  "updated_at": "2026-11-30T11:51:08.108948+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,26 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 11月30日盤後取證",
+        "status": "snapshot",
+        "task": "六個盤後入口已串接，16:30起按原窗核證，依賴港交所日報者等實際出刊；無新增行情。"
+      },
+      {
+        "name": "港股 · 03110歷史競價原件",
+        "status": "snapshot",
+        "task": "03110兩次舊復投日的免費港交所日報均404，近期對照正常；舊兩次開盤容量仍缺。"
+      },
+      {
+        "name": "美股 · AVUV三分一配置",
+        "status": "snapshot",
+        "task": "2020–22三分一AVUV，壓力扣費、不計分派三檔+970／2,159／3,348港元，日末模型回撤15.63–16.58%，待後段。"
+      },
+      {
+        "name": "港股 · 03110復投2026復核",
+        "status": "snapshot",
+        "task": "2026獨立三檔淨虧94／121／120港元，均零復投；原帳續持兩主檔當年相對靜持落後49／95港元。"
+      },
+      {
         "name": "港股 · 03086靜持競價取證",
         "status": "snapshot",
         "task": "03086靜持須另行登記；12/1 09:22至12:30前競價取證，封存核驗與日曆已接，仍待實價。"
@@ -17300,7 +17320,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-11-30T11:42:00.934499+08:00",
+    "checked_at": "2026-11-30T11:51:12.270070+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17532,7 +17552,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-11-30T11:41:59.873800+08:00",
+    "checked_at": "2026-11-30T11:51:09.283707+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18220,7 +18240,11 @@
     "us_forward_split_event": "d7ea3afa0f2e8c5472a076428ceed69e844511d64eef848c736894a6ca79d315",
     "hk_dividend_reinvest": "0357e39b861b6b6dbadaddb647660546de63f2b8ef91003eab6bf3eff0023c3c",
     "hk_buyback_open_attribution": "d1d926161b7c07c3cd58819dea26f63859b62f46a5241ec18ddf5c49a0f784ed",
-    "hk_03086_auction_seal": "92023c23a56a7196e655bc4f51e6a36c3ecfa7be09ce498ef8413ad8366e557f"
+    "hk_03086_auction_seal": "92023c23a56a7196e655bc4f51e6a36c3ecfa7be09ce498ef8413ad8366e557f",
+    "hk_03110_reinvest_later": "3f70662cc42794e60bd659a85f1092eecdf0f1bf27b15a14c276117b6bb8bc85",
+    "us_avuv_static_development": "06f31c0c506a26d894adaec5a443e2a4f2b999cf693cf3a852ee52d1c6d06e0a",
+    "hk_03110_reinvest_auction_source": "0326c7a1019bd65208fb26e776d0b1da2c466ce9c023a19d6634557979a80c73",
+    "hk_nov30_close_sequence": "5e954971373e2f068717aba1efa0868570651f5a2f8f7e6ed07971458060b707"
   },
   "filing_event": {
     "sources": [

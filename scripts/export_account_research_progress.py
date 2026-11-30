@@ -5796,6 +5796,21 @@ def main():
             assert len(windows)==len({row['id'] for row in windows})==11
             assert datetime.fromisoformat(window['from'])<datetime.fromisoformat(window['until'])
             current_work['capture_windows']=sorted(windows,key=lambda row:row['from'])
+    close_batch = (
+        ('hk_03110_reinvest_later', 'hk-03110-reinvest-later-20261130-v1161', '港股 · 03110復投2026復核'),
+        ('us_avuv_static_development', 'us-next-mechanism-20261130-v1162', '美股 · AVUV三分一配置'),
+        ('hk_03110_reinvest_auction_source', 'hk-03110-reinvest-auction-source-20261130-v1164', '港股 · 03110歷史競價原件'),
+        ('us_avuv_static_later', 'us-avuv-static-later-20261130-v1165', '美股 · AVUV後段三檔'),
+        ('hk_nov30_close_sequence', 'hk-nov30-close-sequence-20261130-v1163', '港股 · 11月30日盤後取證'),
+    )
+    for key, folder, title in close_batch:
+        gate=MINING/folder/'WEBSITE-GATE-v1.json'
+        if gate.exists():
+            result=read(gate)
+            assert (result['orders'],result['new_forward'])==(0,False)
+            assert all(digest(gate.parent/file)==expected for file,expected in result['pins'].items())
+            extra_sources[key]=gate
+            current_work['owners'].insert(0,dict(name=title,status='snapshot',task=result['site_summary']))
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
