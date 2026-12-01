@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:01:17.785186+08:00",
+  "updated_at": "2026-12-01T14:11:00.462722+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 14:00 HKT",
+    "team_updated_at": "2026-12-01 14:10 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 保證金擇時整股費後",
+        "status": "snapshot",
+        "task": "券商保證金總額擇時2012–21整股費後，三檔12格均正，回撤低；全部落後常駐三分之一VTI，主1萬檔只賺HK$1,347、靜持HK$8,379，原條件未晉級。"
+      },
       {
         "name": "港美 · 寬基與港元貨基",
         "status": "snapshot",
@@ -9035,6 +9040,11 @@
         "name": "港股 · GDP預估與恒指配置",
         "status": "snapshot",
         "task": "03110香港实质GDP初报环比，11公告与9配对；正常三档压力盈利，延一场全部亏损314.83／660.49／748.23港币，筛退。"
+      },
+      {
+        "name": "美股 · 證券融資與寬基配置",
+        "status": "snapshot",
+        "task": "公开券商保证金总额规则十年毛收益 +80.15%，同平均仓位 +43.47%，常驻三分之一 VTI +75.81%。前五年正常/晚一天比常驻1/3少赚8.70/9.08个百分点，删2020Q1后仍落后常驻1/3。2023年6月开始同编号改成仅客户口径，历史总额不能直接套用现编号。"
       },
       {
         "name": "前向 · 短債發行人更新延遲",
@@ -17920,7 +17930,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T14:01:19.876668+08:00",
+    "checked_at": "2026-12-01T14:11:02.747848+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18152,7 +18162,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T14:01:18.496763+08:00",
+    "checked_at": "2026-12-01T14:11:01.353987+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18248,7 +18258,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ef7fa92e9513460b7df1f4940e16fd6f7623b4456a76a064a7236a1eea71c41c",
+    "mining_team": "d13b550bb05e35cca568109a060048baea37e47b533c145bb6bb73baf838a5d0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18961,10 +18971,12 @@
     "us_mbb_refinancing": "990e83a07d808d9d4fe0cdc9623fec1b68f9486ec5f9f84fbc7d809369152d1d",
     "hk_southbound_reopen": "a9c83a50f65cc6733a6435619184f434d70ebe7598276700b5d3af5126e3de09",
     "us_short_credit_issuer_latency": "530de048e9c4b776549164045b850c680f3caf703d2456ad272c5254fa133032",
+    "us_vti_financial_leverage": "30245805320f58097167cb76bb27c665ca822a0cb83249b491eaac22063ff585",
     "hk_hsi_flash_gdp": "530dab5951dea5b5fd53b07240769e784a61107927ecec48ea5fc3a84c8628e9",
     "us_vti_bil_interest_cash": "8cffe4fc6755cf3f26c92f4bb3c8b0194fc373e2c222a15e956d84a6b87d9c68",
     "us_vti_bil_historical_fx": "d0d6fbea96653ce09096f1e6da6e5a7c5c9408026b6bf822f0f2e415f55f40e6",
-    "us_vti_hkd_reserve": "3a9bd9c73b9821896a0038100b6ce67346f4ecb9a8833bf8af119ea66528d60b"
+    "us_vti_hkd_reserve": "3a9bd9c73b9821896a0038100b6ce67346f4ecb9a8833bf8af119ea66528d60b",
+    "us_margin_credit_funded": "78c3bcfcb62ad197c6de2e0da913b2c00f85c41fcea1d6ad07f2a524ddc783f6"
   },
   "filing_event": {
     "sources": [

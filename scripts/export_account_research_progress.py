@@ -5944,6 +5944,8 @@ def main():
         ('us_vti_bil_interest_cash', 'us-vti-bil-interest-cash-20261201-v1286', '美股 · 寬基短債與有息港幣'),
         ('us_vti_bil_historical_fx', 'us-vti-bil-historical-fx-20261201-v1285', '美股 · 寬基短債歷史匯率'),
         ('us_vti_hkd_reserve', 'us-vti-hkd-reserve-20261201-v1287', '港美 · 寬基與港元貨基'),
+        ('us_margin_credit_release_bridge', 'us-broker-credit-source-bridge-20261201-v1289', '美股 · 保證金口徑銜接'),
+        ('us_margin_credit_funded', 'us-broker-credit-funded-20261201-v1288', '美股 · 保證金擇時整股費後'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
