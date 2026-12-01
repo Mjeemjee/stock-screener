@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T00:32:04.873208+08:00",
+  "updated_at": "2026-12-02T00:36:35.391781+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 港元貨基渠道費用",
+        "status": "snapshot",
+        "task": "保留全部26季勝VTI／BIL，1／2／3萬雙邊每邊上限80／38／24bp；僅申購159／76／48bp。免費後仍有季度輸全貨基。"
+      },
       {
         "name": "港美 · 港元貨基季度比較",
         "status": "snapshot",
@@ -18110,7 +18115,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T00:32:06.075777+08:00",
+    "checked_at": "2026-12-02T00:36:36.619447+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18342,7 +18347,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T00:32:05.304336+08:00",
+    "checked_at": "2026-12-02T00:36:35.840348+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18438,7 +18443,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4aa16e31ec48beb0dc1a1fb16f5b3be8499a94c6a9b4d61a23fc3d0c1c8f647d",
+    "mining_team": "01318a0bd06f1cf69096c8ed41ec2030d3bbaf8feacf58e0c3b615f1c08a897f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19192,7 +19197,8 @@
     "us_sector_overnight_intraday": "bf96734d07baaf21d08b08debe009c29522e89f44d8f265e6691d813808c96e6",
     "hk_a50_turnover_reversal": "bd4fcf30b0a64daade858085ef04c509798580c9b74c3a46ffaa6c2310b5838e",
     "us_vti_bil_crisis_entry_months": "7a46d58d2ed1b9de405eb41ba150eca47269e3104f2dc386c0c92e9165e75da2",
-    "us_vti_hkd_reserve_quarterly": "8c455e11f046a5540b6597a4d21836f698cb92a3a9e0e2d06812f118118ea330"
+    "us_vti_hkd_reserve_quarterly": "8c455e11f046a5540b6597a4d21836f698cb92a3a9e0e2d06812f118118ea330",
+    "us_hkd_reserve_fee_tolerance": "c39756f03a6a0b994724fa75e602f378ff1e1fc91fc7ee4366959223a10ea9ff"
   },
   "filing_event": {
     "sources": [
