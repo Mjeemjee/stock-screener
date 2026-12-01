@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T06:06:56.741494+08:00",
+  "updated_at": "2026-12-02T06:19:26.015921+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 06:07 HKT",
+    "team_updated_at": "2026-12-02 06:19 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 耐用品產量後段",
+        "status": "snapshot",
+        "task": "美股 G.17 产量轮动后段 12 季，首开毛收 +23.45%、相对静持 +3.49% 低于 4.5% 门槛；去最佳年两种开盘均落后，筛退。"
+      },
+      {
+        "name": "美股 · 自有現金周轉",
+        "status": "snapshot",
+        "task": "用自有美元現金周轉，1萬檔壓力+HK$810；刪去最強一輪變−HK$669，三檔均未達穩定度，未開紙面。"
+      },
+      {
+        "name": "美股 · 耐用品整股結算",
+        "status": "snapshot",
+        "task": "半倉資金必須等待交收，首場三檔壓力均虧。1萬檔−HK$698，2020年4月等到可買時超限價。"
+      },
+      {
+        "name": "美股 · 耐用品產量開發",
+        "status": "snapshot",
+        "task": "消費耐用品相對產量輪動15季，開發毛收益+27.75%對靜持+13.21%。分數份額和同場換倉，需整股費後；已補下列取證。"
+      },
+      {
+        "name": "港股 · 02800起點敏感度",
+        "status": "snapshot",
+        "task": "02800早段利潤約90%來自保留2017開頭。壓力3萬檔改2018開始至2022末淨額僅HK$197，靜持首場整手買不起；紙面規則維持。"
+      },
       {
         "name": "港股 · 02833整手扣費",
         "status": "snapshot",
@@ -18505,7 +18530,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T06:06:57.994434+08:00",
+    "checked_at": "2026-12-02T06:19:27.239590+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18737,7 +18762,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T06:06:57.218793+08:00",
+    "checked_at": "2026-12-02T06:19:26.464766+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18833,7 +18858,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9573b275c3a475d087f7d89ed1df947ca8f663269b78923134a1f69e1eee72a6",
+    "mining_team": "595efa60b0f8d02a6f2ce38784e848bd15227fe964ccd8db754fd8b8d64d7448",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19666,7 +19691,12 @@
     "hk_mortgage_02833_archive": "26ad69a2c28dc5fe9ecf999ed00dce7d8facd1c239d91c60dc5832932209f24d",
     "hk_mortgage_02800_exact_tick": "0833b78a9d52ed1a005647c6609b594c3ab2a8b27e37699cda9c8943f06469b6",
     "us_dec02_preopen_retry": "0ed844a75febad47996268e2d6278ef3b57b23ace05900f62a00b2e90f97d179",
-    "hk_mortgage_02833_account": "fd87b487e2af6641202689ab795505fb3f9dfd31fffe78940059dab38ac2bbcb"
+    "hk_mortgage_02833_account": "fd87b487e2af6641202689ab795505fb3f9dfd31fffe78940059dab38ac2bbcb",
+    "hk_mortgage_02800_window": "30fe15c6a516111b736604ff79ddbe375d5a3891f4c6b7a5af5928bc98707572",
+    "us_g17_consumer_development": "979eeee7945ce6aef2dd517d4eaf54c6001c5fbbe1592ab34f899422513d7300",
+    "us_g17_consumer_funded": "c3e9fe71e26ec8d309c1195bc38313936f2a351f9e0352ed4517fe93a435353e",
+    "us_g17_consumer_prefunded": "13919233462a9ca0d8c5632a72ef39cd64c984e91367f699dfb22025c2ed14eb",
+    "us_g17_consumer_holdout": "cce6e7b8afa385707ca2a1ae81ffd5bce83c538bce1c6e38847fe458f100f398"
   },
   "filing_event": {
     "sources": [
