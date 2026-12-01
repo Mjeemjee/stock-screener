@@ -5916,6 +5916,8 @@ def main():
         ('hk_a50_highdiv_allocation', 'hk-a50-highdiv-equity-diversification-20261201-v1258', '港股 · A50與高息等額組合'),
         ('us_cwb_funded', 'us-cwb-funded-20261201-v1257', '美股 · 可轉債與短債整股費後'),
         ('us_vti_bil_candidate', 'us-cwb-funded-control-check-20261201-v1259', '美股 · 寬基加短債整股對照'),
+        ('us_vti_bil_holdout', 'us-vti-bil-holdout-20261201-v1260', '美股 · 寬基短債留存檢驗'),
+        ('us_vti_bil_registration', 'us-vti-bil-forward-registration-20261201-v1261', '美股 · 寬基短債紙面預登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
