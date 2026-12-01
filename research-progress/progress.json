@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:36:35.194782+08:00",
+  "updated_at": "2026-12-02T01:43:48.847875+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 服務業與製造業景氣差",
+        "status": "snapshot",
+        "task": "02823雙源47段，費前+9.65%，只看服務業+9.87%；候選僅4次獨立入場，扣除最佳相對段後落後1.88%，篩退。"
+      },
       {
         "name": "美股 · 七年美債曲率",
         "status": "snapshot",
@@ -18170,7 +18175,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T01:36:36.394814+08:00",
+    "checked_at": "2026-12-02T01:43:50.072837+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18402,7 +18407,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T01:36:35.625065+08:00",
+    "checked_at": "2026-12-02T01:43:49.286552+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18498,7 +18503,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4be98fffeb38e63004686b17c07fa12d218da0fc64de6ee654b8012da04a471e",
+    "mining_team": "ed2aab398a6c0c0fae874bed0060d294619c4360745c7e2322a0edeff7f60f5d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19264,7 +19269,8 @@
     "hk_a50_intraday_price_impact": "cf2ac233db023732d1463b14baa0b7dce7a67907a9e21f9bbf2ebb0485c7238d",
     "us_net_share_change": "280afee73eb0bc89dbc423bc66d0c6ceabca7ac11053d0dd2f1d437b25f214dd",
     "us_cash_margin_change": "23adb8a7ad6b65bc735b245980e0df5808942ba80065beee7e38088bbe5b6f6f",
-    "us_treasury_belly_duration": "39c71d1a4defe37673490e3598e74aeb4a8fb4067a52be27767ba7c19ec64da3"
+    "us_treasury_belly_duration": "39c71d1a4defe37673490e3598e74aeb4a8fb4067a52be27767ba7c19ec64da3",
+    "hk_nbs_service_manufacturing": "6d0e526cfa52fa63233fa9d7a155e8430a3cbc05b855de44f4c96bcd5931f997"
   },
   "filing_event": {
     "sources": [
