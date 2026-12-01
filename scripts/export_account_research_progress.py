@@ -6037,6 +6037,8 @@ def main():
         ('us_tga_small_cap', 'us-tga-small-cap-20261202-v1378', '美股 · 財政部帳戶與小盤'),
         ('hk_hsi_cbbc_new_listings', 'market-distinct-20261202-v1380', '港股 · 恒指牛熊證新上市結構'),
         ('us_vt_bil_diversification', 'us-vt-bil-diversification-20261202-v1381', '美股 · 全球股票與美股比較'),
+        ('hk_mainland_visitor_acceleration', 'market-distinct-20261202-v1382', '港股 · 內地旅客同比加速'),
+        ('us_flot_bil_credit_carry', 'us-flot-bil-credit-carry-20261202-v1383', '美股 · 浮息信用債與國庫券'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
