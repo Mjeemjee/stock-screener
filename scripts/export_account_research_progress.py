@@ -5948,6 +5948,8 @@ def main():
         ('us_margin_credit_funded', 'us-broker-credit-funded-20261201-v1288', '美股 · 保證金擇時整股費後'),
         ('hk_underemployment_first_release', 'hk-next-mechanism-20261201-v1291', '港股 · 就業不足率初值'),
         ('us_vti_staged_entry', 'us-vti-staged-entry-20261201-v1290', '美股 · 寬基分兩次入場'),
+        ('us_refiners_summer_fuel', 'us-next-mechanism-20261201-v1293', '美股 · 煉油與夏季汽油'),
+        ('hk_us_index_reserve', 'hk-us-sp500-funded-reserve-20261201-v1292', '港美 · 標普櫃檯與港元儲備'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
