@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:16:01.907060+08:00",
+  "updated_at": "2026-12-01T10:25:02.917436+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,21 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 02823同持倉長度對照",
+        "status": "snapshot",
+        "task": "02823留存段固定持倉比例、輪數與長度的9種排列，原規則正常／晚入均第3；只有正常比全額貨基多105港元。"
+      },
+      {
+        "name": "港股 · 02823上下行聯動",
+        "status": "snapshot",
+        "task": "02823与03110的上下行联动，正常及延一场毛收益+14.36%/+16.15%且胜同仓；仅6次独立入场，低于冻结8次，开发筛退。"
+      },
+      {
+        "name": "美股 · 職位空缺與實際招聘",
+        "status": "snapshot",
+        "task": "美国商务服务业职位空缺相对实际招聘上升后，61次持招聘公司Robert Half三周毛赚59.46%，同股同持长延后一月赚82.74%。晚一日也落后，两路单轮净胜现金中位数均低于预设压力费参考线，开发筛退。"
+      },
+      {
         "name": "美股 · VTI月末費率與入場時點",
         "status": "snapshot",
         "task": "VTI採基礎費用後三萬按時淨賺2634港元；晚一場雖淨賺696，仍比計息現金少413、比等時長VTI少239，未通過。"
@@ -17705,7 +17720,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T10:16:04.213141+08:00",
+    "checked_at": "2026-12-01T10:25:05.363588+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17937,7 +17952,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T10:16:02.778935+08:00",
+    "checked_at": "2026-12-01T10:25:03.885996+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18706,7 +18721,10 @@
     "us_jets_fuel_spread": "4ba943f2a87aca871a609e1994f3dd171ff953bc04825de270f5a0cc9f0775d2",
     "hk_a50_peer_turnover_share": "fa543652b560375c845bb400be8a28f6204a11e0d77df13f9d4980a5d35a1f5d",
     "us_an_car_price_sales": "3b2ce68cc3f3dd362115bb8afb27696646b39f4fc608a0828ab49a68eacc736a",
-    "us_vti_timing_fee_attribution": "cd99a3dc9cf2c4e0476c747aacc5217e66aac4625024cc7a0be6d5ce4c820c52"
+    "us_vti_timing_fee_attribution": "cd99a3dc9cf2c4e0476c747aacc5217e66aac4625024cc7a0be6d5ce4c820c52",
+    "us_rhi_hires_gap": "7d8c8710061ce5d1d827ed4fb7f16a77086947b8ed90af9786ec31ce40220853",
+    "hk_a50_asymmetric_beta": "3c002afaade5b20b7bb5a1544ce0458da2e87a339678309e88dab0e832040411",
+    "hk_02823_duration_placebo": "84f9f6363fd0f3950aeaf2adc2effbf27fe6ed46e27c5b2095a63e4941b06b2d"
   },
   "filing_event": {
     "sources": [
