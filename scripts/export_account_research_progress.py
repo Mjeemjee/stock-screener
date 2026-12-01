@@ -5939,6 +5939,10 @@ def main():
         ('us_mbb_refinancing', 'us-next-mechanism-20261201-v1280', '美股 · 房貸再融資與機構按揭債'),
         ('hk_southbound_reopen', 'hk-next-mechanism-20261201-v1281', '港股 · 南向長假恢復'),
         ('us_short_credit_issuer_latency', 'us-short-credit-issuer-latency-20261201-v1282', '前向 · 短債發行人更新延遲'),
+        ('us_vti_financial_leverage', 'us-next-mechanism-20261201-v1283', '美股 · 證券融資與寬基配置'),
+        ('hk_hsi_flash_gdp', 'hk-next-mechanism-20261201-v1284', '港股 · GDP預估與恒指配置'),
+        ('us_vti_bil_interest_cash', 'us-vti-bil-interest-cash-20261201-v1286', '美股 · 寬基短債與有息港幣'),
+        ('us_vti_bil_historical_fx', 'us-vti-bil-historical-fx-20261201-v1285', '美股 · 寬基短債歷史匯率'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
