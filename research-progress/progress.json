@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:09:23.522008+08:00",
+  "updated_at": "2026-12-02T02:15:51.923722+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 02:09 HKT",
+    "team_updated_at": "2026-12-02 02:15 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI/BIL 持有期壓力",
+        "status": "snapshot",
+        "task": "相同22個起點，3萬檔首場1／2／3年淨正且勝全BIL為15／19／20個；危機前入場滿3年仍虧HK$2,918.77。"
+      },
+      {
+        "name": "美股 · 餐飲與食品零售就業",
+        "status": "snapshot",
+        "task": "XLY／XLP 48期毛+2.39%，落後同敞口靜持的+18.85%，回撤21.44%，篩退。"
+      },
       {
         "name": "美股 · 大小企業放貸差",
         "status": "snapshot",
@@ -18210,7 +18220,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T02:09:24.745883+08:00",
+    "checked_at": "2026-12-02T02:15:53.173737+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18442,7 +18452,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T02:09:23.967498+08:00",
+    "checked_at": "2026-12-02T02:15:52.384151+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18538,7 +18548,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "80aa8bee7f80b8960087632fb9e9033f1d687f81123a3e3a333ab6f3a3e19e8f",
+    "mining_team": "255d3c0bc92f0e3475c960a651a4469da269bea63a33e2d734219ba55abc02a8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19312,7 +19322,9 @@
     "us_fed_mbs_share_itb": "4da4c0a0cc71d39015af6be0be1ee9a52927866c232fb8dfa4c64f9fe1e7cea7",
     "us_bil_issuer_qii": "37fb5b5c7bd4435bf6eca7fdb5704780db1d7775eb4d9d697df145bc2b869714",
     "hk_retail_channel_defensive": "d23efb5201ca33fd6aab8e25a86a0bf2de67ce99ae4b27d186160a7c2c495173",
-    "us_sloos_relative_credit_size": "47d194a5e54295f7870183640f80784e237fef7e38ba890bd7728eb41a9a0f7b"
+    "us_sloos_relative_credit_size": "47d194a5e54295f7870183640f80784e237fef7e38ba890bd7728eb41a9a0f7b",
+    "us_bls_dining_food_employment": "57037c59f77ff3f66ad1d9dea7e597d36534aed3e3f14e509dd2c8c7437b06ee",
+    "us_vti_bil_holding_horizons": "2ada287e69d9310566dbd8a9412677a0d171f16aa3c7dad5e689d70fe9bc8fa4"
   },
   "filing_event": {
     "sources": [
