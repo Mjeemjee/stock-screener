@@ -5950,6 +5950,8 @@ def main():
         ('us_vti_staged_entry', 'us-vti-staged-entry-20261201-v1290', '美股 · 寬基分兩次入場'),
         ('us_refiners_summer_fuel', 'us-next-mechanism-20261201-v1293', '美股 · 煉油與夏季汽油'),
         ('hk_us_index_reserve', 'hk-us-sp500-funded-reserve-20261201-v1292', '港美 · 標普櫃檯與港元儲備'),
+        ('hk_us_index_matched_exposure', 'hk-us-sp500-exposure-match-20261201-v1294', '港美 · 標普同實際倉位'),
+        ('hk_03195_open_capacity', 'hk-03195-opening-capacity-20261201-v1295', '港股 · 03195開盤競價容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
