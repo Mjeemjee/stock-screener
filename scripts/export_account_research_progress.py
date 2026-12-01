@@ -6042,6 +6042,8 @@ def main():
         ('hk_bank_hkd_ldr', 'market-distinct-20261202-v1384', '港股 · 港元銀行貸存比'),
         ('hk_visitor_small_lot', 'hk-visitor-small-lot-transfer-20261202-v1385', '港股 · 恒指小整手報價'),
         ('us_short_credit_dec01_claims', 'us-short-credit-dec01-entitlement-20261202-v1386', '紙面 · 短債12月分派預核'),
+        ('hk_trahk_odd_lot_capability', 'hk-02800-odd-lot-readiness-20261202-v1387', '港股 · 盈富基金碎股'),
+        ('us_dec01_close_evidence', 'us-dgro-issuer-layout-20261202-v1388', '紙面 · 美股12月1日收市證據'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
