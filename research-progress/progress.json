@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T07:43:05.113503+08:00",
+  "updated_at": "2026-12-02T07:51:56.013124+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 07:43 HKT",
+    "team_updated_at": "2026-12-02 07:52 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 下行波動佔比",
+        "status": "snapshot",
+        "task": "03110下行波動降溫34個共同窗、8次入場，正常／晚一場毛−12.28%／−13.70%；比零息現金和同敞口差，毛篩退。"
+      },
+      {
+        "name": "港股 · 港元遠期曲線",
+        "status": "snapshot",
+        "task": "港元遠期曲線做03110，38個共同窗毛+4.37%／+0.36%，但僅2次合格獨立入場且缺價10月全為持有，機會數篩退。"
+      },
       {
         "name": "美股 · 抗通脹債分派稅費",
         "status": "snapshot",
@@ -18615,7 +18625,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T07:43:06.445457+08:00",
+    "checked_at": "2026-12-02T07:51:57.286922+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18847,7 +18857,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T07:43:05.608253+08:00",
+    "checked_at": "2026-12-02T07:51:56.477431+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18943,7 +18953,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "606b78ade38b11313b11dbacdf1689920c373c8a117ec35c6394884dc33039a3",
+    "mining_team": "dc9fe6f9edc5f8cb9fa2098427afc43f365f3751e1d0524b59f17a7b7980ad3c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19798,7 +19808,9 @@
     "us_vtip_forward_qualification": "ac823955f9e1024b9d699301d4c70a7b7bc02c4601cbb5b305eff19954a0aad9",
     "us_dec02_preopen_0730": "eaab0e45cba1a8c0259421a537169a276206ab52c14959a204aff880733db6dd",
     "us_vtip_historical_fx": "bea03a4cbad636f63d82b66d77f1cef5cf29f07462e7fb5927f6d2d15ef4c1e8",
-    "us_vtip_distribution_friction": "0e5c44e513326c85f5fc848d8786098e992337137e18ed4533e083c2cbefc95c"
+    "us_vtip_distribution_friction": "0e5c44e513326c85f5fc848d8786098e992337137e18ed4533e083c2cbefc95c",
+    "hk_forward_curve_monthly": "ef26bcdc4eb92316621a6d7d642524f5a33f0aee0d88fcefbcdc7327d7488dfc",
+    "hk_downside_monthly_03110": "3133e872428a4815b716fc4663e610b971b1c538841cab57f3b192c6827f5917"
   },
   "filing_event": {
     "sources": [
