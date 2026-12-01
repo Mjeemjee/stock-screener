@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:49:23.056193+08:00",
+  "updated_at": "2026-12-02T03:56:36.689718+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 03:49 HKT",
+    "team_updated_at": "2026-12-02 03:56 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 貨基轉 BIL 歷史匯率",
+        "status": "snapshot",
+        "task": "歷史匯率重算，兩萬遲5場即使2023全免仍落後港元貨基，按時僅多HK$6.45–11.24；三萬寬鬆時多約HK$70–96。"
+      },
+      {
+        "name": "美股 · BIL 稅費打平線",
+        "status": "snapshot",
+        "task": "固定匯率下，兩萬檔須2023年約75.80–79.81%合資格、無額外分派費；三萬門檻56.13–60.09%。2023逐筆未核。"
+      },
+      {
+        "name": "美股 · 單戶住宅開工完工差",
+        "status": "snapshot",
+        "task": "住宅開工完工差35個初值月；ITB毛+21.04%輸同敞口靜持+45.82%，回撤27.59%，僅三段進場，篩退。"
+      },
       {
         "name": "港美 · 貨基轉 BIL 到賬",
         "status": "snapshot",
@@ -18340,7 +18355,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T03:49:24.249778+08:00",
+    "checked_at": "2026-12-02T03:56:37.935005+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18572,7 +18587,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T03:49:23.484973+08:00",
+    "checked_at": "2026-12-02T03:56:37.147794+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18668,7 +18683,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "63a1e9925de6f996b4e1ebc907526deceb81dd935b621a6daa651b2cd650a0de",
+    "mining_team": "1aead88dd598f46e8efb03187171254e1c395eccf1e749b9ffa97a13cdc5ee5f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19468,7 +19483,10 @@
     "us_vcsh_yearly_hkd_reserve": "23d52dce4c751986a7722de94bc668f435dcbfe3d7f5c6d13e33b3274c51fd2d",
     "hk_03110_share_growth": "04694a5b6ebd260567ae933b553c14b05b3882c36b40b345ae0f9af4eab62dc4",
     "us_bil_continuous_rate": "081e4409f49726e53a8482317e8ef1cf1ce42d6fd3701ec5adea9d20d5dc4821",
-    "us_bil_rate_fund_settlement": "ae5a64cf433f5f5028121361ee938a000053ecf139345357f1cd52b9f9c17624"
+    "us_bil_rate_fund_settlement": "ae5a64cf433f5f5028121361ee938a000053ecf139345357f1cd52b9f9c17624",
+    "us_housing_start_completion_gap": "8943a3e748aa0853b7f243c4a0334f925ad64ac57f2313eb1c6d1c513a92c9af",
+    "us_bil_tax_hurdle": "6188c0b1ba6bc1f0cc8c17da2acae06fee7d2a1c30fef9df192cbd697c60555f",
+    "us_bil_switch_historical_fx": "75ea0ee6acf9a8c2f2c8822b99a235b10d76211cd6bcf08ce4be3cfe63f41222"
   },
   "filing_event": {
     "sources": [
