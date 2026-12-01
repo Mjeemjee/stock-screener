@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:25:02.917436+08:00",
+  "updated_at": "2026-12-01T10:48:03.965200+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 10:14 HKT",
+    "team_updated_at": "2026-12-01 10:42 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 02823聯動扣費與成交邊界",
+        "status": "snapshot",
+        "task": "02823聯動三萬兩路共同成交5輪淨賺2830／2416港元，剔除各自最佳輪均輸20%靜持。兩筆限價差解釋晚入表面優勢，仍屬開發。"
+      },
+      {
+        "name": "港股 · 02823聯動早期驗證",
+        "status": "snapshot",
+        "task": "02823不对称联动早年34窗部分27可评分，正常/延一场毛收益−8.88%/−4.40%均输现金与同仓，分期保留，不推进。"
+      },
+      {
+        "name": "港股 · 02823聯動早期樣本",
+        "status": "snapshot",
+        "task": "02823不对称联动早年34窗部分27可评分，正常/延一场毛收益−8.88%/−4.40%均输现金与同仓，分期保留，不推进。"
+      },
+      {
+        "name": "美股 · Realty Income月息調升",
+        "status": "snapshot",
+        "task": "Realty Income 26次公布月息上调后，持两周累计毛赚40.49%，同股等长推迟21场赚19.42%；但2018–20按时或迟买都落后，且按时单次胜现金中位数0.58个百分点低于预设成本线。通过公告与价格核验，开发阶段筛退。"
+      },
       {
         "name": "港股 · 02823同持倉長度對照",
         "status": "snapshot",
@@ -17720,7 +17740,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T10:25:05.363588+08:00",
+    "checked_at": "2026-12-01T10:48:05.361984+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17952,7 +17972,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T10:25:03.885996+08:00",
+    "checked_at": "2026-12-01T10:48:04.487992+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18048,7 +18068,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1ec35182c2047e23ff0a607a6f93db2b3895958c5facbd7e28c3e77a6ec46316",
+    "mining_team": "4ee32d20469c536a5680e5e1da219e4f73dee0886bb0e8b4008fb9f021ce94d4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18724,7 +18744,10 @@
     "us_vti_timing_fee_attribution": "cd99a3dc9cf2c4e0476c747aacc5217e66aac4625024cc7a0be6d5ce4c820c52",
     "us_rhi_hires_gap": "7d8c8710061ce5d1d827ed4fb7f16a77086947b8ed90af9786ec31ce40220853",
     "hk_a50_asymmetric_beta": "3c002afaade5b20b7bb5a1544ce0458da2e87a339678309e88dab0e832040411",
-    "hk_02823_duration_placebo": "84f9f6363fd0f3950aeaf2adc2effbf27fe6ed46e27c5b2095a63e4941b06b2d"
+    "hk_02823_duration_placebo": "84f9f6363fd0f3950aeaf2adc2effbf27fe6ed46e27c5b2095a63e4941b06b2d",
+    "us_o_monthly_dividend_event": "3ac3e2266971122d6de7b413467c3c6beb876d8bd3610a7618c6df415ecae160",
+    "hk_a50_asymmetric_beta_early": "775a00e4d1f49acb72d78ff03d2d99388db8f1d309e2241070d2bfa326318f4c",
+    "hk_a50_asymmetric_beta_cost": "edfba0ec88da3285f9b928589df9133f0a99a838335f9b32a3a84fa946fcdfe7"
   },
   "filing_event": {
     "sources": [

@@ -313,7 +313,8 @@ if (typeof document !== 'undefined') {
     if (!Number.isFinite(date.getTime())) return '时间未知'
     return new Intl.DateTimeFormat('zh-HK', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)
   }
-  let snapshot = null, failed = false, inflight = false, selectedEvidenceView = null
+  const recordPageSize = 18
+  let snapshot = null, failed = false, inflight = false, selectedEvidenceView = null, recordLimit = recordPageSize
   function selectEvidenceView(key) {
     selectedEvidenceView = key
     for (const tab of ['history', 'paper']) { find(`${tab}-view`).hidden = tab !== key; find(`${tab}-tab`).setAttribute('aria-pressed', String(tab === key)) }
@@ -331,9 +332,9 @@ if (typeof document !== 'undefined') {
     if (failed) return
     find('notice').classList.toggle('fresh', state === 'fresh')
     find('notice').textContent = state === 'fresh'
-      ? `这是最近同步的研究快照。03086纸面行情核对至 ${snapshot.market_data_through}；其他因子与历史账户按各自期间显示。`
-      : state === 'stale' ? '快照已超过15分钟。活动动画已停止，当前显示上次同步结论；点击刷新读取新快照。'
-        : '同步时间暂无法确认。活动动画已停止，历史结论仍按原期间显示。'
+      ? '最新同步快照'
+      : state === 'stale' ? '快照超过 15 分钟 · 显示上次同步的结论'
+        : '同步时间暂无法确认 · 显示已保存的结论'
     find('activity-tag').textContent = active ? '同步时进行中' : state === 'fresh' ? '阶段快照' : '上次同步阶段'
   }
   function renderCaptureCalendar(windows = []) {
@@ -359,12 +360,19 @@ if (typeof document !== 'undefined') {
     find('goal-status').textContent = work?.goal_label ?? ''
     find('goal-milestone').textContent = work?.milestone_label ?? ''
     find('goal-evidence').textContent = work?.evidence_label ?? ''
-    find('work-owners').replaceChildren()
-    for (const owner of data.current_work?.owners ?? []) {
+    const owners = work?.owners ?? []
+    const first = find('work-owners'), more = find('work-more')
+    first.replaceChildren()
+    more.replaceChildren()
+    for (const [index, owner] of owners.entries()) {
       const item = element('li')
       item.append(element('strong', owner.name), element('p', owner.task))
-      find('work-owners').append(item)
+      const list = index < 4 ? first : more
+      list.append(item)
     }
+    find('work-archive').hidden = owners.length <= 4 && !work?.note
+    find('work-more-count').textContent = String(owners.length)
+    find('work-note').hidden = !work?.note
     find('work-note').textContent = data.current_work?.note ?? ''
   }
   function renderMergerStress(stress) {
@@ -640,12 +648,22 @@ if (typeof document !== 'undefined') {
     find('factor-summary').textContent = `${research.scope} ${research.note}`
     find('factor-limits').textContent = research.limitations
     find('archive-link').textContent = `查看旧目录 ${data.factor_archive.count} 条 · ${data.factor_archive.source_date}`
-    find('factor-list').replaceChildren()
-    for (const factor of research.items) {
-      const article = element('article', undefined, 'factor-study')
+    const list = find('factor-list')
+    const open = new Set([...list.querySelectorAll('details[open]')].map(node => node.dataset.factor))
+    const term = find('factor-search').value.toLowerCase().trim()
+    const items = research.items.filter(factor => [factor.name, factor.conclusion, factor.formula, factor.status_label].some(text => text.toLowerCase().includes(term)))
+    find('factor-count').textContent = `显示 ${items.length} / ${research.items.length} 项`
+    list.replaceChildren()
+    if (!items.length) list.append(element('p', '没有匹配的因子。试试其他标的、指标或结论。', 'empty-state'))
+    for (const factor of items) {
+      const article = element('details', undefined, 'factor-study')
+      article.dataset.factor = factor.id
+      article.open = open.has(factor.id)
+      const summary = element('summary')
       const head = element('div', undefined, 'study-head')
       head.append(element('h3', factor.name), element('span', factor.status_label, `badge ${factor.status === 'rejected' ? 'closed' : 'review'}`))
-      article.append(head, element('code', factor.formula, 'factor-formula'), element('p', factor.conclusion))
+      summary.append(head, element('p', factor.conclusion, 'factor-conclusion'), element('span', '检验明细', 'factor-detail-label'))
+      article.append(summary, element('code', factor.formula, 'factor-formula'))
       const diagnostics = element('div', undefined, 'diagnostics')
       for (const row of factor.diagnostics) {
         const group = element('div', undefined, 'diagnostic'), period = element('div', undefined, 'diagnostic-period')
@@ -659,7 +677,7 @@ if (typeof document !== 'undefined') {
       }
       article.append(diagnostics, element('p', factor.limitation, 'caption'),
         element('p', '1万／2万／3万的可执行账户净利、账户回撤与资金适配：尚未验证。', 'caption'), element('p', factor.next, 'next'))
-      find('factor-list').append(article)
+      list.append(article)
     }
   }
   function renderEvidenceUpdates(data) {
@@ -830,11 +848,16 @@ if (typeof document !== 'undefined') {
     if (!snapshot) return
     const term = find('search').value.trim().toLowerCase(), scope = find('scope').value
     const records = snapshot.registry.filter(row => (scope === 'all' || scope === row.category) && `${row.version} ${row.name} ${row.conclusion} ${row.id} ${row.definition ?? ''} ${row.qualification ?? ''}`.toLowerCase().includes(term))
-    find('record-count').textContent = `${records.length} 条记录`
-    find('record-list').replaceChildren()
-    if (!records.length) find('record-list').append(element('p', '没有匹配的记录。试试其他标的或版本。', 'caption'))
-    for (const row of records) {
+    find('record-count').textContent = `显示 ${Math.min(recordLimit, records.length)} / ${records.length} 条`
+    find('more-records').hidden = records.length <= recordLimit
+    const list = find('record-list')
+    const open = new Set([...list.querySelectorAll('details[open]')].map(node => node.dataset.record))
+    list.replaceChildren()
+    if (!records.length) list.append(element('p', '没有匹配的记录。试试其他标的或版本。', 'empty-state'))
+    for (const row of records.slice(0, recordLimit)) {
       const detail = element('details', undefined, 'record'), summary = element('summary')
+      detail.dataset.record = row.id
+      detail.open = open.has(row.id)
       summary.append(element('span', row.version, 'version'), element('span', row.name, 'name'))
       detail.append(summary, element('p', row.conclusion))
       if (row.diagnostic) detail.append(element('p', `旧快照指标：${row.diagnostic}`, 'source'))
@@ -842,7 +865,7 @@ if (typeof document !== 'undefined') {
       if (row.qualification) detail.append(element('p', row.qualification, 'source-warning'))
       if (row.definition) detail.append(element('pre', row.definition, 'record-formula'))
       detail.append(element('p', `${row.source} · ${row.source_date}`, 'source'))
-      find('record-list').append(detail)
+      list.append(detail)
     }
   }
   function renderPaper(data) {
@@ -917,6 +940,14 @@ if (typeof document !== 'undefined') {
     find('updated').textContent = `最近同步 ${dateText(data.updated_at)} HKT`
     find('focus-title').textContent = data.activity.focus
     find('activity-text').textContent = data.activity.text
+    const latest = data.current_work?.owners?.[0]
+    find('activity-summary').textContent = latest?.name ? `最近同步 · ${latest.name}` : '研究阶段以本次同步为准。'
+    const evidence = data.current_work?.stable_profitability_proven
+    find('profit-proof').textContent = evidence === true ? '稳定盈利已证实' : evidence === false ? '稳定盈利尚未证实' : '盈利证据待同步'
+    find('overview-signals').textContent = data.factor_research?.unique_new_signals ?? '—'
+    find('overview-cards').textContent = data.cards.length
+    find('overview-rounds').textContent = data.paper.closed_rounds ?? '—'
+    find('overview-observation').textContent = data.paper.last_observation ?? '—'
     const observation=data.activity.focus.startsWith('IPO') ? data.ipo_observation : null
     find('ipo-observation').hidden=!observation
     if (observation) {
@@ -929,7 +960,9 @@ if (typeof document !== 'undefined') {
     const names = { done: '已完成', active: '同步时进行中', pending: '尚未开始', not_opened: '按规则未打开', unknown: '资料不足' }
     for (const stage of data.stages) {
       const item = element('li', stage.name, `stage ${stage.status}`)
-      item.append(element('small', stage.detail ?? names[stage.status] ?? stage.status)); find('stages').append(item)
+      item.append(element('small', names[stage.status] ?? stage.status))
+      item.title = stage.detail ?? ''
+      find('stages').append(item)
     }
     renderWork(data); renderSouthboundStudy(data.southbound); renderMerger(data); renderIefStudy(data.ief_account); renderForm4(data); renderFiling(data); renderPortfolio(data); renderFactors(data); renderEvidenceUpdates(data); renderSgovHistory(data); renderTipHistory(data); renderTipContinuation(data); renderCards(data); renderPaper(data); renderRecords()
     if (selectedEvidenceView === null) selectEvidenceView(data.default_evidence_view === 'paper' ? 'paper' : 'history')
@@ -953,9 +986,13 @@ if (typeof document !== 'undefined') {
     } finally { inflight = false; find('refresh').disabled = false }
   }
   find('refresh').addEventListener('click', refresh)
-  find('search').addEventListener('input', renderRecords)
-  find('scope').addEventListener('change', renderRecords)
-  find('archive-link').addEventListener('click', () => { find('scope').value = 'factor-archive'; find('search').value = ''; renderRecords() })
+  const resetRecords = () => { recordLimit = recordPageSize; renderRecords() }
+  find('search').addEventListener('input', resetRecords)
+  find('scope').addEventListener('change', resetRecords)
+  find('more-records').addEventListener('click', () => { recordLimit += recordPageSize; renderRecords() })
+  find('factor-search').addEventListener('input', () => { if (snapshot) renderFactors(snapshot) })
+  find('archive-link').addEventListener('click', () => { find('scope').value = 'factor-archive'; find('search').value = ''; resetRecords() })
+  find('jump-paper').addEventListener('click', () => selectEvidenceView('paper'))
   for (const key of ['history', 'paper']) find(`${key}-tab`).addEventListener('click', () => selectEvidenceView(key))
   setInterval(updateFreshness, 10000)
   setInterval(() => { if (document.visibilityState === 'visible') refresh() }, 60000)
