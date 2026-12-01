@@ -5890,6 +5890,10 @@ def main():
         ('hk_03110_land_registration', 'hk-land-registration-demand-20261130-v1230', '港股 · 住宅登記量與03110'),
         ('us_xbi_fda_novel_count', 'us-next-mechanism-20261130-v1231', '美股 · FDA新藥獲批與XBI'),
         ('dec01_paper_recovery', 'dec01-paper-recovery-20261201-v1233', '前向 · 12月1日取證與缺口'),
+        ('hk_03110_close_range', 'hk-03110-close-range-20261201-v1234', '港股 · 03110日內收盤位置'),
+        ('us_bond_nov30_source_gap', 'us-short-credit-nov30-source-check-20261201-v1236', '美股 · VCSH／VGSH行情缺口'),
+        ('sgov_cash_through_nov30', 'us-sgov-cash-through-nov30-20261201-v1237', '美股 · SGOV月末現金連續性'),
+        ('us_vti_month_end_drift', 'us-next-mechanism-20261201-v1235', '美股 · 股債偏離與VTI月末回補'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
