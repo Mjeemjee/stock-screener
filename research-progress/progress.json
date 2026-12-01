@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T00:42:20.486131+08:00",
+  "updated_at": "2026-12-02T00:46:50.837900+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VIX匹配持倉比較",
+        "status": "snapshot",
+        "task": "同平均目標倉位，聯動毛收益7.58%對輕倉VIX的6.28%；剔除最佳相對月後落後2.90%。55組同年同段日曆中20組更高。"
+      },
       {
         "name": "美股 · VIX與信用強弱聯動",
         "status": "snapshot",
@@ -18120,7 +18125,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T00:42:21.697164+08:00",
+    "checked_at": "2026-12-02T00:46:52.102797+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18352,7 +18357,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T00:42:20.923022+08:00",
+    "checked_at": "2026-12-02T00:46:51.297817+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18448,7 +18453,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "27c9fef369790f0190dc4450dd21911325dbf4b802225801408960a69972b714",
+    "mining_team": "2d7188731508de1e61573e7991036f27fd8ba82a72ccbf3bb368c7e6dfc367de",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19204,7 +19209,8 @@
     "us_vti_bil_crisis_entry_months": "7a46d58d2ed1b9de405eb41ba150eca47269e3104f2dc386c0c92e9165e75da2",
     "us_vti_hkd_reserve_quarterly": "8c455e11f046a5540b6597a4d21836f698cb92a3a9e0e2d06812f118118ea330",
     "us_hkd_reserve_fee_tolerance": "c39756f03a6a0b994724fa75e602f378ff1e1fc91fc7ee4366959223a10ea9ff",
-    "us_vix_credit_divergence": "f6641a1d0b1ac01fdd2091043a3b9c4245e4eac818fa9207ae4780b884b0adc7"
+    "us_vix_credit_divergence": "f6641a1d0b1ac01fdd2091043a3b9c4245e4eac818fa9207ae4780b884b0adc7",
+    "us_vix_credit_matched_exposure": "17702021dc0ea34df6a235dd7896435c3a91b26999c8ab6d9deec92a9a7f86b3"
   },
   "filing_event": {
     "sources": [
