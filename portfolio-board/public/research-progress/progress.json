@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:50:12.141851+08:00",
+  "updated_at": "2026-12-02T06:01:59.743431+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 05:50 HKT",
+    "team_updated_at": "2026-12-02 06:02 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 美股06時登記複查",
+        "status": "snapshot",
+        "task": "12月2日06:00原窗口重新取六票，仍為0/6。Nasdaq沒有12月1日、Yahoo仍未給合格歷史時標；兩組基金發行人日期亦未到。"
+      },
+      {
+        "name": "港股 · 02800交易所價位",
+        "status": "snapshot",
+        "task": "02800按港交所新舊價位重算。252個原開盤模擬的股數及成交判斷均一致；100個平移的超越比例仍為4/69及2/31。"
+      },
+      {
+        "name": "港股 · 02833歷史小整手",
+        "status": "snapshot",
+        "task": "退市恒指基金02833歷史一手100份。58個按揭開盤及前收雙源合格，1萬港元半倉11個買入時點有10個通過初步資格；仍缺派息原件。"
+      },
       {
         "name": "美股 · 續領分歧後段",
         "status": "snapshot",
@@ -18485,7 +18500,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T05:50:13.337990+08:00",
+    "checked_at": "2026-12-02T06:02:00.980516+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18717,7 +18732,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T05:50:12.576158+08:00",
+    "checked_at": "2026-12-02T06:02:00.200305+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18813,7 +18828,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "67e98d85b8dc955d1abdc452b163dec5375b67ad3d94b3ea906c35cc14d5abca",
+    "mining_team": "73b39ae0e9f18c9b4897cda74c7d4cdf80628454260dcbdee6c4df153e09cd21",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19642,7 +19657,10 @@
     "us_payroll_sector_gap": "71632944fe7cc2712bf8f6d100e7f4411610665de2764a8e2de97c2e7daf6a78",
     "hk_mortgage_02800_timing_placebo": "6d28bc8255449e1b9bc915b37c870179469ccb1e2c11c1ce448ec44852984062",
     "us_continuing_claims_development": "87b2cdb4332c80276ca25bc7ad1e08b4e5d9fe653c2ddc14f848ef7cf4c72784",
-    "us_continuing_claims_holdout": "fc2e2c6dd7f2756c8d95dd82a3a8adc96a4f85ac0e89c1193a09e80509de5ce3"
+    "us_continuing_claims_holdout": "fc2e2c6dd7f2756c8d95dd82a3a8adc96a4f85ac0e89c1193a09e80509de5ce3",
+    "hk_mortgage_02833_archive": "26ad69a2c28dc5fe9ecf999ed00dce7d8facd1c239d91c60dc5832932209f24d",
+    "hk_mortgage_02800_exact_tick": "0833b78a9d52ed1a005647c6609b594c3ab2a8b27e37699cda9c8943f06469b6",
+    "us_dec02_preopen_retry": "0ed844a75febad47996268e2d6278ef3b57b23ace05900f62a00b2e90f97d179"
   },
   "filing_event": {
     "sources": [
