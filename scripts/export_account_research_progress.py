@@ -5954,6 +5954,9 @@ def main():
         ('hk_03195_open_capacity', 'hk-03195-opening-capacity-20261201-v1295', '港股 · 03195開盤競價容量'),
         ('us_medicare_enrollment_close', 'us-next-mechanism-20261201-v1297', '美股 · 醫保投保截止'),
         ('hk_03195_future_open_evidence', 'hk-03195-opening-shadow-20261201-v1296', '前向 · 03195開盤取證登記'),
+        ('hk_dec02_manual_intake', 'hk-dec02-registration-manual-20261201-v1298', '前向 · 港股次場登記'),
+        ('hk_hsif_expiry_flow', 'hk-next-mechanism-20261201-v1299', '港股 · 恒指期貨到期前'),
+        ('hk_03195_cts_capacity', 'hk-03195-continuous-capacity-20261201-v1300', '港股 · 03195盤中限價容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
