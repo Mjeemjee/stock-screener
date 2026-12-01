@@ -5888,6 +5888,7 @@ def main():
         ('hk_02823_pre_observation', 'hk-02823-forward-registration-20261130-v1229', '港股 · 02823前向預登記'),
         ('hk_02823_forward_sample_bound', 'hk-02823-forward-sample-bound-20261130-v1232', '港股 · 02823可完成的交易輪數'),
         ('hk_03110_land_registration', 'hk-land-registration-demand-20261130-v1230', '港股 · 住宅登記量與03110'),
+        ('us_xbi_fda_novel_count', 'us-next-mechanism-20261130-v1231', '美股 · FDA新藥獲批與XBI'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
