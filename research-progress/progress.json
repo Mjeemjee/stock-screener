@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T00:15:46.547935+08:00",
+  "updated_at": "2026-12-02T00:22:36.467791+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · A50成交額反轉",
+        "status": "snapshot",
+        "task": "雙源54月一致。縮量下跌毛收益−3.90%；放量下跌+11.79%，但排除最佳相對月後落後單純下跌對照2.64%。兩條均未通過。"
+      },
       {
         "name": "美股 · 行業隔夜與日內收益差",
         "status": "snapshot",
@@ -18095,7 +18100,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T00:15:47.898333+08:00",
+    "checked_at": "2026-12-02T00:22:37.688532+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18327,7 +18332,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T00:15:47.048244+08:00",
+    "checked_at": "2026-12-02T00:22:36.909588+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18423,7 +18428,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b3106484d645cc0e40fa1b139c5594a3742174969d5f9a66765b0bbf9ae42f44",
+    "mining_team": "3d5f1b0c304ad96bc30b41d7503f4433de799fe3f149d2b5fcb00e3d340af2db",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19174,7 +19179,8 @@
     "us_schb_share_granularity": "eb8d593cfdca9be740c7a88684a99decf5aa4fe980b5a597115ed17ff7795197",
     "us_vti_hkd_reserve_cash_timing": "42809ec1419c9498f728c654a33fff0576a8dcf3601640a400381ee765a820cd",
     "hk_03086_dec01_source_attempt": "975e318a7c33fc3f0f34f08d6e128bc707e06ad29d72ef7825b383243036e1db",
-    "us_sector_overnight_intraday": "bf96734d07baaf21d08b08debe009c29522e89f44d8f265e6691d813808c96e6"
+    "us_sector_overnight_intraday": "bf96734d07baaf21d08b08debe009c29522e89f44d8f265e6691d813808c96e6",
+    "hk_a50_turnover_reversal": "bd4fcf30b0a64daade858085ef04c509798580c9b74c3a46ffaa6c2310b5838e"
   },
   "filing_event": {
     "sources": [
