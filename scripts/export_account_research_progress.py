@@ -6059,6 +6059,7 @@ def main():
         ('hk_mortgage_02833_archive', 'hk-02833-mortgage-small-lot-source-20261202-v1401', '港股 · 02833歷史小整手'),
         ('hk_mortgage_02800_exact_tick', 'hk-02800-exact-tick-audit-20261202-v1402', '港股 · 02800交易所價位'),
         ('us_dec02_preopen_retry', 'us-dec02-preopen-retry-20261202-v1403', '紙面 · 美股06時登記複查'),
+        ('hk_mortgage_02833_account', 'hk-02833-mortgage-small-lot-account-20261202-v1405', '港股 · 02833整手扣費'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
