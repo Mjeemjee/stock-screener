@@ -5930,6 +5930,8 @@ def main():
         ('us_vti_bil_monthly_trim', 'us-vti-bil-monthly-trim-20261201-v1270', '美股 · 寬基短債月末減倉'),
         ('us_ewj_tokyo_holiday_resume', 'us-next-mechanism-20261201-v1272', '美股 · 日本休市後ETF'),
         ('us_vti_bil_prior_live_probe', 'us-etf-prior-close-preflight-20261201-v1273', '前向 · 雙源前收與競價逐筆'),
+        ('hk_02823_exdate_continuation', 'hk-next-mechanism-20261201-v1275', '港股 · A50除息後延續'),
+        ('us_vti_bil_futu_close_feasibility', 'us-vti-bil-futu-close-feasibility-20261201-v1274', '前向 · 富途收盤訂單可行性'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
