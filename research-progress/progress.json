@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:30:24.754181+08:00",
+  "updated_at": "2026-12-02T04:41:24.212435+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 04:30 HKT",
+    "team_updated_at": "2026-12-02 04:41 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 浮息信用債與國庫券",
+        "status": "snapshot",
+        "task": "FLOT三檔在2023–25全淨正，2020–22即使零派息服務費仍全虧；最高回撤7.09%，三檔篩退。"
+      },
+      {
+        "name": "港股 · 內地旅客同比加速",
+        "status": "snapshot",
+        "task": "旅客加速訊號毛賺20.50%；1萬半倉無整手，2/3萬壓力淨賺559/2,864港元，均落後半倉靜持4,065港元。"
+      },
       {
         "name": "美股 · 全球股票與美股比較",
         "status": "snapshot",
@@ -18390,7 +18400,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T04:30:26.074235+08:00",
+    "checked_at": "2026-12-02T04:41:25.500004+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18622,7 +18632,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T04:30:25.230590+08:00",
+    "checked_at": "2026-12-02T04:41:24.683044+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18718,7 +18728,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8b77be06dc8adf3c9ecc7b4ad8ff80ee781b190841e460b41390c7627df22929",
+    "mining_team": "ed724ca192de3d36ae71ca5ca9e39adc9f2e9108f27637a2c5c7ac782e41874d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19528,7 +19538,9 @@
     "us_bil_cwb_dec01_distributions": "35feb9ddc98aa806dd1d3e5b3c68bf5b7da4f0d2e576d78ba0bbe7259728f3b2",
     "us_tga_small_cap": "1ff7009757088c75774cadd7181605eef3d16102ecc91313eb95eb484dfb926b",
     "hk_hsi_cbbc_new_listings": "cc113b01ac8b641b23bbb3e3a5a5ffd0ca49a0ea07a89229550d929cec47027b",
-    "us_vt_bil_diversification": "f379e830d852ec2b455f4595103371ed1ae139c3c0e4910f9d75fe4465457b09"
+    "us_vt_bil_diversification": "f379e830d852ec2b455f4595103371ed1ae139c3c0e4910f9d75fe4465457b09",
+    "hk_mainland_visitor_acceleration": "51b42598718d642d5f76150267dac00cd90770aa0bd31d41e14e7a7ffa273d2d",
+    "us_flot_bil_credit_carry": "3c0c4c576c01fa2057039f44edc34321ec4606632cf81f16b217dd3b0c855dbb"
   },
   "filing_event": {
     "sources": [
