@@ -5979,6 +5979,7 @@ def main():
         ('hk_03086_dec01_source_attempt', 'hk-03086-dec01-source-attempt-20261202-v1321', '港股 · 03086收盤行情取證'),
         ('us_sector_overnight_intraday', 'us-sector-overnight-intraday-20261202-v1322', '美股 · 行業隔夜與日內收益差'),
         ('hk_a50_turnover_reversal', 'hk-a50-turnover-reversal-20261202-v1323', '港股 · A50成交額反轉'),
+        ('us_vti_bil_crisis_entry_months', 'us-vti-bil-crisis-entry-months-20261202-v1324', '美股 · 危機期入場月份壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
