@@ -5976,6 +5976,7 @@ def main():
         ('us_vti_bil_reinvest_cost_cap', 'us-vti-bil-reinvest-cost-cap-20261201-v1318', '美股 · VTI／BIL分派再投費用門檻'),
         ('us_schb_share_granularity', 'us-schb-share-granularity-20261201-v1319', '美股 · SCHB整股份數粒度'),
         ('us_vti_hkd_reserve_cash_timing', 'us-vti-hkd-reserve-cash-timing-20261201-v1320', '港美 · 退出後現金時點'),
+        ('hk_03086_dec01_source_attempt', 'hk-03086-dec01-source-attempt-20261202-v1321', '港股 · 03086收盤行情取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
