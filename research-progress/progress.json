@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T06:19:26.015921+08:00",
+  "updated_at": "2026-12-02T06:27:00.715966+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 06:19 HKT",
+    "team_updated_at": "2026-12-02 06:27 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 美股行情窗診斷",
+        "status": "snapshot",
+        "task": "Yahoo擴日期窗後四隻均有12月1日09:30歷史日線，Nasdaq歷史及圖表仍只到11月30日。原盤前帳及規則維持。"
+      },
+      {
+        "name": "美股 · 瑞郎加元風險開關",
+        "status": "snapshot",
+        "task": "美聯儲瑞郎/加元輪動11季，首場毛+6.64%，同敞口靜持+7.21%；晚一場也落後，未進費後或紙面。"
+      },
       {
         "name": "美股 · 耐用品產量後段",
         "status": "snapshot",
@@ -18530,7 +18540,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T06:19:27.239590+08:00",
+    "checked_at": "2026-12-02T06:27:01.966816+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18762,7 +18772,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T06:19:26.464766+08:00",
+    "checked_at": "2026-12-02T06:27:01.180894+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18858,7 +18868,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "595efa60b0f8d02a6f2ce38784e848bd15227fe964ccd8db754fd8b8d64d7448",
+    "mining_team": "b5825cd09d5d723afc1cf99ba7ebd8a3612e2ff7ff12efdef21a421e91444927",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19696,7 +19706,9 @@
     "us_g17_consumer_development": "979eeee7945ce6aef2dd517d4eaf54c6001c5fbbe1592ab34f899422513d7300",
     "us_g17_consumer_funded": "c3e9fe71e26ec8d309c1195bc38313936f2a351f9e0352ed4517fe93a435353e",
     "us_g17_consumer_prefunded": "13919233462a9ca0d8c5632a72ef39cd64c984e91367f699dfb22025c2ed14eb",
-    "us_g17_consumer_holdout": "cce6e7b8afa385707ca2a1ae81ffd5bce83c538bce1c6e38847fe458f100f398"
+    "us_g17_consumer_holdout": "cce6e7b8afa385707ca2a1ae81ffd5bce83c538bce1c6e38847fe458f100f398",
+    "us_chf_cad_defensive": "4c262bc4a9edc544f82cc44480ae7bfa9b64786b037153940578e8247fc6fd00",
+    "us_dec02_source_range": "162e9ec34b158ecf31614e91be3b3d06ed68ea9cd8cfbf6084dddf0fde55484f"
   },
   "filing_event": {
     "sources": [
