@@ -6013,6 +6013,9 @@ def main():
         ('us_equal_weight_rebalance_short', 'market-structural-control-20261202-v1354', '美股 · 等權指數季度重設'),
         ('us_treasury_first_settlement', 'us-tax-calendar-structural-20261202-v1356', '美股 · 十年期國債首發結算'),
         ('us_vti_bil_intraday_risk', 'us-vti-bil-intraday-risk-20261202-v1357', '美股 · VTI／BIL 盤中回撤'),
+        ('hk_ipo_cluster_attention', 'hk-distinct-paired-screen-20261202-v1358', '港股 · 多隻新股同日上市'),
+        ('us_vti_bil_trim_crisis', 'us-vti-bil-trim-crisis-20261202-v1359', '美股 · 股倉漂移與金融危機'),
+        ('us_vti_bil_trend_income', 'us-vti-bil-trend-income-20261202-v1360', '美股 · 十月均線收益持續性'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
