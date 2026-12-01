@@ -6065,6 +6065,8 @@ def main():
         ('us_g17_consumer_funded', 'us-g17-consumer-funded-20261202-v1409', '美股 · 耐用品整股結算'),
         ('us_g17_consumer_prefunded', 'us-g17-consumer-prefunded-20261202-v1410', '美股 · 自有現金周轉'),
         ('us_g17_consumer_holdout', 'us-g17-consumer-holdout-20261202-v1408', '美股 · 耐用品產量後段'),
+        ('us_chf_cad_defensive', 'us-chf-cad-defensive-20261202-v1411', '美股 · 瑞郎加元風險開關'),
+        ('us_dec02_source_range', 'us-session-source-range-20261202-v1412', '紙面 · 美股行情窗診斷'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
