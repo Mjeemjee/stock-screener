@@ -6016,6 +6016,8 @@ def main():
         ('hk_ipo_cluster_attention', 'hk-distinct-paired-screen-20261202-v1358', '港股 · 多隻新股同日上市'),
         ('us_vti_bil_trim_crisis', 'us-vti-bil-trim-crisis-20261202-v1359', '美股 · 股倉漂移與金融危機'),
         ('us_vti_bil_trend_income', 'us-vti-bil-trend-income-20261202-v1360', '美股 · 十月均線收益持續性'),
+        ('us_vti_bil_trend_fx', 'us-vti-bil-trend-fx-20261202-v1362', '美股 · 十月均線換匯壓力'),
+        ('us_vti_bil_trend_missed_review', 'us-vti-bil-trend-missed-review-20261202-v1363', '美股 · 十月均線漏複核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

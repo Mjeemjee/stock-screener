@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:10:57.257380+08:00",
+  "updated_at": "2026-12-02T03:19:00.175995+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 03:09 HKT",
+    "team_updated_at": "2026-12-02 03:18 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 十月均線漏複核",
+        "status": "snapshot",
+        "task": "1,278個單次漏複核情景，危機段12格翻負；1萬檔漏掉2020-03-02減倉，日收回撤由12.37%升到20.41%，雙例獨核一致。"
+      },
+      {
+        "name": "美股 · 十月均線換匯壓力",
+        "status": "snapshot",
+        "task": "十月均線歷史換匯每邊50bp三段18格全正；提高到75bp，危機1萬正常／晚場變成−HK$6.82／2.58，其餘16格仍正。"
+      },
       {
         "name": "美股 · 十月均線收益持續性",
         "status": "snapshot",
@@ -18285,7 +18295,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T03:10:58.509885+08:00",
+    "checked_at": "2026-12-02T03:19:01.415003+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18517,7 +18527,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T03:10:57.716025+08:00",
+    "checked_at": "2026-12-02T03:19:00.622720+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18613,7 +18623,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d56c0c21c7e5833421a030771e2db3d707e9116ecf5d9fdb930e3ea6d2d82488",
+    "mining_team": "ebef3f966b2f1695338414e05d8c73abc477520b109b3892de9997e1dc88c724",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19402,7 +19412,9 @@
     "us_vti_bil_intraday_risk": "907c87970441974f0af5703b44760b3d4218d9efdafad64d439235ead9179a11",
     "hk_ipo_cluster_attention": "adcf2e9836e8c528beedb8e3958d850c8037ea538c501d06a306c9462326402c",
     "us_vti_bil_trim_crisis": "897fedfed3d7067d33b48bb35bcd66c6c2c5f825c9bb13f9fde6d2e91020edea",
-    "us_vti_bil_trend_income": "a9a92014e357551d03bd6b1b4882e39aba464d996fb418d2516baf17ebd69f5e"
+    "us_vti_bil_trend_income": "a9a92014e357551d03bd6b1b4882e39aba464d996fb418d2516baf17ebd69f5e",
+    "us_vti_bil_trend_fx": "e2d74ea4142c9245d77a95162e150707cd22b03244266fdc449706967d715740",
+    "us_vti_bil_trend_missed_review": "89bfc967397c0b26d04296725dd96c72e79c46299e33f392df1eea8ab84b62d2"
   },
   "filing_event": {
     "sources": [
