@@ -5936,6 +5936,9 @@ def main():
         ('us_vti_bil_opening_paper', 'us-vti-bil-opening-forward-20261201-v1277', '前向 · 普通限價開盤登記'),
         ('us_mub_redemption', 'us-next-mechanism-20261201-v1278', '美股 · 市政債贖回反轉'),
         ('hk_03440_prior_absence', 'hk-03440-first-ticket-absence-20261201-v1279', '前向 · 港股首場無票據'),
+        ('us_mbb_refinancing', 'us-next-mechanism-20261201-v1280', '美股 · 房貸再融資與機構按揭債'),
+        ('hk_southbound_reopen', 'hk-next-mechanism-20261201-v1281', '港股 · 南向長假恢復'),
+        ('us_short_credit_issuer_latency', 'us-short-credit-issuer-latency-20261201-v1282', '前向 · 短債發行人更新延遲'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
