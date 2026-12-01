@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T09:39:52.844827+08:00",
+  "updated_at": "2026-12-01T09:41:48.517873+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,11 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "前向 · 12月1日取證與缺口",
+        "status": "snapshot",
+        "task": "12月1日上午：SGOV補證收100.71美元，原公式條件成立，未新增正式紙面。VCSH／VGSH缺11月30日雙源；港股前置取證未齊。"
+      },
+      {
         "name": "美股 · FDA新藥獲批與XBI",
         "status": "snapshot",
         "task": "FDA 年度新药获批数上升后持有 XBI，5 个六个月窗口合计毛亏 6.24%，同窗生物科技同业 ETF 赚 9.14%。2014–22 年全程空仓计息后的择时策略亏 0.79%，同标的静持赚 95.69%，开发筛退。"
@@ -17650,7 +17655,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T09:39:54.620059+08:00",
+    "checked_at": "2026-12-01T09:41:51.172640+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17882,7 +17887,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T09:39:53.460859+08:00",
+    "checked_at": "2026-12-01T09:41:49.453722+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18640,7 +18645,8 @@
     "hk_02823_pre_observation": "cce6afb0d050854869c6853e0ab3a763aaecba326c1935f9dcaba66845b670f9",
     "hk_02823_forward_sample_bound": "3474b50f34f3c7d556cd396d56e6c4b5bfe2d465019f40999d4873c3d2db1ff5",
     "hk_03110_land_registration": "cbdd0bd5cb3f5209b967eb55a531f17715b4016efee26433eaa3f39b84bf9124",
-    "us_xbi_fda_novel_count": "c608c005c1182f5df092106b007599af33bf506c0640ec8002e41ce9d9d6cd85"
+    "us_xbi_fda_novel_count": "c608c005c1182f5df092106b007599af33bf506c0640ec8002e41ce9d9d6cd85",
+    "dec01_paper_recovery": "af96ee28e7f89d30e68c060a6bdbd53c7ecfb225604d8ea9315406d711ea1551"
   },
   "filing_event": {
     "sources": [
