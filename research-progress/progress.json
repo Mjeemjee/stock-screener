@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T13:02:29.950674+08:00",
+  "updated_at": "2026-12-01T13:10:08.709494+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 12:55 HKT",
+    "team_updated_at": "2026-12-01 13:03 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 普通限價開盤情景",
+        "status": "snapshot",
+        "task": "VTI/BIL以普通限價做開盤情景，四個入場日兩券雙源匹配。歷史12格均按模型買齊、費後正且勝全BIL，最大回撤19.84%。原收盤紙面及新變體均無新觀察或成交。"
+      },
       {
         "name": "前向 · 富途收盤訂單可行性",
         "status": "snapshot",
@@ -17865,7 +17870,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T13:02:31.210645+08:00",
+    "checked_at": "2026-12-01T13:10:10.026741+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18097,7 +18102,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T13:02:30.412063+08:00",
+    "checked_at": "2026-12-01T13:10:09.187934+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18193,7 +18198,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6ee1d13124f788321f2822f0c2ac7ad303630b057244029ce372dcb356419ef8",
+    "mining_team": "3fd1aa292b7494a24aa11cb8b9e506e78338927c26ce9c4ff66096b528eabc82",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18898,7 +18903,8 @@
     "us_ewj_tokyo_holiday_resume": "97d98df6207d083ba71fc0f2c344c96a7cea26e9c0562a2ae24b9e6bda993a93",
     "us_vti_bil_prior_live_probe": "d1c2a77a0ce70176058c3af7da11464afbb289755bb67f5b872805dd9724445b",
     "hk_02823_exdate_continuation": "a13f0d06474be0be64a192dba36bf5c829cf0b9bb12f070235162190750cb854",
-    "us_vti_bil_futu_close_feasibility": "e34111da6e985cacedab6ac44cdaa361e5ece1481f5a46087d2c1765fa94a06b"
+    "us_vti_bil_futu_close_feasibility": "e34111da6e985cacedab6ac44cdaa361e5ece1481f5a46087d2c1765fa94a06b",
+    "us_vti_bil_opening_limit": "bb9f7f6dff561afc8ca884f116cd2b869fd814a15c5ff99c30c9fe8205e26e95"
   },
   "filing_event": {
     "sources": [
