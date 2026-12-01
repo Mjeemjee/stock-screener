@@ -5924,6 +5924,8 @@ def main():
         ('us_vti_bil_close_evidence', 'us-vti-bil-close-evidence-20261201-v1264', '前向 · 收盤競價取證'),
         ('hk_efb_relative_tenor_demand', 'hk-next-mechanism-20261201-v1267', '港股 · 外匯基金票據期限需求'),
         ('us_dec01_distribution_entitlement', 'us-dec01-distribution-bridge-20261201-v1266', '前向 · 12月1日分派歸屬'),
+        ('us_share_class_vote_liquidity', 'us-next-mechanism-20261201-v1268', '美股 · 股東會與雙類股'),
+        ('us_vti_bil_drift_drawdown', 'us-vti-bil-drawdown-attribution-20261201-v1269', '美股 · 寬基短債持倉漂移'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
