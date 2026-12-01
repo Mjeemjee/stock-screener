@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:54:05.269180+08:00",
+  "updated_at": "2026-12-01T11:02:53.906514+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,21 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · SGOV原賬來源障礙",
+        "status": "snapshot",
+        "task": "SGOV核原四包：11月17日只修訂成交量；11月24日後續採集實為OpenD逾時，12月1日探測仍逾時。原帳仍停11月17日。"
+      },
+      {
+        "name": "美股 · BDC賬面折價與入場",
+        "status": "snapshot",
+        "task": "ARCC与MAIN两家贷款机构24季中选赢同窗对手16次，晚一天18次，但公告后持四周毛赚14.83%，同股延后21场赚53.75%。单轮亏44.29%，后段与删最佳均失守，开发筛退。"
+      },
+      {
+        "name": "港股 · 恒指調倉生效後外溢",
+        "status": "snapshot",
+        "task": "03110恒指调整生效后四周，12/12个配对，正常／延一场毛收益−4.44%／−2.01%，均输现金；确认2023年9月真正生效改为5日。"
+      },
+      {
         "name": "港股 · 02823聯動扣費與成交邊界",
         "status": "snapshot",
         "task": "02823聯動三萬兩路共同成交5輪淨賺2830／2416港元，剔除各自最佳輪均輸20%靜持。兩筆限價差解釋晚入表面優勢，仍屬開發。"
@@ -17735,7 +17750,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T10:54:06.947231+08:00",
+    "checked_at": "2026-12-01T11:02:56.904428+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17967,7 +17982,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T10:54:05.977706+08:00",
+    "checked_at": "2026-12-01T11:02:55.063854+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18742,7 +18757,10 @@
     "hk_02823_duration_placebo": "84f9f6363fd0f3950aeaf2adc2effbf27fe6ed46e27c5b2095a63e4941b06b2d",
     "us_o_monthly_dividend_event": "3ac3e2266971122d6de7b413467c3c6beb876d8bd3610a7618c6df415ecae160",
     "hk_a50_asymmetric_beta_early": "775a00e4d1f49acb72d78ff03d2d99388db8f1d309e2241070d2bfa326318f4c",
-    "hk_a50_asymmetric_beta_cost": "edfba0ec88da3285f9b928589df9133f0a99a838335f9b32a3a84fa946fcdfe7"
+    "hk_a50_asymmetric_beta_cost": "edfba0ec88da3285f9b928589df9133f0a99a838335f9b32a3a84fa946fcdfe7",
+    "hk_hsi_effective_spillover": "3dbc82ab3e5c01298e7b351a20eec2a3ade11a445cd359ef27f8eafbdeedafb3",
+    "us_bdc_nav_discount": "f8b439dd98bd4ea3beac383b08535bd1e37f9decd30fc13a034a1f2b1f352929",
+    "sgov_original_source_revisions": "4920c58835d9ccc0c17ffaffc7554110f693a0af832f3edb92617c9e3ec5e696"
   },
   "filing_event": {
     "sources": [
