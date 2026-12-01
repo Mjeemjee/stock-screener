@@ -6021,6 +6021,9 @@ def main():
         ('us_tsmc_monthly_revenue', 'market-distinct-pair-20261202-v1361', '美股 · 台積電營收加速'),
         ('hk_nonresidential_share', 'hk-low-turnover-relative-20261202-v1364', '港股 · 非住宅登記佔比'),
         ('us_vti_trend_hkd_cash', 'us-vti-trend-hkd-cash-20261202-v1365', '港美 · 十月均線與港元貨基'),
+        ('us_tips_principal_signal', 'hk-us-distinct-carry-20261202-v1366', '美股 · 通脹債本金調整'),
+        ('us_vcsh_yearly_windows', 'us-short-credit-yearly-horizons-20261202-v1367', '美股 · 短債一年與兩年'),
+        ('us_vcsh_yearly_hkd_reserve', 'us-short-credit-hkd-reserve-20261202-v1368', '港美 · 短債半倉換匯'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
