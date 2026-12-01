@@ -6003,6 +6003,7 @@ def main():
         ('us_sloos_relative_credit_size', 'us-sloos-relative-credit-size-20261202-v1345', '美股 · 大小企業放貸差'),
         ('us_bls_dining_food_employment', 'us-discrete-source-screen-20261202-v1346', '美股 · 餐飲與食品零售就業'),
         ('us_vti_bil_holding_horizons', 'us-vti-bil-holding-horizons-20261202-v1347', '美股 · VTI/BIL 持有期壓力'),
+        ('us_share_compensation_intensity', 'us-share-compensation-intensity-20261202-v1349', '美股 · 股權薪酬負擔'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
