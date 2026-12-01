@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:11:25.515813+08:00",
+  "updated_at": "2026-12-02T01:15:39.415133+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 黃金對沖月度切換",
+        "status": "snapshot",
+        "task": "36月、12次觸發4段入場。切換毛收益27.50%、回撤6.45%，落後靜持及同曝險靜持，篩退。"
+      },
       {
         "name": "美股 · QQQM後段複測",
         "status": "snapshot",
@@ -18145,7 +18150,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T01:11:26.727115+08:00",
+    "checked_at": "2026-12-02T01:15:40.626404+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18377,7 +18382,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T01:11:25.964027+08:00",
+    "checked_at": "2026-12-02T01:15:39.845148+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18473,7 +18478,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6e21973a08bed0450c8d11035b8b3122ba28ad4244f38d93b9e84316a6fb48c4",
+    "mining_team": "581e70492068bc28da2a57e20d4f86765882e32c602d45354e98d75765253eab",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19234,7 +19239,8 @@
     "paper_evidence_priority": "adf4dddec34c654e789e21501bcd43331706740f88ff17bd99ebd57676c833d1",
     "hk_cathay_passenger": "ac6b2426aabbd0d63d1539b6c5e32889031a2ddaacaf7a61c331aa5e1d12ab03",
     "us_qqqm_relative_implied_vol": "8bdceab2ace04bd87059595e21b573ae8558335a6e16fb1847bde21c6b2b40bc",
-    "us_qqqm_relative_implied_vol_later": "314affb3cd9130b5c495fc9d43aac8bf19f7dff262837d3f33d1a1a0d0d4bbd9"
+    "us_qqqm_relative_implied_vol_later": "314affb3cd9130b5c495fc9d43aac8bf19f7dff262837d3f33d1a1a0d0d4bbd9",
+    "us_gldm_downside_hedge_timing": "d33a1218a24a297d00a4d10a4dd0e953a9b9f7b27e4bc245345db8c3ce0544bb"
   },
   "filing_event": {
     "sources": [
