@@ -1049,11 +1049,7 @@ if (typeof document !== 'undefined') {
       const response = await fetch(new URL(`progress.json?t=${Date.now()}`, import.meta.url), { cache: 'no-store' })
       if (!response.ok) throw new Error(`快照读取失败（${response.status}），请点击刷新重试。`)
       const data = validateSnapshot(await response.json())
-      const firstRender = snapshot === null
       failed = false; render(data)
-      if (firstRender && location.hash === '#results-section') {
-        requestAnimationFrame(() => find('results-section').scrollIntoView({ behavior: 'instant' }))
-      }
     } catch (error) {
       failed = true; document.body.classList.remove('is-active'); find('notice').classList.remove('fresh')
       find('notice').textContent = `${error instanceof Error ? error.message : '读取失败，请刷新重试。'}${snapshot ? ' 保留上次同步内容。' : ''}`
