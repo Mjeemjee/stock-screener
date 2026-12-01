@@ -6075,6 +6075,8 @@ def main():
         ('us_term_treasury_2023', 'us-term-treasury-2023-extension-20261202-v1418', '美股 · 到期國債第三年'),
         ('us_term_treasury_2022', 'us-term-treasury-2022-extension-20261202-v1419', '美股 · 到期國債反例'),
         ('us_brkb_paid_buyback_filter', 'us-brkb-buyback-price-20261202-v1420', '美股 · BRK.B回購價'),
+        ('us_vtip_stock_development', 'us-vtip-stock-short-bond-20261202-v1421', '美股 · 抗通脹債開發段'),
+        ('us_vtip_stock_confirm', 'us-vtip-stock-short-bond-holdout-20261202-v1422', '美股 · 抗通脹債後段'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
