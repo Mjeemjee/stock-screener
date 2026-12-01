@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:49:03.300253+08:00",
+  "updated_at": "2026-12-02T05:05:15.136346+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 04:49 HKT",
+    "team_updated_at": "2026-12-02 05:05 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 美股12月1日收市證據",
+        "status": "snapshot",
+        "task": "12/01收市後兩輪雙源仍缺。短債原帳記缺證；DGRO日曆修正，淨值仍待更新，新增觀察/成交均零。"
+      },
+      {
+        "name": "港股 · 盈富基金碎股",
+        "status": "snapshot",
+        "task": "富途支援港股碎股買入，02800可研究；源行情需持續交易時段，本地04:52連線超時，尚無碎股行情。"
+      },
       {
         "name": "紙面 · 短債12月分派預核",
         "status": "snapshot",
@@ -18415,7 +18425,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T04:49:04.553343+08:00",
+    "checked_at": "2026-12-02T05:05:16.364810+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18647,7 +18657,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T04:49:03.762816+08:00",
+    "checked_at": "2026-12-02T05:05:15.606003+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18743,7 +18753,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "622247da5f5d51bf22fe8252e85c288d99cbbf48053110acb6c409be455f557b",
+    "mining_team": "52c9a46d86827c240b84117d4398705e9b2b22e78f3db10665b643d4605915f9",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19558,7 +19568,9 @@
     "us_flot_bil_credit_carry": "3c0c4c576c01fa2057039f44edc34321ec4606632cf81f16b217dd3b0c855dbb",
     "hk_bank_hkd_ldr": "3d4ac6c414b7036066a5a75b6a7aeff582bea0dcf824048ca66f4797df5d57f7",
     "hk_visitor_small_lot": "3bdd2a00170669ea453bc55bc4280d426a36edb0a09e531de676cc6037c221a0",
-    "us_short_credit_dec01_claims": "c664ea6f2f39fa90b58e2230773478e0821660290c92d3f361bdea6ce56e5130"
+    "us_short_credit_dec01_claims": "c664ea6f2f39fa90b58e2230773478e0821660290c92d3f361bdea6ce56e5130",
+    "hk_trahk_odd_lot_capability": "0fbc98275bd2d64dc0c54f44b515f2b785edbc4a6ea5fb1c1c2fdc311d8a1dbb",
+    "us_dec01_close_evidence": "811ff7bd6d5ef2269c701c894359e5d77931fe0cdaabad1307cb9a0a75e45322"
   },
   "filing_event": {
     "sources": [
