@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T13:26:44.302396+08:00",
+  "updated_at": "2026-12-01T13:38:51.274708+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 13:17 HKT",
+    "team_updated_at": "2026-12-01 13:36 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 短債發行人更新延遲",
+        "status": "snapshot",
+        "task": "VCSH／VGSH的11月30日行情雙源已齊。發行人9次回應正文完全相同，零售市價與淨值仍是11月27日。較早4場首次取得合格文件距收盤29–36小時；原帳仍到11月27日。"
+      },
+      {
+        "name": "港股 · 南向長假恢復",
+        "status": "snapshot",
+        "task": "沪港通长假复通六次，03033正常／延一场毛收益−16.76%／−12.62%，三档压力均负并输同标的同持期，筛退。"
+      },
+      {
+        "name": "美股 · 房貸再融資與機構按揭債",
+        "status": "snapshot",
+        "task": "房贷利率信号择时 MBB 的十年累计毛收益 +18.13%，超过同敞口配置 +11.29%。但前五年没有挑出优于中期国债的季度，后五年比同敞口配置少赚 0.40 个百分点，未达稳定性要求。"
+      },
       {
         "name": "前向 · 港股首場無票據",
         "status": "snapshot",
@@ -17885,7 +17900,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T13:26:45.580849+08:00",
+    "checked_at": "2026-12-01T13:38:53.204559+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18117,7 +18132,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T13:26:44.777369+08:00",
+    "checked_at": "2026-12-01T13:38:51.997584+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18213,7 +18228,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "793281c233e9d4017ea97288e7027f968479a4eab0efa00456eac891a6c7a0c8",
+    "mining_team": "d18dc7b34d514161a7fc0704a0e72124b952c7519153182c69670b37b7b88fac",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18922,7 +18937,10 @@
     "us_vti_bil_opening_limit": "bb9f7f6dff561afc8ca884f116cd2b869fd814a15c5ff99c30c9fe8205e26e95",
     "us_vti_bil_opening_paper": "fb75510b234f0ebcf8a41c91332b662a18a33414fd8e8ac6f45749c82b82380d",
     "us_mub_redemption": "2a64696c1d6166c8f939f6a15722ec1bcfc2f1c720fe5609f6fe437c51fe814f",
-    "hk_03440_prior_absence": "6e7a67f5e9c89c8e8423420a81458435fdc268bcaa4934cba73edc34debe95d5"
+    "hk_03440_prior_absence": "6e7a67f5e9c89c8e8423420a81458435fdc268bcaa4934cba73edc34debe95d5",
+    "us_mbb_refinancing": "990e83a07d808d9d4fe0cdc9623fec1b68f9486ec5f9f84fbc7d809369152d1d",
+    "hk_southbound_reopen": "a9c83a50f65cc6733a6435619184f434d70ebe7598276700b5d3af5126e3de09",
+    "us_short_credit_issuer_latency": "530de048e9c4b776549164045b850c680f3caf703d2456ad272c5254fa133032"
   },
   "filing_event": {
     "sources": [
