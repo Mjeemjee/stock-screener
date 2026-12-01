@@ -6067,6 +6067,10 @@ def main():
         ('us_g17_consumer_holdout', 'us-g17-consumer-holdout-20261202-v1408', '美股 · 耐用品產量後段'),
         ('us_chf_cad_defensive', 'us-chf-cad-defensive-20261202-v1411', '美股 · 瑞郎加元風險開關'),
         ('us_dec02_source_range', 'us-session-source-range-20261202-v1412', '紙面 · 美股行情窗診斷'),
+        ('us_msci_eem_reversal', 'us-msci-eem-effective-reversal-20261202-v1414', '美股 · MSCI重配期後'),
+        ('us_msci_eem_fee_floor', 'us-msci-eem-fee-floor-20261202-v1416', '美股 · EEM三檔費用'),
+        ('hk_02800_cash_opportunity', 'hk-mortgage-02800-cash-opportunity-20261202-v1415', '港股 · 02800有息現金參照'),
+        ('hk_02800_third_history', 'hk-mortgage-02800-recent-check-20261202-v1413', '港股 · 02800第三段檢驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
