@@ -6007,6 +6007,8 @@ def main():
         ('hk_repurchases_cancel_treasury', 'hk-structural-source-screen-20261202-v1348', '港股 · 回購擬註銷與庫存股'),
         ('us_vti_bil_quarter_equity', 'us-vti-bil-quarter-equity-20261202-v1350', '美股 · VTI 四分之一股倉'),
         ('research_funnel_baseline_audit', 'research-funnel-baseline-audit-20261202-v1351', '研究複核 · 為何篩退'),
+        ('hk_half_session_reopen', 'hk-source-first-simple-control-20261202-v1352', '港股 · 半日市後復市'),
+        ('hk_cash_fund_platform', 'hk-cash-fund-platform-20261202-v1353', '港元貨基 · 富途渠道與到賬'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
