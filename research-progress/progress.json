@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:35:49.788559+08:00",
+  "updated_at": "2026-12-01T14:46:51.666628+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 14:35 HKT",
+    "team_updated_at": "2026-12-01 14:46 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195開盤競價容量",
+        "status": "snapshot",
+        "task": "03195八場官方全日記錄，四場零普通開盤競價；11月30日全日逾56萬份。原壓力限價與普通容量僅3/8同時通過，沒有紙面成交。"
+      },
+      {
+        "name": "港美 · 標普同實際倉位",
+        "status": "snapshot",
+        "task": "03195壓力17/18領先SPYM，對齊實際股票金額且保留成本後15/18，單計股票損益9/18。1萬2026晚場109元差額約70元來自股倉金額。"
+      },
       {
         "name": "港美 · 標普櫃檯與港元儲備",
         "status": "snapshot",
@@ -17955,7 +17965,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T14:35:51.726371+08:00",
+    "checked_at": "2026-12-01T14:46:53.008794+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18187,7 +18197,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T14:35:50.566245+08:00",
+    "checked_at": "2026-12-01T14:46:52.168920+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18283,7 +18293,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "56312bb69fafc9dac3dd3965d26a2fa2f0fbb2fe5b4d8c20e46e841218d41fc9",
+    "mining_team": "0fcc7885434614fd43a451356771b937e69a3e922c8a656450b2199eea244561",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19006,7 +19016,9 @@
     "hk_underemployment_first_release": "57525d8683a8834c45d588a3687954d00c8d74777768fbe481e5f4274334e085",
     "us_vti_staged_entry": "0cd313c2ea98ff710e1cfd9def7a53ca9f6922908b3d6d0eca62060f8a2c8030",
     "us_refiners_summer_fuel": "b2e47270adce2663396e96ea322b2e39283b306da8e8b4c55ab135b704ba6381",
-    "hk_us_index_reserve": "f4222d2a524447293c1da3418e99a4ef6a9de4ebc7d293e778e3c46879c9ed9f"
+    "hk_us_index_reserve": "f4222d2a524447293c1da3418e99a4ef6a9de4ebc7d293e778e3c46879c9ed9f",
+    "hk_us_index_matched_exposure": "4892685259e843be89ca1d5ff427899dcc32139c9dd2f9d9dd564819dcd6431a",
+    "hk_03195_open_capacity": "806ed7f112256d5837e55781766fea2f934e881fcb2e52582cfecf82b770f2a1"
   },
   "filing_event": {
     "sources": [
