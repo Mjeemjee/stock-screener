@@ -6019,6 +6019,8 @@ def main():
         ('us_vti_bil_trend_fx', 'us-vti-bil-trend-fx-20261202-v1362', '美股 · 十月均線換匯壓力'),
         ('us_vti_bil_trend_missed_review', 'us-vti-bil-trend-missed-review-20261202-v1363', '美股 · 十月均線漏複核'),
         ('us_tsmc_monthly_revenue', 'market-distinct-pair-20261202-v1361', '美股 · 台積電營收加速'),
+        ('hk_nonresidential_share', 'hk-low-turnover-relative-20261202-v1364', '港股 · 非住宅登記佔比'),
+        ('us_vti_trend_hkd_cash', 'us-vti-trend-hkd-cash-20261202-v1365', '港美 · 十月均線與港元貨基'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
