@@ -5973,6 +5973,7 @@ def main():
         ('hk_03195_flag_price_bound', 'hk-03195-flag-price-bound-20261201-v1315', '港股 · 03195標記量價格上界'),
         ('us_arca_anonymous_rollover', 'us-arca-anonymous-rollover-20261201-v1317', '美股 · Arca匿名日期實測'),
         ('us_vti_bil_close_join', 'us-vti-bil-close-join-20261201-v1316', '前向 · 美股收盤價與逐筆合併'),
+        ('us_vti_bil_reinvest_cost_cap', 'us-vti-bil-reinvest-cost-cap-20261201-v1318', '美股 · VTI／BIL分派再投費用門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
