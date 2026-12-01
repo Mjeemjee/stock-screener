@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:30:06.167624+08:00",
+  "updated_at": "2026-12-02T03:40:49.924838+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 03:30 HKT",
+    "team_updated_at": "2026-12-02 03:40 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 短債半倉換匯",
+        "status": "snapshot",
+        "task": "預先只換半倉且另一半持港元貨基後，VCSH勝全貨基15/42，分派每筆加USD1後只6/42；未晉級。"
+      },
+      {
+        "name": "美股 · 短債一年與兩年",
+        "status": "snapshot",
+        "task": "VCSH持約1／2年，後段18格無分派費全淨正且勝SGOV，兩段共42個可比格全輸等額港元貨基。"
+      },
+      {
+        "name": "美股 · 通脹債本金調整",
+        "status": "snapshot",
+        "task": "通脹債本金調整訊號48月毛篩通過，TIP毛+5.17%只略勝靜持+5.12%；費後1／2萬虧，3萬僅約+HK$28，三檔輸靜持。"
+      },
       {
         "name": "港美 · 十月均線與港元貨基",
         "status": "snapshot",
@@ -18310,7 +18325,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T03:30:07.387410+08:00",
+    "checked_at": "2026-12-02T03:40:51.126421+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18542,7 +18557,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T03:30:06.601386+08:00",
+    "checked_at": "2026-12-02T03:40:50.359149+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18638,7 +18653,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a0500cd98ff8ab5e219499eba56f57d2c5a787deec856c4bade201d314c19ed2",
+    "mining_team": "84fed131fc3c9fcf1f7aa0ce31a28c50ad5c4efedeedef588de4f56bedde6025",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19432,7 +19447,10 @@
     "us_vti_bil_trend_missed_review": "89bfc967397c0b26d04296725dd96c72e79c46299e33f392df1eea8ab84b62d2",
     "us_tsmc_monthly_revenue": "abee0841de217c814980a77e53a0d2ff06518b98d2c39d717ecceb2f4e2ee5a5",
     "hk_nonresidential_share": "924ec5f93625d1b2f27166383c87e0170ab7427dcbdd0347b6ff28226704e33a",
-    "us_vti_trend_hkd_cash": "261f221bde1a46439a9a860614c37473ade28e5153b9ddf79ed29d671557cf0e"
+    "us_vti_trend_hkd_cash": "261f221bde1a46439a9a860614c37473ade28e5153b9ddf79ed29d671557cf0e",
+    "us_tips_principal_signal": "39aaeb3b2250f3f3e8a4205a551fed73f7e9b75636308c10c1ceff673aaa243d",
+    "us_vcsh_yearly_windows": "58e46422fae399d25db3cb9d8fae5a1de9eeabca4fd08d61003a24de9cc32038",
+    "us_vcsh_yearly_hkd_reserve": "23d52dce4c751986a7722de94bc668f435dcbfe3d7f5c6d13e33b3274c51fd2d"
   },
   "filing_event": {
     "sources": [
