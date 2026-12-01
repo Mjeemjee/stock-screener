@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:19:00.175995+08:00",
+  "updated_at": "2026-12-02T03:21:19.460567+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 03:18 HKT",
+    "team_updated_at": "2026-12-02 03:21 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 台積電營收加速",
+        "status": "snapshot",
+        "task": "台積電41期原文核對；36月SOXX策略毛−0.03%，同倉靜持+31.86%，去最佳相對月輸IVV，篩退。"
+      },
       {
         "name": "美股 · 十月均線漏複核",
         "status": "snapshot",
@@ -18295,7 +18300,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T03:19:01.415003+08:00",
+    "checked_at": "2026-12-02T03:21:20.702091+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18527,7 +18532,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T03:19:00.622720+08:00",
+    "checked_at": "2026-12-02T03:21:19.921692+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18623,7 +18628,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ebef3f966b2f1695338414e05d8c73abc477520b109b3892de9997e1dc88c724",
+    "mining_team": "f132d27e10f844dd665822610769ecb513514a0c5cbbd5a8f83b6973489e54b6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19414,7 +19419,8 @@
     "us_vti_bil_trim_crisis": "897fedfed3d7067d33b48bb35bcd66c6c2c5f825c9bb13f9fde6d2e91020edea",
     "us_vti_bil_trend_income": "a9a92014e357551d03bd6b1b4882e39aba464d996fb418d2516baf17ebd69f5e",
     "us_vti_bil_trend_fx": "e2d74ea4142c9245d77a95162e150707cd22b03244266fdc449706967d715740",
-    "us_vti_bil_trend_missed_review": "89bfc967397c0b26d04296725dd96c72e79c46299e33f392df1eea8ab84b62d2"
+    "us_vti_bil_trend_missed_review": "89bfc967397c0b26d04296725dd96c72e79c46299e33f392df1eea8ab84b62d2",
+    "us_tsmc_monthly_revenue": "abee0841de217c814980a77e53a0d2ff06518b98d2c39d717ecceb2f4e2ee5a5"
   },
   "filing_event": {
     "sources": [
