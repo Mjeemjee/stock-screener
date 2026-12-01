@@ -5960,6 +5960,9 @@ def main():
         ('us_snap_grocery_mechanism', 'us-next-mechanism-20261201-v1302', '美股 · 食品援助與零售'),
         ('hk_03195_two_hour_capacity', 'hk-03195-two-hour-capacity-20261201-v1301', '港股 · 03195兩小時限價容量'),
         ('hk_03195_two_hour_shadow', 'hk-03195-two-hour-shadow-20261201-v1303', '前向 · 03195盤後兩小時取證'),
+        ('us_pkg_carton_mechanism', 'us-next-mechanism-20261201-v1304', '美股 · 瓦楞紙箱出貨'),
+        ('us_vti_bil_early_crisis', 'us-vti-bil-early-crisis-20261201-v1305', '美股 · VTI／BIL金融危機'),
+        ('hk_dec02_tickets_verified', 'hk-dec02-registration-receipt-20261201-v1306', '前向 · 12月2日港股盤前登記已封'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
