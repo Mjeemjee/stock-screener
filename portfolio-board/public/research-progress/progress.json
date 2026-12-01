@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:04:29.415512+08:00",
+  "updated_at": "2026-12-01T10:16:01.907060+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 09:54 HKT",
+    "team_updated_at": "2026-12-01 10:14 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI月末費率與入場時點",
+        "status": "snapshot",
+        "task": "VTI採基礎費用後三萬按時淨賺2634港元；晚一場雖淨賺696，仍比計息現金少413、比等時長VTI少239，未通過。"
+      },
+      {
+        "name": "美股 · 新車價量與AutoNation",
+        "status": "snapshot",
+        "task": "美国新车价格和实际销量同时上涨后，29次持经销商AutoNation三周累计毛赚17.60%，同一股票推迟一月、持有时长相同却赚30.74%。晚入场亦落后配对，开发阶段筛退。"
+      },
+      {
+        "name": "港股 · A50同指數ETF相對成交份額",
+        "status": "snapshot",
+        "task": "02823相对02822成交代理份额择时，58月20次独立入场；正常／延一场毛收益−11.38%／−15.49%，均输现金与同股仓，开发筛退。"
+      },
       {
         "name": "美股 · 航煤價差與JETS",
         "status": "snapshot",
@@ -17690,7 +17705,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T10:04:31.499646+08:00",
+    "checked_at": "2026-12-01T10:16:04.213141+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17922,7 +17937,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T10:04:30.243218+08:00",
+    "checked_at": "2026-12-01T10:16:02.778935+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18018,7 +18033,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "039a3d24ad0c3c17f8453d94f97b3df860bd39d2a4f2a1bb91fbd7af87fa769f",
+    "mining_team": "1ec35182c2047e23ff0a607a6f93db2b3895958c5facbd7e28c3e77a6ec46316",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18688,7 +18703,10 @@
     "us_vti_month_end_drift": "290bdef6503a910f6f7f1fcd7d4bbe51772b9e85f6ffbaec76c8ffe79978fa08",
     "hk_03110_daily_tail_divergence": "04a36a734aa4a0597a966731e2d82bbc7a982979572c4dd440229fbf24417bf3",
     "hk_03086_late_month_end": "86d0db3dd69a1e2e260afe466a4b004bd7de763485ab32e29d40d94403b26d2d",
-    "us_jets_fuel_spread": "4ba943f2a87aca871a609e1994f3dd171ff953bc04825de270f5a0cc9f0775d2"
+    "us_jets_fuel_spread": "4ba943f2a87aca871a609e1994f3dd171ff953bc04825de270f5a0cc9f0775d2",
+    "hk_a50_peer_turnover_share": "fa543652b560375c845bb400be8a28f6204a11e0d77df13f9d4980a5d35a1f5d",
+    "us_an_car_price_sales": "3b2ce68cc3f3dd362115bb8afb27696646b39f4fc608a0828ab49a68eacc736a",
+    "us_vti_timing_fee_attribution": "cd99a3dc9cf2c4e0476c747aacc5217e66aac4625024cc7a0be6d5ce4c820c52"
   },
   "filing_event": {
     "sources": [

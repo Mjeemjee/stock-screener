@@ -5897,6 +5897,9 @@ def main():
         ('hk_03110_daily_tail_divergence', 'hk-03110-daily-tail-divergence-20261201-v1239', '港股 · 03110四週漲跌背離'),
         ('hk_03086_late_month_end', 'hk-03086-late-month-end-20261201-v1240', '港股 · 03086月末收盤補核'),
         ('us_jets_fuel_spread', 'us-next-mechanism-20261201-v1238', '美股 · 航煤價差與JETS'),
+        ('hk_a50_peer_turnover_share', 'hk-a50-peer-turnover-share-20261201-v1242', '港股 · A50同指數ETF相對成交份額'),
+        ('us_an_car_price_sales', 'us-next-mechanism-20261201-v1241', '美股 · 新車價量與AutoNation'),
+        ('us_vti_timing_fee_attribution', 'us-vti-month-end-fee-attribution-20261201-v1243', '美股 · VTI月末費率與入場時點'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
