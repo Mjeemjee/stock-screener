@@ -5994,6 +5994,7 @@ def main():
         ('us_cash_margin_change', 'us-cash-margin-change-20261202-v1336', '美股 · 經營現金流率變化'),
         ('us_treasury_belly_duration', 'us-treasury-belly-duration-20261202-v1337', '美股 · 七年美債曲率'),
         ('hk_nbs_service_manufacturing', 'hk-nbs-service-manufacturing-20261202-v1338', '港股 · 服務業與製造業景氣差'),
+        ('hk_short_value_concentration', 'hk-short-value-concentration-20261202-v1339', '港股 · 淡倉市值集中度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
