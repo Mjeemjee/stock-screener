@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T12:35:11.036776+08:00",
+  "updated_at": "2026-12-01T12:41:30.374253+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 12:31 HKT",
+    "team_updated_at": "2026-12-01 12:35 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 寬基短債月末減倉",
+        "status": "snapshot",
+        "task": "月底VTI股倉超40%才在次完整場減倉，開發最大回撤由19.83%降至14.00%（各情景最高），但六格少賺1,861–6,358港幣。2023–25減倉出現在最大跌幅後，六格回撤未改善。原紙面零新成交。"
+      },
+      {
+        "name": "港股 · 主板單筆成交額",
+        "status": "snapshot",
+        "task": "主板笔均成交同比择时03110，正常/延一场+10.73%/+9.82%，去2020Q1均输同仓，开发筛退。"
+      },
       {
         "name": "美股 · 股東會與雙類股",
         "status": "snapshot",
@@ -17835,7 +17845,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T12:35:12.553716+08:00",
+    "checked_at": "2026-12-01T12:41:31.866511+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18067,7 +18077,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T12:35:11.637146+08:00",
+    "checked_at": "2026-12-01T12:41:30.918250+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18163,7 +18173,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "417b5a509a3d1a1a757fa5d5f954836811a180c5203f3920fa215021ed2c71df",
+    "mining_team": "147495087fc535e0f78cc787c6f377eda02c1d836ac7790a815f00ea799b2e22",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18862,7 +18872,9 @@
     "hk_efb_relative_tenor_demand": "3376255ba825c9f4b81cf703648a44ac362616775b19fde0b2349d421dc906bd",
     "us_dec01_distribution_entitlement": "830eccbc339e5fc1024d71e6876696ab1a61ed6566bfb166ef2fe02316c3d35a",
     "us_vti_bil_drift_drawdown": "2721be16de60f0d0ea936649b3f40e36bfa53061c751b50c4bee02396d1c27af",
-    "us_share_class_vote_liquidity": "f2349e10c22cd5cb375f2bf2b516cd4b8a5aadbdb60dd39b230e9b0ce2672420"
+    "us_share_class_vote_liquidity": "f2349e10c22cd5cb375f2bf2b516cd4b8a5aadbdb60dd39b230e9b0ce2672420",
+    "hk_mainboard_avg_trade_size": "81aaf2c48be36fea28d23b9627e6f45fc992d932d1faa06246823b629384604b",
+    "us_vti_bil_monthly_trim": "176a16c6290dd850fff6dd0eb1a30dd7953a90bf4fa90693f4ef4152d8b1d0b2"
   },
   "filing_event": {
     "sources": [
