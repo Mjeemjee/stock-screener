@@ -5987,6 +5987,7 @@ def main():
         ('paper_evidence_priority', 'paper-evidence-priority-20261202-v1329', '港美 · 前向證據與下一窗口'),
         ('hk_cathay_passenger', 'hk-cathay-passenger-assessment-20261202-v1330', '港股 · 國泰客運量與客座率'),
         ('us_qqqm_relative_implied_vol', 'us-qqqm-relative-implied-vol-20261202-v1331', '美股 · QQQM相對隱含波動'),
+        ('us_qqqm_relative_implied_vol_later', 'us-qqqm-relative-implied-vol-later-20261202-v1332', '美股 · QQQM後段複測'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
