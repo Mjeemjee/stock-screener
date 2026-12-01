@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:01:58.245808+08:00",
+  "updated_at": "2026-12-02T03:10:57.257380+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 03:00 HKT",
+    "team_updated_at": "2026-12-02 03:09 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 十月均線收益持續性",
+        "status": "snapshot",
+        "task": "十月均線三段18格末值費後淨正；危機完整年僅1/3淨正，開發期1萬最差滾動12月−10.96%。保留風險研究，未獲穩定收入證據。"
+      },
+      {
+        "name": "美股 · 股倉漂移與金融危機",
+        "status": "snapshot",
+        "task": "把原月末40%減倉移至早年金融危機，36格、912個檢查全未觸發；2008仍三檔虧損，沒提供額外防禦。"
+      },
+      {
+        "name": "港股 · 多隻新股同日上市",
+        "status": "snapshot",
+        "task": "23對雙源合格窗，多新股同日上市後03110半倉毛+1.41%，單隻上市對照+4.46%，去最佳對後相對−5.05%，篩退。"
+      },
       {
         "name": "美股 · VTI／BIL 盤中回撤",
         "status": "snapshot",
@@ -18270,7 +18285,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T03:01:59.494760+08:00",
+    "checked_at": "2026-12-02T03:10:58.509885+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18502,7 +18517,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T03:01:58.703403+08:00",
+    "checked_at": "2026-12-02T03:10:57.716025+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18598,7 +18613,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "fb57f5d6e045d0d7cd0d8fbb3c282740ea8ee9ff343f27efe7f35f155fb97cc0",
+    "mining_team": "d56c0c21c7e5833421a030771e2db3d707e9116ecf5d9fdb930e3ea6d2d82488",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19384,7 +19399,10 @@
     "us_short_credit_nov30_paper": "f664e477ba2397b2c48bff7f137a270c8010a60b2de97c8bfa33daf6a0a84b57",
     "us_equal_weight_rebalance_short": "77e421c0a95e38ae1886d40a3e3b628cd8829415163eff510bab11422507da02",
     "us_treasury_first_settlement": "dad7652d683eaf5d76b9eb4a0391912c70e68e073ec60a700286ba48a925294e",
-    "us_vti_bil_intraday_risk": "907c87970441974f0af5703b44760b3d4218d9efdafad64d439235ead9179a11"
+    "us_vti_bil_intraday_risk": "907c87970441974f0af5703b44760b3d4218d9efdafad64d439235ead9179a11",
+    "hk_ipo_cluster_attention": "adcf2e9836e8c528beedb8e3958d850c8037ea538c501d06a306c9462326402c",
+    "us_vti_bil_trim_crisis": "897fedfed3d7067d33b48bb35bcd66c6c2c5f825c9bb13f9fde6d2e91020edea",
+    "us_vti_bil_trend_income": "a9a92014e357551d03bd6b1b4882e39aba464d996fb418d2516baf17ebd69f5e"
   },
   "filing_event": {
     "sources": [
