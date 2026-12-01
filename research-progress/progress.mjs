@@ -315,6 +315,22 @@ if (typeof document !== 'undefined') {
   }
   const recordPageSize = 18
   let snapshot = null, failed = false, inflight = false, selectedEvidenceView = null, recordLimit = recordPageSize
+  let strategyStatus = 'all'
+  const strategyGroups = [
+    ['paper', '纸面跟踪', '按实际日期记录的模拟账户'],
+    ['review', '历史复核', '已有历史结果，仍需核对资金、费用或后续表现'],
+    ['unknown', '待补数据', '关键行情、资金或成交条件尚待核实'],
+    ['closed', '已筛退', '固定规则未通过原有筛选条件']
+  ]
+  const strategyTypes = { trend: '趋势择时', cash: '现金管理', hold: '买入持有', other: '其他策略' }
+  const strategyMetadata = {
+    'us-tip-history-B': ['us', 'hold'], 'us-tip-history-A': ['us', 'hold'],
+    'us-flot-history': ['us', 'cash'], 'us-sgov-carry': ['us', 'cash'],
+    'us-gld-monthly': ['us', 'trend'], 'us-vti-cash-2025': ['us', 'trend'], 'us-vti': ['us', 'trend'],
+    'cash-03152': ['hk', 'cash'], 'gold-feasibility': ['hk', 'trend'], 'hsi-02800-longhold': ['hk', 'trend'],
+    'nasdaq-03034': ['hk', 'trend'], 'nasdaq-monthly': ['hk', 'trend'], 'sp500-03195': ['hk', 'trend'],
+    'dividend-03110': ['hk', 'trend']
+  }
   function selectEvidenceView(key) {
     selectedEvidenceView = key
     for (const tab of ['history', 'paper']) { find(`${tab}-view`).hidden = tab !== key; find(`${tab}-tab`).setAttribute('aria-pressed', String(tab === key)) }
@@ -822,13 +838,56 @@ if (typeof document !== 'undefined') {
     }
   }
   function renderCards(data) {
-    find('cards').replaceChildren()
-    for (const card of data.cards) {
+    const root = find('cards')
+    root.replaceChildren()
+    const currentMarket = find('strategy-market').value, currentType = find('strategy-type').value
+    const capitalSelect = find('strategy-capital')
+    for (const option of capitalSelect.options) {
+      option.hidden = option.value !== 'all' && !data.cards.some(card => String(card.capital_hkd) === option.value)
+      if (option.hidden && option.selected) capitalSelect.value = 'all'
+    }
+    const term = find('strategy-search').value.trim().toLowerCase()
+    const filtered = data.cards.map(card => {
+      const [market, type] = strategyMetadata[card.id] ?? [null, 'other']
+      const status = card.id === 'us-sgov-carry' && data.sgov_paper?.activated ? 'paper'
+        : strategyGroups.some(([id]) => id === card.status) ? card.status : 'review'
+      return {card, market, type, status}
+    }).filter(({card, market, type}) =>
+      (currentMarket === 'all' || market === currentMarket) &&
+      (currentType === 'all' || type === currentType) &&
+      (capitalSelect.value === 'all' || String(card.capital_hkd) === capitalSelect.value) &&
+      [card.name, card.conclusion, card.status_label, strategyTypes[type]].some(text => text.toLowerCase().includes(term)))
+    const buttonBar = find('strategy-status')
+    if (!buttonBar.children.length) {
+      for (const [id, label] of [['all', '全部'], ...strategyGroups]) {
+        const button = element('button', undefined, 'strategy-chip')
+        button.type = 'button'
+        button.dataset.status = id
+        button.append(element('span', label), element('small', 0))
+        buttonBar.append(button)
+      }
+    }
+    for (const button of buttonBar.children) {
+      const id = button.dataset.status
+      button.setAttribute('aria-pressed', String(id === strategyStatus))
+      button.lastElementChild.textContent = id === 'all' ? filtered.length : filtered.filter(entry => entry.status === id).length
+    }
+    const displayed = filtered.filter(entry => strategyStatus === 'all' || entry.status === strategyStatus)
+    find('strategy-count').textContent = `显示 ${displayed.length} / ${data.cards.length} 个策略账户案例`
+    if (!displayed.length) root.append(element('p', '没有符合当前筛选条件的案例。可重置筛选，或打开纸面账本查看分档记录。', 'empty-state'))
+
+    function makeCard({card, market, type, status}) {
       const article = element('article', undefined, 'study')
+      article.dataset.strategy = card.id
       const head = element('div', undefined, 'study-head')
       const originalA = card.id === 'us-tip-history-A' && data.tip_continuation?.status === 'accepted_rejected_B'
-      head.append(element('h3', card.name), element('span', originalA ? 'A原验收记录 · 当时后段未检验' : card.status_label, `badge ${card.status}`))
-      article.append(head, element('p', `${new Intl.NumberFormat('zh-HK').format(card.capital_hkd)} 港币假设账户 · ${card.period}\n${card.basis}`, 'basis'))
+      const paperLabel = card.id === 'us-sgov-carry' && status === 'paper'
+        ? (data.sgov_paper.valuation_current === false ? '纸面估值待补' : '纸面跟踪中') : card.status_label
+      head.append(element('h3', card.name), element('span', originalA ? 'A原验收记录 · 当时后段未检验' : paperLabel, `badge ${status}`))
+      const tags = element('p', undefined, 'strategy-tags')
+      tags.append(element('span', market === 'hk' ? '港股上市' : market === 'us' ? '美股上市' : '市场待分类'),
+        element('span', strategyTypes[type]), element('span', `HK$${new Intl.NumberFormat('zh-HK').format(card.capital_hkd)}`))
+      article.append(head, tags, element('p', `历史案例 · ${card.period}\n${card.basis}`, 'basis'))
       for (const result of card.results) {
         const row = element('div', undefined, 'result-row'), detail = element('div')
         row.append(element('span', result.cost === 'base' ? '基础' : '压力', 'cost-label'))
@@ -841,7 +900,18 @@ if (typeof document !== 'undefined') {
         row.append(detail); article.append(row)
       }
       article.append(element('p', card.conclusion), element('p', originalA ? `原验收时下一步：${card.next} 最新B独立检验已在上方展示。` : card.next, 'next'))
-      find('cards').append(article)
+      return article
+    }
+    for (const [id, label, note] of strategyGroups) {
+      const items = displayed.filter(entry => entry.status === id)
+      if (!items.length) continue
+      const group = element('section', undefined, 'strategy-group')
+      const heading = element('div', undefined, 'strategy-group-heading')
+      heading.append(element('h3', label), element('span', items.length), element('p', note, 'caption'))
+      const cards = element('div', undefined, 'cards')
+      for (const item of items) cards.append(makeCard(item))
+      group.append(heading, cards)
+      root.append(group)
     }
   }
   function renderRecords() {
@@ -993,6 +1063,22 @@ if (typeof document !== 'undefined') {
   find('factor-search').addEventListener('input', () => { if (snapshot) renderFactors(snapshot) })
   find('archive-link').addEventListener('click', () => { find('scope').value = 'factor-archive'; find('search').value = ''; resetRecords() })
   find('jump-paper').addEventListener('click', () => selectEvidenceView('paper'))
+  find('strategy-paper-link').addEventListener('click', () => selectEvidenceView('paper'))
+  const refreshStrategies = () => { if (snapshot) renderCards(snapshot) }
+  for (const id of ['strategy-market', 'strategy-type', 'strategy-capital']) find(id).addEventListener('change', refreshStrategies)
+  find('strategy-search').addEventListener('input', refreshStrategies)
+  find('strategy-status').addEventListener('click', event => {
+    const button = event.target.closest('button[data-status]')
+    if (!button) return
+    strategyStatus = button.dataset.status
+    refreshStrategies()
+  })
+  find('strategy-reset').addEventListener('click', () => {
+    strategyStatus = 'all'
+    for (const id of ['strategy-market', 'strategy-type', 'strategy-capital']) find(id).value = 'all'
+    find('strategy-search').value = ''
+    refreshStrategies()
+  })
   for (const key of ['history', 'paper']) find(`${key}-tab`).addEventListener('click', () => selectEvidenceView(key))
   setInterval(updateFreshness, 10000)
   setInterval(() => { if (document.visibilityState === 'visible') refresh() }, 60000)

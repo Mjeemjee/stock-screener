@@ -142,6 +142,22 @@ h1 { font-size: clamp(38px, 5.2vw, 69px); line-height: 1.12; letter-spacing: -.0
 .library-body { display: flow-root; }
 .more-records { display: block; margin: 14px auto 0; min-height: 42px; }
 .empty-state { color: var(--muted); padding: 15px 0; }
+.strategy-controls { padding: 15px; background: white; border: 1px solid var(--line); border-radius: 10px; }
+.strategy-status { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.strategy-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; font-size: 13px; }
+.strategy-chip small,.strategy-group-heading>span { font: 600 12px var(--number); color: var(--muted); }
+.strategy-chip[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.strategy-chip[aria-pressed="true"] small { color: #fff; }
+.strategy-filters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) minmax(140px,1.4fr) auto; align-items: end; gap: 9px; }
+.strategy-filters label { color: var(--muted); display: grid; gap: 4px; font-size: 12px; min-width: 0; }
+.strategy-filters input,.strategy-filters select { border-color: var(--line); }
+#strategy-reset { min-height: 41px; }
+#strategy-count { margin: 10px 0 0; }
+.strategy-group { margin-top: 21px; }
+.strategy-group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 9px; margin-bottom: 8px; }
+.strategy-group-heading .caption { margin: 0; }
+.strategy-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.strategy-tags span { padding: 2px 7px; color: #49368e; background: #f0ecfa; border-radius: 4px; font-size: 11px; }
 
 @media (max-width: 900px) {
   .masthead { padding-inline: 24px; }
@@ -149,6 +165,7 @@ h1 { font-size: clamp(38px, 5.2vw, 69px); line-height: 1.12; letter-spacing: -.0
   .sync { display: block; }
   .sync p { margin-bottom: 7px; }
   #factor-list { grid-template-columns: minmax(0,1fr); }
+  .strategy-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 640px) {
   html { scroll-padding-top: 114px; }
@@ -177,6 +194,8 @@ h1 { font-size: clamp(38px, 5.2vw, 69px); line-height: 1.12; letter-spacing: -.0
   .diagnostic { grid-template-columns: 1fr; }
   .section-heading h2 { font-size: 22px; }
   .study .result-row { width: auto; display: grid; }
+  .strategy-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .strategy-filters label:nth-child(4) { grid-column: 1/-1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
