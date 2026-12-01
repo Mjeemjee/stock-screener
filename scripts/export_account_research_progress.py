@@ -5934,6 +5934,8 @@ def main():
         ('us_vti_bil_futu_close_feasibility', 'us-vti-bil-futu-close-feasibility-20261201-v1274', '前向 · 富途收盤訂單可行性'),
         ('us_vti_bil_opening_limit', 'us-vti-bil-opening-limit-20261201-v1276', '美股 · 普通限價開盤情景'),
         ('us_vti_bil_opening_paper', 'us-vti-bil-opening-forward-20261201-v1277', '前向 · 普通限價開盤登記'),
+        ('us_mub_redemption', 'us-next-mechanism-20261201-v1278', '美股 · 市政債贖回反轉'),
+        ('hk_03440_prior_absence', 'hk-03440-first-ticket-absence-20261201-v1279', '前向 · 港股首場無票據'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
