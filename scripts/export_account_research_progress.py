@@ -6082,6 +6082,8 @@ def main():
         ('us_dec02_preopen_0730', 'us-dec02-0730-preopen-intake-20261202-v1425', '美股 · 07:30原登記'),
         ('us_vtip_historical_fx', 'us-vtip-historical-usdhkd-20261202-v1426', '美股 · 抗通脹債港滙復算'),
         ('us_vtip_distribution_friction', 'us-vtip-distribution-friction-20261202-v1427', '美股 · 抗通脹債分派稅費'),
+        ('hk_forward_curve_monthly', 'hk-hkd-forward-curve-03110-20261202-v1428', '港股 · 港元遠期曲線'),
+        ('hk_downside_monthly_03110', 'hk-03110-monthly-downside-shares-20261202-v1429', '港股 · 下行波動佔比'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
