@@ -6009,12 +6009,18 @@ def main():
         ('research_funnel_baseline_audit', 'research-funnel-baseline-audit-20261202-v1351', '研究複核 · 為何篩退'),
         ('hk_half_session_reopen', 'hk-source-first-simple-control-20261202-v1352', '港股 · 半日市後復市'),
         ('hk_cash_fund_platform', 'hk-cash-fund-platform-20261202-v1353', '港元貨基 · 富途渠道與到賬'),
+        ('us_short_credit_nov30_paper', 'us-short-credit-nov30-paper-20261202-v1355', '紙面 · VCSH／VGSH 第六場'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
         if gate.exists():
             result=read(gate)
-            assert (result['orders'],result['new_forward'])==(0,False)
+            if key=='us_short_credit_nov30_paper':
+                assert (result['orders'],result['new_forward'],result['observations'],
+                        result['session'],result['new_fills'])==(0,True,6,'2026-11-30',0)
+                assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
+            else:
+                assert (result['orders'],result['new_forward'])==(0,False)
             assert all(digest(gate.parent/file)==expected for file,expected in result['pins'].items())
             extra_sources[key]=gate
             current_work['owners'].insert(0,dict(name=title,status='snapshot',task=result['site_summary']))
