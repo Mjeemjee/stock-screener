@@ -6077,6 +6077,7 @@ def main():
         ('us_brkb_paid_buyback_filter', 'us-brkb-buyback-price-20261202-v1420', '美股 · BRK.B回購價'),
         ('us_vtip_stock_development', 'us-vtip-stock-short-bond-20261202-v1421', '美股 · 抗通脹債開發段'),
         ('us_vtip_stock_confirm', 'us-vtip-stock-short-bond-holdout-20261202-v1422', '美股 · 抗通脹債後段'),
+        ('us_vtip_source_preflight', 'us-vtip-forward-source-preflight-20261202-v1423', '美股 · 抗通脹債行情預檢'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
