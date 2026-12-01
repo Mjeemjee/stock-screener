@@ -5932,6 +5932,7 @@ def main():
         ('us_vti_bil_prior_live_probe', 'us-etf-prior-close-preflight-20261201-v1273', '前向 · 雙源前收與競價逐筆'),
         ('hk_02823_exdate_continuation', 'hk-next-mechanism-20261201-v1275', '港股 · A50除息後延續'),
         ('us_vti_bil_futu_close_feasibility', 'us-vti-bil-futu-close-feasibility-20261201-v1274', '前向 · 富途收盤訂單可行性'),
+        ('us_vti_bil_opening_limit', 'us-vti-bil-opening-limit-20261201-v1276', '美股 · 普通限價開盤情景'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
