@@ -6071,6 +6071,7 @@ def main():
         ('us_msci_eem_fee_floor', 'us-msci-eem-fee-floor-20261202-v1416', '美股 · EEM三檔費用'),
         ('hk_02800_cash_opportunity', 'hk-mortgage-02800-cash-opportunity-20261202-v1415', '港股 · 02800有息現金參照'),
         ('hk_02800_third_history', 'hk-mortgage-02800-recent-check-20261202-v1413', '港股 · 02800第三段檢驗'),
+        ('us_term_treasury_year_full', 'us-term-treasury-full-year-20261202-v1417', '美股 · 年度到期國債'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
