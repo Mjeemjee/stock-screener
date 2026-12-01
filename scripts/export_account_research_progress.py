@@ -5894,6 +5894,9 @@ def main():
         ('us_bond_nov30_source_gap', 'us-short-credit-nov30-source-check-20261201-v1236', '美股 · VCSH／VGSH行情缺口'),
         ('sgov_cash_through_nov30', 'us-sgov-cash-through-nov30-20261201-v1237', '美股 · SGOV月末現金連續性'),
         ('us_vti_month_end_drift', 'us-next-mechanism-20261201-v1235', '美股 · 股債偏離與VTI月末回補'),
+        ('hk_03110_daily_tail_divergence', 'hk-03110-daily-tail-divergence-20261201-v1239', '港股 · 03110四週漲跌背離'),
+        ('hk_03086_late_month_end', 'hk-03086-late-month-end-20261201-v1240', '港股 · 03086月末收盤補核'),
+        ('us_jets_fuel_spread', 'us-next-mechanism-20261201-v1238', '美股 · 航煤價差與JETS'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
