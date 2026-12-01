@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T15:36:14.481770+08:00",
+  "updated_at": "2026-12-01T21:45:09.085278+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 15:25 HKT",
+    "team_updated_at": "2026-12-01 15:38 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 12月2日港股盤前登記已封",
+        "status": "snapshot",
+        "task": "12月2日03152／03440已封次場，03195已封獨立取證，零新成交。12月1日回購組合收盤三源一致、18帳條件估值已核；11月30日仍缺證。"
+      },
+      {
+        "name": "美股 · VTI／BIL金融危機",
+        "status": "snapshot",
+        "task": "VTI三分之一＋BIL：2008年和2007–11連續持有，三種本金×兩個入場日×開收盤，各12格全虧且輸全BIL；2009獨立重置12/12通過。獨立複算36格一致，無新交易。"
+      },
+      {
+        "name": "美股 · 瓦楞紙箱出貨",
+        "status": "snapshot",
+        "task": "包装公司每工作日纸箱出货增长，20份原始SEC季报有12份合格且全为正。正常／晚入毛赚17.77%／13.78%，低于前置同股同天数21.05%／15.69%；能买整股，择时开发筛退。"
+      },
       {
         "name": "前向 · 03195盤後兩小時取證",
         "status": "snapshot",
@@ -18005,7 +18020,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T15:36:16.294003+08:00",
+    "checked_at": "2026-12-01T21:45:14.301842+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18237,7 +18252,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T15:36:15.137298+08:00",
+    "checked_at": "2026-12-01T21:45:10.996502+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18333,7 +18348,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "edbd6bae42992c10376e0f4882a4bd6163a6cbc18e180cc58d82749ea5a3fcdf",
+    "mining_team": "b71fd06d7d01e6a30c0b0b7960fb24d6e80e11ef72820a1cd4a8051fdf2c569d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19066,7 +19081,10 @@
     "hk_03195_cts_capacity": "719e229d9c9dd9bef04ac6d1c60d16fb51294e8ffaaab02d548b988461c701e6",
     "us_snap_grocery_mechanism": "51fba91b49daadb154020005acdad78a987f629b1de1953fd9d2d554c19b9c17",
     "hk_03195_two_hour_capacity": "e6ccd90b9a3d368b6daf3bdc1b9f58c5753c661b3dae9f045c0657291e0bafd7",
-    "hk_03195_two_hour_shadow": "b679974365a82608f9d5a6b90ad8a4a462adb7240baf644ad45ce6385ae405e4"
+    "hk_03195_two_hour_shadow": "b679974365a82608f9d5a6b90ad8a4a462adb7240baf644ad45ce6385ae405e4",
+    "us_pkg_carton_mechanism": "f81fda46f98f9b5c975d6480b9be600142288d7a9a7ed6a42e311fc815012950",
+    "us_vti_bil_early_crisis": "d1d8043091134e21ea48062c259e5227ce486eaef4cb3bcb340006e4453858a2",
+    "hk_dec02_tickets_verified": "e37640cb4565541230c5303a9de0e4c38ac6db63b8d4e69e9e3c0683667e87b6"
   },
   "filing_event": {
     "sources": [
