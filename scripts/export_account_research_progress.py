@@ -6044,6 +6044,9 @@ def main():
         ('us_short_credit_dec01_claims', 'us-short-credit-dec01-entitlement-20261202-v1386', '紙面 · 短債12月分派預核'),
         ('hk_trahk_odd_lot_capability', 'hk-02800-odd-lot-readiness-20261202-v1387', '港股 · 盈富基金碎股'),
         ('us_dec01_close_evidence', 'us-dgro-issuer-layout-20261202-v1388', '紙面 · 美股12月1日收市證據'),
+        ('us_bil_2023_qii_archive', 'us-bil-2023-qii-archive-20261202-v1390', '美股 · BIL 2023逐筆分類'),
+        ('us_vti_bil_full_income', 'us-vti-bil-full-income-20261202-v1391', '美股 · 股債三年派息'),
+        ('hk_mortgage_primary_share', 'market-distinct-20261202-v1389', '港股 · 一手住宅按揭佔比'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
