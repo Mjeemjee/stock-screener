@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T23:00:06.435905+08:00",
+  "updated_at": "2026-12-01T23:17:40.296671+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 22:57 HKT",
+    "team_updated_at": "2026-12-01 23:16 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SCHB整股份數粒度",
+        "status": "snapshot",
+        "task": "2025同一SCHB按1股對3股倍數，壓力24格12正6負6平；1萬檔股倉最多多3.60百分點，淨差−23至+14港元。變化來自敞口，零新交易。"
+      },
       {
         "name": "美股 · VTI／BIL分派再投費用門檻",
         "status": "snapshot",
@@ -18075,7 +18080,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T23:00:14.622980+08:00",
+    "checked_at": "2026-12-01T23:17:56.800139+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18307,7 +18312,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T23:00:08.829357+08:00",
+    "checked_at": "2026-12-01T23:17:45.350983+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18403,7 +18408,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "abcd895412e3073ecc7c43120f589498cdf5bb4bea6b9d58990a47d71c5e27c6",
+    "mining_team": "29f98efd61fa9ffa0ff76643abd5b6c095ab68ada20c9ced3f60fc8a424a7dca",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19150,7 +19155,8 @@
     "hk_03195_flag_price_bound": "9f9c3e1f3a5897076f434424db87f90f1ac9611d9cd35946e6bd8f84381a2226",
     "us_arca_anonymous_rollover": "3a24ede715d54c8f29a4d8d00c495befcd4a9cf7f657f66aa7d81bc525d0c1ce",
     "us_vti_bil_close_join": "9860d0930b3ce1942201146e56f14616e94edcdfaf81eb6d2b7aac90be01b324",
-    "us_vti_bil_reinvest_cost_cap": "2256d78f60eee96ba3281b1c3dc521ac7c1fa3d092946ea91c6292329b1dd632"
+    "us_vti_bil_reinvest_cost_cap": "2256d78f60eee96ba3281b1c3dc521ac7c1fa3d092946ea91c6292329b1dd632",
+    "us_schb_share_granularity": "eb8d593cfdca9be740c7a88684a99decf5aa4fe980b5a597115ed17ff7795197"
   },
   "filing_event": {
     "sources": [
