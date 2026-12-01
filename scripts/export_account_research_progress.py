@@ -5982,6 +5982,7 @@ def main():
         ('us_vti_bil_crisis_entry_months', 'us-vti-bil-crisis-entry-months-20261202-v1324', '美股 · 危機期入場月份壓力'),
         ('us_vti_hkd_reserve_quarterly', 'us-vti-hkd-reserve-quarterly-20261202-v1325', '港美 · 港元貨基季度比較'),
         ('us_hkd_reserve_fee_tolerance', 'us-hkd-reserve-fee-tolerance-20261202-v1326', '港美 · 港元貨基渠道費用'),
+        ('us_vix_credit_divergence', 'us-vix-credit-divergence-20261202-v1327', '美股 · VIX與信用強弱聯動'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
