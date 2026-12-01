@@ -5913,6 +5913,9 @@ def main():
         ('us_bdc_nav_absolute_discount', 'us-bdc-absolute-discount-diagnostic-20261201-v1255', '美股 · BDC實際NAV折價'),
         ('us_cwb_bil_half', 'us-next-mechanism-20261201-v1254', '美股 · 可轉債與短債半倉'),
         ('us_cwb_bil_one_third', 'us-cwb-bil-one-third-20261201-v1256', '美股 · 三分之一可轉債與短債'),
+        ('hk_a50_highdiv_allocation', 'hk-a50-highdiv-equity-diversification-20261201-v1258', '港股 · A50與高息等額組合'),
+        ('us_cwb_funded', 'us-cwb-funded-20261201-v1257', '美股 · 可轉債與短債整股費後'),
+        ('us_vti_bil_candidate', 'us-cwb-funded-control-check-20261201-v1259', '美股 · 寬基加短債整股對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
