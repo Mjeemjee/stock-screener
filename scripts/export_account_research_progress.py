@@ -5900,6 +5900,9 @@ def main():
         ('hk_a50_peer_turnover_share', 'hk-a50-peer-turnover-share-20261201-v1242', '港股 · A50同指數ETF相對成交份額'),
         ('us_an_car_price_sales', 'us-next-mechanism-20261201-v1241', '美股 · 新車價量與AutoNation'),
         ('us_vti_timing_fee_attribution', 'us-vti-month-end-fee-attribution-20261201-v1243', '美股 · VTI月末費率與入場時點'),
+        ('us_rhi_hires_gap', 'us-next-mechanism-20261201-v1244', '美股 · 職位空缺與實際招聘'),
+        ('hk_a50_asymmetric_beta', 'hk-a50-dividend-asymmetric-beta-20261201-v1245', '港股 · 02823上下行聯動'),
+        ('hk_02823_duration_placebo', 'hk-02823-duration-placebo-20261201-v1246', '港股 · 02823同持倉長度對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
