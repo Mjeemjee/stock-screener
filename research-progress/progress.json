@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T12:54:32.261331+08:00",
+  "updated_at": "2026-12-01T13:02:29.950674+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 12:42 HKT",
+    "team_updated_at": "2026-12-01 12:55 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 富途收盤訂單可行性",
+        "status": "snapshot",
+        "task": "富途香港App有收盤市價單，無限價上限；OpenAPI未列出可直接復刻美股收盤限價。VTI歷史3,521場有7場超預留，2萬檔1場超分腿US$12.19。匿名逐筆午夜後仍只開11月27日。零正式成交。"
+      },
+      {
+        "name": "港股 · A50除息後延續",
+        "status": "snapshot",
+        "task": "02823除息后五事件，3万正常净+465.21且胜同指数；延一场虽净+580.38却输同指数347.54，三档筛退。"
+      },
       {
         "name": "前向 · 雙源前收與競價逐筆",
         "status": "snapshot",
@@ -17855,7 +17865,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T12:54:33.749428+08:00",
+    "checked_at": "2026-12-01T13:02:31.210645+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18087,7 +18097,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T12:54:32.751454+08:00",
+    "checked_at": "2026-12-01T13:02:30.412063+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18183,7 +18193,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ce96332b3a7b433a7758c92c423b2de87ccdeed3496f3a458820be4d5932c92b",
+    "mining_team": "6ee1d13124f788321f2822f0c2ac7ad303630b057244029ce372dcb356419ef8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18886,7 +18896,9 @@
     "hk_mainboard_avg_trade_size": "81aaf2c48be36fea28d23b9627e6f45fc992d932d1faa06246823b629384604b",
     "us_vti_bil_monthly_trim": "176a16c6290dd850fff6dd0eb1a30dd7953a90bf4fa90693f4ef4152d8b1d0b2",
     "us_ewj_tokyo_holiday_resume": "97d98df6207d083ba71fc0f2c344c96a7cea26e9c0562a2ae24b9e6bda993a93",
-    "us_vti_bil_prior_live_probe": "d1c2a77a0ce70176058c3af7da11464afbb289755bb67f5b872805dd9724445b"
+    "us_vti_bil_prior_live_probe": "d1c2a77a0ce70176058c3af7da11464afbb289755bb67f5b872805dd9724445b",
+    "hk_02823_exdate_continuation": "a13f0d06474be0be64a192dba36bf5c829cf0b9bb12f070235162190750cb854",
+    "us_vti_bil_futu_close_feasibility": "e34111da6e985cacedab6ac44cdaa361e5ece1481f5a46087d2c1765fa94a06b"
   },
   "filing_event": {
     "sources": [
