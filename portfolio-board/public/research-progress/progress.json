@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:30:41.684839+08:00",
+  "updated_at": "2026-12-02T02:36:09.631335+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 02:30 HKT",
+    "team_updated_at": "2026-12-02 02:36 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "研究複核 · 為何篩退",
+        "status": "snapshot",
+        "task": "近期15條各機制中，13條做組合對照、11條至少輸或打平一個；有去最佳期的11條中8條仍輸。"
+      },
+      {
+        "name": "美股 · VTI 四分之一股倉",
+        "status": "snapshot",
+        "task": "132格回撤均下降，淨正且勝全BIL次數1萬由19／20降至14／14，其餘不增；保留原紙面。"
+      },
       {
         "name": "港股 · 回購擬註銷與庫存股",
         "status": "snapshot",
@@ -18230,7 +18240,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T02:30:42.930333+08:00",
+    "checked_at": "2026-12-02T02:36:10.954343+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18462,7 +18472,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T02:30:42.134229+08:00",
+    "checked_at": "2026-12-02T02:36:10.126319+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18558,7 +18568,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "eb96c8bd987c98a23d31f4e0e87b748e2a6114ed94f22314b6225ea0d1074635",
+    "mining_team": "79efcdb5ed9633248f299a92333c38a666bcd94e8b33cf40cd95be55f7628e91",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19336,7 +19346,9 @@
     "us_bls_dining_food_employment": "57037c59f77ff3f66ad1d9dea7e597d36534aed3e3f14e509dd2c8c7437b06ee",
     "us_vti_bil_holding_horizons": "2ada287e69d9310566dbd8a9412677a0d171f16aa3c7dad5e689d70fe9bc8fa4",
     "us_share_compensation_intensity": "e99d3048b03ac57246e3c4e91c9317edcddf9fe77e00a510dae0bab01d9f14a0",
-    "hk_repurchases_cancel_treasury": "4ad2caa92b8a3e67ae0d464c273c952f3289d64478465d89dda0afb8ca43e057"
+    "hk_repurchases_cancel_treasury": "4ad2caa92b8a3e67ae0d464c273c952f3289d64478465d89dda0afb8ca43e057",
+    "us_vti_bil_quarter_equity": "86e643d081da64bbb57eb30dcd601b11cbed932c39c203852120ccfd62f988a1",
+    "research_funnel_baseline_audit": "7c2feb1bb804086e750cc1531d16f4a734aec8bf227b04a9f6f2042152c8dff8"
   },
   "filing_event": {
     "sources": [
