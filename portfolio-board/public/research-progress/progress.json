@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:11:00.462722+08:00",
+  "updated_at": "2026-12-01T14:22:21.103026+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 14:10 HKT",
+    "team_updated_at": "2026-12-01 14:21 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9017,9 +9017,24 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "美股 · 寬基分兩次入場",
+        "status": "snapshot",
+        "task": "VTI股倉隔三個月分批，2020與2022六格各全減少回撤及虧損／增收益，但兩個完整窗12格全部少賺、2023–25回撤0/6改善；1萬部分首場買不到一股。"
+      },
+      {
+        "name": "港股 · 就業不足率初值",
+        "status": "snapshot",
+        "task": "03110就业不足率首报择时，12窗、2次独立入场，正常/延一场+0.44%/+0.16%均输同仓，开发筛退。"
+      },
+      {
         "name": "美股 · 保證金擇時整股費後",
         "status": "snapshot",
         "task": "券商保證金總額擇時2012–21整股費後，三檔12格均正，回撤低；全部落後常駐三分之一VTI，主1萬檔只賺HK$1,347、靜持HK$8,379，原條件未晉級。"
+      },
+      {
+        "name": "美股 · 保證金口徑銜接",
+        "status": "snapshot",
+        "task": "16 季原版保证金总额信号全部核验，仅核信号来源，尚未计算收益。9 个股票季、7 个短债季。2023-06-08 改用总额005，20 次分项合计无误；若沿用仅客户003，将错判2024Q2、2025Q1。"
       },
       {
         "name": "港美 · 寬基與港元貨基",
@@ -17930,7 +17945,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T14:11:02.747848+08:00",
+    "checked_at": "2026-12-01T14:22:22.965970+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18162,7 +18177,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T14:11:01.353987+08:00",
+    "checked_at": "2026-12-01T14:22:21.818759+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18258,7 +18273,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d13b550bb05e35cca568109a060048baea37e47b533c145bb6bb73baf838a5d0",
+    "mining_team": "55b849138f237d22f7915dce526c6e2679b41ec552ad8b9746b8613476f21808",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18976,7 +18991,10 @@
     "us_vti_bil_interest_cash": "8cffe4fc6755cf3f26c92f4bb3c8b0194fc373e2c222a15e956d84a6b87d9c68",
     "us_vti_bil_historical_fx": "d0d6fbea96653ce09096f1e6da6e5a7c5c9408026b6bf822f0f2e415f55f40e6",
     "us_vti_hkd_reserve": "3a9bd9c73b9821896a0038100b6ce67346f4ecb9a8833bf8af119ea66528d60b",
-    "us_margin_credit_funded": "78c3bcfcb62ad197c6de2e0da913b2c00f85c41fcea1d6ad07f2a524ddc783f6"
+    "us_margin_credit_release_bridge": "d937ae57700edcd2e28529bf3be5d4cfa26643403c18e2559b1b2c8ae06db65a",
+    "us_margin_credit_funded": "78c3bcfcb62ad197c6de2e0da913b2c00f85c41fcea1d6ad07f2a524ddc783f6",
+    "hk_underemployment_first_release": "57525d8683a8834c45d588a3687954d00c8d74777768fbe481e5f4274334e085",
+    "us_vti_staged_entry": "0cd313c2ea98ff710e1cfd9def7a53ca9f6922908b3d6d0eca62060f8a2c8030"
   },
   "filing_event": {
     "sources": [

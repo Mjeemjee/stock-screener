@@ -5946,6 +5946,8 @@ def main():
         ('us_vti_hkd_reserve', 'us-vti-hkd-reserve-20261201-v1287', '港美 · 寬基與港元貨基'),
         ('us_margin_credit_release_bridge', 'us-broker-credit-source-bridge-20261201-v1289', '美股 · 保證金口徑銜接'),
         ('us_margin_credit_funded', 'us-broker-credit-funded-20261201-v1288', '美股 · 保證金擇時整股費後'),
+        ('hk_underemployment_first_release', 'hk-next-mechanism-20261201-v1291', '港股 · 就業不足率初值'),
+        ('us_vti_staged_entry', 'us-vti-staged-entry-20261201-v1290', '美股 · 寬基分兩次入場'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
