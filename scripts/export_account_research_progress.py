@@ -5943,6 +5943,7 @@ def main():
         ('hk_hsi_flash_gdp', 'hk-next-mechanism-20261201-v1284', '港股 · GDP預估與恒指配置'),
         ('us_vti_bil_interest_cash', 'us-vti-bil-interest-cash-20261201-v1286', '美股 · 寬基短債與有息港幣'),
         ('us_vti_bil_historical_fx', 'us-vti-bil-historical-fx-20261201-v1285', '美股 · 寬基短債歷史匯率'),
+        ('us_vti_hkd_reserve', 'us-vti-hkd-reserve-20261201-v1287', '港美 · 寬基與港元貨基'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
