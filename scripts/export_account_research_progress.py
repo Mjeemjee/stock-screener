@@ -6030,6 +6030,8 @@ def main():
         ('us_housing_start_completion_gap', 'market-distinct-20261202-v1372', '美股 · 單戶住宅開工完工差'),
         ('us_bil_tax_hurdle', 'us-bil-2023-tax-hurdle-20261202-v1373', '美股 · BIL 稅費打平線'),
         ('us_bil_switch_historical_fx', 'us-bil-switch-historical-fx-20261202-v1374', '港美 · 貨基轉 BIL 歷史匯率'),
+        ('hk_short_sell_list_net_removal', 'market-new-mechanism-20261202-v1375', '港股 · 可沽空名單淨移除'),
+        ('us_dgro_paid_hkd_reserve', 'us-dgro-paid-reserve-20261202-v1376', '港美 · DGRO／VGSH 與港元貨基'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
