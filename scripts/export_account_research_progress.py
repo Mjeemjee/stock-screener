@@ -5990,6 +5990,7 @@ def main():
         ('us_qqqm_relative_implied_vol_later', 'us-qqqm-relative-implied-vol-later-20261202-v1332', '美股 · QQQM後段複測'),
         ('us_gldm_downside_hedge_timing', 'us-gldm-downside-hedge-timing-20261202-v1333', '美股 · 黃金對沖月度切換'),
         ('hk_a50_intraday_price_impact', 'hk-a50-intraday-price-impact-20261202-v1334', '港股 · A50單位成交額價格衝擊'),
+        ('us_net_share_change', 'us-net-share-change-20261202-v1335', '美股 · 加權股數變化'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
