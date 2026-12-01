@@ -5909,6 +5909,10 @@ def main():
         ('hk_hsi_effective_spillover', 'hk-hsi-effective-spillover-20261201-v1250', '港股 · 恒指調倉生效後外溢'),
         ('us_bdc_nav_discount', 'us-next-mechanism-20261201-v1251', '美股 · BDC賬面折價與入場'),
         ('sgov_original_source_revisions', 'us-sgov-original-source-revisions-20261201-v1252', '美股 · SGOV原賬來源障礙'),
+        ('hk_mainboard_turnover_risk', 'hk-mainboard-turnover-risk-20261201-v1253', '港股 · 主板成交額與03110風險'),
+        ('us_bdc_nav_absolute_discount', 'us-bdc-absolute-discount-diagnostic-20261201-v1255', '美股 · BDC實際NAV折價'),
+        ('us_cwb_bil_half', 'us-next-mechanism-20261201-v1254', '美股 · 可轉債與短債半倉'),
+        ('us_cwb_bil_one_third', 'us-cwb-bil-one-third-20261201-v1256', '美股 · 三分之一可轉債與短債'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

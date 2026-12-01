@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T11:02:53.906514+08:00",
+  "updated_at": "2026-12-01T11:23:04.202161+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 10:49 HKT",
+    "team_updated_at": "2026-12-01 11:15 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 三分之一可轉債與短債",
+        "status": "snapshot",
+        "task": "CWB三分之一+BIL三分之二在已見開發期毛收益65.39%，晚入64.04%，日收回撤19.45%／19.35%。三檔成本待核。"
+      },
+      {
+        "name": "美股 · 可轉債與短債半倉",
+        "status": "snapshot",
+        "task": "50%可转债CWB加50%短美债BIL静持，2012–22毛赚95.05%，股债券简单对照77.16%；可转债权重升至78.89%，最大回撤23.55%，晚一天23.48%，一度21场亏22.32%。六路收益门槛皆过，四路风险超限，固定规则筛退。"
+      },
+      {
+        "name": "美股 · BDC實際NAV折價",
+        "status": "snapshot",
+        "task": "兩家BDC原選24季只有7季股價低於NAV，均ARCC；正常毛收益7.46%仍輸同持長9.27%，晚入樣本不足，未晉級。"
+      },
+      {
+        "name": "港股 · 主板成交額與03110風險",
+        "status": "snapshot",
+        "task": "03110主板成交强度季度风控，14季信号、12季两路共同，正常／晚入−4.76%／−6.50%，均输同仓和现金，开发筛退。"
+      },
       {
         "name": "美股 · SGOV原賬來源障礙",
         "status": "snapshot",
@@ -17750,7 +17770,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T11:02:56.904428+08:00",
+    "checked_at": "2026-12-01T11:23:05.459705+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -17982,7 +18002,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T11:02:55.063854+08:00",
+    "checked_at": "2026-12-01T11:23:04.657458+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18078,7 +18098,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5dbab35f65aefebe46bb921dd2a34dfa7900b85eb2a5b56c189d99c0dfb39f73",
+    "mining_team": "1528e13fdb31dd105af8e0a2fb6fcde5681ae3116d05a7683752de1b5a8b4fe6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -18760,7 +18780,11 @@
     "hk_a50_asymmetric_beta_cost": "edfba0ec88da3285f9b928589df9133f0a99a838335f9b32a3a84fa946fcdfe7",
     "hk_hsi_effective_spillover": "3dbc82ab3e5c01298e7b351a20eec2a3ade11a445cd359ef27f8eafbdeedafb3",
     "us_bdc_nav_discount": "f8b439dd98bd4ea3beac383b08535bd1e37f9decd30fc13a034a1f2b1f352929",
-    "sgov_original_source_revisions": "4920c58835d9ccc0c17ffaffc7554110f693a0af832f3edb92617c9e3ec5e696"
+    "sgov_original_source_revisions": "4920c58835d9ccc0c17ffaffc7554110f693a0af832f3edb92617c9e3ec5e696",
+    "hk_mainboard_turnover_risk": "8b4a1acbdf7349343e8527dd4ff4acaec7af4ae9065539c81fd32e306c3d48c8",
+    "us_bdc_nav_absolute_discount": "9d739061a320360899ca0ccc5fa4fb68f0138677e6969e4af90e9526e30a82f7",
+    "us_cwb_bil_half": "3178f8a63b621b0efedd99425823ddc4e63347c010070ae6532918b4173661ea",
+    "us_cwb_bil_one_third": "f21d796529a5c0d9609494f3772d0431fb7e218143e126a2eda3d0f9c2b4fcd9"
   },
   "filing_event": {
     "sources": [
