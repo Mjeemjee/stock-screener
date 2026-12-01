@@ -41,6 +41,12 @@ export default function AppShell({
               <h1 className="font-display text-lg sm:text-xl font-bold tracking-normal break-words">
                 {title}
               </h1>
+              <a
+                href={`${import.meta.env.BASE_URL}research-progress/#results-section`}
+                className="shrink-0 rounded-md border border-primary/30 px-2.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                策略库 <span aria-hidden="true">↗</span>
+              </a>
             </div>
             <nav aria-label="主导航" className="grid w-full shrink-0 grid-cols-3 gap-0.5 rounded-md border border-border bg-secondary/70 p-1 text-sm sm:grid-cols-5 lg:flex lg:w-auto">
               {NAV.map((n) => {
