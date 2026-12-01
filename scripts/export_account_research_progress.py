@@ -5991,6 +5991,7 @@ def main():
         ('us_gldm_downside_hedge_timing', 'us-gldm-downside-hedge-timing-20261202-v1333', '美股 · 黃金對沖月度切換'),
         ('hk_a50_intraday_price_impact', 'hk-a50-intraday-price-impact-20261202-v1334', '港股 · A50單位成交額價格衝擊'),
         ('us_net_share_change', 'us-net-share-change-20261202-v1335', '美股 · 加權股數變化'),
+        ('us_cash_margin_change', 'us-cash-margin-change-20261202-v1336', '美股 · 經營現金流率變化'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
