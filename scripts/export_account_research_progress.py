@@ -5966,6 +5966,11 @@ def main():
         ('us_vti_bil_10mo_funded', 'us-vti-bil-10mo-funded-20261201-v1308', '美股 · VTI十月均線危機費後'),
         ('us_sgov_dec_intent_cutoff', 'us-sgov-december-intent-cutoff-20261201-v1310', '前向 · SGOV十二月原帳缺票'),
         ('us_vti_bil_10mo_later', 'us-vti-bil-10mo-later-20261201-v1309', '美股 · VTI十月均線後段'),
+        ('us_vti_bil_dec02_intake', 'us-vti-bil-dec02-intake-20261201-v1311', '前向 · 美股盤前雙軌入口'),
+        ('us_arca_close_sample', 'us-arca-close-public-sample-20261201-v1312', '美股 · Arca收盤成交樣本'),
+        ('us_rost_nike_inventory', 'us-next-mechanism-20261201-v1313', '美股 · 品牌庫存與折扣零售'),
+        ('hk_03195_dec01_two_hour', 'hk-03195-dec01-two-hour-dry-run-20261201-v1314', '港股 · 03195盤後兩小時演練'),
+        ('hk_03195_flag_price_bound', 'hk-03195-flag-price-bound-20261201-v1315', '港股 · 03195標記量價格上界'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

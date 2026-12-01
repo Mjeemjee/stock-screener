@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T22:04:47.208542+08:00",
+  "updated_at": "2026-12-01T22:26:08.361506+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 21:45 HKT",
+    "team_updated_at": "2026-12-01 22:24 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195標記量價格上界",
+        "status": "snapshot",
+        "task": "03195 12月1日合格箱113,200股，按價位與箱容量最多扣32,304股，下界80,896股。加舊樣本，三檔各7/9日達量；零成交。"
+      },
+      {
+        "name": "港股 · 03195盤後兩小時演練",
+        "status": "snapshot",
+        "task": "03195 12月1日盤後兩路分鐘取數成功，24格中19格兩源都有、9格正量價量匹配；原全扣口徑三檔證據不足。"
+      },
+      {
+        "name": "美股 · 品牌庫存與折扣零售",
+        "status": "snapshot",
+        "task": "Nike库存同比增速高于营收的15轮，折扣零售商ROST正常／迟一天毛赚28.62%／31.68%，同窗XRT 34.84%／35.65%。删2020年反弹季度后，也落后同股前窗。1万本金可买3–8股，开发筛退。"
+      },
+      {
+        "name": "美股 · Arca收盤成交樣本",
+        "status": "snapshot",
+        "task": "11/30 NYSE Arca 四只ETF收盘成交与两路日线价一致，官价和修订条件查询零行；仅历史市场样本。"
+      },
+      {
+        "name": "前向 · 美股盤前雙軌入口",
+        "status": "snapshot",
+        "task": "12月2日美股首場手動入口覆蓋收盤4票及開盤2票，單項重試及截止檢核通過；真實窗口05:30開，六票待登記。"
+      },
       {
         "name": "美股 · VTI十月均線後段",
         "status": "snapshot",
@@ -18035,7 +18060,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T22:04:49.986927+08:00",
+    "checked_at": "2026-12-01T22:26:14.141957+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18267,7 +18292,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T22:04:48.218025+08:00",
+    "checked_at": "2026-12-01T22:26:10.414451+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18363,7 +18388,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "bed4f0d08e22ed9c20545b5391b3821680bc691e6865421cec665052549598d7",
+    "mining_team": "e3bae4e0aa37eca7d4d87cf0bac3430c6fedd18cb176997e6497169b063eb8a4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19102,7 +19127,12 @@
     "hk_dec02_tickets_verified": "e37640cb4565541230c5303a9de0e4c38ac6db63b8d4e69e9e3c0683667e87b6",
     "us_vti_bil_10mo_funded": "d09fc82dadcddd02c21ecaf1b2e47eacdf6e8e30d6fdf5b1ea5e3a7d6c49f03d",
     "us_sgov_dec_intent_cutoff": "387c4bc40f6521d72167342a00a7e78eb659a0540d403f49b8a103feae8ee4da",
-    "us_vti_bil_10mo_later": "c714b24914412885e2e7a1e9892c6d8ca5978a9e9928069f9ac440e434013e71"
+    "us_vti_bil_10mo_later": "c714b24914412885e2e7a1e9892c6d8ca5978a9e9928069f9ac440e434013e71",
+    "us_vti_bil_dec02_intake": "219f9f9300278945ffd98d8f0990c56de0bb9fd504ada1cc610346b1b17b2049",
+    "us_arca_close_sample": "add8946673d40693dfc46d585600e120f6586f6c0e631afd493ff93b01255c78",
+    "us_rost_nike_inventory": "62f998882abdc664d558b52303c97e6c863ae2a832c676e7d8c37a68a9844c62",
+    "hk_03195_dec01_two_hour": "98afb0135d348e4dcb77964abb54e8093abf12279a9a0a8b804eff71ad09671a",
+    "hk_03195_flag_price_bound": "9f9c3e1f3a5897076f434424db87f90f1ac9611d9cd35946e6bd8f84381a2226"
   },
   "filing_event": {
     "sources": [
