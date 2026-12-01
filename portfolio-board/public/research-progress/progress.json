@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:00:36.783987+08:00",
+  "updated_at": "2026-12-02T01:06:37.941677+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · QQQM相對隱含波動",
+        "status": "snapshot",
+        "task": "2021–22開發，三檔壓力24/24通過、各6輪；1萬最薄淨賺73.93港元。2023–25待固定規則複測。"
+      },
       {
         "name": "港股 · 國泰客運量與客座率",
         "status": "snapshot",
@@ -18135,7 +18140,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T01:00:38.014222+08:00",
+    "checked_at": "2026-12-02T01:06:39.151161+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18367,7 +18372,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T01:00:37.228888+08:00",
+    "checked_at": "2026-12-02T01:06:38.374909+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18463,7 +18468,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "889cd7a0b24af7f1c28fc4387f6fd66dd14f1a0f378238cdb3a1d50c655ac2d9",
+    "mining_team": "8a63a0a5e94f85148165507d2ac8167547ca9d008ccaa0e9d60197f90e25a64a",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19222,7 +19227,8 @@
     "us_vix_credit_divergence": "f6641a1d0b1ac01fdd2091043a3b9c4245e4eac818fa9207ae4780b884b0adc7",
     "us_vix_credit_matched_exposure": "17702021dc0ea34df6a235dd7896435c3a91b26999c8ab6d9deec92a9a7f86b3",
     "paper_evidence_priority": "adf4dddec34c654e789e21501bcd43331706740f88ff17bd99ebd57676c833d1",
-    "hk_cathay_passenger": "ac6b2426aabbd0d63d1539b6c5e32889031a2ddaacaf7a61c331aa5e1d12ab03"
+    "hk_cathay_passenger": "ac6b2426aabbd0d63d1539b6c5e32889031a2ddaacaf7a61c331aa5e1d12ab03",
+    "us_qqqm_relative_implied_vol": "8bdceab2ace04bd87059595e21b573ae8558335a6e16fb1847bde21c6b2b40bc"
   },
   "filing_event": {
     "sources": [
