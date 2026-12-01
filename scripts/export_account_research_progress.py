@@ -6054,6 +6054,8 @@ def main():
         ('hk_mortgage_02800_source_intake', 'hk-mortgage-02800-first-release-intake-20261202-v1396', '紙面 · 02800按揭公報收件'),
         ('us_payroll_sector_gap', 'us-payroll-sector-gap-20261202-v1397', '美股 · 就業差行業輪動'),
         ('hk_mortgage_02800_timing_placebo', 'hk-mortgage-02800-timing-placebo-20261202-v1398', '港股 · 02800時點對照'),
+        ('us_continuing_claims_development', 'us-continuing-claims-divergence-20261202-v1399', '美股 · 續領分歧開發'),
+        ('us_continuing_claims_holdout', 'us-continuing-claims-holdout-20261202-v1400', '美股 · 續領分歧後段'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
