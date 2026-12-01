@@ -5906,6 +5906,9 @@ def main():
         ('us_o_monthly_dividend_event', 'us-next-mechanism-20261201-v1248', '美股 · Realty Income月息調升'),
         ('hk_a50_asymmetric_beta_early', 'hk-a50-asymmetric-beta-early-20261201-v1247', '港股 · 02823聯動早期驗證'),
         ('hk_a50_asymmetric_beta_cost', 'hk-a50-asymmetric-beta-cost-diagnostic-20261201-v1249', '港股 · 02823聯動扣費與成交邊界'),
+        ('hk_hsi_effective_spillover', 'hk-hsi-effective-spillover-20261201-v1250', '港股 · 恒指調倉生效後外溢'),
+        ('us_bdc_nav_discount', 'us-next-mechanism-20261201-v1251', '美股 · BDC賬面折價與入場'),
+        ('sgov_original_source_revisions', 'us-sgov-original-source-revisions-20261201-v1252', '美股 · SGOV原賬來源障礙'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
