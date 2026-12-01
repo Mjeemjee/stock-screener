@@ -5959,6 +5959,7 @@ def main():
         ('hk_03195_cts_capacity', 'hk-03195-continuous-capacity-20261201-v1300', '港股 · 03195盤中限價容量'),
         ('us_snap_grocery_mechanism', 'us-next-mechanism-20261201-v1302', '美股 · 食品援助與零售'),
         ('hk_03195_two_hour_capacity', 'hk-03195-two-hour-capacity-20261201-v1301', '港股 · 03195兩小時限價容量'),
+        ('hk_03195_two_hour_shadow', 'hk-03195-two-hour-shadow-20261201-v1303', '前向 · 03195盤後兩小時取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
