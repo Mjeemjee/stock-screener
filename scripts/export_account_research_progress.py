@@ -6011,6 +6011,8 @@ def main():
         ('hk_cash_fund_platform', 'hk-cash-fund-platform-20261202-v1353', '港元貨基 · 富途渠道與到賬'),
         ('us_short_credit_nov30_paper', 'us-short-credit-nov30-paper-20261202-v1355', '紙面 · VCSH／VGSH 第六場'),
         ('us_equal_weight_rebalance_short', 'market-structural-control-20261202-v1354', '美股 · 等權指數季度重設'),
+        ('us_treasury_first_settlement', 'us-tax-calendar-structural-20261202-v1356', '美股 · 十年期國債首發結算'),
+        ('us_vti_bil_intraday_risk', 'us-vti-bil-intraday-risk-20261202-v1357', '美股 · VTI／BIL 盤中回撤'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
