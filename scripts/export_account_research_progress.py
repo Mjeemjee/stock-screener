@@ -5928,6 +5928,8 @@ def main():
         ('us_share_class_vote_liquidity', 'us-next-mechanism-20261201-v1268', '美股 · 股東會與雙類股'),
         ('hk_mainboard_avg_trade_size', 'hk-next-mechanism-20261201-v1271', '港股 · 主板單筆成交額'),
         ('us_vti_bil_monthly_trim', 'us-vti-bil-monthly-trim-20261201-v1270', '美股 · 寬基短債月末減倉'),
+        ('us_ewj_tokyo_holiday_resume', 'us-next-mechanism-20261201-v1272', '美股 · 日本休市後ETF'),
+        ('us_vti_bil_prior_live_probe', 'us-etf-prior-close-preflight-20261201-v1273', '前向 · 雙源前收與競價逐筆'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
