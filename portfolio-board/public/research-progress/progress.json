@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T22:26:08.361506+08:00",
+  "updated_at": "2026-12-01T22:43:23.705863+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 22:24 HKT",
+    "team_updated_at": "2026-12-01 22:38 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 美股收盤價與逐筆合併",
+        "status": "snapshot",
+        "task": "四券兩路日收與Arca逐筆可同日複核，延後逐筆可用已驗日價。缺更正查詢、缺票和衝突分列；12月3日05:30起，零成交。"
+      },
+      {
+        "name": "美股 · Arca匿名日期實測",
+        "status": "snapshot",
+        "task": "紐約12月1日開盤後，匿名逐筆仍只覆蓋11月30日，BIL原收盤ID可重驗；當日不在公開範圍。最早轉日時間待實測。"
+      },
       {
         "name": "港股 · 03195標記量價格上界",
         "status": "snapshot",
@@ -18060,7 +18070,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T22:26:14.141957+08:00",
+    "checked_at": "2026-12-01T22:43:28.957867+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18292,7 +18302,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T22:26:10.414451+08:00",
+    "checked_at": "2026-12-01T22:43:25.694200+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18388,7 +18398,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "e3bae4e0aa37eca7d4d87cf0bac3430c6fedd18cb176997e6497169b063eb8a4",
+    "mining_team": "4d0aedaa5f5d69c1f26ee66697f228f53f491a0a1736ef6d8e303d504c88d55c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19132,7 +19142,9 @@
     "us_arca_close_sample": "add8946673d40693dfc46d585600e120f6586f6c0e631afd493ff93b01255c78",
     "us_rost_nike_inventory": "62f998882abdc664d558b52303c97e6c863ae2a832c676e7d8c37a68a9844c62",
     "hk_03195_dec01_two_hour": "98afb0135d348e4dcb77964abb54e8093abf12279a9a0a8b804eff71ad09671a",
-    "hk_03195_flag_price_bound": "9f9c3e1f3a5897076f434424db87f90f1ac9611d9cd35946e6bd8f84381a2226"
+    "hk_03195_flag_price_bound": "9f9c3e1f3a5897076f434424db87f90f1ac9611d9cd35946e6bd8f84381a2226",
+    "us_arca_anonymous_rollover": "3a24ede715d54c8f29a4d8d00c495befcd4a9cf7f657f66aa7d81bc525d0c1ce",
+    "us_vti_bil_close_join": "9860d0930b3ce1942201146e56f14616e94edcdfaf81eb6d2b7aac90be01b324"
   },
   "filing_event": {
     "sources": [
