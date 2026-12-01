@@ -5963,6 +5963,9 @@ def main():
         ('us_pkg_carton_mechanism', 'us-next-mechanism-20261201-v1304', '美股 · 瓦楞紙箱出貨'),
         ('us_vti_bil_early_crisis', 'us-vti-bil-early-crisis-20261201-v1305', '美股 · VTI／BIL金融危機'),
         ('hk_dec02_tickets_verified', 'hk-dec02-registration-receipt-20261201-v1306', '前向 · 12月2日港股盤前登記已封'),
+        ('us_vti_bil_10mo_funded', 'us-vti-bil-10mo-funded-20261201-v1308', '美股 · VTI十月均線危機費後'),
+        ('us_sgov_dec_intent_cutoff', 'us-sgov-december-intent-cutoff-20261201-v1310', '前向 · SGOV十二月原帳缺票'),
+        ('us_vti_bil_10mo_later', 'us-vti-bil-10mo-later-20261201-v1309', '美股 · VTI十月均線後段'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
