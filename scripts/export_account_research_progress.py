@@ -6060,6 +6060,11 @@ def main():
         ('hk_mortgage_02800_exact_tick', 'hk-02800-exact-tick-audit-20261202-v1402', '港股 · 02800交易所價位'),
         ('us_dec02_preopen_retry', 'us-dec02-preopen-retry-20261202-v1403', '紙面 · 美股06時登記複查'),
         ('hk_mortgage_02833_account', 'hk-02833-mortgage-small-lot-account-20261202-v1405', '港股 · 02833整手扣費'),
+        ('hk_mortgage_02800_window', 'hk-02800-window-dependence-20261202-v1406', '港股 · 02800起點敏感度'),
+        ('us_g17_consumer_development', 'us-g17-consumer-output-20261202-v1407', '美股 · 耐用品產量開發'),
+        ('us_g17_consumer_funded', 'us-g17-consumer-funded-20261202-v1409', '美股 · 耐用品整股結算'),
+        ('us_g17_consumer_prefunded', 'us-g17-consumer-prefunded-20261202-v1410', '美股 · 自有現金周轉'),
+        ('us_g17_consumer_holdout', 'us-g17-consumer-holdout-20261202-v1408', '美股 · 耐用品產量後段'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
