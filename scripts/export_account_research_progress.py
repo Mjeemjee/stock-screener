@@ -5997,6 +5997,8 @@ def main():
         ('hk_short_value_concentration', 'hk-short-value-concentration-20261202-v1339', '港股 · 淡倉市值集中度'),
         ('us_vti_bil_income_cadence', 'us-vti-bil-income-cadence-20261202-v1340', '美股 · VTI/BIL 分派現金'),
         ('us_eia_product_inventory_rotation', 'us-eia-product-inventory-rotation-20261202-v1341', '美股 · 成品油庫存與行業輪動'),
+        ('us_fed_mbs_share_itb', 'us-fed-mbs-share-itb-20261202-v1342', '美股 · 聯儲按揭債占比'),
+        ('us_bil_issuer_qii', 'us-bil-issuer-qii-20261202-v1343', '美股 · BIL 分派稅費情景'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

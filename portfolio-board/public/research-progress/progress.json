@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:54:15.894454+08:00",
+  "updated_at": "2026-12-02T02:02:02.286683+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 01:54 HKT",
+    "team_updated_at": "2026-12-02 02:01 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · BIL 分派稅費情景",
+        "status": "snapshot",
+        "task": "按發行人24次合格利息與零代收費情景，VTI/BIL 2024–25月均HK$25.00／52.71／80.39，仍有兩個1月零；未驗證實際到帳。"
+      },
+      {
+        "name": "美股 · 聯儲按揭債占比",
+        "status": "snapshot",
+        "task": "ITB 44期費前+24.30%、回撤15.47%；落後按揭債金額及靜持，剔最佳相對月後落後14.90%，篩退。"
+      },
       {
         "name": "美股 · 成品油庫存與行業輪動",
         "status": "snapshot",
@@ -18190,7 +18200,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T01:54:17.126369+08:00",
+    "checked_at": "2026-12-02T02:02:03.499181+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18422,7 +18432,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T01:54:16.354560+08:00",
+    "checked_at": "2026-12-02T02:02:02.720483+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18518,7 +18528,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1726edb24e0df99a43a7912bf554e3612553b23a135b10cec615972fa75831d9",
+    "mining_team": "7a9b67751478181081b1528e4588e14772cf0572475d9c01f511ce2e5d94cc49",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19288,7 +19298,9 @@
     "hk_nbs_service_manufacturing": "6d0e526cfa52fa63233fa9d7a155e8430a3cbc05b855de44f4c96bcd5931f997",
     "hk_short_value_concentration": "f9ce52c3cbc75c919c5bc7ffec7dc57a80dbc44d36a011bd41797f64cf45dfc5",
     "us_vti_bil_income_cadence": "40573804f2afaf14973e6832910841cce412776040b017c4f749eca242d78206",
-    "us_eia_product_inventory_rotation": "866d51ad30c35f12eefbd5128b1112cb576c6ce1c640563a35bba8e82bdb2ab2"
+    "us_eia_product_inventory_rotation": "866d51ad30c35f12eefbd5128b1112cb576c6ce1c640563a35bba8e82bdb2ab2",
+    "us_fed_mbs_share_itb": "4da4c0a0cc71d39015af6be0be1ee9a52927866c232fb8dfa4c64f9fe1e7cea7",
+    "us_bil_issuer_qii": "37fb5b5c7bd4435bf6eca7fdb5704780db1d7775eb4d9d697df145bc2b869714"
   },
   "filing_event": {
     "sources": [
