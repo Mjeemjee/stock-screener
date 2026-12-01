@@ -5984,6 +5984,7 @@ def main():
         ('us_hkd_reserve_fee_tolerance', 'us-hkd-reserve-fee-tolerance-20261202-v1326', '港美 · 港元貨基渠道費用'),
         ('us_vix_credit_divergence', 'us-vix-credit-divergence-20261202-v1327', '美股 · VIX與信用強弱聯動'),
         ('us_vix_credit_matched_exposure', 'us-vix-credit-matched-exposure-20261202-v1328', '美股 · VIX匹配持倉比較'),
+        ('paper_evidence_priority', 'paper-evidence-priority-20261202-v1329', '港美 · 前向證據與下一窗口'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
