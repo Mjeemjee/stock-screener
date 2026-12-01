@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:08:42.391703+08:00",
+  "updated_at": "2026-12-02T04:17:32.969277+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 04:09 HKT",
+    "team_updated_at": "2026-12-02 04:18 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 財政部帳戶與小盤",
+        "status": "snapshot",
+        "task": "19季雙源合格，輪動毛+18.99%、等權+31.50%；財政帳戶下降組小盤相對−2.55個百分點，毛篩退。"
+      },
+      {
+        "name": "美股 · BIL／CWB 十二月首場分派",
+        "status": "snapshot",
+        "task": "發行人確認12/01除息：BIL US$0.297090、CWB US$0.428288；兩軌最早12/02入場，本次應收零。"
+      },
+      {
+        "name": "港股 · 長城汽車哈弗銷量占比",
+        "status": "snapshot",
+        "task": "已核35份港交所公告，33個月只有2次入場；哈弗占比輪動毛+14.97%，總銷量同比對照+166.02%，毛篩退。"
+      },
       {
         "name": "港美 · DGRO／VGSH 與港元貨基",
         "status": "snapshot",
@@ -18365,7 +18380,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T04:08:43.624452+08:00",
+    "checked_at": "2026-12-02T04:17:34.181985+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18597,7 +18612,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T04:08:42.840194+08:00",
+    "checked_at": "2026-12-02T04:17:33.400778+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18693,7 +18708,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "796a9bed6b10263fda7f0e421775eb9e02c3e5711bae46bb73a3a0392cf70f73",
+    "mining_team": "a309ff5c6043fdefc6688d2e113b00d21b8377924f0e08c02a77c467492e0792",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19498,7 +19513,10 @@
     "us_bil_tax_hurdle": "6188c0b1ba6bc1f0cc8c17da2acae06fee7d2a1c30fef9df192cbd697c60555f",
     "us_bil_switch_historical_fx": "75ea0ee6acf9a8c2f2c8822b99a235b10d76211cd6bcf08ce4be3cfe63f41222",
     "hk_short_sell_list_net_removal": "cf8bf2a98097928b654dfccba6a3798d8b4f413d0759ffdfaeb258ebafc2fcf1",
-    "us_dgro_paid_hkd_reserve": "1253513692fdaf34bcc52b67b574b233d16bac08e199b7436c6f504ef229c625"
+    "us_dgro_paid_hkd_reserve": "1253513692fdaf34bcc52b67b574b233d16bac08e199b7436c6f504ef229c625",
+    "hk_gwm_haval_mix": "8182487020780ab98826a1984fedf566edb05c1cb9f487741c63686aba05fb20",
+    "us_bil_cwb_dec01_distributions": "35feb9ddc98aa806dd1d3e5b3c68bf5b7da4f0d2e576d78ba0bbe7259728f3b2",
+    "us_tga_small_cap": "1ff7009757088c75774cadd7181605eef3d16102ecc91313eb95eb484dfb926b"
   },
   "filing_event": {
     "sources": [

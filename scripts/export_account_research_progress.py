@@ -6032,6 +6032,9 @@ def main():
         ('us_bil_switch_historical_fx', 'us-bil-switch-historical-fx-20261202-v1374', '港美 · 貨基轉 BIL 歷史匯率'),
         ('hk_short_sell_list_net_removal', 'market-new-mechanism-20261202-v1375', '港股 · 可沽空名單淨移除'),
         ('us_dgro_paid_hkd_reserve', 'us-dgro-paid-reserve-20261202-v1376', '港美 · DGRO／VGSH 與港元貨基'),
+        ('hk_gwm_haval_mix', 'market-distinct-20261202-v1377', '港股 · 長城汽車哈弗銷量占比'),
+        ('us_bil_cwb_dec01_distributions', 'us-dec01-spdr-dividend-20261202-v1379', '美股 · BIL／CWB 十二月首場分派'),
+        ('us_tga_small_cap', 'us-tga-small-cap-20261202-v1378', '美股 · 財政部帳戶與小盤'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
