@@ -5918,6 +5918,8 @@ def main():
         ('us_vti_bil_candidate', 'us-cwb-funded-control-check-20261201-v1259', '美股 · 寬基加短債整股對照'),
         ('us_vti_bil_holdout', 'us-vti-bil-holdout-20261201-v1260', '美股 · 寬基短債留存檢驗'),
         ('us_vti_bil_registration', 'us-vti-bil-forward-registration-20261201-v1261', '美股 · 寬基短債紙面預登記'),
+        ('us_reinsurance_renewal', 'us-next-mechanism-20261201-v1262', '美股 · 再保險續約後表現'),
+        ('dec01_paper_intake', 'dec01-paper-intake-20261201-v1263', '前向 · 首場意向與短債缺證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

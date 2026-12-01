@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T11:57:47.457568+08:00",
+  "updated_at": "2026-12-01T11:59:30.728149+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,16 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "前向 · 首場意向與短債缺證",
+        "status": "snapshot",
+        "task": "VTI/BIL 紙面首場已備妥雙源前收、整股和費用封存工具。12月2日 05:30–22:00 香港時間可取價，零意向及零新成交。VCSH/VGSH 11月30日雙源價格已齊，仍待發行人更新公司行動資料。"
+      },
+      {
+        "name": "美股 · 再保險續約後表現",
+        "status": "snapshot",
+        "task": "再保险1月／7月续约后等额持RenaissanceRe和Everest三周，2012–22共22轮累计毛收益0.16%，同股同持长延后21场赚60.23%，保险行业ETF赚21.79%。晚一天仍落后，开发筛退。"
+      },
+      {
         "name": "美股 · 寬基短債紙面預登記",
         "status": "snapshot",
         "task": "三分之一 VTI、三分之二 BIL 已預登記三檔紙面帳戶。首場 12 月 2 日 22:00 香港時間前封存價格意向，12 月 3 日 05:30 起核對紐約收盤。目前零意向、零正式觀察、零紙面成交。"
@@ -17795,7 +17805,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T11:57:48.716240+08:00",
+    "checked_at": "2026-12-01T11:59:32.741250+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18027,7 +18037,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T11:57:47.906638+08:00",
+    "checked_at": "2026-12-01T11:59:31.496131+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18814,7 +18824,9 @@
     "us_cwb_funded": "dcab679ec435194e93ede9a92ff904dccf38bae2806cf33c015b1f927bacd1a5",
     "us_vti_bil_candidate": "4851ca8db5ba38fc99cc76ae467182c379fd0b13f043cfebbe042ec2d5fcb464",
     "us_vti_bil_holdout": "11791963ad24cf21d3f5908c496f7516ad7c15b002b733bd53b226bf33300192",
-    "us_vti_bil_registration": "76d9efe84f53018b484bf2c1d8c40638ef849bc69d5d697335480092976c38bd"
+    "us_vti_bil_registration": "76d9efe84f53018b484bf2c1d8c40638ef849bc69d5d697335480092976c38bd",
+    "us_reinsurance_renewal": "222fbdb96871fb55ef8527fdaf67caa2a4efc075f28b35d59fc682ee38c0e4ac",
+    "dec01_paper_intake": "1dde71ac4beff8a76565146b84dd43df245778be4d20dff0c31ca9c4a82aa19f"
   },
   "filing_event": {
     "sources": [
