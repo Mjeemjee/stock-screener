@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:46:51.666628+08:00",
+  "updated_at": "2026-12-01T14:59:17.903569+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-01 14:46 HKT",
+    "team_updated_at": "2026-12-01 14:58 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 03195開盤取證登記",
+        "status": "snapshot",
+        "task": "03195港幣100份一手及開市前競價資格獲當日港交所名單核對；12月2、3日兩獨立情況預封取證，暫無正式票據、觀察或成交。"
+      },
+      {
+        "name": "美股 · 醫保投保截止",
+        "status": "snapshot",
+        "task": "Medicare 秋季投保截止后双股策略十年毛赚8.02%／7.49%，高于短债4.63%，低于相同股票同持仓时长的截止前对照14.93%／12.22%，仅3／4个年份胜出，开发筛退。1万港元档仅5年能同时各买一股。"
+      },
       {
         "name": "港股 · 03195開盤競價容量",
         "status": "snapshot",
@@ -17965,7 +17975,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T14:46:53.008794+08:00",
+    "checked_at": "2026-12-01T14:59:19.264627+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18197,7 +18207,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T14:46:52.168920+08:00",
+    "checked_at": "2026-12-01T14:59:18.377051+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18293,7 +18303,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0fcc7885434614fd43a451356771b937e69a3e922c8a656450b2199eea244561",
+    "mining_team": "7a36378854618b21ca2993292c96a1a79cda65862402edb95e56832b6ea16f0d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19018,7 +19028,9 @@
     "us_refiners_summer_fuel": "b2e47270adce2663396e96ea322b2e39283b306da8e8b4c55ab135b704ba6381",
     "hk_us_index_reserve": "f4222d2a524447293c1da3418e99a4ef6a9de4ebc7d293e778e3c46879c9ed9f",
     "hk_us_index_matched_exposure": "4892685259e843be89ca1d5ff427899dcc32139c9dd2f9d9dd564819dcd6431a",
-    "hk_03195_open_capacity": "806ed7f112256d5837e55781766fea2f934e881fcb2e52582cfecf82b770f2a1"
+    "hk_03195_open_capacity": "806ed7f112256d5837e55781766fea2f934e881fcb2e52582cfecf82b770f2a1",
+    "us_medicare_enrollment_close": "3b4812987205ce81357a8bac7a764f7617406b4256e68b2079ad7c9329c851b5",
+    "hk_03195_future_open_evidence": "6467f279b09ecb427c09557a70068fe06ca1da6e40a07261637c59c9a05dfb09"
   },
   "filing_event": {
     "sources": [
