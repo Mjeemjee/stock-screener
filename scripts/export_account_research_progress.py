@@ -6024,6 +6024,9 @@ def main():
         ('us_tips_principal_signal', 'hk-us-distinct-carry-20261202-v1366', '美股 · 通脹債本金調整'),
         ('us_vcsh_yearly_windows', 'us-short-credit-yearly-horizons-20261202-v1367', '美股 · 短債一年與兩年'),
         ('us_vcsh_yearly_hkd_reserve', 'us-short-credit-hkd-reserve-20261202-v1368', '港美 · 短債半倉換匯'),
+        ('hk_03110_share_growth', 'hk-distinct-income-20261202-v1369', '港股 · 03110 份額擴張'),
+        ('us_bil_continuous_rate', 'us-bil-continuous-rate-regime-20261202-v1370', '美股 · BIL 六年利率週期'),
+        ('us_bil_rate_fund_settlement', 'us-bil-rate-fund-settlement-20261202-v1371', '港美 · 貨基轉 BIL 到賬'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
