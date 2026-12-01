@@ -5996,6 +5996,7 @@ def main():
         ('hk_nbs_service_manufacturing', 'hk-nbs-service-manufacturing-20261202-v1338', '港股 · 服務業與製造業景氣差'),
         ('hk_short_value_concentration', 'hk-short-value-concentration-20261202-v1339', '港股 · 淡倉市值集中度'),
         ('us_vti_bil_income_cadence', 'us-vti-bil-income-cadence-20261202-v1340', '美股 · VTI/BIL 分派現金'),
+        ('us_eia_product_inventory_rotation', 'us-eia-product-inventory-rotation-20261202-v1341', '美股 · 成品油庫存與行業輪動'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
