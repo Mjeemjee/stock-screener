@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="港美个股及普通ETF的小资金研究：新因子有效性、条件历史账户、当前分工与真实日期纸面记录。">
   <title>港美因子与账户研究 · 研究进展</title>
-  <link rel="stylesheet" href="progress.css?v=20261201-514">
-  <script type="module" src="progress.mjs?v=20261201-514"></script>
+  <link rel="stylesheet" href="progress.css?v=20261201-515">
+  <script type="module" src="progress.mjs?v=20261201-515"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到研究内容</a>
@@ -53,7 +53,21 @@
       </details>
     </section>
     <section id="factor-section" hidden aria-labelledby="factor-title"><div class="section-heading"><h2 id="factor-title">因子有效性</h2><a href="#records" id="archive-link">查看旧因子目录</a></div><p id="factor-summary" class="chart-note"></p><label class="factor-search">筛选因子<input id="factor-search" type="search" placeholder="名称、结论或公式" autocomplete="off"></label><p id="factor-count" class="caption" role="status"></p><div id="factor-list" class="factor-list"></div><p id="factor-limits" class="caption"></p></section>
-    <section id="results-section" hidden aria-labelledby="results-title"><div class="section-heading"><h2 id="results-title">历史策略账户</h2><span class="caption">基础 / 压力成本分别列示</span></div><div id="cards" class="cards"></div><p id="research-note" class="caption"></p></section>
+    <section id="results-section" hidden aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">策略库</h2><a href="#evidence-section" id="strategy-paper-link">打开纸面账本 ↗</a></div>
+      <div class="strategy-controls">
+        <div id="strategy-status" class="strategy-status" role="group" aria-label="验证状态"></div>
+        <div class="strategy-filters">
+          <label>市场<select id="strategy-market"><option value="all">全部市场</option><option value="hk">港股上市</option><option value="us">美股上市</option></select></label>
+          <label>策略类型<select id="strategy-type"><option value="all">全部类型</option><option value="trend">趋势择时</option><option value="cash">现金管理</option><option value="hold">买入持有</option></select></label>
+          <label>案例本金<select id="strategy-capital"><option value="all">全部本金</option><option value="10000">HK$10,000</option><option value="20000">HK$20,000</option><option value="30000">HK$30,000</option></select></label>
+          <label>查找策略<input id="strategy-search" type="search" placeholder="例如 03086、SGOV" autocomplete="off"></label>
+          <button id="strategy-reset" type="button">重置筛选</button>
+        </div>
+        <p id="strategy-count" class="caption" role="status"></p>
+      </div>
+      <div id="cards"></div><p id="research-note" class="caption"></p>
+    </section>
     <section id="evidence-section" class="evidence" hidden aria-labelledby="evidence-title"><div class="section-heading"><h2 id="evidence-title">历史与前向分别看</h2><div role="group" aria-label="证据视图" class="segmented"><button id="history-tab" type="button" aria-pressed="true">历史账户曲线</button><button id="paper-tab" type="button" aria-pressed="false">纸面记录</button></div></div>
       <div id="history-view">
         <section id="tip-continuation" class="tip-history" hidden aria-labelledby="tip-continuation-title">

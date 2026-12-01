@@ -5904,7 +5904,6 @@ def main():
         ('hk_a50_asymmetric_beta', 'hk-a50-dividend-asymmetric-beta-20261201-v1245', '港股 · 02823上下行聯動'),
         ('hk_02823_duration_placebo', 'hk-02823-duration-placebo-20261201-v1246', '港股 · 02823同持倉長度對照'),
         ('us_o_monthly_dividend_event', 'us-next-mechanism-20261201-v1248', '美股 · Realty Income月息調升'),
-        ('hk_a50_asymmetric_beta_early', 'hk-a50-asymmetric-beta-early-20261201-v1247', '港股 · 02823聯動早期樣本'),
         ('hk_a50_asymmetric_beta_early', 'hk-a50-asymmetric-beta-early-20261201-v1247', '港股 · 02823聯動早期驗證'),
         ('hk_a50_asymmetric_beta_cost', 'hk-a50-asymmetric-beta-cost-diagnostic-20261201-v1249', '港股 · 02823聯動扣費與成交邊界'),
     )
