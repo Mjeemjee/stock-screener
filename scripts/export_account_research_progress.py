@@ -6039,6 +6039,9 @@ def main():
         ('us_vt_bil_diversification', 'us-vt-bil-diversification-20261202-v1381', '美股 · 全球股票與美股比較'),
         ('hk_mainland_visitor_acceleration', 'market-distinct-20261202-v1382', '港股 · 內地旅客同比加速'),
         ('us_flot_bil_credit_carry', 'us-flot-bil-credit-carry-20261202-v1383', '美股 · 浮息信用債與國庫券'),
+        ('hk_bank_hkd_ldr', 'market-distinct-20261202-v1384', '港股 · 港元銀行貸存比'),
+        ('hk_visitor_small_lot', 'hk-visitor-small-lot-transfer-20261202-v1385', '港股 · 恒指小整手報價'),
+        ('us_short_credit_dec01_claims', 'us-short-credit-dec01-entitlement-20261202-v1386', '紙面 · 短債12月分派預核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
