@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:19:42.472683+08:00",
+  "updated_at": "2026-12-02T05:31:24.307332+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 05:20 HKT",
+    "team_updated_at": "2026-12-02 05:31 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 美股首場盤前登記",
+        "status": "snapshot",
+        "task": "05:30原兩軌已試六項，Nasdaq仍停11/30，Yahoo無12/01合格開盤時間，0/6，窗口至22:00。"
+      },
+      {
+        "name": "紙面 · 02800按揭訊號規則",
+        "status": "snapshot",
+        "task": "02800按揭候選已封36個月紙面規則；三檔從現金開始，首個新參考月2026-11，觀察和成交仍零。"
+      },
+      {
+        "name": "港股 · 一手房按揭早段復驗",
+        "status": "snapshot",
+        "task": "2017–22三萬壓力淨賺1,974港元，回撤11.46%；用前收限價仍13/13入場，一、兩萬無整手。"
+      },
+      {
+        "name": "港股 · 02800前收限價",
+        "status": "snapshot",
+        "task": "一手房按揭訊號使用前收+1%預留後，三萬仍6/6入場、費後多682港元；一萬仍買不到一手。"
+      },
       {
         "name": "港股 · 一手住宅按揭佔比",
         "status": "snapshot",
@@ -18440,7 +18460,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T05:19:43.780460+08:00",
+    "checked_at": "2026-12-02T05:31:25.527847+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18672,7 +18692,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T05:19:42.947581+08:00",
+    "checked_at": "2026-12-02T05:31:24.751844+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18768,7 +18788,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "abd2ac527369dfc94538459381050b679cac1e1275aabfe8bee28d2e50e30dcf",
+    "mining_team": "e463281d54871b1d9a5610266efe67078bb35fa5a7f535f685c52e41160bd091",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19588,7 +19608,11 @@
     "us_dec01_close_evidence": "811ff7bd6d5ef2269c701c894359e5d77931fe0cdaabad1307cb9a0a75e45322",
     "us_bil_2023_qii_archive": "62f4e61015840f8a45bfdef34296c40a0eab000fc739d4c4e4243b03610a8b2d",
     "us_vti_bil_full_income": "7cbf57b5df628be908937cedd53500954408c6e650b4c4ff24e4a0bb0508adfa",
-    "hk_mortgage_primary_share": "8c9c8f1a4dd72cb31ce0f243486fd44b11d89c91d7ce7e972080063b98e07a12"
+    "hk_mortgage_primary_share": "8c9c8f1a4dd72cb31ce0f243486fd44b11d89c91d7ce7e972080063b98e07a12",
+    "hk_mortgage_preclose_limit": "16f55a3dfedcba6eacf2b036ef9ba6a4c6b548b0f20f6abb4997061d966f1678",
+    "hk_mortgage_02800_earlier": "7598d50a8d3d024248c573219619ce679818c99bb35b1f8502179023400d788d",
+    "hk_mortgage_02800_forward_protocol": "79e76df570ba20c08885b113a2e453e17e423fbbed5b7882a5b25d876f8efb76",
+    "us_dec02_preopen_intake_first": "25ff5b88aa20d3182cfd2753201616233260f7f117fb4fde0e7ecac5c4f1c1c6"
   },
   "filing_event": {
     "sources": [

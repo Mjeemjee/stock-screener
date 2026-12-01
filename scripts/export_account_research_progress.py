@@ -6047,6 +6047,10 @@ def main():
         ('us_bil_2023_qii_archive', 'us-bil-2023-qii-archive-20261202-v1390', '美股 · BIL 2023逐筆分類'),
         ('us_vti_bil_full_income', 'us-vti-bil-full-income-20261202-v1391', '美股 · 股債三年派息'),
         ('hk_mortgage_primary_share', 'market-distinct-20261202-v1389', '港股 · 一手住宅按揭佔比'),
+        ('hk_mortgage_preclose_limit', 'hk-mortgage-02800-preclose-limit-20261202-v1394', '港股 · 02800前收限價'),
+        ('hk_mortgage_02800_earlier', 'hk-mortgage-02800-holdout-20261202-v1392', '港股 · 一手房按揭早段復驗'),
+        ('hk_mortgage_02800_forward_protocol', 'hk-mortgage-02800-forward-20261202-v1395', '紙面 · 02800按揭訊號規則'),
+        ('us_dec02_preopen_intake_first', 'us-dec02-preopen-intake-results-20261202-v1393', '紙面 · 美股首場盤前登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
