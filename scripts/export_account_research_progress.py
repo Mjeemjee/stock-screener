@@ -5922,6 +5922,8 @@ def main():
         ('dec01_paper_intake', 'dec01-paper-intake-20261201-v1263', '前向 · 首場意向與短債缺證'),
         ('us_home_retail_open_asr', 'us-next-mechanism-20261201-v1265', '美股 · 建材零售加速回購'),
         ('us_vti_bil_close_evidence', 'us-vti-bil-close-evidence-20261201-v1264', '前向 · 收盤競價取證'),
+        ('hk_efb_relative_tenor_demand', 'hk-next-mechanism-20261201-v1267', '港股 · 外匯基金票據期限需求'),
+        ('us_dec01_distribution_entitlement', 'us-dec01-distribution-bridge-20261201-v1266', '前向 · 12月1日分派歸屬'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

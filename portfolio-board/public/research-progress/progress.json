@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T12:13:50.005123+08:00",
+  "updated_at": "2026-12-01T12:21:54.895765+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,16 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "前向 · 12月1日分派歸屬",
+        "status": "snapshot",
+        "task": "發行人確認12/01每股SGOV US$0.323116、LQD US$0.439215，四臂原補核空倉，股債候選亦未建倉，應收均為0。BIL/CWB實額待發行人原件更新。SGOV與03086原賬無新成交。"
+      },
+      {
+        "name": "港股 · 外匯基金票據期限需求",
+        "status": "snapshot",
+        "task": "同次港元票据182d相对91d申请需求，03110三次独立持有，正常/迟入均毛正但去2021Q1后输同仓，开发筛退。"
+      },
+      {
         "name": "前向 · 收盤競價取證",
         "status": "snapshot",
         "task": "官方歷史樣本核到 VTI 和 BIL 收盤競價的成交條件與股數，已測試目標日雙源收盤診斷。Arca當日競價量來源待補，日線價量只作診斷，零新成交。03152／03440晚場待12月1日16:30開窗。"
@@ -17815,7 +17825,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-01T12:13:51.370383+08:00",
+    "checked_at": "2026-12-01T12:21:56.201103+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18047,7 +18057,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-01T12:13:50.493300+08:00",
+    "checked_at": "2026-12-01T12:21:55.364070+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18838,7 +18848,9 @@
     "us_reinsurance_renewal": "222fbdb96871fb55ef8527fdaf67caa2a4efc075f28b35d59fc682ee38c0e4ac",
     "dec01_paper_intake": "1dde71ac4beff8a76565146b84dd43df245778be4d20dff0c31ca9c4a82aa19f",
     "us_home_retail_open_asr": "8226d39f639d12e27b46b623ce44ea71c3248cd64feff7011bf6f86ddd938ffa",
-    "us_vti_bil_close_evidence": "2a2bdc7df145a5cf60addbc3e586207a5a679b995abf4ea0a09b1f7b59748414"
+    "us_vti_bil_close_evidence": "2a2bdc7df145a5cf60addbc3e586207a5a679b995abf4ea0a09b1f7b59748414",
+    "hk_efb_relative_tenor_demand": "3376255ba825c9f4b81cf703648a44ac362616775b19fde0b2349d421dc906bd",
+    "us_dec01_distribution_entitlement": "830eccbc339e5fc1024d71e6876696ab1a61ed6566bfb166ef2fe02316c3d35a"
   },
   "filing_event": {
     "sources": [
