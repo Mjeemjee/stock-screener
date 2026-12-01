@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:31:24.307332+08:00",
+  "updated_at": "2026-12-02T05:41:17.386637+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 05:31 HKT",
+    "team_updated_at": "2026-12-02 05:41 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 02800時點對照",
+        "status": "snapshot",
+        "task": "02800按揭訊號同成本平移對照，3萬檔早段69組只有4組、近段31組只有2組達到原時點回報。維持原規則，零新增前向。"
+      },
+      {
+        "name": "美股 · 就業差行業輪動",
+        "status": "snapshot",
+        "task": "美股 XLY／XLI 行业就业差 15 季首期开盘毛收 +7.46%，输同敞口静持 1.92%，回撤 21.76%；晚一场仍输，毛筛退。"
+      },
+      {
+        "name": "紙面 · 02800按揭公報收件",
+        "status": "snapshot",
+        "task": "02800首份按揭公報收件驗證完成。12月2日05:35金管局最新仍是10月，首個計分月11月尚未見，原規則及帳本未動。"
+      },
       {
         "name": "紙面 · 美股首場盤前登記",
         "status": "snapshot",
@@ -18460,7 +18475,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T05:31:25.527847+08:00",
+    "checked_at": "2026-12-02T05:41:18.641293+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18692,7 +18707,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T05:31:24.751844+08:00",
+    "checked_at": "2026-12-02T05:41:17.845091+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18788,7 +18803,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "e463281d54871b1d9a5610266efe67078bb35fa5a7f535f685c52e41160bd091",
+    "mining_team": "653e965c83e518bab96727dd196de5ca1b0623cf7f1a4c24a169a73d6d278e16",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19612,7 +19627,10 @@
     "hk_mortgage_preclose_limit": "16f55a3dfedcba6eacf2b036ef9ba6a4c6b548b0f20f6abb4997061d966f1678",
     "hk_mortgage_02800_earlier": "7598d50a8d3d024248c573219619ce679818c99bb35b1f8502179023400d788d",
     "hk_mortgage_02800_forward_protocol": "79e76df570ba20c08885b113a2e453e17e423fbbed5b7882a5b25d876f8efb76",
-    "us_dec02_preopen_intake_first": "25ff5b88aa20d3182cfd2753201616233260f7f117fb4fde0e7ecac5c4f1c1c6"
+    "us_dec02_preopen_intake_first": "25ff5b88aa20d3182cfd2753201616233260f7f117fb4fde0e7ecac5c4f1c1c6",
+    "hk_mortgage_02800_source_intake": "d1737d36d6cb5c3dde07b930fed5f0e3251462732d6e574c4fd6a964c7639e93",
+    "us_payroll_sector_gap": "71632944fe7cc2712bf8f6d100e7f4411610665de2764a8e2de97c2e7daf6a78",
+    "hk_mortgage_02800_timing_placebo": "6d28bc8255449e1b9bc915b37c870179469ccb1e2c11c1ce448ec44852984062"
   },
   "filing_event": {
     "sources": [
