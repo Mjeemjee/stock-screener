@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T23:39:17.316194+08:00",
+  "updated_at": "2026-12-02T23:46:17.385125+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 23:30 HKT",
+    "team_updated_at": "2026-12-02 23:41 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 市政債一月季節性",
+        "status": "snapshot",
+        "task": "美股 MUB 一月毛收益10年均+1.034%。扣除IEF同期差後，相對七月僅+0.061至+0.063個百分點，去最佳年轉負，初篩退出。"
+      },
       {
         "name": "港股 · 恒指期貨隱含股息",
         "status": "snapshot",
@@ -18915,7 +18920,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T23:39:20.369725+08:00",
+    "checked_at": "2026-12-02T23:46:20.061539+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19147,7 +19152,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T23:39:18.550165+08:00",
+    "checked_at": "2026-12-02T23:46:18.350498+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19243,7 +19248,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "667b4d420873bc85757649d1ad3829eff24ad8af4958ea407706b79120b0df3a",
+    "mining_team": "1a458ddd57fcacf590640d3c34bd3a326e6383593985076e849a81632d66fbac",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20158,7 +20163,8 @@
     "us_em_fx_breadth_eem": "88e180e48ae9557c600f7923573f2ba23849d80a3188bdb7b98ac6a014f79aea",
     "us_vtip_rolling_income": "c3deeb72466d9d4ce9542a049707f9de29420fab1dc4eee6d8adc7fc92be3787",
     "hk_a50_yuan_quarter": "44013751eda51b1b670ef1c3e3eff0b4b300eb73606b68eaae5c0292866ba4a1",
-    "hk_hsi_implied_dividend_carry": "f1bf3fccef3ed84c27f9eeaed0b7988b909242ae1c7fc23b6e71c4217123802b"
+    "hk_hsi_implied_dividend_carry": "f1bf3fccef3ed84c27f9eeaed0b7988b909242ae1c7fc23b6e71c4217123802b",
+    "us_mub_january_season": "a8dcea052425d81e5bb9fb236c9333608f379807be03146edf4260a8ba563d48"
   },
   "filing_event": {
     "sources": [

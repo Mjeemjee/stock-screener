@@ -6142,6 +6142,7 @@ def main():
         ('us_vtip_rolling_income', 'us-vtip-rolling-income-20261202-v1489', '美股 · VTI＋VTIP 滾動回報'),
         ('hk_a50_yuan_quarter', 'hk-a50-yuan-quarter-20261202-v1490', '港股 · 人民幣方向與A50'),
         ('hk_hsi_implied_dividend_carry', 'hk-hsi-implied-dividend-carry-20261202-v1491', '港股 · 恒指期貨隱含股息'),
+        ('us_mub_january_season', 'us-mub-january-season-20261202-v1492', '美股 · 市政債一月季節性'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
