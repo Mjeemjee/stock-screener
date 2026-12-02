@@ -6155,6 +6155,7 @@ def main():
         ('us_vti_bil_trim_continuous', 'us-vti-bil-trim-continuous-20261203-v1503', '美股 · VTI＋BIL 月末減倉'),
         ('us_vti_bil_trim_intraday_envelope', 'us-vti-bil-trim-intraday-envelope-20261203-v1504', '美股 · 月末減倉盤中回撤上界'),
         ('us_vti_bil_trim_intraday_h10', 'us-vti-bil-trim-intraday-h10-20261203-v1505', '美股 · 月末減倉港匯壓力'),
+        ('us_vti_bil_trim_crisis_intraday', 'us-vti-bil-trim-crisis-intraday-20261203-v1506', '美股 · 月末減倉金融危機盤中'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
