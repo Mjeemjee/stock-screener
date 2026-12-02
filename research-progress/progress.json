@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:00:37.624412+08:00",
+  "updated_at": "2026-12-03T07:07:59.774468+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 07:00 HKT",
+    "team_updated_at": "2026-12-03 07:07 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 股債季末偏離",
+        "status": "snapshot",
+        "task": "20季15次觸發，毛+3.17%對+2.53%；去最好季後+1.70%落後+1.86%，股票方向僅3次，篩退。"
+      },
+      {
+        "name": "美股 · 提速資料補證上界",
+        "status": "snapshot",
+        "task": "BDX舊補件重合九期皆非前組，合格仍5/18；完整補三個CUSIP最多10，未達12。"
+      },
+      {
+        "name": "美股 · 年報提交提速",
+        "status": "snapshot",
+        "task": "年報提速18期有信號、5期毛標籤合格，前組毛平均−0.218百分點；開發未過。"
+      },
+      {
+        "name": "港股 · 地產商業預期",
+        "status": "snapshot",
+        "task": "香港地產預期11窗齊全；持股兩段均虧，冠君毛−19.69%對同曝險−3.63%，篩退。"
+      },
       {
         "name": "美股 · 個股認沽留存",
         "status": "snapshot",
@@ -19395,7 +19415,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T07:00:38.967538+08:00",
+    "checked_at": "2026-12-03T07:08:01.938216+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19627,7 +19647,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T07:00:38.119913+08:00",
+    "checked_at": "2026-12-03T07:08:00.616614+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19723,7 +19743,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "21b2c71e4be0bca61f77826eb506e711c3564fd74f1cc878a7343f2c4edf8357",
+    "mining_team": "dc148e03f4d53641ebb837438dd090ffef6a766a0d707becf08a977110c0278a",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20734,7 +20754,11 @@
     "us_aapl_inventory_soxx": "5aea04c0c5f54330b01f4da125064ec674d433eefdabe8cd29ada1b0a0efdba3",
     "us_dec02_paper_window_check": "779feeacec6d69869ad094b87cf2bc4cd0339fcbf7128b64fa4ad991909e47b0",
     "us_equity_put_call_extremes": "617875f863a08545262c54ae002d9217dad77c698349660cad42557836f1e927",
-    "us_equity_put_call_holdout": "94867067687d4f3d1d34e9eb1047051f877b32d46c02cd270f475321257d9719"
+    "us_equity_put_call_holdout": "94867067687d4f3d1d34e9eb1047051f877b32d46c02cd270f475321257d9719",
+    "hk_real_estate_business_expectations": "0a05c1a1ae6bc84f97b2dd1252559a4ed218c0c114eb837be577917c460f2b99",
+    "us_annual_filing_acceleration": "1a625cd800c839f9563dc0a8a59052a53bdeb56f1ee28dad7123003501ebd074",
+    "us_filing_speed_source_bound": "80ea8cdcb7a8024d64193d40c2c85b4049daee83e7cadcc6841dcc4ae590c6ff",
+    "us_quarter_end_stock_bond_drift": "c41d1247eca49b269ee0d6ece2b93a58bae6c4a17fe16e4365908b2cf61b0dc8"
   },
   "filing_event": {
     "sources": [
