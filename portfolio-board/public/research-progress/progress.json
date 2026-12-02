@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T01:28:47.862638+08:00",
+  "updated_at": "2026-12-03T01:32:50.636859+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 01:25 HKT",
+    "team_updated_at": "2026-12-03 01:29 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTIP三月費用敏感",
+        "status": "snapshot",
+        "task": "VTIP三月1萬檔：僅免買賣費中位−17至−8港元，全零摩擦+137至+150，但仍14–15／72虧損。"
+      },
       {
         "name": "美股 · VTIP新戶三個月",
         "status": "snapshot",
@@ -19025,7 +19030,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T01:28:49.262546+08:00",
+    "checked_at": "2026-12-03T01:32:52.064908+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19257,7 +19262,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T01:28:48.412364+08:00",
+    "checked_at": "2026-12-03T01:32:51.158407+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19353,7 +19358,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9dc1dc56dd17a3320e9fa91c009179cb0a5e9343d26defe46f1b3c9c55a38717",
+    "mining_team": "089802f3f1a100d0527a2b0ddbd66d0df8677de29074bb1c2d2ccd1b858a47fc",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20290,7 +20295,8 @@
     "us_vtip_fresh_year_entry": "d7d583f12c9d55b409be79072b9bd7c3c7650b4dc0073cc3e2289532c3efee4c",
     "hk_03086_dec01_dec02_public_evidence": "01474b3fa79553592a112a641e5c5ad030f6e93f56201171d5f07a7e9a7ce84d",
     "us_vtip_fresh_intraday_envelope": "109ee4df06bc670725ed839c32cf3fec2eaf9e1d1e3196a2045c3282b658b677",
-    "us_vtip_fresh_quarter_entry": "f91a7eea500317ae0eca7c47c25a00b53a696bb716685c990fc3889c83b4483d"
+    "us_vtip_fresh_quarter_entry": "f91a7eea500317ae0eca7c47c25a00b53a696bb716685c990fc3889c83b4483d",
+    "us_vtip_quarter_friction": "aa33a2b25e3aec9238a8e5929c228db6691c91ecd4c4d9b788c425f0d308fd07"
   },
   "filing_event": {
     "sources": [

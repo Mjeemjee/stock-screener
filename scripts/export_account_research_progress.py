@@ -6164,6 +6164,7 @@ def main():
         ('hk_03086_dec01_dec02_public_evidence', 'hk-03086-dec01-dec02-public-evidence-20261203-v1512', '港股 · 03086兩日公開行情旁證'),
         ('us_vtip_fresh_intraday_envelope', 'us-vtip-fresh-intraday-envelope-20261203-v1513', '美股 · VTIP新戶盤中回撤'),
         ('us_vtip_fresh_quarter_entry', 'us-vtip-fresh-quarter-entry-20261203-v1514', '美股 · VTIP新戶三個月'),
+        ('us_vtip_quarter_friction', 'us-vtip-quarter-friction-20261203-v1515', '美股 · VTIP三月費用敏感'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
