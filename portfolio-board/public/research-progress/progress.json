@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T03:31:48.698174+08:00",
+  "updated_at": "2026-12-03T03:38:05.314010+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03110供股留出入場門檻",
+        "status": "snapshot",
+        "task": "03110供股留出：補齊12季倉位，8季半倉只有3次獨立入場，低於凍結的4次門檻。候選篩退，留出收益未評分。"
+      },
       {
         "name": "港股 · 2023Q3供股逐筆重建",
         "status": "snapshot",
@@ -19140,7 +19145,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T03:31:49.985185+08:00",
+    "checked_at": "2026-12-03T03:38:06.602872+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19372,7 +19377,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T03:31:49.150696+08:00",
+    "checked_at": "2026-12-03T03:38:05.752888+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19468,7 +19473,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "7b79a609ea211d9e4e4ac1ce562ae3b0677429d4f1a3d6d6503fc143f45240d5",
+    "mining_team": "00b88bd765f84ab73ff6d8f6de0d618be7894e72317e5812c1fd8bc9f57c6067",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20428,7 +20433,8 @@
     "hk_rights_issue_2025q2_reconciled": "36f6291ca66bd05c15b7c2a0c9b5c71d08c4caba32683a0750644aa9628dc645",
     "hk_rights_issue_2023q1_reconciled": "c3accbbce47c51af38f78cb91fb24d6ea7c32d96c59e36e752b1026cdff71dc5",
     "hk_rights_issue_2023q2_reconciled": "15048dcd9f664866229e798959c3689526a99ffbd486a1d05739873b1138ad0c",
-    "hk_rights_issue_2023q3_reconciled": "dd13fcd96568bea0f0f1c004fdb6d5bf9a0cfcc36f939c032a692c7d0224eea1"
+    "hk_rights_issue_2023q3_reconciled": "dd13fcd96568bea0f0f1c004fdb6d5bf9a0cfcc36f939c032a692c7d0224eea1",
+    "hk_rights_issue_03110_episode_screen": "8cd0823bdd96fa7cbd6c830a1303abe9c62443433154d6e5d1e2026b6d07d589"
   },
   "filing_event": {
     "sources": [
