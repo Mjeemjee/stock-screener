@@ -6215,6 +6215,7 @@ def main():
         ('us_dec02_paper_receipt', 'us-dec02-paper-receipt-20261203-v1566', '美股 · 12月2日四路取證'),
         ('us_yahoo_wide_daily_source', 'us-yahoo-wide-daily-source-20261203-v1567', '美股 · Yahoo多日行情校驗'),
         ('us_gldm_bil_static', 'us-gldm-bil-static-20261203-v1568', '美股 · 黃金與短債整股'),
+        ('hk_hkd_cash_fund_rolling', 'hk-hkd-cash-fund-rolling-20261203-v1569', '港股 · 港元現金收益對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
