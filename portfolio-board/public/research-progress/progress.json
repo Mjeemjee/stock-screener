@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T01:46:27.688490+08:00",
+  "updated_at": "2026-12-03T01:50:12.838897+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 01:41 HKT",
+    "team_updated_at": "2026-12-03 01:47 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 恒指期權偏斜",
+        "status": "snapshot",
+        "task": "恒指期權偏斜收窄擇時03115十六季毛+13.32%–14.23%，同曝險+34.35%–34.37%，前八季−11.87%，篩退。"
+      },
       {
         "name": "港股 · 小整手ESG月初執行",
         "status": "snapshot",
@@ -19045,7 +19050,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T01:46:30.260167+08:00",
+    "checked_at": "2026-12-03T01:50:14.520993+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19277,7 +19282,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T01:46:28.767975+08:00",
+    "checked_at": "2026-12-03T01:50:13.545302+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19373,7 +19378,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a486f183bfd98894a03083548948e892bd24c70c631764580d0515fba951a3c5",
+    "mining_team": "36f4855e318ca98c8a3584845a342562ddd5d7af578b62faa4a320579af6004d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20314,7 +20319,8 @@
     "us_vtip_quarter_friction": "aa33a2b25e3aec9238a8e5929c228db6691c91ecd4c4d9b788c425f0d308fd07",
     "us_arca_dec01_retention": "7e7ecfa29e117607f309527a22d60f73b0b86ce952caa09e971794698afdd466",
     "us_dec02_one_shot_intake": "58c2be86f3390b726cab66933ad251ae04ac0f84e5b0a586add3ad60be31a01d",
-    "hk_esg_small_lot_monthly_capacity": "ab872a64c98a70b3a14330acb1a1bda37eba2c378a664ec269ee0ba4c69d5f00"
+    "hk_esg_small_lot_monthly_capacity": "ab872a64c98a70b3a14330acb1a1bda37eba2c378a664ec269ee0ba4c69d5f00",
+    "hk_hsi_option_skew_03115": "ca55866154453322c3b383ab7edc07fa9e9d4db32dea8a756eabd5312af5d7dc"
   },
   "filing_event": {
     "sources": [
