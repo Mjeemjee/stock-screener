@@ -6106,6 +6106,7 @@ def main():
         ('us_vtip_intraday_portfolio_risk', 'us-vtip-intraday-portfolio-risk-20261202-v1451', '美股 · 抗通脹債盤中回撤'),
         ('us_vti_matched_reserve', 'us-vtip-bil-hkd-matched-reserve-plan-20261202-v1452', '美股 · 同股數三種儲備'),
         ('us_vti_permanent_miss', 'us-vti-matched-reserve-permanent-miss-20261202-v1453', '美股 · VTI永久漏單'),
+        ('us_ivv_slow_breadth_momentum', 'us-ivv-slow-breadth-momentum-20261202-v1454', '美股 · 等權中期廣度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
