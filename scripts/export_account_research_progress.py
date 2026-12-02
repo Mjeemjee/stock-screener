@@ -6133,6 +6133,7 @@ def main():
         ('us_sloos_relative_demand_iwm', 'us-sloos-relative-demand-iwm-20261202-v1480', '美股 · 小企業相對借款需求'),
         ('hk_us_financials_utilities_lead', 'hk-us-financials-utilities-lead-20261202-v1481', '港股 · 美股金融相對公用事業'),
         ('hk_us_dec02_paper_close_receipts', 'hk-us-dec02-paper-close-receipts-20261202-v1482', '港美 · 12月2日紙面取證'),
+        ('us_short_credit_first_paid_claim', 'us-short-credit-first-paid-claim-20261202-v1483', '美股 · 短債首批分派應收'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
