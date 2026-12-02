@@ -6242,6 +6242,10 @@ def main():
         ('us_annual_filing_acceleration', 'us-distinct-screen-20261203-v1593', '美股 · 年報提交提速'),
         ('us_filing_speed_source_bound', 'us-filing-speed-coverage-bound-20261203-v1595', '美股 · 提速資料補證上界'),
         ('us_quarter_end_stock_bond_drift', 'us-quarter-end-stock-bond-drift-20261203-v1594', '美股 · 股債季末偏離'),
+        ('hk_reit_fee_unit_dilution', 'hk-distinct-screen-20261203-v1596', '港股 · 冠君管理費份額'),
+        ('us_usda_corn_quality_moo', 'us-distinct-screen-20261203-v1597', '美股 · 玉米優良率'),
+        ('us_wti_oil_curve_producers', 'us-oil-curve-producer-relative-20261203-v1598', '美股 · 原油近遠月'),
+        ('hk_cash_fund_broker_proof', 'hk-cash-fund-platform-proof-20261203-v1599', '港股 · 現金基金渠道'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
