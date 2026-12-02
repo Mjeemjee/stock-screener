@@ -6224,6 +6224,9 @@ def main():
         ('us_spym_spts_earlier_period', 'us-spym-spts-earlier-period-20261203-v1575', '美股 · 短債早期行情資格'),
         ('us_spym_spts_2026_followthrough', 'us-spym-spts-2026-followthrough-20261203-v1576', '美股 · 短債配置2026檢驗'),
         ('us_spym_spts_conversion_reserve', 'us-spym-spts-conversion-reserve-20261203-v1577', '港美 · 短債配置換匯對照'),
+        ('us_dec02_source_recovery', 'us-dec02-source-recovery-20261203-v1578', '美股 · 12月2日取證源複核'),
+        ('us_small_cap_nport_flow', 'us-small-cap-nport-flow-20261203-v1579', '美股 · 小盤ETF公開申贖'),
+        ('hk_rmb_counter_activity', 'hk-rmb-counter-activity-20261203-v1580', '港股 · 人民幣產品成交'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
