@@ -6094,6 +6094,7 @@ def main():
         ('us_spy_sector_gap_recovery', 'us-spy-sector-gap-recovery-20261202-v1439', '美股 · 行業缺口修復'),
         ('hk_trade_volume_risk', 'hk-trade-volume-03110-20261202-v1440', '港股 · 實際貿易貨量'),
         ('us_dec02_full_registration', 'us-dec02-full-registration-20261202-v1441', '美股 · 六項首場登記'),
+        ('us_short_credit_dgro_dual_quote', 'us-short-credit-dgro-dual-quote-20261202-v1442', '美股 · 短債雙源行情恢復'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
