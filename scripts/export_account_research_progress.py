@@ -6102,6 +6102,7 @@ def main():
         ('us_gdi_gdp_first_vintage', 'us-bea-gdi-gdp-first-vintage-20261202-v1447', '美股 · 收入確認與SPY'),
         ('us_cfnai_diffusion', 'us-cfnai-diffusion-20261202-v1448', '美股 · 經濟活動擴散'),
         ('hk_dec02_pm_readiness', 'hk-dec02-pm-readiness-20261202-v1449', '港股 · 收盤取證窗口'),
+        ('us_spy_quarter_end_gain_share', 'us-spy-quarter-end-gain-share-20261202-v1450', '美股 · 季內收益分布'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
