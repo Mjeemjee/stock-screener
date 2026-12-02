@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T11:14:16.074707+08:00",
+  "updated_at": "2026-12-02T11:28:52.012137+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 納指整股小額比較",
+        "status": "snapshot",
+        "task": "2026前三季1萬半倉壓力下QQQ 0股、QQQM 2股；收益差隨成交敞口，2022年QQQM三檔均虧。無前向觀察或訂單。"
+      },
+      {
+        "name": "美股 · 同指數淨值比較",
+        "status": "snapshot",
+        "task": "同指數淨值：QQQM季均相對領先1.85bp（19季）/0.83bp（3季）；下跌季未換向，未證現金拖累。"
+      },
       {
         "name": "美股 · 短債雙源行情恢復",
         "status": "snapshot",
@@ -18680,7 +18690,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T11:14:25.456963+08:00",
+    "checked_at": "2026-12-02T11:28:53.789169+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18912,7 +18922,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T11:14:18.662819+08:00",
+    "checked_at": "2026-12-02T11:28:52.672008+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19008,7 +19018,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5d7109376ecc58b21c523af3e3c779a060ff7b5314a02072d28e1bcc3c99a717",
+    "mining_team": "8c607a316cba206b9adaf7f308a8a97ba28cbb50aafa35d63d1cbed4b928b182",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19876,7 +19886,9 @@
     "us_spy_sector_gap_recovery": "e04b9ecafd3c94187bebff80de198bf249abd87e2c0f7f0b2580d4fa73a4d3fc",
     "hk_trade_volume_risk": "33ddddffe17e4870cdb9ae0423a683a2dd46981324162db6397dfde7ae1d3f41",
     "us_dec02_full_registration": "421fc98e0f30324e0b7f25386417a06cd57bc1df60cadadc07882b44d47ce776",
-    "us_short_credit_dgro_dual_quote": "4cebc6c37d69f363af7095e3979a77c9bfc962e76d2a3f1c391bad6b27e280ce"
+    "us_short_credit_dgro_dual_quote": "4cebc6c37d69f363af7095e3979a77c9bfc962e76d2a3f1c391bad6b27e280ce",
+    "us_qqq_qqqm_nav_structure": "5d837ea5e13c770e6879391639050a386c8ac165fd2ff3e935c540cb90dbeb30",
+    "us_qqq_qqqm_whole_share_wallet": "c5e74ab1c15f6cae4de6996e4132131883bb25ab3596ce7a05d3e92738880ece"
   },
   "filing_event": {
     "sources": [

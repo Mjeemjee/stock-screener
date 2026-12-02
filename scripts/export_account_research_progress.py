@@ -6095,6 +6095,8 @@ def main():
         ('hk_trade_volume_risk', 'hk-trade-volume-03110-20261202-v1440', '港股 · 實際貿易貨量'),
         ('us_dec02_full_registration', 'us-dec02-full-registration-20261202-v1441', '美股 · 六項首場登記'),
         ('us_short_credit_dgro_dual_quote', 'us-short-credit-dgro-dual-quote-20261202-v1442', '美股 · 短債雙源行情恢復'),
+        ('us_qqq_qqqm_nav_structure', 'us-qqq-qqqm-structure-20261202-v1443', '美股 · 同指數淨值比較'),
+        ('us_qqq_qqqm_whole_share_wallet', 'us-qqq-qqqm-integer-account-20261202-v1444', '美股 · 納指整股小額比較'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
