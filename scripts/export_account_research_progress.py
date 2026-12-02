@@ -6107,6 +6107,7 @@ def main():
         ('us_vti_matched_reserve', 'us-vtip-bil-hkd-matched-reserve-plan-20261202-v1452', '美股 · 同股數三種儲備'),
         ('us_vti_permanent_miss', 'us-vti-matched-reserve-permanent-miss-20261202-v1453', '美股 · VTI永久漏單'),
         ('us_ivv_slow_breadth_momentum', 'us-ivv-slow-breadth-momentum-20261202-v1454', '美股 · 等權中期廣度'),
+        ('us_spy_volume_confirmed_month', 'us-spy-volume-confirmed-month-20261202-v1455', '美股 · SPY月趨勢量能'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
