@@ -6086,6 +6086,7 @@ def main():
         ('hk_downside_monthly_03110', 'hk-03110-monthly-downside-shares-20261202-v1429', '港股 · 下行波動佔比'),
         ('hk_windingup_petition_archive', 'hk-windingup-petitions-03110-20261202-v1430', '港股 · 清盤呈請來源'),
         ('hk_03110_refinance_share', 'hk-mortgage-refinance-03110-20261202-v1431', '港股 · 轉按佔比'),
+        ('hk_windingup_first_archive', 'hk-windingup-first-vintage-03110-20261202-v1432', '港股 · 清盤首次可見'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
