@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T13:32:13.687686+08:00",
+  "updated_at": "2026-12-02T13:36:51.090842+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 02823持倉報告臨界",
+        "status": "snapshot",
+        "task": "02823 1/4延續不買；實際報告差12季無翻轉。最大差同時施於兩季的壓力下11/12可跨臨界。"
+      },
       {
         "name": "港股 · 盈富按揭與港元貨基",
         "status": "snapshot",
@@ -18785,7 +18790,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T13:32:15.558795+08:00",
+    "checked_at": "2026-12-02T13:36:52.979466+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19017,7 +19022,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T13:32:14.384311+08:00",
+    "checked_at": "2026-12-02T13:36:51.812820+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19113,7 +19118,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6c1a97c5efe863792c5fde8187b319203ce586ea05c33b0b397c6966a55ee0ec",
+    "mining_team": "78943cae91ce4a10c367f747ffb4be452b997fbd6901253345ecceff9ce05635",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20002,7 +20007,8 @@
     "us_vtip_clocked_rehearsal": "b5bf22f98d000604deeb3d13cc0453317d216e3f6819f0a86707d425e1649ad5",
     "us_vtip_opening_replay": "5d786dfd8527318fd5146797c93e401dd1edb8ba90894d48d5e4b1c3af9d2e44",
     "us_sector_distribution_breadth": "ffa4d670b7cf047578b6dc73f03963ced609dfdd522ec4aa6a9ab66e2cee3ca4",
-    "hk_02800_mortgage_money_fund": "9786a45856baf0c4a847ff1d8ccb53e5567b218f9edb2f6a6de9ab639365dd4c"
+    "hk_02800_mortgage_money_fund": "9786a45856baf0c4a847ff1d8ccb53e5567b218f9edb2f6a6de9ab639365dd4c",
+    "hk_02823_open_interest_margin": "dcb92fe672b7cc655c569068b519f23959de433ddc98d5755d23118e7213ec1e"
   },
   "filing_event": {
     "sources": [
