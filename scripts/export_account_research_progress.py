@@ -6227,6 +6227,12 @@ def main():
         ('us_dec02_source_recovery', 'us-dec02-source-recovery-20261203-v1578', '美股 · 12月2日取證源複核'),
         ('us_small_cap_nport_flow', 'us-small-cap-nport-flow-20261203-v1579', '美股 · 小盤ETF公開申贖'),
         ('hk_rmb_counter_activity', 'hk-rmb-counter-activity-20261203-v1580', '港股 · 人民幣產品成交'),
+        ('hk_gem_streamlined_transfer', 'hk-distinct-screen-20261203-v1581', '港股 · GEM簡化轉板'),
+        ('us_cash_interest_burden', 'us-distinct-screen-20261203-v1582', '美股 · 現金利息負擔'),
+        ('us_nasdaq_chart_dec02', 'us-dec02-nasdaq-chart-20261203-v1583', '美股 · Nasdaq圖表取證'),
+        ('us_cash_interest_label_coverage', 'us-cash-interest-label-coverage-20261203-v1584', '美股 · 現金利息覆蓋修復'),
+        ('us_bdx_early_quote', 'us-bdx-early-quote-qualification-20261203-v1585', '美股 · BDX歷史身份及開盤'),
+        ('us_cash_interest_bdx_replay', 'us-cash-interest-bdx-replay-20261203-v1586', '美股 · 現金利息補證復算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
