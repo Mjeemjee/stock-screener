@@ -6198,6 +6198,7 @@ def main():
         ('us_bank_delinquency_spread', 'us-bank-delinquency-spread-20261203-v1548', '美股 · 貸款拖欠歷史覆蓋'),
         ('us_bank_delinquency_gross', 'us-bank-delinquency-gross-20261203-v1549', '美股 · 貸款拖欠輪動毛篩'),
         ('us_wholesale_inventory_relative', 'us-wholesale-inventory-relative-20261203-v1550', '美股 · 批發存銷比輪動毛篩'),
+        ('hk_solar_capacity_relative', 'hk-solar-capacity-relative-20261203-v1551', '港股 · 太陽能裝機訊號覆蓋'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
