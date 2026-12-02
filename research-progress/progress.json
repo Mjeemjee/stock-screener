@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T08:05:57.496017+08:00",
+  "updated_at": "2026-12-02T08:11:48.992858+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 08:06 HKT",
+    "team_updated_at": "2026-12-02 08:12 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SGOV月初現金補核",
+        "status": "snapshot",
+        "task": "SGOV 12/01兩路同價、量不同；原意向缺，四組獨立補核MISSED、零應收。BIL/CWB分派US$0.297090／0.428288已獲發行人表。"
+      },
       {
         "name": "港股 · 清盤首次可見",
         "status": "snapshot",
@@ -18640,7 +18645,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T08:05:58.808302+08:00",
+    "checked_at": "2026-12-02T08:11:50.378214+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -18872,7 +18877,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T08:05:57.989050+08:00",
+    "checked_at": "2026-12-02T08:11:49.488112+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -18968,7 +18973,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d74aa74850533e18f49f12c5218e5413303c5c4fe68b6597ab704019d93230ea",
+    "mining_team": "4e4a77111862459a619db69e99bc3e39a844d839e4a14c5eb734046027598c14",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -19828,7 +19833,8 @@
     "hk_downside_monthly_03110": "3133e872428a4815b716fc4663e610b971b1c538841cab57f3b192c6827f5917",
     "hk_windingup_petition_archive": "f08159461daad1ea3cdb2176711b7f29f17f31bc8609b989ab090722a046602c",
     "hk_03110_refinance_share": "a3d8ba60238bfe067a221710ec8f9911d807aba9028f6de544616bc77c46f049",
-    "hk_windingup_first_archive": "f245aeef99a50f9c486838149e4d0421aee69ecaa04cdc093d858d44efb5ed82"
+    "hk_windingup_first_archive": "f245aeef99a50f9c486838149e4d0421aee69ecaa04cdc093d858d44efb5ed82",
+    "us_sgov_dec01_cash_diagnostic": "6c3e154181bec12becad57cdfd53dad79753d1d66a9ee776d391e60fd1fdddc0"
   },
   "filing_event": {
     "sources": [
