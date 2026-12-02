@@ -6091,6 +6091,9 @@ def main():
         ('us_credit_dgro_session_clock', 'us-credit-dgro-session-clock-20261202-v1434', '美股 · 短債與股息取證'),
         ('us_sector_momentum_continuity', 'us-sector-momentum-continuity-late-20261202-v1437', '美股 · 行業動量連續性'),
         ('hk_us_late_morning_intake', 'us-dec02-late-morning-intake-20261202-v1438', '港美 · 上午紙面取證'),
+        ('us_spy_sector_gap_recovery', 'us-spy-sector-gap-recovery-20261202-v1439', '美股 · 行業缺口修復'),
+        ('hk_trade_volume_risk', 'hk-trade-volume-03110-20261202-v1440', '港股 · 實際貿易貨量'),
+        ('us_dec02_full_registration', 'us-dec02-full-registration-20261202-v1441', '美股 · 六項首場登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
