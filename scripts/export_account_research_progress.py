@@ -6112,6 +6112,7 @@ def main():
         ('hk_03110_tech_a50_joint_risk', 'hk-03110-tech-a50-joint-risk-20261202-v1457', '港股 · 科技加A50共跌'),
         ('us_dec02_issuer_watermarks', 'us-dec02-issuer-watermark-20261202-v1458', '美股 · 兩組發行人取證'),
         ('us_vtip_nasdaq_dec01_quotes', 'us-vtip-nasdaq-dec01-quote-20261202-v1459', '美股 · VTIP三路已收盤行情'),
+        ('us_vtip_clocked_rehearsal', 'us-vtip-clocked-rehearsal-20261202-v1460', '美股 · VTIP盤前實鐘演練'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
