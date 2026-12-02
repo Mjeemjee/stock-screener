@@ -6177,6 +6177,7 @@ def main():
         ('hk_paid_dividend_relative_growth', 'hk-paid-dividend-relative-growth-20261203-v1526', '港股 · 實付分派相對增速'),
         ('us_g17_xar_vti_relative', 'us-g17-xar-vti-relative-20261203-v1527', '美股 · G.17兩行產量相對變化'),
         ('hk_rights_issue_reconstruction', 'hk-rights-issue-reconstruction-20261203-v1528', '港股 · 供股及公開發售原件補證'),
+        ('hk_rights_issue_control', 'hk-rights-issue-reconciliation-control-20261203-v1529', '港股 · 供股季末歸屬與對賬'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
