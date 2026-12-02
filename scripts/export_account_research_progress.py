@@ -6137,6 +6137,7 @@ def main():
         ('hk_03195_morning_evidence_recovery', 'hk-03195-morning-evidence-recovery-20261202-v1484', '港股 · 03195上午證據補齊'),
         ('us_spx_expiry_wrapper_gap', 'us-spx-expiry-wrapper-gap-20261202-v1485', '美股 · SPX結算後同指數ETF'),
         ('us_capex_intensity_change', 'us-capex-intensity-change-20261202-v1486', '美股 · 資本開支佔營收變化'),
+        ('us_cash_capex_label_overlay', 'us-cash-capex-label-overlay-20261202-v1487', '美股 · 財務因子收益標籤補證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
