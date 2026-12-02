@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:18:21.215701+08:00",
+  "updated_at": "2026-12-03T07:30:27.212540+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 07:18 HKT",
+    "team_updated_at": "2026-12-03 07:29 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 公司債保留美元",
+        "status": "snapshot",
+        "task": "2022–24只在首尾換匯，公司債淨賺330／1,024／1,724港元，相比SGOV三年多32／24／83港元，日末回撤較大。"
+      },
+      {
+        "name": "美股 · 原紙面來源",
+        "status": "snapshot",
+        "task": "07:30 Nasdaq及匿名Arca仍到12/01，OpenD原端口超時，原紙面新增零筆。"
+      },
+      {
+        "name": "美股 · 到期公司債逐年換匯",
+        "status": "snapshot",
+        "task": "到期公司債逐年換匯，壓力費用下2023/24三檔淨正，2022三檔虧損。"
+      },
+      {
+        "name": "美股 · 支付公司營收輪動",
+        "status": "snapshot",
+        "task": "支付公司按季營收增長選股，前後各8個配對均跑輸同曝險，篩退。"
+      },
+      {
+        "name": "港股 · 信用卡循環結欠",
+        "status": "snapshot",
+        "task": "香港信用卡結欠全12季，移除最佳持有段後4.10%低於同曝險4.70%，篩退。"
+      },
       {
         "name": "港股 · 現金基金渠道",
         "status": "snapshot",
@@ -19435,7 +19460,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T07:18:22.445166+08:00",
+    "checked_at": "2026-12-03T07:30:28.476275+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19667,7 +19692,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T07:18:21.692857+08:00",
+    "checked_at": "2026-12-03T07:30:27.641108+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19763,7 +19788,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "dced98081eeee0e9c0fbd2d0dd2209f4b04e237417aca486d323d01d7872b79d",
+    "mining_team": "d5795798eae178a2b9a0b1b692cd697749cda642b6a92a30d41b2a141df016c4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20782,7 +20807,12 @@
     "hk_reit_fee_unit_dilution": "c5d4d87d35fa379cad893254f241705dea28acf164c7d0b5fd1a33a017d98dcc",
     "us_usda_corn_quality_moo": "9b6c1fd52d881825aa8d1908c469396fcf5bc3b9d718e3a9d5c2a654e86db42d",
     "us_wti_oil_curve_producers": "0b7cd5e514091d1d986882ec1143024b0966d0619ea4a8eb11e43df0d4f9fee4",
-    "hk_cash_fund_broker_proof": "b5defc112bbef685f306f6204a8d6d1b48cdae7378bbd8814d83c42ea8338a81"
+    "hk_cash_fund_broker_proof": "b5defc112bbef685f306f6204a8d6d1b48cdae7378bbd8814d83c42ea8338a81",
+    "hk_credit_card_rollover": "ea3dbbd1f1ab58a69e72a87d19e1bad6ec95f7b6cfc001c3f3210c1a82aea318",
+    "us_payment_revenue_rotation": "9b54ad2b8090629435e3f7438f2b8ab50c716685168fa8d8c97d5fe1da6aebeb",
+    "us_term_corporate_fx_annual": "3734f44e4d4e8518f8f96322406341739c0358d902f5461de377361152d1fd40",
+    "us_dec02_paper_source_1830": "d2aa8a71f37141b63090ccec5ffa0b5eae72c707fd17d78d925c12ab6e903d9e",
+    "us_term_corporate_usd_wallet": "6e20a43ffbd89946aa78aa482ea1d4a3e9c1d8d31e13d79e9c5d11bc9bbd9736"
   },
   "filing_event": {
     "sources": [
