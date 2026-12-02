@@ -6205,6 +6205,7 @@ def main():
         ('hk_wh_us_pork_cutout', 'hk-wh-us-pork-cutout-20261203-v1555', '港股 · 00288豬肉價差毛篩'),
         ('hk_wh_us_pork_account', 'hk-wh-us-pork-account-20261203-v1556', '港股 · 00288三檔帳戶'),
         ('hk_wh_us_pork_early_window', 'hk-wh-us-pork-early-window-20261203-v1557', '港股 · 00288早段與現金核對'),
+        ('us_factory_construction_share', 'us-factory-construction-share-20261203-v1558', '美股 · 製造建設支出輪動'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
