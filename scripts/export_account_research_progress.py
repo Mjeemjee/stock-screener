@@ -6131,6 +6131,7 @@ def main():
         ('us_eia_cushing_gulf', 'us-eia-cushing-gulf-20261202-v1478', '美股 · 庫欣與灣岸原油庫存'),
         ('hk_hibor_inversion_weekly', 'hk-hibor-inversion-weekly-20261202-v1479', '港股 · 隔夜HIBOR倒掛覆蓋'),
         ('us_sloos_relative_demand_iwm', 'us-sloos-relative-demand-iwm-20261202-v1480', '美股 · 小企業相對借款需求'),
+        ('hk_us_financials_utilities_lead', 'hk-us-financials-utilities-lead-20261202-v1481', '港股 · 美股金融相對公用事業'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
