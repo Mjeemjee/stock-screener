@@ -6213,6 +6213,8 @@ def main():
         ('hk_non_etp_short_open_audit', 'hk-short-turnover-alternative-open-20261203-v1564', '港股 · 沽空策略開盤競價'),
         ('us_wti_equity_divergence', 'us-wti-equity-divergence-20261203-v1565', '美股 · 原油與能源股錯位'),
         ('us_dec02_paper_receipt', 'us-dec02-paper-receipt-20261203-v1566', '美股 · 12月2日四路取證'),
+        ('us_yahoo_wide_daily_source', 'us-yahoo-wide-daily-source-20261203-v1567', '美股 · Yahoo多日行情校驗'),
+        ('us_gldm_bil_static', 'us-gldm-bil-static-20261203-v1568', '美股 · 黃金與短債整股'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
