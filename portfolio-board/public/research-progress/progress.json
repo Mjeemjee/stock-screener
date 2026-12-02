@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:59:04.904551+08:00",
+  "updated_at": "2026-12-03T03:05:29.095703+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 2024Q4供股逐筆重建",
+        "status": "snapshot",
+        "task": "03110供股留出：第四季12筆1927.45百萬港元逐月對齊；壓力上界1.66基點低於第三季下界13.28，確認2025Q2歷史半倉。12季已核5季方向，收益未評分。"
+      },
       {
         "name": "港股 · 2024Q3供股逐筆重建",
         "status": "snapshot",
@@ -19110,7 +19115,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T02:59:06.774209+08:00",
+    "checked_at": "2026-12-03T03:05:31.732530+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19342,7 +19347,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T02:59:05.602487+08:00",
+    "checked_at": "2026-12-03T03:05:30.086448+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19438,7 +19443,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8c6f0418214e5e7d256dde51dc59d71166e476558d5dd9df362864867829bbc8",
+    "mining_team": "3678b9460e44b484c27f6a8e19d65ac4a597076abdd3b3056c64513b5b6e171f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20392,7 +20397,8 @@
     "hk_rights_issue_control": "8167829e503af598240c47d8811827d7eb2b59ceeb843143219ee6122871441f",
     "hk_rights_issue_2024q2_reconciled": "956e80a54d5d2b4a08d417e0facba888a947bec2611429979e2ec3ef2dc8ea21",
     "hk_rights_issue_2024q1_reconciled": "987ad23287566a3b608df68008b6717a41476f849f76b479683e173b5d229705",
-    "hk_rights_issue_2024q3_reconciled": "6138c9d16cbc8f39ec8966d543033020d5b0e76bd7457d36fc92c119361a13f0"
+    "hk_rights_issue_2024q3_reconciled": "6138c9d16cbc8f39ec8966d543033020d5b0e76bd7457d36fc92c119361a13f0",
+    "hk_rights_issue_2024q4_reconciled": "5c84ad4e05ce762ed8818bfb251b743521116f4cb5521442032409d64559360d"
   },
   "filing_event": {
     "sources": [

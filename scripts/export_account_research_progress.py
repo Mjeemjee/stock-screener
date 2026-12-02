@@ -6181,6 +6181,7 @@ def main():
         ('hk_rights_issue_2024q2_reconciled', 'hk-rights-issue-2024q2-reconciled-20261203-v1531', '港股 · 2024Q2供股與留出邊界'),
         ('hk_rights_issue_2024q1_reconciled', 'hk-rights-issue-2024q1-index-20261203-v1532', '港股 · 2024Q1供股逐筆重建'),
         ('hk_rights_issue_2024q3_reconciled', 'hk-rights-issue-2024q3-index-20261203-v1533', '港股 · 2024Q3供股逐筆重建'),
+        ('hk_rights_issue_2024q4_reconciled', 'hk-rights-issue-2024q4-index-20261203-v1534', '港股 · 2024Q4供股逐筆重建'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
