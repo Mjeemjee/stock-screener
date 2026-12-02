@@ -6100,6 +6100,8 @@ def main():
         ('us_qqqm_one_way_equity_cap', 'us-qqqm-quarter-cap-20261202-v1445', '美股 · 季度單向倉位上限'),
         ('hk_industrial_margin_entry_count', 'hk-industrial-margin-02823-source-20261202-v1446', '港股 · 工業利潤率樣本'),
         ('us_gdi_gdp_first_vintage', 'us-bea-gdi-gdp-first-vintage-20261202-v1447', '美股 · 收入確認與SPY'),
+        ('us_cfnai_diffusion', 'us-cfnai-diffusion-20261202-v1448', '美股 · 經濟活動擴散'),
+        ('hk_dec02_pm_readiness', 'hk-dec02-pm-readiness-20261202-v1449', '港股 · 收盤取證窗口'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
