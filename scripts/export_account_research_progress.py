@@ -6238,6 +6238,10 @@ def main():
         ('us_dec02_paper_window_check', 'us-dec02-paper-window-20261203-v1591', '港美 · 原紙面源復核'),
         ('us_equity_put_call_extremes', 'us-equity-put-call-extremes-20261203-v1589', '美股 · 個股認沽比例'),
         ('us_equity_put_call_holdout', 'us-equity-put-call-holdout-20261203-v1590', '美股 · 個股認沽留存'),
+        ('hk_real_estate_business_expectations', 'hk-distinct-screen-20261203-v1592', '港股 · 地產商業預期'),
+        ('us_annual_filing_acceleration', 'us-distinct-screen-20261203-v1593', '美股 · 年報提交提速'),
+        ('us_filing_speed_source_bound', 'us-filing-speed-coverage-bound-20261203-v1595', '美股 · 提速資料補證上界'),
+        ('us_quarter_end_stock_bond_drift', 'us-quarter-end-stock-bond-drift-20261203-v1594', '美股 · 股債季末偏離'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
