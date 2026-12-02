@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:56:51.284634+08:00",
+  "updated_at": "2026-12-03T06:20:20.555801+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 05:56 HKT",
+    "team_updated_at": "2026-12-03 06:20 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,36 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 短債配置換匯對照",
+        "status": "snapshot",
+        "task": "2026年只換限價所需美元，正常僅省HK$4.37／2.93／1.48，1萬檔漏單仍可小虧。"
+      },
+      {
+        "name": "美股 · 短債配置2026檢驗",
+        "status": "snapshot",
+        "task": "2026年1–11月，壓力下1萬檔正常淨HK$1.83、最差−HK$5.23；三檔均輸同股數BIL。"
+      },
+      {
+        "name": "美股 · 短債早期行情資格",
+        "status": "snapshot",
+        "task": "早段兩路共同有量僅SPYM 1,139及SPTS 1,075場／1,258；缺原定入場，停在數據資格。"
+      },
+      {
+        "name": "美股 · 短債配置盤中壓力",
+        "status": "snapshot",
+        "task": "2017–25盤中匯率壓力回撤上界17%至逾20%；3萬檔17.94%–20.21%，門檻未定。"
+      },
+      {
+        "name": "美股 · 寬基及短期國債",
+        "status": "snapshot",
+        "task": "三個不重疊三年段、三檔本金壓力費後均正；2022單年全虧，整段輸同股數BIL。"
+      },
+      {
+        "name": "美股 · 股長債商品危機",
+        "status": "snapshot",
+        "task": "三資產在2020年日末回撤20.78%，同股倉留現金17.31%；兩源與獨核一致，篩退。"
+      },
       {
         "name": "港美 · 半年貨幣利差",
         "status": "snapshot",
@@ -19295,7 +19325,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T05:56:53.107384+08:00",
+    "checked_at": "2026-12-03T06:20:22.194244+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19527,7 +19557,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T05:56:51.996054+08:00",
+    "checked_at": "2026-12-03T06:20:21.183617+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19623,7 +19653,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8aa553b17728c85dd1658da51cf4d72dc530a87ce9b579e799d9e767b15663d2",
+    "mining_team": "5046f9d19c836201db585b43a3f4945a8abc7e0c4b2611107f6064362cd3d885",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20614,7 +20644,13 @@
     "us_gldm_bil_static": "1f50c1604cdc72b03b15498117c19d58337eab1b8afe0f8276b8936adb74cc06",
     "hk_hkd_cash_fund_rolling": "34d24e22ad5582d7e2ca87366161b24cf620706c247dc649f244b7c693079ac1",
     "hk_usd_mmf_paired_capacity": "d609c303956567f1febd22d713412bbe47d6d4228024f4d6a5314f171644da16",
-    "us_bil_hkd_relative_carry": "2d8cbe84de0dc21144913cf9203adc6d5980c5d4ed573e917074612fb6004c3f"
+    "us_bil_hkd_relative_carry": "2d8cbe84de0dc21144913cf9203adc6d5980c5d4ed573e917074612fb6004c3f",
+    "us_spym_sptl_pdbc_crisis": "789553f59ca53524442af95367bd11914b7f5b7100956e1853a30074e9b6df4f",
+    "us_spym_spts_duration": "fa6de884cef8762d2847cc236ebef39ea9b11a486f6bd7101bb9648b0589b52e",
+    "us_spym_spts_intraday_fx": "efbf733b7baa8214faacde1ab29c188b64ecadc8b5f73122125d1b0346b90ed3",
+    "us_spym_spts_earlier_period": "15376cbcb3ff21d9d5f74394f41ab8318f541ba64b9643ced82f8693a458d6db",
+    "us_spym_spts_2026_followthrough": "228bb54254dd7943e1cd06e4973e8eace80b5ef000bff524a432c9eb03d2c42a",
+    "us_spym_spts_conversion_reserve": "b21580514682338ee440ee93cb7b9472a2aaffa56cd398522775e536aa00317d"
   },
   "filing_event": {
     "sources": [
