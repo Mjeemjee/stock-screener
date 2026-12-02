@@ -6169,6 +6169,7 @@ def main():
         ('us_dec02_one_shot_intake', 'us-dec02-one-shot-intake-20261203-v1517', '美股 · 盤後一次性取證入口'),
         ('hk_esg_small_lot_monthly_capacity', 'hk-esg-small-lot-monthly-capacity-20261203-v1518', '港股 · 小整手ESG月初執行'),
         ('hk_hsi_option_skew_03115', 'hk-hsi-option-skew-03115-20261203-v1519', '港股 · 恒指期權偏斜'),
+        ('hk_rights_issue_pressure_03110', 'hk-rights-issue-pressure-03110-20261203-v1520', '港股 · 主板供股籌資壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
