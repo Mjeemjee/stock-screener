@@ -6218,6 +6218,12 @@ def main():
         ('hk_hkd_cash_fund_rolling', 'hk-hkd-cash-fund-rolling-20261203-v1569', '港股 · 港元現金收益對照'),
         ('hk_usd_mmf_paired_capacity', 'hk-03096-hkd-usd-cash-counter-20261203-v1570', '港股 · 美元貨基雙櫃容量'),
         ('us_bil_hkd_relative_carry', 'us-bil-hkd-relative-carry-20261203-v1571', '港美 · 半年貨幣利差'),
+        ('us_spym_sptl_pdbc_crisis', 'us-spym-sptl-pdbc-crisis-allocation-20261203-v1572', '美股 · 股長債商品危機'),
+        ('us_spym_spts_duration', 'us-spym-spts-duration-20261203-v1573', '美股 · 寬基及短期國債'),
+        ('us_spym_spts_intraday_fx', 'us-spym-spts-intraday-fx-20261203-v1574', '美股 · 短債配置盤中壓力'),
+        ('us_spym_spts_earlier_period', 'us-spym-spts-earlier-period-20261203-v1575', '美股 · 短債早期行情資格'),
+        ('us_spym_spts_2026_followthrough', 'us-spym-spts-2026-followthrough-20261203-v1576', '美股 · 短債配置2026檢驗'),
+        ('us_spym_spts_conversion_reserve', 'us-spym-spts-conversion-reserve-20261203-v1577', '港美 · 短債配置換匯對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
