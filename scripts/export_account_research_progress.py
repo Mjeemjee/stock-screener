@@ -6251,6 +6251,11 @@ def main():
         ('us_term_corporate_fx_annual', 'us-term-corporate-full-year-20261203-v1602', '美股 · 到期公司債逐年換匯'),
         ('us_dec02_paper_source_1830', 'us-dec02-paper-1830-20261203-v1604', '美股 · 原紙面來源'),
         ('us_term_corporate_usd_wallet', 'us-term-corporate-continuous-wallet-20261203-v1603', '美股 · 公司債保留美元'),
+        ('hk_private_housing_supply', 'hk-distinct-screen-20261203-v1605', '港股 · 私宅供應'),
+        ('us_natural_gas_stock_levels', 'us-distinct-screen-20261203-v1606', '美股 · 天然氣庫存水位'),
+        ('hk_private_housing_development_account', 'hk-private-housing-development-account-20261203-v1609', '港股 · 私宅供應整手帳戶'),
+        ('us_term_corporate_2025_extension', 'us-term-corporate-2025-extension-20261203-v1607', '美股 · 公司債四年檢驗'),
+        ('hk_private_housing_holdout', 'hk-private-housing-holdout-20261203-v1608', '港股 · 私宅供應留存檢驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
