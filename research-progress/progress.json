@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:24:02.629157+08:00",
+  "updated_at": "2026-12-03T04:29:52.602722+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 食品價格差輪動毛篩",
+        "status": "snapshot",
+        "task": "港股食品價格差：02806一萬半倉12/12可買一手。12季輪動毛−32.39%，同敞口−10.82%，費前篩退。"
+      },
       {
         "name": "美股 · 工業售電輪動毛篩",
         "status": "snapshot",
@@ -19205,7 +19210,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T04:24:04.097720+08:00",
+    "checked_at": "2026-12-03T04:29:54.079648+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19437,7 +19442,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T04:24:03.149065+08:00",
+    "checked_at": "2026-12-03T04:29:53.168743+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20506,7 +20511,8 @@
     "us_bank_delinquency_gross": "d805d3c2aa402936bc2e86364273ffc4a0c15b647e95214f10d5587dd699ffb9",
     "us_wholesale_inventory_relative": "b3cb5ae81384f9ddad9cbe1b4e73ecb68012a6a3e0a790fa0715c05344286564",
     "hk_solar_capacity_relative": "4698a4b8191ad75d889efa20a64f4f9905825ae87c71167975e79506a3409dd5",
-    "us_eia_power_sales_relative": "7d002ab26262eb281bd8b9f70cd01a131215655e8685e0fd0ed70bbeab86e62d"
+    "us_eia_power_sales_relative": "7d002ab26262eb281bd8b9f70cd01a131215655e8685e0fd0ed70bbeab86e62d",
+    "hk_food_price_spread": "da6dcb03755f3b81b40564f9f7c3f4475e283fb43085874a874e282b48e806c0"
   },
   "filing_event": {
     "sources": [
