@@ -6185,6 +6185,7 @@ def main():
         ('hk_rights_issue_2025q1_reconciled', 'hk-rights-issue-2025q1-index-20261203-v1535', '港股 · 2025Q1供股逐筆重建'),
         ('hk_rights_issue_2025q2_reconciled', 'hk-rights-issue-2025q2-index-20261203-v1536', '港股 · 2025Q2供股逐筆重建'),
         ('hk_rights_issue_2023q1_reconciled', 'hk-rights-issue-2023-index-20261203-v1537', '港股 · 2023Q1供股逐筆重建'),
+        ('hk_rights_issue_2023q2_reconciled', 'hk-rights-issue-2023q2-index-20261203-v1538', '港股 · 2023Q2供股逐筆重建'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
