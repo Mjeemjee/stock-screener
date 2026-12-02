@@ -6158,6 +6158,7 @@ def main():
         ('us_vti_bil_trim_crisis_intraday', 'us-vti-bil-trim-crisis-intraday-20261203-v1506', '美股 · 月末減倉金融危機盤中'),
         ('hk_fxi_multisession_reopen', 'hk-fxi-multisession-reopen-20261203-v1507', '港股 · FXI跨休市復市'),
         ('us_cftc_gold_silver_positioning', 'us-cftc-gold-silver-positioning-20261203-v1508', '美股 · 金銀管理資金倉位'),
+        ('us_tff_treasury_positioning', 'us-tff-treasury-positioning-20261203-v1509', '美股 · 十年國債期貨倉位分歧'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
