@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:16:54.876852+08:00",
+  "updated_at": "2026-12-03T04:18:55.069862+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 太陽能裝機訊號覆蓋",
+        "status": "snapshot",
+        "task": "港股太陽能裝機：13期原發核實，12季中擴大8季但只1段、雙向各1次，信號覆蓋篩退。1萬半倉只5/12個季初買得起一手。"
+      },
       {
         "name": "美股 · 批發存銷比輪動毛篩",
         "status": "snapshot",
@@ -19195,7 +19200,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T04:16:56.321742+08:00",
+    "checked_at": "2026-12-03T04:18:56.497445+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19427,7 +19432,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T04:16:55.400505+08:00",
+    "checked_at": "2026-12-03T04:18:55.612718+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20494,7 +20499,8 @@
     "hk_ccass_cns_gross": "74c5a2fe646bdd2c0bcf693ba0ce9ff1331f0b0a962d79000b49f85488d66f23",
     "us_bank_delinquency_spread": "a5880f9a62b34ca3bbf660629a3104027677e93cff1054b20122a736310edaec",
     "us_bank_delinquency_gross": "d805d3c2aa402936bc2e86364273ffc4a0c15b647e95214f10d5587dd699ffb9",
-    "us_wholesale_inventory_relative": "b3cb5ae81384f9ddad9cbe1b4e73ecb68012a6a3e0a790fa0715c05344286564"
+    "us_wholesale_inventory_relative": "b3cb5ae81384f9ddad9cbe1b4e73ecb68012a6a3e0a790fa0715c05344286564",
+    "hk_solar_capacity_relative": "4698a4b8191ad75d889efa20a64f4f9905825ae87c71167975e79506a3409dd5"
   },
   "filing_event": {
     "sources": [
