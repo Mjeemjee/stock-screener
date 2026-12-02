@@ -6129,6 +6129,7 @@ def main():
         ('us_dgro_first_observation', 'us-dgro-first-observation-20261202-v1476', '美股 · DGRO首場原帳觀察'),
         ('us_vtip_year_concentration', 'us-vtip-year-concentration-20261202-v1477', '美股 · VTIP相對收益集中度'),
         ('us_eia_cushing_gulf', 'us-eia-cushing-gulf-20261202-v1478', '美股 · 庫欣與灣岸原油庫存'),
+        ('hk_hibor_inversion_weekly', 'hk-hibor-inversion-weekly-20261202-v1479', '港股 · 隔夜HIBOR倒掛覆蓋'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
