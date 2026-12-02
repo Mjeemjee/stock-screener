@@ -6110,6 +6110,7 @@ def main():
         ('us_spy_volume_confirmed_month', 'us-spy-volume-confirmed-month-20261202-v1455', '美股 · SPY月趨勢量能'),
         ('hk_02800_distribution_redeployment', 'hk-02800-distribution-redeployment-20261202-v1456', '港股 · 盈富派息後五日'),
         ('hk_03110_tech_a50_joint_risk', 'hk-03110-tech-a50-joint-risk-20261202-v1457', '港股 · 科技加A50共跌'),
+        ('us_dec02_issuer_watermarks', 'us-dec02-issuer-watermark-20261202-v1458', '美股 · 兩組發行人取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
