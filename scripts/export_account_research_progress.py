@@ -6132,6 +6132,7 @@ def main():
         ('hk_hibor_inversion_weekly', 'hk-hibor-inversion-weekly-20261202-v1479', '港股 · 隔夜HIBOR倒掛覆蓋'),
         ('us_sloos_relative_demand_iwm', 'us-sloos-relative-demand-iwm-20261202-v1480', '美股 · 小企業相對借款需求'),
         ('hk_us_financials_utilities_lead', 'hk-us-financials-utilities-lead-20261202-v1481', '港股 · 美股金融相對公用事業'),
+        ('hk_us_dec02_paper_close_receipts', 'hk-us-dec02-paper-close-receipts-20261202-v1482', '港美 · 12月2日紙面取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6144,6 +6145,10 @@ def main():
             elif key=='us_dgro_first_observation':
                 assert (result['orders'],result['new_forward'],result['observations'],
                         result['session'],result['new_fills'])==(0,True,1,'2026-12-01',0)
+                assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
+            elif key=='hk_us_dec02_paper_close_receipts':
+                assert (result['orders'],result['new_forward'],result['hk_evidence_writes'],
+                        result['short_credit_observations'])==(0,True,3,7)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
             else:
                 assert (result['orders'],result['new_forward'])==(0,False)
