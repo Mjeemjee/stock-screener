@@ -6089,6 +6089,8 @@ def main():
         ('hk_windingup_first_archive', 'hk-windingup-first-vintage-03110-20261202-v1432', '港股 · 清盤首次可見'),
         ('us_sgov_dec01_cash_diagnostic', 'us-sgov-dec01-cash-diagnostic-20261202-v1433', '美股 · SGOV月初現金補核'),
         ('us_credit_dgro_session_clock', 'us-credit-dgro-session-clock-20261202-v1434', '美股 · 短債與股息取證'),
+        ('us_sector_momentum_continuity', 'us-sector-momentum-continuity-late-20261202-v1437', '美股 · 行業動量連續性'),
+        ('hk_us_late_morning_intake', 'us-dec02-late-morning-intake-20261202-v1438', '港美 · 上午紙面取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
