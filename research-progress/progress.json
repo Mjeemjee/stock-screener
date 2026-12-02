@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T23:10:45.916577+08:00",
+  "updated_at": "2026-12-02T23:16:55.034647+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 23:03 HKT",
+    "team_updated_at": "2026-12-02 23:11 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 財務因子收益標籤補證",
+        "status": "snapshot",
+        "task": "舊分派補件重核現金流率與資本開支率：60日完整月增至9與12，早段仍0，兩因子維持篩退。"
+      },
       {
         "name": "美股 · 資本開支佔營收變化",
         "status": "snapshot",
@@ -18890,7 +18895,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T23:10:48.876007+08:00",
+    "checked_at": "2026-12-02T23:16:57.748192+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19122,7 +19127,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T23:10:47.067499+08:00",
+    "checked_at": "2026-12-02T23:16:56.056366+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19218,7 +19223,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "fe1c0109e6983e43e4f4fdf2038f7dc39ae610fc6ffe06ceef4336a3e4f2914a",
+    "mining_team": "7c54617279e9dd51e77de984f67a80f89ea976817d4b89f31ccd3691ea4aafb8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20128,7 +20133,8 @@
     "us_short_credit_first_paid_claim": "b1e4c17ffd619b1f412a7a04d6c59cac2fa95fb8af2ee1068cb1da7dbf478718",
     "hk_03195_morning_evidence_recovery": "cf8517d39196fd0f89e4c745d2b3f478be36508017c6bb72def7a5fbf84541f9",
     "us_spx_expiry_wrapper_gap": "014acc8617e15bbbbe4c1406eaec3b7381c9abfd047c4e2ea45be4f6943ca73f",
-    "us_capex_intensity_change": "10ab488cb9d25d6b63c44a686e44b03f0c106549def50d6809b101ad4b31a327"
+    "us_capex_intensity_change": "10ab488cb9d25d6b63c44a686e44b03f0c106549def50d6809b101ad4b31a327",
+    "us_cash_capex_label_overlay": "cce881567a579c8463b9a216b18c04a7c2ef6be3d0129f56340cf8b738bf3e8b"
   },
   "filing_event": {
     "sources": [
