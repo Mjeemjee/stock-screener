@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:23:25.038985+08:00",
+  "updated_at": "2026-12-03T02:25:31.979417+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · G.17兩行產量相對變化",
+        "status": "snapshot",
+        "task": "G.17 XAR／VTI季度相對產量信號確認15份同期原件，XAR／VTI只分成12／3季，未達兩邊至少各4季，收益未計分。"
+      },
       {
         "name": "港股 · 實付分派相對增速",
         "status": "snapshot",
@@ -19080,7 +19085,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T02:23:26.718628+08:00",
+    "checked_at": "2026-12-03T02:25:33.704271+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19312,7 +19317,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T02:23:25.710875+08:00",
+    "checked_at": "2026-12-03T02:25:32.676190+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20356,7 +20361,8 @@
     "us_nq_es_asset_manager_relative": "6d204db654b47653710bd40635cef3f8764165366a45fd932e89a9e141ef57d8",
     "us_ief_bil_settlement_holiday_rebound": "3ab3cf9ad48cbc27a5f4a904623599a071a8abeb4a21dbcf4919d3c41bf46c4a",
     "hk_wti_trend_03110": "e37b807210c5ab4079f5137ccaa2e4d43bf2a7f7b019bed21571bc99d8f457f5",
-    "hk_paid_dividend_relative_growth": "d9f2eabd17a99d4bf2293d451029b73948aabea08e043e063115717710509c9b"
+    "hk_paid_dividend_relative_growth": "d9f2eabd17a99d4bf2293d451029b73948aabea08e043e063115717710509c9b",
+    "us_g17_xar_vti_relative": "cfcb78451c7b53b5e60ec72f26707c2cfba53aac9ea2218487478c648defe23a"
   },
   "filing_event": {
     "sources": [
