@@ -6127,6 +6127,7 @@ def main():
         ('us_vtip_continuous_account', 'us-vtip-continuous-account-20261202-v1474', '美股 · VTI與VTIP七年連續賬'),
         ('us_vtip_same_session_rehearsal', 'us-vtip-same-session-rehearsal-20261202-v1475', '美股 · VTIP同場報價演練'),
         ('us_dgro_first_observation', 'us-dgro-first-observation-20261202-v1476', '美股 · DGRO首場原帳觀察'),
+        ('us_vtip_year_concentration', 'us-vtip-year-concentration-20261202-v1477', '美股 · VTIP相對收益集中度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
