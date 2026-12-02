@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T00:44:28.960645+08:00",
+  "updated_at": "2026-12-03T00:46:26.380179+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 月末減倉港匯壓力",
+        "status": "snapshot",
+        "task": "VTI＋BIL 月末減倉用H.10逐日重估，同美元持倉三檔盤中回撤上界12.45%–14.94%，仍低於20%；實際盤中匯率及成交待證。"
+      },
       {
         "name": "美股 · 月末減倉盤中回撤上界",
         "status": "snapshot",
@@ -18975,7 +18980,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T00:44:30.343033+08:00",
+    "checked_at": "2026-12-03T00:46:27.891929+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19207,7 +19212,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T00:44:29.464294+08:00",
+    "checked_at": "2026-12-03T00:46:26.901527+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20230,7 +20235,8 @@
     "us_vti_bil_intraday_bound": "a4842ae4cd593e4088d200927f310424854536a15d173e53727108f64d565876",
     "us_vti_bil_intraday_peak_check": "17cf26ac13f2702d97ae8c61e2fc949dc730f573c58491b9cccc77e25d84af67",
     "us_vti_bil_trim_continuous": "ef563f8b64a368c8f4137691419873e1e8c5da3f714d7c892cfd95e334214ef1",
-    "us_vti_bil_trim_intraday_envelope": "f9ffe98605e9a5f40116efad1a52879466f2c4c2688bc79a6eae5d39d693979e"
+    "us_vti_bil_trim_intraday_envelope": "f9ffe98605e9a5f40116efad1a52879466f2c4c2688bc79a6eae5d39d693979e",
+    "us_vti_bil_trim_intraday_h10": "cab04d77d4f511ee7b995fd8cea6ff7b04f38a717b4cec25df5aff93e3b9097b"
   },
   "filing_event": {
     "sources": [
