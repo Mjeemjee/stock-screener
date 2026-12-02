@@ -6201,6 +6201,7 @@ def main():
         ('hk_solar_capacity_relative', 'hk-solar-capacity-relative-20261203-v1551', '港股 · 太陽能裝機訊號覆蓋'),
         ('us_eia_power_sales_relative', 'us-eia-power-sales-relative-20261203-v1552', '美股 · 工業售電輪動毛篩'),
         ('hk_food_price_spread', 'hk-food-price-spread-20261203-v1553', '港股 · 食品價格差輪動毛篩'),
+        ('us_bts_domestic_load_factor', 'us-bts-domestic-load-factor-20261203-v1554', '美股 · 國內客座率輪動'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
