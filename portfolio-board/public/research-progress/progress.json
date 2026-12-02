@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T00:30:13.424178+08:00",
+  "updated_at": "2026-12-03T00:33:58.776868+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 00:24 HKT",
+    "team_updated_at": "2026-12-03 00:31 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI＋BIL 盤中峰值補證",
+        "status": "snapshot",
+        "task": "VTI＋BIL 補核盤中峰值：1萬檔 H.10 日匯率模型兩入場回撤下界20.0073%／20.0626%；固定7.80下仍未知，2／3萬在兩匯率模型均超20%。"
+      },
       {
         "name": "美股 · VTI＋BIL 盤中回撤下界",
         "status": "snapshot",
@@ -18960,7 +18965,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T00:30:16.433033+08:00",
+    "checked_at": "2026-12-03T00:34:00.236179+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19192,7 +19197,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T00:30:14.471947+08:00",
+    "checked_at": "2026-12-03T00:33:59.312802+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19288,7 +19293,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "87dd58c7042825a999f9f7c17b1bb1c1d60c8f9add370f1fe58703dc4cfc92b3",
+    "mining_team": "4d605608cd52ccd804fb4a213f11dfa38802b2d19e9f3b048fe8ddeea02b4c25",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20212,7 +20217,8 @@
     "hk_02823_best_cycle_cash": "5855c9e42174521551f471775071eb10c48f129ee6037fa8a423308a4a6abe5a",
     "us_vti_bil_through_2026_risk": "aec557374d340c3a6f3fd39d1cc56a90d56626dea87b998d088a4ce47af84072",
     "us_vti_bil_hkd_risk_sensitivity": "aef3a0845296d82d6a3cb69e544d8d03ce8f797709301c42ce7f7f91fbc779a1",
-    "us_vti_bil_intraday_bound": "a4842ae4cd593e4088d200927f310424854536a15d173e53727108f64d565876"
+    "us_vti_bil_intraday_bound": "a4842ae4cd593e4088d200927f310424854536a15d173e53727108f64d565876",
+    "us_vti_bil_intraday_peak_check": "17cf26ac13f2702d97ae8c61e2fc949dc730f573c58491b9cccc77e25d84af67"
   },
   "filing_event": {
     "sources": [

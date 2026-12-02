@@ -6151,6 +6151,7 @@ def main():
         ('us_vti_bil_through_2026_risk', 'us-vti-bil-through-2026-risk-20261203-v1499', '美股 · VTI＋BIL 連續持倉漂移'),
         ('us_vti_bil_hkd_risk_sensitivity', 'us-vti-bil-hkd-risk-sensitivity-20261203-v1500', '美股 · VTI＋BIL 港元匯率壓力'),
         ('us_vti_bil_intraday_bound', 'us-vti-bil-intraday-bound-20261203-v1501', '美股 · VTI＋BIL 盤中回撤下界'),
+        ('us_vti_bil_intraday_peak_check', 'us-vti-bil-intraday-peak-check-20261203-v1502', '美股 · VTI＋BIL 盤中峰值補證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
