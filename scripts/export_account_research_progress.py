@@ -6176,6 +6176,7 @@ def main():
         ('hk_wti_trend_03110', 'hk-wti-trend-03110-20261203-v1525', '港股 · WTI與高息ETF'),
         ('hk_paid_dividend_relative_growth', 'hk-paid-dividend-relative-growth-20261203-v1526', '港股 · 實付分派相對增速'),
         ('us_g17_xar_vti_relative', 'us-g17-xar-vti-relative-20261203-v1527', '美股 · G.17兩行產量相對變化'),
+        ('hk_rights_issue_reconstruction', 'hk-rights-issue-reconstruction-20261203-v1528', '港股 · 供股及公開發售原件補證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:25:31.979417+08:00",
+  "updated_at": "2026-12-03T02:34:28.634019+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 02:19 HKT",
+    "team_updated_at": "2026-12-03 02:26 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 供股及公開發售原件補證",
+        "status": "snapshot",
+        "task": "03110供股壓力補證：2024/04公開發售兩筆同期原件相加與港交所166.41百萬港元吻合；七月供股仍差265.36百萬，原凍結留出仍2/12，未計收益。"
+      },
       {
         "name": "美股 · G.17兩行產量相對變化",
         "status": "snapshot",
@@ -19085,7 +19090,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T02:25:33.704271+08:00",
+    "checked_at": "2026-12-03T02:34:30.468474+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19317,7 +19322,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T02:25:32.676190+08:00",
+    "checked_at": "2026-12-03T02:34:29.363237+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19413,7 +19418,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5243fc173153592d18e07b6f71d63d02a02722ed4cf5e722a501c1d9684414de",
+    "mining_team": "bf3a881dc4bec3f32c0e0cd7c04815868db851b6cfef8f98dabaa74c29d1a89d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20362,7 +20367,8 @@
     "us_ief_bil_settlement_holiday_rebound": "3ab3cf9ad48cbc27a5f4a904623599a071a8abeb4a21dbcf4919d3c41bf46c4a",
     "hk_wti_trend_03110": "e37b807210c5ab4079f5137ccaa2e4d43bf2a7f7b019bed21571bc99d8f457f5",
     "hk_paid_dividend_relative_growth": "d9f2eabd17a99d4bf2293d451029b73948aabea08e043e063115717710509c9b",
-    "us_g17_xar_vti_relative": "cfcb78451c7b53b5e60ec72f26707c2cfba53aac9ea2218487478c648defe23a"
+    "us_g17_xar_vti_relative": "cfcb78451c7b53b5e60ec72f26707c2cfba53aac9ea2218487478c648defe23a",
+    "hk_rights_issue_reconstruction": "feac562b97fb65804297ef339ae1bd5e335b40845d33f73859801072745e2dff"
   },
   "filing_event": {
     "sources": [
