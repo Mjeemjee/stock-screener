@@ -6144,6 +6144,7 @@ def main():
         ('hk_hsi_implied_dividend_carry', 'hk-hsi-implied-dividend-carry-20261202-v1491', '港股 · 恒指期貨隱含股息'),
         ('us_mub_january_season', 'us-mub-january-season-20261202-v1492', '美股 · 市政債一月季節性'),
         ('us_vtip_2026_history', 'us-vtip-2026-history-20261202-v1493', '美股 · VTI＋VTIP 2026歷史補測'),
+        ('hk_03195_dec03_registration', 'hk-03195-dec03-registration-20261203-v1494', '港股 · 03195 第二場紙面登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
