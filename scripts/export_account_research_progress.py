@@ -6121,6 +6121,7 @@ def main():
         ('hk_02800_down_day_clustering', 'hk-02800-down-day-precision-correction-20261202-v1467', '港股 · 盈富下跌日分散度'),
         ('hk_02800_simple_decline_account', 'hk-02800-decline-settlement-correction-20261202-v1469', '港股 · 盈富下跌開關費後'),
         ('hk_dec02_manual_close_batch', 'hk-dec02-manual-close-batch-20261202-v1470', '港股 · 收盤批次入口'),
+        ('us_sector_tail_balance_spy', 'us-sector-tail-balance-spy-20261202-v1471', '美股 · 行業回報上下尾差'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
