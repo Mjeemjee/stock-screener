@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:45:53.520619+08:00",
+  "updated_at": "2026-12-03T04:47:59.715119+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 00288早段與現金核對",
+        "status": "snapshot",
+        "task": "港股00288早段：2016–2019有16/16季，兩態僅各兩段，未計早段收益；開發期去最佳段三檔仍輸同期港元存款估值。"
+      },
       {
         "name": "港股 · 00288三檔帳戶",
         "status": "snapshot",
@@ -19225,7 +19230,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T04:45:55.006527+08:00",
+    "checked_at": "2026-12-03T04:48:01.118665+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19457,7 +19462,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T04:45:54.096509+08:00",
+    "checked_at": "2026-12-03T04:48:00.228977+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20530,7 +20535,8 @@
     "hk_food_price_spread": "da6dcb03755f3b81b40564f9f7c3f4475e283fb43085874a874e282b48e806c0",
     "us_bts_domestic_load_factor": "6abb080815dc56a9cc7dbd130ae65ca60fdd8e724f465790fffcee43741c587b",
     "hk_wh_us_pork_cutout": "f8d705955a7200d3b62995ff3f39ed6bd6ac784977ec051739565ac643c97759",
-    "hk_wh_us_pork_account": "86984154871b14ed951200684dff183cf1006a9b21bc16e7582053a476552bcc"
+    "hk_wh_us_pork_account": "86984154871b14ed951200684dff183cf1006a9b21bc16e7582053a476552bcc",
+    "hk_wh_us_pork_early_window": "81217999cb553270313bc66aab1e4380ef778770812855637c161d726d18ed77"
   },
   "filing_event": {
     "sources": [
