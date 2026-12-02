@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:59:08.865514+08:00",
+  "updated_at": "2026-12-03T05:10:48.131199+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 04:49 HKT",
+    "team_updated_at": "2026-12-03 05:10 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · VCM同期對照覆蓋",
+        "status": "snapshot",
+        "task": "港股VCM八個低收與補出的1個個案中，九日僅一日可能有同日對照；一萬半倉0日，未評收益並篩退。"
+      },
       {
         "name": "港股 · VCM事件與整手預檢",
         "status": "snapshot",
@@ -19240,7 +19245,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T04:59:10.276295+08:00",
+    "checked_at": "2026-12-03T05:10:49.659533+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19472,7 +19477,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T04:59:09.380580+08:00",
+    "checked_at": "2026-12-03T05:10:48.739292+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19568,7 +19573,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "792f9ddcd8daa764c1483e0ac471b450cb6a6d121b2daa04664033c11f98ffee",
+    "mining_team": "a87e7cda7810de1efd139942e48eba95ffddaa4656d8c03d0bb9318de0e63652",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20548,7 +20553,8 @@
     "hk_wh_us_pork_account": "86984154871b14ed951200684dff183cf1006a9b21bc16e7582053a476552bcc",
     "hk_wh_us_pork_early_window": "81217999cb553270313bc66aab1e4380ef778770812855637c161d726d18ed77",
     "us_factory_construction_share": "f44f30d3094956c663e4d18c4c9ec6c9c72c203041933f57d39b77b700047fb2",
-    "hk_vcm_event_source": "383cfce0fc7faa8561282a765e1becb3f3916cfb6573f0ac9276f75b98be8c1c"
+    "hk_vcm_event_source": "383cfce0fc7faa8561282a765e1becb3f3916cfb6573f0ac9276f75b98be8c1c",
+    "hk_vcm_eligible_controls": "ec431eca0bdcdd6ec1b12d0bb05c3c49a969d73204f0a1ccd9d2a703cf418cb0"
   },
   "filing_event": {
     "sources": [
