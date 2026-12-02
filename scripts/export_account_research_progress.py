@@ -6119,6 +6119,7 @@ def main():
         ('hk_02823_open_interest_margin', 'hk-02823-open-interest-revision-margin-20261202-v1463', '港股 · 02823持倉報告臨界'),
         ('us_vti_one_share_short', 'us-vti-one-share-short-20261202-v1465', '美股 · VTI少買一股'),
         ('hk_02800_down_day_clustering', 'hk-02800-down-day-precision-correction-20261202-v1467', '港股 · 盈富下跌日分散度'),
+        ('hk_02800_simple_decline_account', 'hk-02800-simple-decline-account-20261202-v1468', '港股 · 盈富下跌開關費後'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
