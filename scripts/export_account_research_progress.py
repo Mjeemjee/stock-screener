@@ -6148,6 +6148,7 @@ def main():
         ('us_vtip_2018_small_account', 'us-vtip-2018-small-account-20261203-v1495', '美股 · VTI＋VTIP 2018歷史反例'),
         ('hk_02823_continuous_exit', 'hk-02823-continuous-exit-20261203-v1496', '港股 · 02823 跨年退出容量'),
         ('hk_02823_best_cycle_cash', 'hk-02823-best-cycle-cash-20261203-v1498', '港股 · 02823 最大獲利輪次'),
+        ('us_vti_bil_through_2026_risk', 'us-vti-bil-through-2026-risk-20261203-v1499', '美股 · VTI＋BIL 連續持倉漂移'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
