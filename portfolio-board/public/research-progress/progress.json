@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:41:31.933868+08:00",
+  "updated_at": "2026-12-03T07:48:47.576026+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 07:39 HKT",
+    "team_updated_at": "2026-12-03 07:47 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 分派預扣四年檢驗",
+        "status": "snapshot",
+        "task": "按發行人合格利息分類，SGOV四年48/48高於公司債，壓力差額90／222／232港元，仍待證實券商實際預扣。"
+      },
+      {
+        "name": "美股 · 短債拍賣需求差",
+        "status": "snapshot",
+        "task": "美國短債拍賣需求差40/40雙源可評，早段0.54%低於同曝險1.35%，去最佳窗亦輸，篩退。"
+      },
+      {
+        "name": "港股 · 零成交日",
+        "status": "snapshot",
+        "task": "03110零成交早段13窗毛+4.26%，近五年1,228場雙源確認零觸發，未晉級。"
+      },
       {
         "name": "港股 · 私宅供應留存檢驗",
         "status": "snapshot",
@@ -19485,7 +19500,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T07:41:33.258352+08:00",
+    "checked_at": "2026-12-03T07:48:48.865387+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19717,7 +19732,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T07:41:32.419144+08:00",
+    "checked_at": "2026-12-03T07:48:48.018914+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19813,7 +19828,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "01fdafa8239a3f7e52215cad3c11f158d6ab2c5ac748b7945bc367adbce436c0",
+    "mining_team": "e1120f30570fba9fe0f1954cd490e4cfa819d137274e4e2dd1d942a0f7443afe",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20842,7 +20857,10 @@
     "us_natural_gas_stock_levels": "dbaf17c41bde48e81689a7f2e292aab1918f58d356f5d120df6684c568271262",
     "hk_private_housing_development_account": "076a1c014b810ade8f546b26a3c1aba2306ff83682d5dc0bcf86576ef544f594",
     "us_term_corporate_2025_extension": "88bca9255fac7a26b28151fc0f9548614bc5c6b8c47610d232292f31a069b194",
-    "hk_private_housing_holdout": "d85fe7f5833ebc63b859d9bde51639a7d80c3488625205fe3e6dadae36ed7246"
+    "hk_private_housing_holdout": "d85fe7f5833ebc63b859d9bde51639a7d80c3488625205fe3e6dadae36ed7246",
+    "hk_stale_quote_event": "a0fea712ddd797dd4191a2883fb4f63a5e0e9b23721fb5fdbab465a6ae911ce9",
+    "us_bill_auction_demand_gap": "2c05adff0b6c1913c41a06537d6e6f20016592fcea8b4f1f7427a12c8b4321e7",
+    "us_term_corporate_qii_wallet": "060406a8474e103451d085d5fef8f2662da4898e7c336127279ef90db11a8638"
   },
   "filing_event": {
     "sources": [

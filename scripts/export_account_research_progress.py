@@ -6256,6 +6256,9 @@ def main():
         ('hk_private_housing_development_account', 'hk-private-housing-development-account-20261203-v1609', '港股 · 私宅供應整手帳戶'),
         ('us_term_corporate_2025_extension', 'us-term-corporate-2025-extension-20261203-v1607', '美股 · 公司債四年檢驗'),
         ('hk_private_housing_holdout', 'hk-private-housing-holdout-20261203-v1608', '港股 · 私宅供應留存檢驗'),
+        ('hk_stale_quote_event', 'hk-distinct-screen-20261203-v1610', '港股 · 零成交日'),
+        ('us_bill_auction_demand_gap', 'us-distinct-screen-20261203-v1611', '美股 · 短債拍賣需求差'),
+        ('us_term_corporate_qii_wallet', 'us-term-corporate-qii-wallet-20261203-v1612', '美股 · 分派預扣四年檢驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
