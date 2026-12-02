@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T00:13:55.199332+08:00",
+  "updated_at": "2026-12-03T00:20:17.462004+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 00:03 HKT",
+    "team_updated_at": "2026-12-03 00:15 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 02823 最大獲利輪次",
+        "status": "snapshot",
+        "task": "港股02823扣除最強一輪、換同期貨基增量後，6格均落後全段貨基；3萬檔低HK$1,172–1,425。最強輪退出競價量27,200份足以覆蓋擬售量，入場仍缺證。"
+      },
       {
         "name": "港股 · 02823 跨年退出容量",
         "status": "snapshot",
@@ -18940,7 +18945,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T00:13:58.831584+08:00",
+    "checked_at": "2026-12-03T00:20:20.471595+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19172,7 +19177,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T00:13:56.495136+08:00",
+    "checked_at": "2026-12-03T00:20:18.611542+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19268,7 +19273,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "2573e6610fb9b745b25273218321182045d25b9a0b65a947c0b64fcdf672f3c9",
+    "mining_team": "74fe76fd6ba097bb3b5d280b54bce3f9021c0669740e2fb1b144ef9eb75b1991",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20188,7 +20193,8 @@
     "us_vtip_2026_history": "a944fa2ce5784e92b036382733423a6d70606b7f04d9a9a7972cf9c42d0b1507",
     "hk_03195_dec03_registration": "d7e9a423dc1ca62b68dcbddce8cd85532aa7edfd0519ba70e312c212675576bd",
     "us_vtip_2018_small_account": "b80e2271e273684d0bed2f51932f86c932bf3b6e64871099c9ac44fee04f336c",
-    "hk_02823_continuous_exit": "6458a851840cba19af85047f140770f053f04582845fb157b19c405d41ca17b6"
+    "hk_02823_continuous_exit": "6458a851840cba19af85047f140770f053f04582845fb157b19c405d41ca17b6",
+    "hk_02823_best_cycle_cash": "5855c9e42174521551f471775071eb10c48f129ee6037fa8a423308a4a6abe5a"
   },
   "filing_event": {
     "sources": [
