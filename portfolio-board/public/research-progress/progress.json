@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:09:07.474479+08:00",
+  "updated_at": "2026-12-03T02:13:59.547820+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 02:05 HKT",
+    "team_updated_at": "2026-12-03 02:09 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 固收假日錯位回補",
+        "status": "snapshot",
+        "task": "IEF假日錯位回補開發13對：毛均+1.47基點，落後同敞口+4.75基點，去最佳相對全BIL−1.00基點，雙源獨核篩退，保留後段未計分。"
+      },
       {
         "name": "美股 · 納指標普期貨資管相對倉位",
         "status": "snapshot",
@@ -19065,7 +19070,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T02:09:09.179640+08:00",
+    "checked_at": "2026-12-03T02:14:01.204303+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19297,7 +19302,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T02:09:08.147840+08:00",
+    "checked_at": "2026-12-03T02:14:00.233797+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19393,7 +19398,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "bfad6b7063b4eb0ffabb5c3fad1bb50ff54bebfd726b5500b38558520c96211f",
+    "mining_team": "a73a75e85865419d2dfd23b6a32734985f52f9f5ed464e199344888eab2085fe",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20338,7 +20343,8 @@
     "hk_hsi_option_skew_03115": "ca55866154453322c3b383ab7edc07fa9e9d4db32dea8a756eabd5312af5d7dc",
     "hk_rights_issue_pressure_03110": "d2bfdd24959bf71bcececb857a1cbf550bba03b9680721e8076a5d02166ff8c4",
     "hk_rights_issue_pressure_account": "007ca3153c48229c754bcceb4fa43dda1c286a4b3df5f37de903afa77e5ee868",
-    "us_nq_es_asset_manager_relative": "6d204db654b47653710bd40635cef3f8764165366a45fd932e89a9e141ef57d8"
+    "us_nq_es_asset_manager_relative": "6d204db654b47653710bd40635cef3f8764165366a45fd932e89a9e141ef57d8",
+    "us_ief_bil_settlement_holiday_rebound": "3ab3cf9ad48cbc27a5f4a904623599a071a8abeb4a21dbcf4919d3c41bf46c4a"
   },
   "filing_event": {
     "sources": [
