@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:45:22.566235+08:00",
+  "updated_at": "2026-12-03T05:56:51.284634+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 05:45 HKT",
+    "team_updated_at": "2026-12-03 05:56 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 半年貨幣利差",
+        "status": "snapshot",
+        "task": "2020–25半年港美淨利差，48情境、576格獨核全部留港元，按原成本篩退換匯規則。"
+      },
+      {
+        "name": "港股 · 美元貨基雙櫃容量",
+        "status": "snapshot",
+        "task": "03096/09096雙櫃54日，壓力下僅一萬一月1/17配對，三月與兩三萬全零，篩退。"
+      },
       {
         "name": "港股 · 港元現金收益對照",
         "status": "snapshot",
@@ -19285,7 +19295,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T05:45:24.129647+08:00",
+    "checked_at": "2026-12-03T05:56:53.107384+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19517,7 +19527,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T05:45:23.142410+08:00",
+    "checked_at": "2026-12-03T05:56:51.996054+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19613,7 +19623,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "3e4589c3380f1579ebb388def8ad76b7cc131e9fbd2017a9ff8aae39a1154f5c",
+    "mining_team": "8aa553b17728c85dd1658da51cf4d72dc530a87ce9b579e799d9e767b15663d2",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20602,7 +20612,9 @@
     "us_dec02_paper_receipt": "531bf4370a057ce259502f64bb68781cb34de20f696437a0394545ccac12a7ee",
     "us_yahoo_wide_daily_source": "1dc899158ad423e6830924bacb7bb38fb2dbcb1604cbf215c7ed3a208fe3ea60",
     "us_gldm_bil_static": "1f50c1604cdc72b03b15498117c19d58337eab1b8afe0f8276b8936adb74cc06",
-    "hk_hkd_cash_fund_rolling": "34d24e22ad5582d7e2ca87366161b24cf620706c247dc649f244b7c693079ac1"
+    "hk_hkd_cash_fund_rolling": "34d24e22ad5582d7e2ca87366161b24cf620706c247dc649f244b7c693079ac1",
+    "hk_usd_mmf_paired_capacity": "d609c303956567f1febd22d713412bbe47d6d4228024f4d6a5314f171644da16",
+    "us_bil_hkd_relative_carry": "2d8cbe84de0dc21144913cf9203adc6d5980c5d4ed573e917074612fb6004c3f"
   },
   "filing_event": {
     "sources": [
