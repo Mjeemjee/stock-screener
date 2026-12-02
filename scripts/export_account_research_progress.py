@@ -6173,6 +6173,7 @@ def main():
         ('hk_rights_issue_pressure_account', 'hk-rights-issue-pressure-account-20261203-v1522', '港股 · 供股壓力扣費整手'),
         ('us_nq_es_asset_manager_relative', 'us-nq-es-asset-manager-relative-20261203-v1523', '美股 · 納指標普期貨資管相對倉位'),
         ('us_ief_bil_settlement_holiday_rebound', 'us-ief-bil-settlement-holiday-rebound-20261203-v1524', '美股 · 固收假日錯位回補'),
+        ('hk_wti_trend_03110', 'hk-wti-trend-03110-20261203-v1525', '港股 · WTI與高息ETF'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
