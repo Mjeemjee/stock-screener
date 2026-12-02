@@ -6135,6 +6135,7 @@ def main():
         ('hk_us_dec02_paper_close_receipts', 'hk-us-dec02-paper-close-receipts-20261202-v1482', '港美 · 12月2日紙面取證'),
         ('us_short_credit_first_paid_claim', 'us-short-credit-first-paid-claim-20261202-v1483', '美股 · 短債首批分派應收'),
         ('hk_03195_morning_evidence_recovery', 'hk-03195-morning-evidence-recovery-20261202-v1484', '港股 · 03195上午證據補齊'),
+        ('us_spx_expiry_wrapper_gap', 'us-spx-expiry-wrapper-gap-20261202-v1485', '美股 · SPX結算後同指數ETF'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
