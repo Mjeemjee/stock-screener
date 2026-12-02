@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T23:25:54.977586+08:00",
+  "updated_at": "2026-12-02T23:28:37.486088+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI＋VTIP 滾動回報",
+        "status": "snapshot",
+        "task": "美股 VTI＋VTIP 滾動淨收益：壓力費下三檔各16／72個一年期虧損，最差約−11.45%至−11.93%；兩年期仍有10至11／60個虧損。"
+      },
       {
         "name": "美股 · EEM 匯率廣度",
         "status": "snapshot",
@@ -18900,7 +18905,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T23:25:57.533990+08:00",
+    "checked_at": "2026-12-02T23:28:41.730391+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19132,7 +19137,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T23:25:56.021771+08:00",
+    "checked_at": "2026-12-02T23:28:39.242503+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20140,7 +20145,8 @@
     "us_spx_expiry_wrapper_gap": "014acc8617e15bbbbe4c1406eaec3b7381c9abfd047c4e2ea45be4f6943ca73f",
     "us_capex_intensity_change": "10ab488cb9d25d6b63c44a686e44b03f0c106549def50d6809b101ad4b31a327",
     "us_cash_capex_label_overlay": "cce881567a579c8463b9a216b18c04a7c2ef6be3d0129f56340cf8b738bf3e8b",
-    "us_em_fx_breadth_eem": "88e180e48ae9557c600f7923573f2ba23849d80a3188bdb7b98ac6a014f79aea"
+    "us_em_fx_breadth_eem": "88e180e48ae9557c600f7923573f2ba23849d80a3188bdb7b98ac6a014f79aea",
+    "us_vtip_rolling_income": "c3deeb72466d9d4ce9542a049707f9de29420fab1dc4eee6d8adc7fc92be3787"
   },
   "filing_event": {
     "sources": [
