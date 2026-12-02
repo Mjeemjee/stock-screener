@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T14:58:12.871010+08:00",
+  "updated_at": "2026-12-02T15:36:14.332055+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · DGRO首場原帳觀察",
+        "status": "snapshot",
+        "task": "DGRO組12/01發行人與行情均合格，原帳新增首場觀察；因未及時登記，27個情景維持現金、0成交。"
+      },
       {
         "name": "美股 · VTIP同場報價演練",
         "status": "snapshot",
@@ -18835,7 +18840,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T14:58:14.346364+08:00",
+    "checked_at": "2026-12-02T15:36:18.504084+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19067,7 +19072,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T14:58:13.406571+08:00",
+    "checked_at": "2026-12-02T15:36:14.940358+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20062,7 +20067,8 @@
     "us_soma_auction_quarter": "7433e457265c485efea15aa473643b97fdaf36328c5fa8484643009e022a1cdf",
     "us_sgov_forward_qualification": "0b3b04e7737e4615741c6284ad9fd3622a2bbc00c489a3ce8cc04eae03c433be",
     "us_vtip_continuous_account": "d208acfb6329aebf54a99e78a3792ba9db6102fc928042a86613a4565b4f416b",
-    "us_vtip_same_session_rehearsal": "dd48a3839ea01d99e8e78fbb82ffd2aa34bc8bc7d8666028fa5319f2d070ff4e"
+    "us_vtip_same_session_rehearsal": "dd48a3839ea01d99e8e78fbb82ffd2aa34bc8bc7d8666028fa5319f2d070ff4e",
+    "us_dgro_first_observation": "98df32bb8bb06ff81456fe43d00a5b5a632531a43b09fbe2f3c3f751d68574ea"
   },
   "filing_event": {
     "sources": [
