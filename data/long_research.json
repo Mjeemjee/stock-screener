@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T04:06:31.895848+00:00",
+  "generated_at": "2026-12-02T12:01:36.674002+00:00",
   "definition_hash": "ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9",
   "policy": {
     "version": "liq-momentum-forward-v2",
@@ -25,8 +25,8 @@
       "market": "HK",
       "quality": {
         "market": "HK",
-        "session": 20261130,
-        "valid": 179,
+        "session": 20261202,
+        "valid": 180,
         "total": 218,
         "status": "ready"
       },
@@ -970,10 +970,10 @@
       "market": "US",
       "quality": {
         "market": "US",
-        "session": 20261130,
-        "valid": 206,
+        "session": 20261201,
+        "valid": 217,
         "total": 259,
-        "status": "insufficient_data"
+        "status": "ready"
       },
       "metrics": {
         "due": 1,
@@ -1154,7 +1154,7 @@
                 "code": "US.HLT",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 371.96
+                "entry_price": 371.809
               },
               {
                 "code": "US.VEEV",
@@ -1599,7 +1599,7 @@
                 "code": "US.CDE",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 12.24
+                "entry_price": 12.221
               },
               {
                 "code": "US.F",
@@ -1931,7 +1931,7 @@
               "code": "US.HLT",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 371.96
+              "entry_price": 371.809
             },
             {
               "code": "US.VEEV",
@@ -2288,9 +2288,9 @@
             {
               "code": "US.HLT",
               "status": "matured",
-              "return_pct": 3.01272,
-              "entry_price": 360.0,
-              "exit_price": 371.96
+              "return_pct": 3.012678,
+              "entry_price": 359.854,
+              "exit_price": 371.809
             },
             {
               "code": "US.ELV",
@@ -2825,9 +2825,9 @@
             {
               "code": "US.HLT",
               "status": "matured",
-              "return_pct": 3.01272,
-              "entry_price": 360.0,
-              "exit_price": 371.96
+              "return_pct": 3.012678,
+              "entry_price": 359.854,
+              "exit_price": 371.809
             },
             {
               "code": "US.HUT",
@@ -2929,9 +2929,10 @@
             },
             {
               "code": "US.CIFR",
-              "status": "missing_exit",
-              "return_pct": null,
-              "entry_price": 9.33
+              "status": "matured",
+              "return_pct": -25.625388,
+              "entry_price": 9.33,
+              "exit_price": 6.96
             },
             {
               "code": "US.FIX",
@@ -3210,9 +3211,9 @@
           {
             "code": "US.HLT",
             "status": "matured",
-            "return_pct": 2.704143,
-            "entry_price": 360.0,
-            "exit_price": 371.96
+            "return_pct": 2.704102,
+            "entry_price": 359.854,
+            "exit_price": 371.809
           },
           {
             "code": "US.ELV",
@@ -3303,8 +3304,8 @@
             {
               "code": "HK.01070",
               "status": "matured",
-              "return_pct": -6.549978,
-              "entry_price": 16.27,
+              "return_pct": -5.504546,
+              "entry_price": 16.09,
               "exit_price": 15.25
             },
             {
@@ -3435,8 +3436,8 @@
             {
               "code": "HK.00316",
               "status": "matured",
-              "return_pct": -1.025365,
-              "entry_price": 151.1,
+              "return_pct": 0.302263,
+              "entry_price": 149.1,
               "exit_price": 150.0
             },
             {
@@ -3652,8 +3653,8 @@
             {
               "code": "HK.01070",
               "status": "matured",
-              "return_pct": -6.549978,
-              "entry_price": 16.27,
+              "return_pct": -5.504546,
+              "entry_price": 16.09,
               "exit_price": 15.25
             },
             {
@@ -3825,7 +3826,7 @@
               "exit_price": 27.5
             }
           ],
-          "return_pct": -3.6373766315789484
+          "return_pct": -3.6098652631578956
         },
         "liquidity": {
           "count": 38,
@@ -4008,8 +4009,8 @@
             {
               "code": "HK.06881",
               "status": "matured",
-              "return_pct": -4.578349,
-              "entry_price": 6.734,
+              "return_pct": -6.941434,
+              "entry_price": 6.905,
               "exit_price": 6.445
             },
             {
@@ -4122,8 +4123,8 @@
           {
             "code": "HK.01070",
             "status": "matured",
-            "return_pct": -6.82991,
-            "entry_price": 16.27,
+            "return_pct": -5.787609,
+            "entry_price": 16.09,
             "exit_price": 15.25
           },
           {
@@ -4254,8 +4255,8 @@
           {
             "code": "HK.00316",
             "status": "matured",
-            "return_pct": -1.321845,
-            "entry_price": 151.1,
+            "return_pct": 0.001805,
+            "entry_price": 149.1,
             "exit_price": 150.0
           },
           {
@@ -4539,7 +4540,7 @@
               "code": "US.HLT",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 371.96
+              "entry_price": 371.809
             },
             {
               "code": "US.VEEV",
@@ -4984,7 +4985,7 @@
               "code": "US.CDE",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 12.24
+              "entry_price": 12.221
             },
             {
               "code": "US.F",
@@ -5316,7 +5317,7 @@
             "code": "US.HLT",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 371.96
+            "entry_price": 371.809
           },
           {
             "code": "US.VEEV",
