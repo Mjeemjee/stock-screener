@@ -6210,6 +6210,7 @@ def main():
         ('hk_vcm_eligible_controls', 'hk-vcm-eligible-controls-20261203-v1560', '港股 · VCM同期對照覆蓋'),
         ('hk_non_etp_short_turnover', 'hk-market-short-turnover-20261203-v1562', '港股 · 非ETF沽空佔比留存'),
         ('hk_non_etp_short_turnover_accounts', 'hk-market-short-turnover-accounts-20261203-v1563', '港股 · 沽空佔比三檔整手'),
+        ('hk_non_etp_short_open_audit', 'hk-short-turnover-alternative-open-20261203-v1564', '港股 · 沽空策略開盤競價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
