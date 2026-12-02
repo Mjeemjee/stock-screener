@@ -6196,6 +6196,7 @@ def main():
         ('us_retail_wage_xrt_gross', 'us-retail-wage-xrt-gross-20261203-v1545', '美股 · 零售工資XRT毛篩'),
         ('hk_ccass_cns_gross', 'hk-ccass-cns-development-20261203-v1547', '港股 · 交收效率輪動毛篩'),
         ('us_bank_delinquency_spread', 'us-bank-delinquency-spread-20261203-v1548', '美股 · 貸款拖欠歷史覆蓋'),
+        ('us_bank_delinquency_gross', 'us-bank-delinquency-gross-20261203-v1549', '美股 · 貸款拖欠輪動毛篩'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
