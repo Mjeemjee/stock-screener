@@ -6190,6 +6190,8 @@ def main():
         ('hk_rights_issue_03110_episode_screen', 'hk-rights-issue-2023q4-index-20261203-v1540', '港股 · 03110供股留出入場門檻'),
         ('hk_ccass_cns_settlement_efficiency', 'hk-ccass-cns-settlement-efficiency-20261203-v1541', '港股 · CCASS交收效率'),
         ('us_wti_commercial_positioning_xle', 'us-wti-commercial-positioning-xle-20261203-v1542', '美股 · WTI商業倉位與XLE'),
+        ('hk_ccass_cns_disclosure_audit', 'hk-ccass-cns-disclosure-audit-20261203-v1543', '港股 · 交收月報歷史披露'),
+        ('us_retail_wage_cooling_xrt', 'us-retail-wage-cooling-xrt-20261203-v1544', '美股 · 零售工資與XRT預檢'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
