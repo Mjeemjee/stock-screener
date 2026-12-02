@@ -6123,6 +6123,7 @@ def main():
         ('hk_dec02_manual_close_batch', 'hk-dec02-manual-close-batch-20261202-v1470', '港股 · 收盤批次入口'),
         ('us_sector_tail_balance_spy', 'us-sector-tail-balance-spy-20261202-v1471', '美股 · 行業回報上下尾差'),
         ('us_soma_auction_quarter', 'us-soma-auction-quarter-20261202-v1472', '美股 · 十年期美債續作佔比'),
+        ('us_sgov_forward_qualification', 'us-sgov-forward-qualification-20261202-v1473', '美股 · SGOV原帳前向驗收'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
