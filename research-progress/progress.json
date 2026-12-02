@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:03:38.634838+08:00",
+  "updated_at": "2026-12-03T04:06:02.242420+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 貸款拖欠歷史覆蓋",
+        "status": "snapshot",
+        "task": "美股貸款拖欠：40/40季存檔，SPY 24季／XLF 16季，各4段，覆蓋通過。2016 XLF實物分派和早年原價待核，尚無收益。"
+      },
       {
         "name": "港股 · 交收效率輪動毛篩",
         "status": "snapshot",
@@ -19180,7 +19185,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T04:03:39.980240+08:00",
+    "checked_at": "2026-12-03T04:06:03.642668+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19412,7 +19417,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T04:03:39.143873+08:00",
+    "checked_at": "2026-12-03T04:06:02.717895+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20476,7 +20481,8 @@
     "us_retail_wage_cooling_xrt": "fb569538e8963698f7d7a631a9cd81fb8a63c6bb5a0ba2a44337410e72bb1af2",
     "hk_ccass_nov21_disclosure": "bfa84f1091c788b887d43125bdc2002df14ba90013bfb9555d9f1e5d4776a0c3",
     "us_retail_wage_xrt_gross": "ab4d1e6cacc3564ec798af77e7890b0b9d0b410c9ebc51e2aefb1cbc2aedd3f5",
-    "hk_ccass_cns_gross": "74c5a2fe646bdd2c0bcf693ba0ce9ff1331f0b0a962d79000b49f85488d66f23"
+    "hk_ccass_cns_gross": "74c5a2fe646bdd2c0bcf693ba0ce9ff1331f0b0a962d79000b49f85488d66f23",
+    "us_bank_delinquency_spread": "a5880f9a62b34ca3bbf660629a3104027677e93cff1054b20122a736310edaec"
   },
   "filing_event": {
     "sources": [
