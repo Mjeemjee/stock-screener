@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T15:40:34.222270+08:00",
+  "updated_at": "2026-12-02T15:46:10.731640+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-02 15:38 HKT",
+    "team_updated_at": "2026-12-02 15:42 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 庫欣與灣岸原油庫存",
+        "status": "snapshot",
+        "task": "庫欣／灣岸庫存信號48期雙源一致，毛+53.57%，落後全國庫存+55.47%，回撤31.83%，初篩淘汰。"
+      },
       {
         "name": "美股 · VTIP相對收益集中度",
         "status": "snapshot",
@@ -18845,7 +18850,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T15:40:35.716975+08:00",
+    "checked_at": "2026-12-02T15:46:12.188429+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19077,7 +19082,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T15:40:34.789864+08:00",
+    "checked_at": "2026-12-02T15:46:11.260493+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19173,7 +19178,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "92ffb76e2591bbb0a2082675fe87ebda9e7d6f562c43d54425040e0634102268",
+    "mining_team": "6cca20f025cfb315a60fb33d98c91dc97a9b09f2b71912cebf86505ae6e0500a",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20074,7 +20079,8 @@
     "us_vtip_continuous_account": "d208acfb6329aebf54a99e78a3792ba9db6102fc928042a86613a4565b4f416b",
     "us_vtip_same_session_rehearsal": "dd48a3839ea01d99e8e78fbb82ffd2aa34bc8bc7d8666028fa5319f2d070ff4e",
     "us_dgro_first_observation": "98df32bb8bb06ff81456fe43d00a5b5a632531a43b09fbe2f3c3f751d68574ea",
-    "us_vtip_year_concentration": "3b7b0a8293e5d947cf4374063013c87cc98141efb91864a0874c14ddff18303e"
+    "us_vtip_year_concentration": "3b7b0a8293e5d947cf4374063013c87cc98141efb91864a0874c14ddff18303e",
+    "us_eia_cushing_gulf": "27005e2c3002116dcee69bad570cf1908e88d131137ccf3b4fbb9c2679b8a98e"
   },
   "filing_event": {
     "sources": [

@@ -6128,6 +6128,7 @@ def main():
         ('us_vtip_same_session_rehearsal', 'us-vtip-same-session-rehearsal-20261202-v1475', '美股 · VTIP同場報價演練'),
         ('us_dgro_first_observation', 'us-dgro-first-observation-20261202-v1476', '美股 · DGRO首場原帳觀察'),
         ('us_vtip_year_concentration', 'us-vtip-year-concentration-20261202-v1477', '美股 · VTIP相對收益集中度'),
+        ('us_eia_cushing_gulf', 'us-eia-cushing-gulf-20261202-v1478', '美股 · 庫欣與灣岸原油庫存'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
