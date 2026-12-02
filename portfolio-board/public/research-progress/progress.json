@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T03:54:10.088182+08:00",
+  "updated_at": "2026-12-03T03:58:33.535819+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 零售工資XRT毛篩",
+        "status": "snapshot",
+        "task": "XRT零售工資：首場收盤毛+23.55%，同敞口+36.01%；遲一場仍落後，兩套報價及獨立覆算一致篩退。"
+      },
+      {
+        "name": "港股 · 交收披露補齊",
+        "status": "snapshot",
+        "task": "港股交收時點：找到2021-12-06同期表，補齊2022Q1缺口，14/14窗可證開盤前已知；待執行價格核驗。"
+      },
       {
         "name": "美股 · 零售工資與XRT預檢",
         "status": "snapshot",
@@ -19165,7 +19175,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T03:54:11.402192+08:00",
+    "checked_at": "2026-12-03T03:58:34.881066+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19397,7 +19407,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T03:54:10.550507+08:00",
+    "checked_at": "2026-12-03T03:58:34.021347+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19493,7 +19503,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "fd6e0963fe91805d3cba77026c8c06a1fcf3526a9bea31619885c34af181695b",
+    "mining_team": "de4338fb46b83681f1f55835ab741ac8df79f8fc3ec4c0a9ba9d4aed5c6d261c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20458,7 +20468,9 @@
     "hk_ccass_cns_settlement_efficiency": "8177b8fa3cf64f5b7493c0c75623203f305a50264925356154f5eaf094ecaaec",
     "us_wti_commercial_positioning_xle": "3282e4313787249a64a40fda87dd4ebc23960d058e65df2b1fe4a6e9eff2f5dd",
     "hk_ccass_cns_disclosure_audit": "a4c876ee121c495dabe844970e2419bb5f73ab1e106b121a817daec9fd2a2d51",
-    "us_retail_wage_cooling_xrt": "fb569538e8963698f7d7a631a9cd81fb8a63c6bb5a0ba2a44337410e72bb1af2"
+    "us_retail_wage_cooling_xrt": "fb569538e8963698f7d7a631a9cd81fb8a63c6bb5a0ba2a44337410e72bb1af2",
+    "hk_ccass_nov21_disclosure": "bfa84f1091c788b887d43125bdc2002df14ba90013bfb9555d9f1e5d4776a0c3",
+    "us_retail_wage_xrt_gross": "ab4d1e6cacc3564ec798af77e7890b0b9d0b410c9ebc51e2aefb1cbc2aedd3f5"
   },
   "filing_event": {
     "sources": [
