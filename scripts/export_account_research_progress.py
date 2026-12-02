@@ -6140,6 +6140,7 @@ def main():
         ('us_cash_capex_label_overlay', 'us-cash-capex-label-overlay-20261202-v1487', '美股 · 財務因子收益標籤補證'),
         ('us_em_fx_breadth_eem', 'us-em-fx-breadth-eem-20261202-v1488', '美股 · EEM 匯率廣度'),
         ('us_vtip_rolling_income', 'us-vtip-rolling-income-20261202-v1489', '美股 · VTI＋VTIP 滾動回報'),
+        ('hk_a50_yuan_quarter', 'hk-a50-yuan-quarter-20261202-v1490', '港股 · 人民幣方向與A50'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
