@@ -6104,6 +6104,7 @@ def main():
         ('hk_dec02_pm_readiness', 'hk-dec02-pm-readiness-20261202-v1449', '港股 · 收盤取證窗口'),
         ('us_spy_quarter_end_gain_share', 'us-spy-quarter-end-gain-share-20261202-v1450', '美股 · 季內收益分布'),
         ('us_vtip_intraday_portfolio_risk', 'us-vtip-intraday-portfolio-risk-20261202-v1451', '美股 · 抗通脹債盤中回撤'),
+        ('us_vti_matched_reserve', 'us-vtip-bil-hkd-matched-reserve-plan-20261202-v1452', '美股 · 同股數三種儲備'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
