@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:07:59.774468+08:00",
+  "updated_at": "2026-12-03T07:18:21.215701+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 07:07 HKT",
+    "team_updated_at": "2026-12-03 07:18 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 現金基金渠道",
+        "status": "snapshot",
+        "task": "富途通用快速贖回0.06%；一萬港元歷史一月中位HK$10.02，該份額渠道條款仍待核。"
+      },
+      {
+        "name": "美股 · 原油近遠月",
+        "status": "snapshot",
+        "task": "WTI近遠月84個月，輪換毛−34.80%對同曝險−15.26%，半倉回撤36.07%，篩退。"
+      },
+      {
+        "name": "美股 · 玉米優良率",
+        "status": "snapshot",
+        "task": "USDA玉米20份原報齊，早段策略毛+0.36%落後固定SPY+8.35%，篩退。"
+      },
+      {
+        "name": "港股 · 冠君管理費份額",
+        "status": "snapshot",
+        "task": "冠君管理費份額9窗雙價齊，三段毛−7.05%對同曝險−5.06%，篩退。"
+      },
       {
         "name": "美股 · 股債季末偏離",
         "status": "snapshot",
@@ -19415,7 +19435,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T07:08:01.938216+08:00",
+    "checked_at": "2026-12-03T07:18:22.445166+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19647,7 +19667,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T07:08:00.616614+08:00",
+    "checked_at": "2026-12-03T07:18:21.692857+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19743,7 +19763,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "dc148e03f4d53641ebb837438dd090ffef6a766a0d707becf08a977110c0278a",
+    "mining_team": "dced98081eeee0e9c0fbd2d0dd2209f4b04e237417aca486d323d01d7872b79d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20758,7 +20778,11 @@
     "hk_real_estate_business_expectations": "0a05c1a1ae6bc84f97b2dd1252559a4ed218c0c114eb837be577917c460f2b99",
     "us_annual_filing_acceleration": "1a625cd800c839f9563dc0a8a59052a53bdeb56f1ee28dad7123003501ebd074",
     "us_filing_speed_source_bound": "80ea8cdcb7a8024d64193d40c2c85b4049daee83e7cadcc6841dcc4ae590c6ff",
-    "us_quarter_end_stock_bond_drift": "c41d1247eca49b269ee0d6ece2b93a58bae6c4a17fe16e4365908b2cf61b0dc8"
+    "us_quarter_end_stock_bond_drift": "c41d1247eca49b269ee0d6ece2b93a58bae6c4a17fe16e4365908b2cf61b0dc8",
+    "hk_reit_fee_unit_dilution": "c5d4d87d35fa379cad893254f241705dea28acf164c7d0b5fd1a33a017d98dcc",
+    "us_usda_corn_quality_moo": "9b6c1fd52d881825aa8d1908c469396fcf5bc3b9d718e3a9d5c2a654e86db42d",
+    "us_wti_oil_curve_producers": "0b7cd5e514091d1d986882ec1143024b0966d0619ea4a8eb11e43df0d4f9fee4",
+    "hk_cash_fund_broker_proof": "b5defc112bbef685f306f6204a8d6d1b48cdae7378bbd8814d83c42ea8338a81"
   },
   "filing_event": {
     "sources": [
