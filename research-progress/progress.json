@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:30:27.212540+08:00",
+  "updated_at": "2026-12-03T07:41:31.933868+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 07:29 HKT",
+    "team_updated_at": "2026-12-03 07:39 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 私宅供應留存檢驗",
+        "status": "snapshot",
+        "task": "私宅供應留存12窗，策略毛22.34%低於同曝險22.64%，去最佳段4.25%低於6.57%，已篩退。"
+      },
+      {
+        "name": "美股 · 公司債四年檢驗",
+        "status": "snapshot",
+        "task": "2022–25公司債三檔淨額503／1,498／2,504港元，比SGOV多6／少10／多72。2025逐筆合格利息情景已獨核。"
+      },
+      {
+        "name": "港股 · 私宅供應整手帳戶",
+        "status": "snapshot",
+        "task": "三次持倉開發期壓力淨額962／2,500／3,725港元、15路徑獨核；去最大段後三檔均落後固定半倉。"
+      },
+      {
+        "name": "美股 · 天然氣庫存水位",
+        "status": "snapshot",
+        "task": "EIA天然氣庫存水位31/40窗可評，早段虧17.74%，落後同曝險，篩退。"
+      },
+      {
+        "name": "港股 · 私宅供應",
+        "status": "snapshot",
+        "task": "房屋局私宅供應預估下修，03110半倉開發11季毛+16.43%；去最佳段+6.78%仍勝同曝險。"
+      },
       {
         "name": "美股 · 公司債保留美元",
         "status": "snapshot",
@@ -19460,7 +19485,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T07:30:28.476275+08:00",
+    "checked_at": "2026-12-03T07:41:33.258352+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19692,7 +19717,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T07:30:27.641108+08:00",
+    "checked_at": "2026-12-03T07:41:32.419144+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19788,7 +19813,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d5795798eae178a2b9a0b1b692cd697749cda642b6a92a30d41b2a141df016c4",
+    "mining_team": "01fdafa8239a3f7e52215cad3c11f158d6ab2c5ac748b7945bc367adbce436c0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20812,7 +20837,12 @@
     "us_payment_revenue_rotation": "9b54ad2b8090629435e3f7438f2b8ab50c716685168fa8d8c97d5fe1da6aebeb",
     "us_term_corporate_fx_annual": "3734f44e4d4e8518f8f96322406341739c0358d902f5461de377361152d1fd40",
     "us_dec02_paper_source_1830": "d2aa8a71f37141b63090ccec5ffa0b5eae72c707fd17d78d925c12ab6e903d9e",
-    "us_term_corporate_usd_wallet": "6e20a43ffbd89946aa78aa482ea1d4a3e9c1d8d31e13d79e9c5d11bc9bbd9736"
+    "us_term_corporate_usd_wallet": "6e20a43ffbd89946aa78aa482ea1d4a3e9c1d8d31e13d79e9c5d11bc9bbd9736",
+    "hk_private_housing_supply": "c89d7cafc7f538bdeb04b583fcf64b33e9f2b11624d82cecf48fa0109760a9d5",
+    "us_natural_gas_stock_levels": "dbaf17c41bde48e81689a7f2e292aab1918f58d356f5d120df6684c568271262",
+    "hk_private_housing_development_account": "076a1c014b810ade8f546b26a3c1aba2306ff83682d5dc0bcf86576ef544f594",
+    "us_term_corporate_2025_extension": "88bca9255fac7a26b28151fc0f9548614bc5c6b8c47610d232292f31a069b194",
+    "hk_private_housing_holdout": "d85fe7f5833ebc63b859d9bde51639a7d80c3488625205fe3e6dadae36ed7246"
   },
   "filing_event": {
     "sources": [
