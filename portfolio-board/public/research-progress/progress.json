@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T06:48:09.909757+08:00",
+  "updated_at": "2026-12-03T07:00:37.624412+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 06:48 HKT",
+    "team_updated_at": "2026-12-03 07:00 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 個股認沽留存",
+        "status": "snapshot",
+        "task": "2017–19固定留存10段：毛+1.84%低於同曝險+2.38%；去最佳段仍落後，篩退。"
+      },
+      {
+        "name": "美股 · 個股認沽比例",
+        "status": "snapshot",
+        "task": "Cboe口徑分開。2013–16同定義17段，SPY毛+6.37%對同曝險+3.54%，開發通過。"
+      },
+      {
+        "name": "港美 · 原紙面源復核",
+        "status": "snapshot",
+        "task": "07:00 Nasdaq與匿名Arca仍只到12/01，06:50本機行情端口超時，原紙面零新增。"
+      },
+      {
+        "name": "美股 · 蘋果營收存貨",
+        "status": "snapshot",
+        "task": "蘋果銷售減庫存增速，早段全SPY；後段ETF切換毛−2.93%低於同曝險+3.75%，篩退。"
+      },
+      {
+        "name": "港股 · 恒指早弱午強",
+        "status": "snapshot",
+        "task": "恒指早弱午強，52週毛+2.35%對同曝險+2.21%；最大持股段改留現金後轉虧，篩退。"
+      },
       {
         "name": "美股 · 現金利息補證復算",
         "status": "snapshot",
@@ -19370,7 +19395,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T06:48:11.731364+08:00",
+    "checked_at": "2026-12-03T07:00:38.967538+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19602,7 +19627,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T06:48:10.565896+08:00",
+    "checked_at": "2026-12-03T07:00:38.119913+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19698,7 +19723,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "10158dfdec28f7642a96956ba1bbd21d0653f5d0b9df57cf94f44f9831676009",
+    "mining_team": "21b2c71e4be0bca61f77826eb506e711c3564fd74f1cc878a7343f2c4edf8357",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20704,7 +20729,12 @@
     "us_nasdaq_chart_dec02": "1b72249b0b450ccde792e941e853c32fc6e2883c4b00e94c815f89592e2a2dfb",
     "us_cash_interest_label_coverage": "ba38e018e5f1353307f94691b3da22cd40f3c66935fc7b1e17622f83edd7badb",
     "us_bdx_early_quote": "5a4092a88063973c75e13aa8900333fcb7ab05e16c33b0097e1e2209143bcf98",
-    "us_cash_interest_bdx_replay": "de763e6a9ba968793e7fb78dfda3eb5366950beb0f828fa6e09d310e22116e61"
+    "us_cash_interest_bdx_replay": "de763e6a9ba968793e7fb78dfda3eb5366950beb0f828fa6e09d310e22116e61",
+    "hk_hsi_am_pm_reversal": "8427db8c57c184f552385519c9180bb74d5d4410100264021459bf20184d3b91",
+    "us_aapl_inventory_soxx": "5aea04c0c5f54330b01f4da125064ec674d433eefdabe8cd29ada1b0a0efdba3",
+    "us_dec02_paper_window_check": "779feeacec6d69869ad094b87cf2bc4cd0339fcbf7128b64fa4ad991909e47b0",
+    "us_equity_put_call_extremes": "617875f863a08545262c54ae002d9217dad77c698349660cad42557836f1e927",
+    "us_equity_put_call_holdout": "94867067687d4f3d1d34e9eb1047051f877b32d46c02cd270f475321257d9719"
   },
   "filing_event": {
     "sources": [

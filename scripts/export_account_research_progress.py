@@ -6233,6 +6233,11 @@ def main():
         ('us_cash_interest_label_coverage', 'us-cash-interest-label-coverage-20261203-v1584', '美股 · 現金利息覆蓋修復'),
         ('us_bdx_early_quote', 'us-bdx-early-quote-qualification-20261203-v1585', '美股 · BDX歷史身份及開盤'),
         ('us_cash_interest_bdx_replay', 'us-cash-interest-bdx-replay-20261203-v1586', '美股 · 現金利息補證復算'),
+        ('hk_hsi_am_pm_reversal', 'hk-distinct-screen-20261203-v1587', '港股 · 恒指早弱午強'),
+        ('us_aapl_inventory_soxx', 'us-distinct-screen-20261203-v1588', '美股 · 蘋果營收存貨'),
+        ('us_dec02_paper_window_check', 'us-dec02-paper-window-20261203-v1591', '港美 · 原紙面源復核'),
+        ('us_equity_put_call_extremes', 'us-equity-put-call-extremes-20261203-v1589', '美股 · 個股認沽比例'),
+        ('us_equity_put_call_holdout', 'us-equity-put-call-holdout-20261203-v1590', '美股 · 個股認沽留存'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
