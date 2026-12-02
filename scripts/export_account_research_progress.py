@@ -6216,6 +6216,8 @@ def main():
         ('us_yahoo_wide_daily_source', 'us-yahoo-wide-daily-source-20261203-v1567', '美股 · Yahoo多日行情校驗'),
         ('us_gldm_bil_static', 'us-gldm-bil-static-20261203-v1568', '美股 · 黃金與短債整股'),
         ('hk_hkd_cash_fund_rolling', 'hk-hkd-cash-fund-rolling-20261203-v1569', '港股 · 港元現金收益對照'),
+        ('hk_usd_mmf_paired_capacity', 'hk-03096-hkd-usd-cash-counter-20261203-v1570', '港股 · 美元貨基雙櫃容量'),
+        ('us_bil_hkd_relative_carry', 'us-bil-hkd-relative-carry-20261203-v1571', '港美 · 半年貨幣利差'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
