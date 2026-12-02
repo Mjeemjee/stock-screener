@@ -6113,6 +6113,7 @@ def main():
         ('us_dec02_issuer_watermarks', 'us-dec02-issuer-watermark-20261202-v1458', '美股 · 兩組發行人取證'),
         ('us_vtip_nasdaq_dec01_quotes', 'us-vtip-nasdaq-dec01-quote-20261202-v1459', '美股 · VTIP三路已收盤行情'),
         ('us_vtip_clocked_rehearsal', 'us-vtip-clocked-rehearsal-20261202-v1460', '美股 · VTIP盤前實鐘演練'),
+        ('us_vtip_opening_replay', 'us-vtip-opening-execution-replay-20261202-v1461', '美股 · VTIP開盤限價重放'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
