@@ -6178,6 +6178,7 @@ def main():
         ('us_g17_xar_vti_relative', 'us-g17-xar-vti-relative-20261203-v1527', '美股 · G.17兩行產量相對變化'),
         ('hk_rights_issue_reconstruction', 'hk-rights-issue-reconstruction-20261203-v1528', '港股 · 供股及公開發售原件補證'),
         ('hk_rights_issue_control', 'hk-rights-issue-reconciliation-control-20261203-v1529', '港股 · 供股季末歸屬與對賬'),
+        ('hk_rights_issue_2024q2_reconciled', 'hk-rights-issue-2024q2-reconciled-20261203-v1531', '港股 · 2024Q2供股與留出邊界'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
