@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T14:18:54.251125+08:00",
+  "updated_at": "2026-12-02T14:27:07.793588+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 十年期美債續作佔比",
+        "status": "snapshot",
+        "task": "美債續作佔比16季雙源一致，毛−1.77%，固定短債+1.06%，去最佳季落後同曝險3.73個百分點，初篩淘汰。"
+      },
       {
         "name": "美股 · 行業回報上下尾差",
         "status": "snapshot",
@@ -18815,7 +18820,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-02T14:18:56.219425+08:00",
+    "checked_at": "2026-12-02T14:27:12.342947+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19047,7 +19052,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-02T14:18:54.974461+08:00",
+    "checked_at": "2026-12-02T14:27:09.580015+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19143,7 +19148,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "87c453819ac6cf03ef4b0961feb6d3e431cd4d99e4b45c9af1f9e7bbfd0b20d8",
+    "mining_team": "7916920598ca2318e2f283b451780a6ae02ec356f3457804b75f5c16057317be",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20038,7 +20043,8 @@
     "hk_02800_down_day_clustering": "f567bedf106d09546b9bdc6e4976ae1f165ca594dbbdf7f4d54bed2e545b91ea",
     "hk_02800_simple_decline_account": "d78bf8df6e71529fcb3214ae3800c71e241493e7d4be644b1a01b789b076cee5",
     "hk_dec02_manual_close_batch": "85f799ff247695c41f318c400c6cf5da25587548d343d93687a7668a3eed0b12",
-    "us_sector_tail_balance_spy": "1c30a6a5e2688b4fd2eac7a306b2319a0e221300a36b7e520393d221cee477b1"
+    "us_sector_tail_balance_spy": "1c30a6a5e2688b4fd2eac7a306b2319a0e221300a36b7e520393d221cee477b1",
+    "us_soma_auction_quarter": "7433e457265c485efea15aa473643b97fdaf36328c5fa8484643009e022a1cdf"
   },
   "filing_event": {
     "sources": [
