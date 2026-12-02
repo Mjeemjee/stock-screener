@@ -6097,6 +6097,8 @@ def main():
         ('us_short_credit_dgro_dual_quote', 'us-short-credit-dgro-dual-quote-20261202-v1442', '美股 · 短債雙源行情恢復'),
         ('us_qqq_qqqm_nav_structure', 'us-qqq-qqqm-structure-20261202-v1443', '美股 · 同指數淨值比較'),
         ('us_qqq_qqqm_whole_share_wallet', 'us-qqq-qqqm-integer-account-20261202-v1444', '美股 · 納指整股小額比較'),
+        ('us_qqqm_one_way_equity_cap', 'us-qqqm-quarter-cap-20261202-v1445', '美股 · 季度單向倉位上限'),
+        ('hk_industrial_margin_entry_count', 'hk-industrial-margin-02823-source-20261202-v1446', '港股 · 工業利潤率樣本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
