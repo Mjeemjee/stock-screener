@@ -6246,6 +6246,11 @@ def main():
         ('us_usda_corn_quality_moo', 'us-distinct-screen-20261203-v1597', '美股 · 玉米優良率'),
         ('us_wti_oil_curve_producers', 'us-oil-curve-producer-relative-20261203-v1598', '美股 · 原油近遠月'),
         ('hk_cash_fund_broker_proof', 'hk-cash-fund-platform-proof-20261203-v1599', '港股 · 現金基金渠道'),
+        ('hk_credit_card_rollover', 'hk-distinct-screen-20261203-v1600', '港股 · 信用卡循環結欠'),
+        ('us_payment_revenue_rotation', 'us-distinct-screen-20261203-v1601', '美股 · 支付公司營收輪動'),
+        ('us_term_corporate_fx_annual', 'us-term-corporate-full-year-20261203-v1602', '美股 · 到期公司債逐年換匯'),
+        ('us_dec02_paper_source_1830', 'us-dec02-paper-1830-20261203-v1604', '美股 · 原紙面來源'),
+        ('us_term_corporate_usd_wallet', 'us-term-corporate-continuous-wallet-20261203-v1603', '美股 · 公司債保留美元'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
