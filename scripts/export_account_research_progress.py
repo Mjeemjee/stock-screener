@@ -6126,6 +6126,7 @@ def main():
         ('us_sgov_forward_qualification', 'us-sgov-forward-qualification-20261202-v1473', '美股 · SGOV原帳前向驗收'),
         ('us_vtip_continuous_account', 'us-vtip-continuous-account-20261202-v1474', '美股 · VTI與VTIP七年連續賬'),
         ('us_vtip_same_session_rehearsal', 'us-vtip-same-session-rehearsal-20261202-v1475', '美股 · VTIP同場報價演練'),
+        ('us_dgro_first_observation', 'us-dgro-first-observation-20261202-v1476', '美股 · DGRO首場原帳觀察'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6134,6 +6135,10 @@ def main():
             if key=='us_short_credit_nov30_paper':
                 assert (result['orders'],result['new_forward'],result['observations'],
                         result['session'],result['new_fills'])==(0,True,6,'2026-11-30',0)
+                assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
+            elif key=='us_dgro_first_observation':
+                assert (result['orders'],result['new_forward'],result['observations'],
+                        result['session'],result['new_fills'])==(0,True,1,'2026-12-01',0)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
             else:
                 assert (result['orders'],result['new_forward'])==(0,False)
