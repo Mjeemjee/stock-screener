@@ -6125,6 +6125,7 @@ def main():
         ('us_soma_auction_quarter', 'us-soma-auction-quarter-20261202-v1472', '美股 · 十年期美債續作佔比'),
         ('us_sgov_forward_qualification', 'us-sgov-forward-qualification-20261202-v1473', '美股 · SGOV原帳前向驗收'),
         ('us_vtip_continuous_account', 'us-vtip-continuous-account-20261202-v1474', '美股 · VTI與VTIP七年連續賬'),
+        ('us_vtip_same_session_rehearsal', 'us-vtip-same-session-rehearsal-20261202-v1475', '美股 · VTIP同場報價演練'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
