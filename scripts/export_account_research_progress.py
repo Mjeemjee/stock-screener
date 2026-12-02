@@ -6117,6 +6117,7 @@ def main():
         ('us_sector_distribution_breadth', 'us-sector-distribution-breadth-20261202-v1462', '美股 · 行業分派廣度'),
         ('hk_02800_mortgage_money_fund', 'hk-02800-mortgage-money-fund-20261202-v1464', '港股 · 盈富按揭與港元貨基'),
         ('hk_02823_open_interest_margin', 'hk-02823-open-interest-revision-margin-20261202-v1463', '港股 · 02823持倉報告臨界'),
+        ('us_vti_one_share_short', 'us-vti-one-share-short-20261202-v1465', '美股 · VTI少買一股'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
