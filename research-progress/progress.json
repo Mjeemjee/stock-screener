@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:00:19.889247+08:00",
+  "updated_at": "2026-12-03T11:06:07.713484+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 11:00 HKT",
+    "team_updated_at": "2026-12-03 11:06 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短債市場證據恢復",
+        "status": "snapshot",
+        "task": "11:03短債VCSH／VGSH的12月2日市場雙源合格，Vanguard仍12月1日，原賬7場；SGOV OpenD超時。"
+      },
+      {
+        "name": "美股 · 歐美政策利率分歧",
+        "status": "snapshot",
+        "task": "歐美政策差選VTI／VEA，兩段領先同敞口但均輸半倉VTI，早段回撤略高，1萬兩腿22/28可買。"
+      },
+      {
+        "name": "港股 · 製造業規模景氣差",
+        "status": "snapshot",
+        "task": "大型小型製造業景氣差選02823，早段毛−3.73%輸同敞口+3.51%；後段領先但未過兩段門檻。"
+      },
       {
         "name": "美股 · 同指數2026續測",
         "status": "snapshot",
@@ -19680,7 +19695,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T11:00:21.662410+08:00",
+    "checked_at": "2026-12-03T11:06:09.598723+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19912,7 +19927,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T11:00:20.551733+08:00",
+    "checked_at": "2026-12-03T11:06:08.406631+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20008,7 +20023,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6d419fe50d83863f08958a942d26d9e22fa2f39ab2cf0722a73a1aa7b4d3bec5",
+    "mining_team": "50aaba66040200bf55f948cc3581ac4d4fd7bff53cbb81c549457586a99b7b79",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21076,7 +21091,10 @@
     "us_spym_spy_fractional": "069f260933bfe8b70625cbabcab26759a39ab795ecd99ead1c7179c09c176fc2",
     "hk_cn_manufacturing_price_spread": "205e2a0252ffa0d3aaa87c45f4bb62c0cfb08045f887bf0f7d4d8c64487ff179",
     "us_stock_tail_defense_choice": "c1c52d38794052a2a9a726f90f300bf57aae5261cd51cf27d03ab21e5455878f",
-    "us_spym_spy_2026_extension": "ec2bef21a297cd1317d3e9e988557bb25b7981c10fc6b6631210d8e5e1a11488"
+    "us_spym_spy_2026_extension": "ec2bef21a297cd1317d3e9e988557bb25b7981c10fc6b6631210d8e5e1a11488",
+    "hk_cn_pmi_size_spread": "b7f58f46643ff0093318060cde3c7619f4a365573bd0c88e08654879d7c9435b",
+    "us_policy_rate_difference": "a59f168c61b55112dc43c32d8ab39e95bf00bf0b1286825ea2fa02ce4af45bae",
+    "us_short_credit_dec02_market_recovery": "5a01375576a999be080f0601fd46c10bc315f607998eea9f3281038649aa6fc1"
   },
   "filing_event": {
     "sources": [
