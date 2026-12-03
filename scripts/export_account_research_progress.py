@@ -6548,6 +6548,10 @@ def main():
         ('hk_03110_overnight_intraday', 'hk-distinct-screen-20261204-v1900', '港股 · 高息ETF隔夜與日內'),
         ('us_fomc_dissent_duration', 'us-distinct-screen-20261204-v1901', '美股 · FOMC異議與國債久期'),
         ('hk_03195_hourly_provider_calibration', 'hk-03195-hourly-feed-calibration-20261204-v1899', '港股 · 03195小時線對賬'),
+        ('hk_03110_friction_discount', 'hk-distinct-screen-20261204-v1903', '港股 · 高息ETF折價門檻'),
+        ('us_z1_company_equity_valuation', 'us-distinct-screen-20261204-v1904', '美股 · 企業股權估值與倉位'),
+        ('us_spym_fee_size_change', 'us-spym-three-month-fee-resize-20261204-v1905', '美股 · 免固定費後重新定股'),
+        ('us_spym_three_month_flat_fee', 'us-spym-three-month-flat-fee-20261204-v1902', '美股 · SPYM三個月固定費'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
