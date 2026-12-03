@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T12:13:03.657208+08:00",
+  "updated_at": "2026-12-03T12:19:48.334654+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 12:13 HKT",
+    "team_updated_at": "2026-12-03 12:19 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短債無摩擦上限",
+        "status": "snapshot",
+        "task": "VCSH後段六窗無摩擦全勝高騰，原壓力半倉三檔僅4/18格勝；加每次USD1分派費後0/18。"
+      },
+      {
+        "name": "美股 · 黃金與通脹債",
+        "status": "snapshot",
+        "task": "SPYM加黃金與短期通脹債，2022新戶較BIL多虧1.78個百分點，篩退。"
+      },
+      {
+        "name": "港股 · 相對現金止盈",
+        "status": "snapshot",
+        "task": "03067半倉整手比有息現金多100港元即退出；16獨立季，刪最佳季後同敞口兩段皆輸。"
+      },
       {
         "name": "美股 · 短債分派覆蓋",
         "status": "snapshot",
@@ -19815,7 +19830,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T12:13:05.090263+08:00",
+    "checked_at": "2026-12-03T12:19:49.795973+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20047,7 +20062,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T12:13:04.189564+08:00",
+    "checked_at": "2026-12-03T12:19:48.888517+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20143,7 +20158,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "59f8e93e609c6d09f027ce80a916aceb31025020d01c2f4f2838dc2dca7717ac",
+    "mining_team": "f13e8bb6f436830f03e03f94bf435cded85e4e57a04b9e08342d894fcdcb99eb",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21238,7 +21253,10 @@
     "us_vtip_disjoint_year_audit": "51d490a4d27e3adf202fb7908fdf541c1bf111540c3e4893cc741a0d9a980386",
     "hk_pmi_delivery_orders_joint": "720fa44b1dd5a6e5bb96ed4716109085bbea49a881015e05dd30af5ad0dc316b",
     "us_equity_etf_discount_execution": "14a7da964fa0924e0260487b5a0065e4a91b91c64ed9d77ff5f1c525008b7724",
-    "us_short_credit_distribution_coverage": "0b1ff205450fc5cb88d7c4562ba88b88997a9c3ff1276ba636eef66144aec837"
+    "us_short_credit_distribution_coverage": "0b1ff205450fc5cb88d7c4562ba88b88997a9c3ff1276ba636eef66144aec837",
+    "hk_cash_relative_profit_exit": "3165110896e7d59f78cfb224c3d601ea0968f3fb38e9deaf446f81d5293a7f58",
+    "us_gold_inflation_bond_reserve": "55b836ab384c873aa2d6d5ad5f8be24f9799118894bcaf217d7f9cace6a68f0b",
+    "us_short_credit_gross_ceiling": "1c0259704177a5306f7fe2272f1e478081b6ec70b029a0ae9cd498f5b1be50fe"
   },
   "filing_event": {
     "sources": [
