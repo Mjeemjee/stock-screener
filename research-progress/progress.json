@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:30:37.932906+08:00",
+  "updated_at": "2026-12-03T13:36:54.236478+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 13:30 HKT",
+    "team_updated_at": "2026-12-03 13:36 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195三個月帳戶",
+        "status": "snapshot",
+        "task": "28個三月窗，一萬21淨正但僅12勝貨基、較貨基中位少15.82港元，獨核。"
+      },
+      {
+        "name": "美股 · 信用利差短債輪換",
+        "status": "snapshot",
+        "task": "28季點時合格，兩段毛輸同敞口；一萬直接摩擦後全期0.58%輸5.65%，淘汰。"
+      },
+      {
+        "name": "港股 · 恒科技金對沖",
+        "status": "snapshot",
+        "task": "11季僅一輪黃金，加金較同核心留現金少427.59港元，篩退。"
+      },
       {
         "name": "港股 · 港幣貨基定期提款",
         "status": "snapshot",
@@ -19987,7 +20002,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T13:30:39.774121+08:00",
+    "checked_at": "2026-12-03T13:36:57.048457+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20219,7 +20234,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T13:30:38.647877+08:00",
+    "checked_at": "2026-12-03T13:36:55.478698+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20315,7 +20330,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6b13c2e074e2b5bf0e5bb959ccc0d34f3e6f5b8194fd404faa66ac67c596e836",
+    "mining_team": "6273d306291b5d0698180aa7c9cf9770bc120b0ca908c74431a206d041a5c32f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21444,7 +21459,10 @@
     "us_vtip_two_year_paired_risk": "4cf239227f7260996be0c380d4659a73efc9adb988b9b76beafdf53f0cafeada",
     "hk_hstech_turnover_price": "d2bc4e520fc1930a3f5c5da663a66bb5e8be9438de47873bf2650c29a818ba2b",
     "us_implied_correlation_weighting": "ed6ccfea818910153d496fd3ef20bc89a0b08e3eeaa0d7115309d759c8152fe3",
-    "hk_gaoteng_periodic_income": "b1284c03fbd3ec9d5e48a66aadd6fc205be41338542db51099665cde6c49f3b6"
+    "hk_gaoteng_periodic_income": "b1284c03fbd3ec9d5e48a66aadd6fc205be41338542db51099665cde6c49f3b6",
+    "hk_tech_gold_hedge": "a0ab26d8bb730db9a6dc8944c282f979130b43005363d42ebf185a66d748bac9",
+    "us_credit_spread_short_bond": "c824efa3490092326d02715bdcadda440981e887f15bf466622bcc853a398ecb",
+    "hk_03195_three_month_rolling": "7ea46372e14e84d9c1e9c6f4a91c753bd105c957b6ad533094dec13c5bf18271"
   },
   "filing_event": {
     "sources": [
