@@ -6576,6 +6576,9 @@ def main():
         ('us_tech_stock_compensation', 'us-distinct-screen-20261204-v1928', '美股 · 股權激勵現金流佔比'),
         ('us_dgro_issuer_publication_clock', 'us-dgro-source-clock-20261204-v1926', '紙面 · DGRO發行人資料時鐘'),
         ('us_dgro_nyse_corporate_action_coverage', 'us-dgro-nyse-coverage-20261204-v1929', '紙面 · NYSE拆股覆蓋反例'),
+        ('hk_wh_group_shipment_mix', 'hk-distinct-screen-20261204-v1931', '港股 · 萬洲國際出貨構成'),
+        ('us_industrial_receivables', 'us-distinct-screen-20261204-v1932', '美股 · 工業流動應收率'),
+        ('us_dgro_same_session_archive', 'us-dgro-archive-assembly-20261204-v1930', '紙面 · DGRO同日資料組包'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:47:23.051258+08:00",
+  "updated_at": "2026-12-04T05:54:07.335807+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · DGRO同日資料組包",
+        "status": "snapshot",
+        "task": "已封12月3日Nasdaq同日日曆；12月1日實測先後原件可以通過原校驗，陳舊發行人資料仍拒絕，未續帳。"
+      },
+      {
+        "name": "美股 · 工業流動應收率",
+        "status": "snapshot",
+        "task": "工業流動應收率全段毛34.15%落後同敞口40.79%，剔最佳季後仍落後，篩退。"
+      },
+      {
+        "name": "港股 · 萬洲國際出貨構成",
+        "status": "snapshot",
+        "task": "萬洲國際加工肉／豬肉出貨構成，早段毛虧，後段落後同敞口1117港元，篩退。"
+      },
       {
         "name": "紙面 · NYSE拆股覆蓋反例",
         "status": "snapshot",
@@ -21092,7 +21107,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T05:47:24.343911+08:00",
+    "checked_at": "2026-12-04T05:54:08.666806+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21324,7 +21339,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T05:47:23.516169+08:00",
+    "checked_at": "2026-12-04T05:54:07.818237+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21420,7 +21435,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "cd245a251351bcbbd0e511d30b1d9065be87abd189857591fd9ec354587e9f0f",
+    "mining_team": "3dd718ab183fab46b06914578a9e3538630277d009e903cf52cdf70695e66510",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22770,7 +22785,10 @@
     "hk_nq_spread_position": "1d823f1ae1b443da6733e1771731bd9396c552506231096f579ff908bb239ae0",
     "us_tech_stock_compensation": "5951c856da038cad017eebb2bcc6917bf53f31bc9502e2344f235f15cf4afb80",
     "us_dgro_issuer_publication_clock": "936fd5b623640e27f6be0306bb61111b80f05f28b98fe715483c78d924ac2c92",
-    "us_dgro_nyse_corporate_action_coverage": "20d0c66a1347f57112a3f4436982091691cfd3959ad1c546aec124e2f49a85af"
+    "us_dgro_nyse_corporate_action_coverage": "20d0c66a1347f57112a3f4436982091691cfd3959ad1c546aec124e2f49a85af",
+    "hk_wh_group_shipment_mix": "77f347796ec0bd56295153ed9687db4f040dd00731eb53594132ab45142cc9a8",
+    "us_industrial_receivables": "71cc205c01dac5c28191b34a579aca784d1e29887781abd81535c9e6bdeb8269",
+    "us_dgro_same_session_archive": "ab8862cf1340c212d3126e44b5887aa1627e41173c738eaf8b9a6096c9d4c034"
   },
   "filing_event": {
     "sources": [
