@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:48:02.093115+08:00",
+  "updated_at": "2026-12-04T02:54:54.535437+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · USFR低息環境換匯",
+        "status": "snapshot",
+        "task": "USFR 2021稅前美元淨值+0.01%，兩種換匯比例各邊50bp下三檔均虧，保留利率對照。"
+      },
+      {
+        "name": "美股 · SPYM月內虧損集中",
+        "status": "snapshot",
+        "task": "72月雙源同旗，兩段均輸固定同敞口，全期去優相對−3.39%，篩退。"
+      },
+      {
+        "name": "港股 · 非製造業預期與恒科",
+        "status": "snapshot",
+        "task": "早段去最佳持有段落後等敞口801.27港元，後段缺三個月盤前完整原件不評分。"
+      },
       {
         "name": "美股 · SPYM三段逐月損益",
         "status": "snapshot",
@@ -20722,7 +20737,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:48:03.545327+08:00",
+    "checked_at": "2026-12-04T02:54:55.922956+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20954,7 +20969,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:48:02.613200+08:00",
+    "checked_at": "2026-12-04T02:54:55.045314+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21050,7 +21065,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "85ac45180427bf56ec9a031a6c2343424e2a563dad4a722cc30ab12734df1fd4",
+    "mining_team": "199c78e7d93794a284b3f401c91d534739a258aa871f9748f9aa19e90d04b1e6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22326,7 +22341,10 @@
     "hk_03195_exit_evidence_value": "c2ab1638cf8a4d79bf74e023f82a3f5a9fea3e8e50fb23c3118b57d65932d85e",
     "hk_department_supermarket_growth": "db4107d3de9ffeee2f5a1b44c3768c07fa6d4818c7a606a5c0a67020e080a6b9",
     "us_iyr_wider_real_estate": "6345198b579c234ca881bbbcf8a07bb7119fdc6849014859264ba6242250b79a",
-    "us_spym_disjoint_monthly_path": "db607962766518a3a0cfd2f793ac6412bae0487cc0c3b9d3a5c475537c81d700"
+    "us_spym_disjoint_monthly_path": "db607962766518a3a0cfd2f793ac6412bae0487cc0c3b9d3a5c475537c81d700",
+    "hk_nonmanufacturing_expectation": "96631f7169cb19570c573a62b6b8580baa054ef3dda9a2b6427113f6e6b5d2c7",
+    "us_spym_loss_concentration": "da949d7b9f74bd386d604c25dd3c733ef8107f506bcbb1b7d20ee436119a1b13",
+    "us_usfr_low_rate_falsification": "2c65bfa52625036b38b39202d08414b44ba5dc078c8335675f136f8271214ae2"
   },
   "filing_event": {
     "sources": [

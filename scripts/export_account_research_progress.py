@@ -6502,6 +6502,9 @@ def main():
         ('hk_department_supermarket_growth', 'hk-distinct-screen-20261204-v1854', '港股 · 百貨與超市增長差'),
         ('us_iyr_wider_real_estate', 'us-distinct-screen-20261204-v1855', '美股 · 地產ETF分散度'),
         ('us_spym_disjoint_monthly_path', 'us-spym-disjoint-monthly-path-20261204-v1853', '美股 · SPYM三段逐月損益'),
+        ('hk_nonmanufacturing_expectation', 'hk-distinct-screen-20261204-v1857', '港股 · 非製造業預期與恒科'),
+        ('us_spym_loss_concentration', 'us-distinct-screen-20261204-v1858', '美股 · SPYM月內虧損集中'),
+        ('us_usfr_low_rate_falsification', 'us-usfr-low-rate-falsification-20261204-v1856', '美股 · USFR低息環境換匯'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
