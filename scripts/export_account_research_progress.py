@@ -6611,6 +6611,9 @@ def main():
         ('hk_dividend_lead_tech', 'hk-distinct-screen-20261204-v1963', '港股 · 高息股領先恒科'),
         ('us_energy_gold_mix', 'us-distinct-screen-20261204-v1964', '美股 · 能源股與黃金'),
         ('hk_gaoteng_futu_redemption', 'hk-gaoteng-futu-shareclass-20261204-v1962', '港美 · 高騰贖回費用'),
+        ('hk_rrr_a50_event', 'hk-distinct-screen-20261204-v1966', '港股 · 全面降準生效'),
+        ('us_commercial_paper_term_gap', 'us-distinct-screen-20261204-v1967', '美股 · 商業票據期限差'),
+        ('us_vtip_live_intent_intake', 'us-vtip-live-intent-intake-20261204-v1965', '紙面 · VTI／VTIP盤前登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

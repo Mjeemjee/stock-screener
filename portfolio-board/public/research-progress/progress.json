@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T07:02:21.985526+08:00",
+  "updated_at": "2026-12-04T07:10:47.856933+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · VTI／VTIP盤前登記",
+        "status": "snapshot",
+        "task": "VTI／VTIP固定1月4日及5日接通盤前意向入口，逐券資格、缺源留現，24組預算復驗；兩場尚未開窗。"
+      },
+      {
+        "name": "美股 · 商業票據期限差",
+        "status": "snapshot",
+        "task": "商業票據相對期限斜率四列共同時點僅1／20季，未進收益或費後。"
+      },
+      {
+        "name": "港股 · 全面降準生效",
+        "status": "snapshot",
+        "task": "全面降准生效后半仓02823。9次事件及前置配对齐，早段亏240.10港币，后段去最佳落后同敞口240.46，筛退。"
+      },
       {
         "name": "港美 · 高騰贖回費用",
         "status": "snapshot",
@@ -21267,7 +21282,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T07:02:23.265662+08:00",
+    "checked_at": "2026-12-04T07:10:49.240720+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21499,7 +21514,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T07:02:22.477671+08:00",
+    "checked_at": "2026-12-04T07:10:48.418216+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21595,7 +21610,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "abc4e345eda6874811149a52d2d6d82d1e5f7553653a946aa2d715e4ea5ccb16",
+    "mining_team": "24f16ded0abb3dd21357e486ecd83e13032d4f38cb3089f5b8a1990348ab25fe",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22980,7 +22995,10 @@
     "us_spym_odd_lot_auction": "8bfbbf00df99ac5a40660b54a4dc2319423be02600c3b79fa788c56f1316dd71",
     "hk_dividend_lead_tech": "2ec7a4c0022e7ce3044d86292d02f002373284f156db65acf279aa201ef9704f",
     "us_energy_gold_mix": "6f11f9d295fed5f752c0be7c9bb9c36d8b3f7860ec54309036fc25c4e0a15e4b",
-    "hk_gaoteng_futu_redemption": "14cf7de597c2ad9b44426e38eba5eca6a34df8aef64cfee1fb7a6bd6346af0b6"
+    "hk_gaoteng_futu_redemption": "14cf7de597c2ad9b44426e38eba5eca6a34df8aef64cfee1fb7a6bd6346af0b6",
+    "hk_rrr_a50_event": "b24fd42c04abc30fcdc5436e75c94da4d8eb66e1bbb5fd1ebf7b0451225bbdf5",
+    "us_commercial_paper_term_gap": "8359c921ea3ad6cd07af2438acf4e5e1cf9506138d431d2b4e79750f615a548f",
+    "us_vtip_live_intent_intake": "0b3a5c6353822eee54818d1e147f52ee5e6d9d24f6dd630d9e2cedb04d8a25c7"
   },
   "filing_event": {
     "sources": [
