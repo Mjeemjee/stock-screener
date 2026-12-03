@@ -6364,6 +6364,9 @@ def main():
         ('hk_03110_dividend_fee_skip', 'hk-distinct-screen-20261203-v1715', '港股 · 03110除淨換手'),
         ('us_dividend_rebalancing_low_weight', 'us-distinct-screen-20261203-v1716', '美股 · 股息補低配'),
         ('us_spym_one_third_annual_stress', 'us-spym-one-third-budget-stress-20261203-v1717', '美股 · 標普三分之一倉早期壓力'),
+        ('hk_bank_efbn_share_signal', 'hk-distinct-screen-20261203-v1718', '港股 · 銀行票據持有占比'),
+        ('us_treasury_barbell_vs_ief', 'us-distinct-screen-20261203-v1719', '美股 · 長債短券對中期國債'),
+        ('us_spym_annual_funding_attribution', 'us-spym-one-third-cost-attribution-20261203-v1720', '美股 · 標普按需換匯壓力歸因'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
