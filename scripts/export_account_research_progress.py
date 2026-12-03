@@ -6564,6 +6564,10 @@ def main():
         ('hk_gold_high_dividend_spillover', 'hk-distinct-screen-20261204-v1916', '港股 · 黃金與高股息隔日反應'),
         ('us_hkd_equity_geo_switch', 'us-distinct-screen-20261204-v1917', '美股 · 港元匯率地域輪換'),
         ('us_spym_public_book', 'us-spym-public-book-20261204-v1915', '美股 · SPYM公開盤口'),
+        ('hk_hstech_ordered_path', 'hk-distinct-screen-20261204-v1919', '港股 · 恆科ETF有序反彈'),
+        ('us_insurance_claims_rotation', 'us-distinct-screen-20261204-v1920', '美股 · 保險行業因子'),
+        ('us_insurance_claims_2026_holdout', 'us-insurance-2026-holdout-20261204-v1921', '美股 · 保險因子2026留存'),
+        ('us_spym_dec04_budget', 'us-spym-dec04-budget-20261204-v1918', '美股 · SPYM前收與預算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
