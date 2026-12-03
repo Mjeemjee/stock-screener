@@ -6384,6 +6384,9 @@ def main():
         ('hk_hsi_otm_option_volume_ratio', 'hk-distinct-screen-20261203-v1735', '港股 · 恒指價外期權成交比'),
         ('us_bank_stress_cet1_relative', 'us-distinct-screen-20261203-v1736', '美股 · 銀行壓測資本與金融股'),
         ('us_spym_disjoint_annual_cohorts', 'us-spym-disjoint-cohorts-20261203-v1737', '美股 · 標普不重疊一年窗'),
+        ('us_bank_stress_spy_recheck', 'us-bank-stress-spy-boundary-recheck-20261203-v1738', '美股 · 銀行壓測補報價'),
+        ('hk_reit_nav_discount_frequency', 'hk-distinct-screen-20261203-v1739', '港股 · 冠君淨值折價'),
+        ('hk_03195_early_auction_availability', 'hk-03195-historical-month-open-auctions-20261203-v1740', '港股 · 03195歷史月首競價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
