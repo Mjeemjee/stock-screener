@@ -6460,6 +6460,8 @@ def main():
         ('us_spym_two_year_2026_expiry', 'us-spym-two-year-2026-expiry-20261204-v1810', '美股 · SPYM兩年窗口續驗'),
         ('hk_manufacturing_jobs_production', 'hk-distinct-screen-20261204-v1813', '港股 · 製造業用工及產出'),
         ('us_spym_forward_budget_precheck', 'us-spym-forward-budget-precheck-20261204-v1812', '美股 · SPYM小倉前向資格'),
+        ('hk_office_grade_rent', 'hk-distinct-screen-20261204-v1815', '港股 · 甲乙級寫字樓租金'),
+        ('us_spym_forward_intake', 'us-spym-forward-intake-20261204-v1814', '美股 · SPYM盤前登記演練'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
