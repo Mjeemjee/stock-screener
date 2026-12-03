@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:49:39.975063+08:00",
+  "updated_at": "2026-12-04T06:55:38.816109+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM零股開盤競價",
+        "status": "snapshot",
+        "task": "SPYM報價整手100股，Arca規格容許零股開盤競價成交；2／4／7股的富途送達與資金資格仍待證。"
+      },
+      {
+        "name": "美股 · 製藥研發強度",
+        "status": "snapshot",
+        "task": "製藥研發強度補證24季後早段落後同敞，去最佳全段相對−3.55%，篩退。"
+      },
+      {
+        "name": "港股 · 恒科月末反轉",
+        "status": "snapshot",
+        "task": "恒科月内前段涨、尾五场跌后半仓03067。早段亏558.06港币，晚段落后同敞口292.28，去最好仍落后，筛退。"
+      },
       {
         "name": "美股 · SPYM現金收益門檻",
         "status": "snapshot",
@@ -21237,7 +21252,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T06:49:41.208137+08:00",
+    "checked_at": "2026-12-04T06:55:40.159905+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21469,7 +21484,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T06:49:40.427996+08:00",
+    "checked_at": "2026-12-04T06:55:39.299801+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21565,7 +21580,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d2e30c33847be39d1d01c976479584a6ef521a62c5845bd6881e1f29282ca96a",
+    "mining_team": "a361198a8034285e66afdce215266d2e409d1a20c13a80e85c0f1d43706c072d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22944,7 +22959,10 @@
     "us_sgov_dec03_public_evidence": "d45a0569b396b17adb4c4b03b4507aed849589ed3b8b8958f7b37c648b41828d",
     "hk_power_coal_intensity": "39373d6b52c3f1800d2cae419da7161e50ed31881c74ab7c2ef2c0bb8d5da11b",
     "us_tic_official_treasury_flow": "0a6021f1526333d6042170bf4e904abd0653c1353fcce44e24ab4d18a4ed4c72",
-    "us_spym_cash_yield_hurdle": "fd1d7c75958c68482086d351a74edafe84c0b19c2a8aedb4aaecb753eaeee6b3"
+    "us_spym_cash_yield_hurdle": "fd1d7c75958c68482086d351a74edafe84c0b19c2a8aedb4aaecb753eaeee6b3",
+    "hk_hstech_month_end_reversal": "2f2a07dbd0966a28d2e774a630a4d94ba475a182439cd1933415b517db2fb466",
+    "us_pharma_rnd_intensity": "05dc364ee8269544a363ce1d41819f710af7fe31506289411e92fb2247b18413",
+    "us_spym_odd_lot_auction": "8bfbbf00df99ac5a40660b54a4dc2319423be02600c3b79fa788c56f1316dd71"
   },
   "filing_event": {
     "sources": [
