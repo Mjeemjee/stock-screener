@@ -6419,6 +6419,8 @@ def main():
         ('hk_03067_asymmetric_dividend_beta', 'hk-distinct-screen-20261203-v1771', '港股 · 恆科非對稱敏感度'),
         ('us_gldm_gld_whole_share_granularity', 'us-distinct-screen-20261203-v1772', '美股 · 黃金整股與現金'),
         ('hk_03195_quarter_disjoint', 'hk-03195-quarter-disjoint-20261203-v1770', '港股 · 03195非重疊三月'),
+        ('hk_03081_share_class_flows', 'hk-distinct-screen-20261203-v1774', '港股 · 03081兩類份額'),
+        ('hk_03195_quarter_exit_auction', 'hk-03195-quarter-exit-auction-20261203-v1773', '港股 · 03195三月退出競價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
