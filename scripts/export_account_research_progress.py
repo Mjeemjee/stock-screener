@@ -6475,6 +6475,9 @@ def main():
         ('hk_hsi_deletion_03110', 'hk-distinct-screen-20261204-v1827', '港股 · 恒指剔除成份'),
         ('us_pdbc_xle_fixed_split', 'us-distinct-screen-20261204-v1828', '美股 · 商品與能源半倉比較'),
         ('us_spym_post_open_sensitivity', 'us-spym-post-open-sensitivity-20261204-v1826', '美股 · SPYM開盤後價格'),
+        ('hk_hstech_path_efficiency', 'hk-distinct-screen-20261204-v1830', '港股 · 恒科價格路徑效率'),
+        ('us_ijr_iwm_turnover', 'us-distinct-screen-20261204-v1831', '美股 · 小盤成交額輪動'),
+        ('hk_gaoteng_distribution_class', 'hk-gaoteng-distribution-class-20261204-v1829', '港股 · 高騰派息類現金流'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
