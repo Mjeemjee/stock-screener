@@ -6263,6 +6263,11 @@ def main():
         ('us_deferred_revenue_growth', 'us-distinct-screen-20261203-v1614', '美股 · 遞延收入增長'),
         ('us_dec02_paper_delayed_check', 'us-dec02-paper-source-delayed-20261203-v1615', '美股 · 原紙面來源'),
         ('hk_ipo_00977_cash_terms', 'hk-ipo-00977-terms-20261203-v1616', '港股 · 00977申購取證'),
+        ('hk_hsi_warrant_activity', 'hk-distinct-screen-20261203-v1617', '港股 · 恒指權證成交結構'),
+        ('us_leisure_quits', 'us-distinct-screen-20261203-v1618', '美股 · 休閒酒店離職差'),
+        ('progress_export_input_read_audit', 'progress-export-read-audit-20261203-v1619', '研究頁 · 原件重驗耗時'),
+        ('us_dec02_nasdaq_ranges', 'us-dec02-nasdaq-range-check-20261203-v1620', '美股 · Nasdaq區間核查'),
+        ('us_short_credit_dec02_intake', 'us-short-credit-dec02-intake-20261203-v1621', '美股 · 短債原帳取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
