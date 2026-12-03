@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:53:18.305866+08:00",
+  "updated_at": "2026-12-03T11:59:43.887833+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 11:51 HKT",
+    "team_updated_at": "2026-12-03 11:59 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 貨基申贖價格壓力",
+        "status": "snapshot",
+        "task": "三檔只換必要美元的額外贖回折價臨界中位29.30、12.59、8.32bp；一萬檔同承壓25bp仍節省中位20.30港元，單臂承壓只餘3.53。"
+      },
+      {
+        "name": "美股 · 居民儲蓄率與零售",
+        "status": "snapshot",
+        "task": "居民儲蓄率上升加配XRT，31季雙源。去最佳季相對收益−0.90%，回撤與獨立段門檻未過。"
+      },
+      {
+        "name": "港股 · 科技業績披露時間差",
+        "status": "snapshot",
+        "task": "騰訊、阿里、美團財報日期縮短後持03067，兩段毛收益均落後高騰與同敞口，篩退。"
+      },
       {
         "name": "港美 · 一年期按股數換匯",
         "status": "snapshot",
@@ -19770,7 +19785,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T11:53:20.414905+08:00",
+    "checked_at": "2026-12-03T11:59:45.259966+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20002,7 +20017,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T11:53:19.027910+08:00",
+    "checked_at": "2026-12-03T11:59:44.407128+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20098,7 +20113,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "65357c5f202294b720d4881c4a630da1c3de77a4058ad9ec45b5fe7c9c499b43",
+    "mining_team": "bc478ef69909ea7fb1edabe9984366a49340c6eaac938eae928e8244cca36bda",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21184,7 +21199,10 @@
     "us_vti_gaoteng_2026_funding": "7d28753cd411c79b5ba3cd4bdb82b0bcf3c4f43099e7ec331939af1735e1256e",
     "hk_gold_producer_short_oi": "e9c6f50c2e3a0d97361af7b0d5e2ce1e3a09306ffae941add9f2eb14c99fb49f",
     "us_high_propensity_business_share": "afb95d0490a94b8a5e230d7c0396b2f728bfc137c8f83755bd7b1e127b653e92",
-    "us_vti_gaoteng_rolling_funding": "764c4b7efafc5d6112d92d1ecdcf0eb571c96988323115f3e594294232d430fb"
+    "us_vti_gaoteng_rolling_funding": "764c4b7efafc5d6112d92d1ecdcf0eb571c96988323115f3e594294232d430fb",
+    "hk_disclosure_date_compression": "8fedd39978791188e727bf4d8c01fc3140f8c663e824b3d40bd6258c9b572bbb",
+    "us_personal_savings_retail_tilt": "3af25eee756c7e972de0d1bda007c51327e0e65befb4e4bbea1b500d2947e20a",
+    "us_vti_gaoteng_pricing_stress": "5d21a16ab9a795881cfd5d6a2eebb303ae0cf1f7e53f1e9e3d8515915c943c87"
   },
   "filing_event": {
     "sources": [
