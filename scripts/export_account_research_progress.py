@@ -6493,6 +6493,9 @@ def main():
         ('hk_rail_intermodal_03110', 'hk-distinct-screen-20261204-v1845', '港股 · 鐵路聯運訊號'),
         ('us_walmart_cash_retention', 'us-distinct-screen-20261204-v1846', '美股 · 零售現金與行業切換'),
         ('hk_yen_tff_friction_bridge', 'hk-yen-tff-friction-bridge-20261204-v1844', '港股 · 日圓訊號成本拆解'),
+        ('hk_pmi_purchase_production', 'hk-distinct-screen-20261204-v1848', '港股 · PMI采购与生产差'),
+        ('us_unh_claims_reserve', 'us-distinct-screen-20261204-v1849', '美股 · 医疗赔款准备'),
+        ('us_schb_spym_exposure_attribution', 'us-schb-spym-exposure-attribution-20261204-v1847', '美股 · SCHB与SPYM仓位归因'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
