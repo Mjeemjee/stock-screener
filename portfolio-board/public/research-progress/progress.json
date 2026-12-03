@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T22:19:00.728076+08:00",
+  "updated_at": "2026-12-03T22:26:32.308614+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 股息超過現金利息",
+        "status": "snapshot",
+        "task": "19季三檔觸發0／1／4季；2023年起均等於美元現金，未見可重複超額，篩退。"
+      },
+      {
+        "name": "港股 · 03110財報分派時點",
+        "status": "snapshot",
+        "task": "5份定期財報可核7筆金額，但都晚於原入場日，且無逐筆收入資本拆分。兩段仍0/4。"
+      },
       {
         "name": "美股 · 延遲入場港幣估值",
         "status": "snapshot",
@@ -20262,7 +20272,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T22:19:04.361438+08:00",
+    "checked_at": "2026-12-03T22:26:35.848164+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20494,7 +20504,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T22:19:01.945050+08:00",
+    "checked_at": "2026-12-03T22:26:33.719375+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20590,7 +20600,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "07f44b72b99aed5223fc112f42494f573be4c673a7bb197bd87f7fcf06977468",
+    "mining_team": "d113c67371ca59933b8d47812ebac7d43ff7440509c450e28849b1a42530dfac",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21774,7 +21784,9 @@
     "hk_mhi_hsi_futures_turnover": "e150d6269a7af6bd72ed9753578aa0e6cc09107cee5350a492b4025f6399bce7",
     "us_vtip_longer_entry_delay": "8841e7c46db1a90aeb1197ffedc897dfcc15bfd8a3d55adfd35a7d3c3256aa8a",
     "hk_03110_dividend_income_dates": "e6ddad3cff3baf6f8f0f00057dc5e2ce64b24a69368a442ab98fe1f4eaf9ab53",
-    "us_vtip_hkd_before_entry": "485b5b6c3b651c5d9ad013a6d24d0653c19d2ab678904654045abaf34c26bc9c"
+    "us_vtip_hkd_before_entry": "485b5b6c3b651c5d9ad013a6d24d0653c19d2ab678904654045abaf34c26bc9c",
+    "hk_03110_financial_reports_dates": "7159d589127bd71f92625891d0c16ac0f2251ce9be7ecf3e2f3aea015785a133",
+    "us_spym_dividend_cash_hurdle": "4df46701aca83e6fcc89951f42f082de30c8edc6bcd13765b694ecb1e45c0885"
   },
   "filing_event": {
     "sources": [

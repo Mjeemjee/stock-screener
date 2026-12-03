@@ -6410,6 +6410,8 @@ def main():
         ('us_vtip_longer_entry_delay', 'us-vtip-longer-entry-delay-20261203-v1759', '美股 · VTI／VTIP延後入場'),
         ('hk_03110_dividend_income_dates', 'hk-distinct-screen-20261203-v1763', '港股 · 03110分派構成'),
         ('us_vtip_hkd_before_entry', 'us-vtip-hkd-before-entry-20261203-v1762', '美股 · 延遲入場港幣估值'),
+        ('hk_03110_financial_reports_dates', 'hk-03110-distribution-financial-reports-20261203-v1764', '港股 · 03110財報分派時點'),
+        ('us_spym_dividend_cash_hurdle', 'us-distinct-screen-20261203-v1765', '美股 · 股息超過現金利息'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
