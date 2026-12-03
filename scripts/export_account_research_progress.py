@@ -6430,6 +6430,8 @@ def main():
         ('hk_hsi_dividend_futures_trading', 'hk-distinct-screen-20261203-v1782', '港股 · 股息期貨成交資格'),
         ('us_mub_ief_tax_cost', 'us-distinct-screen-20261203-v1783', '美股 · 市政債與中期國債'),
         ('us_spym_sixth_budget_two_years', 'us-spym-two-year-low-exposure-20261203-v1781', '美股 · SPYM小倉持兩年'),
+        ('hk_wh_group_dividend_increase', 'hk-distinct-screen-20261203-v1785', '港股 · 萬洲國際增派'),
+        ('us_spym_two_year_risk_fee_headroom', 'us-spym-two-year-risk-fee-20261203-v1784', '美股 · SPYM兩年風險與費用'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
