@@ -6316,6 +6316,9 @@ def main():
         ('hk_disclosure_date_compression', 'hk-distinct-screen-20261203-v1667', '港股 · 科技業績披露時間差'),
         ('us_personal_savings_retail_tilt', 'us-distinct-screen-20261203-v1668', '美股 · 居民儲蓄率與零售'),
         ('us_vti_gaoteng_pricing_stress', 'us-vti-gaoteng-pricing-stress-20261203-v1669', '港美 · 貨基申贖價格壓力'),
+        ('hk_dqs_quote_spread_tightening', 'hk-distinct-screen-20261203-v1670', '港股 · 活躍證券報價差'),
+        ('us_airfare_jet_fuel_margin', 'us-distinct-screen-20261203-v1671', '美股 · 機票與航油價差'),
+        ('us_vtip_disjoint_year_audit', 'us-vtip-disjoint-year-audit-20261203-v1672', '美股 · VTIP不重疊年度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
