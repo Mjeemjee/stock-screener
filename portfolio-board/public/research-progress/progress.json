@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T04:26:56.894215+08:00",
+  "updated_at": "2026-12-04T04:33:58.353361+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195小時線對賬",
+        "status": "snapshot",
+        "task": "03195小時量五場只有一場對上全日量；該場5分鐘下午量合普通及標記量，8月29日分類仍缺，已獨核。"
+      },
+      {
+        "name": "美股 · FOMC異議與國債久期",
+        "status": "snapshot",
+        "task": "FOMC異議與國債久期24季，早段毛負且落後同敞口，晚段仍輸靜持短債，篩退。"
+      },
+      {
+        "name": "港股 · 高息ETF隔夜與日內",
+        "status": "snapshot",
+        "task": "03110隔夜跌日內漲的48月齊，兩段觸發0及1，單一事件不足，篩退。"
+      },
       {
         "name": "港股 · 03195歷史下午小時線",
         "status": "snapshot",
@@ -20937,7 +20952,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T04:26:58.262818+08:00",
+    "checked_at": "2026-12-04T04:33:59.731001+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21169,7 +21184,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T04:26:57.398413+08:00",
+    "checked_at": "2026-12-04T04:33:58.851335+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21265,7 +21280,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "3abf1746d90d14f28825069f7bc65b11b00bf9910dff40b7644887602429e3bd",
+    "mining_team": "4cd1ded341a63dd8895296b903a19c2947601e53ff39759a1dd6748c4d970906",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22584,7 +22599,10 @@
     "us_sgov_dec02_source_bridge": "284a0350c840db51c7a8870d04fb1ba00c86aed7829ecfa41ddaa602494a5033",
     "hk_hstech_low_friction_carrier": "4f629db050e032964982c6e8926eab13a5c3c389a48031e1fdc39f75cc8686e2",
     "us_treasury_quarter_end_duration": "9d11713734261e5a01244f7fac44bff1a1610bfbe70be5fbf7c57217ca1da9ea",
-    "hk_03195_exit_hourly_proxy": "08e04cc679cafdeea3b8d971cb85c2a1ff29883ec4d71d49c80925a5c8dcf572"
+    "hk_03195_exit_hourly_proxy": "08e04cc679cafdeea3b8d971cb85c2a1ff29883ec4d71d49c80925a5c8dcf572",
+    "hk_03110_overnight_intraday": "a0249dcc389ba8c2e7bd1f089979f5a18b9f62fead6c2c22bfc762cfe0064f9e",
+    "us_fomc_dissent_duration": "f5a42d2dd6d0acdf1e2653a0c7999de1d713282862d55d6a6a5415a783d3ab70",
+    "hk_03195_hourly_provider_calibration": "864ffe45ae2f8c276e019d6343801182cc52379254bffbce51f7096146321b0e"
   },
   "filing_event": {
     "sources": [
