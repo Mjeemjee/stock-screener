@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:42:12.099684+08:00",
+  "updated_at": "2026-12-04T03:51:02.774027+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03034 拆單費用",
+        "status": "snapshot",
+        "task": "03034拆兩張單額外約21至36港元，兩萬及三萬檔容量仍不足。舊階梯費歷史例淨22.34變−13.65港元，已獨核。"
+      },
+      {
+        "name": "美股 · 房貸期限利差",
+        "status": "snapshot",
+        "task": "17個季末快照齊。房貸期限利差兩段均輸同敞口，早段毛−2.69%、回撤20.74%，篩退。"
+      },
+      {
+        "name": "港股 · 強積金淨供款強度",
+        "status": "snapshot",
+        "task": "強積金初報可用為前段1/7、後段3/8，未計分；僅看PDF時間時後段完整但零觸發。"
+      },
       {
         "name": "港股 · 納指四櫃台連續成交",
         "status": "snapshot",
@@ -20842,7 +20857,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T03:42:13.495204+08:00",
+    "checked_at": "2026-12-04T03:51:04.448832+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21074,7 +21089,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T03:42:12.599430+08:00",
+    "checked_at": "2026-12-04T03:51:03.360807+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21170,7 +21185,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b21e7c5d23941bfa700581bbb32a60346a1e21b7324fb1c573330d724face3db",
+    "mining_team": "3c1f971bfdaf338130d66963c1608def1cc88b33ccee6518bdd5515843173b6d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22470,7 +22485,10 @@
     "hk_nasdaq_four_counters_december": "597563ac52d3c34b5583a67dc91fc469c3add409c7c925229d7d623f2e31658b",
     "hk_credit_conditions_vintage_gate": "5719dcf145d59e91bb745dc62d2f2b4b5f4bcdc1c3a7401da58c3bc5f96a83c6",
     "us_iwm_downside_relative_response": "0fc0e4dec3623fcaeacb55efdf198bb5c773bda60dbf44cde107b9d21e0c879b",
-    "hk_nasdaq_continuous_capacity": "e7eeb5b6de83329a30ad794b469b44b657a211057ce00034c970164bce2c062a"
+    "hk_nasdaq_continuous_capacity": "e7eeb5b6de83329a30ad794b469b44b657a211057ce00034c970164bce2c062a",
+    "hk_mpf_net_contribution_intensity": "8e25f5e7055787571c149152126d02eabfe39362ec20dfa647c8b9d8717e0401",
+    "us_mortgage_term_spread": "11a906394bd5e1618b9c4ee42870f5a49261da0009b55689e902e4bdb1d2c58e",
+    "hk_03034_partial_fill_order_cost": "e2a2404d2c2d9dbe9b396ed3b77071171fea42752327413a3cdb13112cfa13eb"
   },
   "filing_event": {
     "sources": [
