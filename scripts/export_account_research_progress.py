@@ -6514,6 +6514,9 @@ def main():
         ('hk_ipo_placing_funding_share', 'hk-distinct-screen-20261204-v1866', '港股 · 新上市與配售資金差'),
         ('us_boeing_contract_liability', 'us-distinct-screen-20261204-v1867', '美股 · 預收款與待履約規模'),
         ('us_vti_bil_recovery_duration', 'us-vti-bil-recovery-duration-20261204-v1865', '美股 · VTI/BIL回撤歷時'),
+        ('hk_online_retail_relative', 'hk-distinct-screen-20261204-v1869', '港股 · 線上零售相對增長'),
+        ('us_sector_dollar_volume_impact', 'us-distinct-screen-20261204-v1870', '美股 · 行業成交額及價格變幅'),
+        ('us_pkw_buyback_regime', 'us-pkw-buyback-regime-20261204-v1868', '美股 · PKW回購ETF跨期初篩'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
