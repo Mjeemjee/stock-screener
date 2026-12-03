@@ -6437,6 +6437,7 @@ def main():
         ('us_spym_two_year_fx_stress', 'us-spym-two-year-fx-20261203-v1788', '美股 · SPYM兩年換匯壓力'),
         ('hk_rights_direct_takeup', 'hk-pal-acceptance-20261203-v1789', '港股 · 供股直接承接率'),
         ('us_spym_start_delay_fx', 'us-spym-start-delay-fx-20261203-v1790', '美股 · SPYM延遲開倉及換匯'),
+        ('hk_resumption_breadth', 'hk-resumption-breadth-20261203-v1791', '港股 · 月末復牌廣度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
