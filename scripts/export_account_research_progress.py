@@ -6526,6 +6526,9 @@ def main():
         ('hk_credit_conditions_vintage_gate', 'hk-distinct-screen-20261204-v1878', '港股 · 信貸條件與版本修訂'),
         ('us_iwm_downside_relative_response', 'us-distinct-screen-20261204-v1879', '美股 · 小盤弱市韌性'),
         ('hk_nasdaq_continuous_capacity', 'hk-nasdaq-continuous-capacity-20261204-v1877', '港股 · 納指四櫃台連續成交'),
+        ('hk_mpf_net_contribution_intensity', 'hk-distinct-screen-20261204-v1881', '港股 · 強積金淨供款強度'),
+        ('us_mortgage_term_spread', 'us-distinct-screen-20261204-v1882', '美股 · 房貸期限利差'),
+        ('hk_03034_partial_fill_order_cost', 'hk-03034-partial-fill-order-cost-20261204-v1880', '港股 · 03034 拆單費用'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
