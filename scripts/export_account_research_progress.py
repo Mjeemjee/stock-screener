@@ -6629,6 +6629,9 @@ def main():
         ('hk_exchange_fund_bill_bid_yield', 'hk-distinct-screen-20261204-v1981', '港股 · 外匯基金票據拍賣'),
         ('us_growth_staples_static_blend', 'us-distinct-screen-20261204-v1982', '美股 · 成長與必需消費組合'),
         ('us_vtip_loss_recovery', 'us-vtip-loss-recovery-20261204-v1980', '紙面候選 · VTI／VTIP歷史回撤恢復'),
+        ('hk_style_momentum_winsor_single_day', 'hk-distinct-screen-20261204-v1984', '港股 · 去極值風格動量'),
+        ('us_auto_serious_delinquency_transition', 'us-distinct-screen-20261204-v1985', '美股 · 汽車貸款嚴重拖欠與可選消費'),
+        ('us_short_credit_source_reuse', 'us-short-credit-source-reuse-20261204-v1983', '紙面 · 短債行情及發行人憑據'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
