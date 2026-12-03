@@ -6310,6 +6310,9 @@ def main():
         ('hk_tencent_ads_relative', 'hk-distinct-screen-20261203-v1662', '港股 · 騰訊廣告相對增速'),
         ('us_long_short_yield_variance', 'us-distinct-screen-20261203-v1663', '美股 · 長短利率波動差'),
         ('us_vti_gaoteng_2026_funding', 'us-vti-gaoteng-2026-funding-20261203-v1661', '港美 · VTI只換必要美元'),
+        ('hk_gold_producer_short_oi', 'hk-distinct-screen-20261203-v1665', '港股 · 黃金生產商空倉'),
+        ('us_high_propensity_business_share', 'us-distinct-screen-20261203-v1666', '美股 · 潛在僱主企業申請佔比'),
+        ('us_vti_gaoteng_rolling_funding', 'us-vti-gaoteng-rolling-funding-20261203-v1664', '港美 · 一年期按股數換匯'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
