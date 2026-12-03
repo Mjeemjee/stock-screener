@@ -6349,6 +6349,9 @@ def main():
         ('hk_cgn_on_grid_ratio', 'hk-distinct-screen-20261203-v1700', '港股 · 核電上網率'),
         ('us_confidence_timestamp_qualified', 'us-distinct-screen-20261203-v1701', '美股 · 消費者信心補證'),
         ('hk_03195_capture_next_window', 'research-next-capture-20261203-v1702', '港股 · 03195取证日程'),
+        ('hk_cash_fund_switch', 'hk-distinct-screen-20261203-v1703', '港股 · 港幣貨基切換'),
+        ('us_implied_realized_variance', 'us-distinct-screen-20261203-v1704', '美股 · 隱含與已實現方差'),
+        ('us_vtip_two_year_paired_risk', 'us-vtip-two-year-paired-risk-20261203-v1705', '美股 · VTIP兩年收益與回撤'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

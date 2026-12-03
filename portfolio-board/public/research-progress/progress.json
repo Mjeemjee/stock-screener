@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:17:56.758751+08:00",
+  "updated_at": "2026-12-03T13:24:20.757869+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 13:08 HKT",
+    "team_updated_at": "2026-12-03 13:23 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTIP兩年收益與回撤",
+        "status": "snapshot",
+        "task": "一萬雙改善13/61、雙惡化24/61，後者全跨2022；淨差中位+207.54港元、日末回撤差+2.14個百分點。"
+      },
+      {
+        "name": "美股 · 隱含與已實現方差",
+        "status": "snapshot",
+        "task": "雙源22/22季，後11季等於固定半倉，去最佳季相對−0.99%，毛篩淘汰。"
+      },
+      {
+        "name": "港股 · 港幣貨基切換",
+        "status": "snapshot",
+        "task": "66月易方達18月領先、最大4.14bp，未達6bp門檻，零切換、篩退。"
+      },
       {
         "name": "港股 · 03195取证日程",
         "status": "snapshot",
@@ -19957,7 +19972,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T13:17:58.696578+08:00",
+    "checked_at": "2026-12-03T13:24:22.664018+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20189,7 +20204,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T13:17:57.476308+08:00",
+    "checked_at": "2026-12-03T13:24:21.463928+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20285,7 +20300,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "37cb1d6250b825632ce9459d140ddac69b674da5af1cb0851f8fad9a595479ee",
+    "mining_team": "140acfc3eb9b1f43db0380951d2a9f6e58d58174e0ca9a0f1420965f73d8307f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21408,7 +21423,10 @@
     "us_vtip_fresh_two_year": "a27daf3b1fec986fd5f178a023b2d167ad0dca416e254dc8adf2d2102d52ae3c",
     "hk_cgn_on_grid_ratio": "20dbe07310a4975ca3c566f54d44c0a5764142767c73e9078e275e6f571059d2",
     "us_confidence_timestamp_qualified": "1263a60ff59ce0d1068dcc6ee02932ff3158097a3ff65d1d8135a3b5ef87552b",
-    "hk_03195_capture_next_window": "cec5868ca983bb706cbca40e63f386ed87dc9e0e9b5e948114ed4f36b432b755"
+    "hk_03195_capture_next_window": "cec5868ca983bb706cbca40e63f386ed87dc9e0e9b5e948114ed4f36b432b755",
+    "hk_cash_fund_switch": "ff2d56077a5d2ff10f3af251f06fa338b009e5da1edf793a4ff9840a31e7a17c",
+    "us_implied_realized_variance": "910f6faea6d564fa2f2fc3af85316e139b57ed0c4fa8ec9321eb05dd20e1285a",
+    "us_vtip_two_year_paired_risk": "4cf239227f7260996be0c380d4659a73efc9adb988b9b76beafdf53f0cafeada"
   },
   "filing_event": {
     "sources": [
