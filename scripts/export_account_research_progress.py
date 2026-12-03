@@ -6454,6 +6454,8 @@ def main():
         ('us_vti_bil_dec02_market_bridge', 'us-vti-bil-dec02-market-bridge-20261204-v1803', '美股 · VTI／BIL首場價量補證'),
         ('hk_champion_leverage_report', 'hk-distinct-screen-20261204-v1807', '港股 · 冠君負債率'),
         ('us_vti_open_venue_price', 'us-vti-opening-definition-20261204-v1806', '美股 · VTI開盤跨場地價差'),
+        ('hk_macau_overnight_stay', 'hk-distinct-screen-20261204-v1809', '港股 · 澳門過夜旅客留宿天數'),
+        ('us_vtip_listed_venue_open', 'us-vtip-open-source-split-20261204-v1808', '美股 · VTIP上市地開盤證據'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

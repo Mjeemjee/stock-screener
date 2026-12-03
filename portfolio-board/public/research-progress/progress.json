@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T00:48:04.014934+08:00",
+  "updated_at": "2026-12-04T00:54:21.790044+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTIP上市地開盤證據",
+        "status": "snapshot",
+        "task": "VTIP Nasdaq開盤48.63美元、26471股；遲到診斷BIL及VTIP 18腿同價量，VTI 12腿仍待證。"
+      },
+      {
+        "name": "港股 · 澳門過夜旅客留宿天數",
+        "status": "snapshot",
+        "task": "22期有數，2020過夜客停留受醫學觀察延長，只一次獨立入場，未讀收益。"
+      },
       {
         "name": "美股 · VTI開盤跨場地價差",
         "status": "snapshot",
@@ -20482,7 +20492,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T00:48:05.278196+08:00",
+    "checked_at": "2026-12-04T00:54:26.246203+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20714,7 +20724,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T00:48:04.474070+08:00",
+    "checked_at": "2026-12-04T00:54:23.155198+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20810,7 +20820,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "dd3485e95571f7b3b2926413a7dbfb738105384890650c96b644712c98bb8f51",
+    "mining_team": "0d1ac5ecf6d3100f26087f944dac3c6c4193e4a78cbf783ed18c8d42d8c41e99",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22038,7 +22048,9 @@
     "us_spym_weekday_overnight": "69fadfd04eb9eeb868dfaa2051b23455cb1e2df10fc215fd24a79598491975ee",
     "us_vti_bil_dec02_market_bridge": "675c15e4d935758dbc4107d8896c6009150faa3ebeed4b2808d5a5e63d75d94f",
     "hk_champion_leverage_report": "45080ce27f5232b72b22767593221e8975198f435498e9c3622f9bcf2ffd6b09",
-    "us_vti_open_venue_price": "6f34ac77a521daf328155e9edb47422ca4a96d4df063f657cbc6c68675b37c2b"
+    "us_vti_open_venue_price": "6f34ac77a521daf328155e9edb47422ca4a96d4df063f657cbc6c68675b37c2b",
+    "hk_macau_overnight_stay": "7b8fb5bb2f494ac0456b155a95940721a1aab147ec36fc67f90bb47368523496",
+    "us_vtip_listed_venue_open": "dc578df3f4e1490b43cde335f56e46b3d687996261d744f965d97a4c9836ab7f"
   },
   "filing_event": {
     "sources": [
