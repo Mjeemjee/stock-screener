@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T22:38:05.244944+08:00",
+  "updated_at": "2026-12-03T22:45:56.895703+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195上午持三月後段",
+        "status": "snapshot",
+        "task": "2025上半年12場原件全過；三檔首場1/6、晚一場3/6勝貨基，未重現2024兩三萬優勢。"
+      },
+      {
+        "name": "美股 · 工資預扣稅與股倉",
+        "status": "snapshot",
+        "task": "21份同時點原件，早段毛16.42%低於同敞口21.56%、回撤更高；後段領先未重現，篩退。"
+      },
       {
         "name": "港股 · 03195上午入場持三月",
         "status": "snapshot",
@@ -20282,7 +20292,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T22:38:08.668628+08:00",
+    "checked_at": "2026-12-03T22:45:59.678746+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20514,7 +20524,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T22:38:06.531336+08:00",
+    "checked_at": "2026-12-03T22:45:57.889034+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20610,7 +20620,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "eb7a0a8c042263ddcb5d0f503d9dde15d97496b2670167316dd28d89868bf728",
+    "mining_team": "a9e2f88b8e1efbcfc2e0158394e633793de748b1cba5ce6abdce85ab9ed441ab",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21798,7 +21808,9 @@
     "hk_03110_financial_reports_dates": "7159d589127bd71f92625891d0c16ac0f2251ce9be7ecf3e2f3aea015785a133",
     "us_spym_dividend_cash_hurdle": "4df46701aca83e6fcc89951f42f082de30c8edc6bcd13765b694ecb1e45c0885",
     "us_industrial_loan_delinquency": "541fcbb72cbbf7469e6402fccd1937689cdf2a9d27f05d8d4c0680d344f140e4",
-    "hk_03195_morning_quarter": "e371b4e4aba020ace664be41e8e6a3bc0d7955304d9612342f1d2cc1105c13bc"
+    "hk_03195_morning_quarter": "e371b4e4aba020ace664be41e8e6a3bc0d7955304d9612342f1d2cc1105c13bc",
+    "us_payroll_withholding_equity": "ad89d958fadbd1cb1db5ef77a65dd41e19e9e3242797cf642e9d4882f1a67842",
+    "hk_03195_morning_quarter_2025": "b469f4f0398f6bacca11f061ea7f4875d78f513bc0ad07f2f2589af92acb7223"
   },
   "filing_event": {
     "sources": [
