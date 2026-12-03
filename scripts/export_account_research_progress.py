@@ -6352,6 +6352,9 @@ def main():
         ('hk_cash_fund_switch', 'hk-distinct-screen-20261203-v1703', '港股 · 港幣貨基切換'),
         ('us_implied_realized_variance', 'us-distinct-screen-20261203-v1704', '美股 · 隱含與已實現方差'),
         ('us_vtip_two_year_paired_risk', 'us-vtip-two-year-paired-risk-20261203-v1705', '美股 · VTIP兩年收益與回撤'),
+        ('hk_hstech_turnover_price', 'hk-distinct-screen-20261203-v1706', '港股 · 恒科成交均價偏離'),
+        ('us_implied_correlation_weighting', 'us-distinct-screen-20261203-v1707', '美股 · 隱含相關性與等權'),
+        ('hk_gaoteng_periodic_income', 'hk-gaoteng-income-withdrawal-20261203-v1708', '港股 · 港幣貨基定期提款'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
