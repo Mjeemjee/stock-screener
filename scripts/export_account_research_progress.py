@@ -6355,6 +6355,9 @@ def main():
         ('hk_hstech_turnover_price', 'hk-distinct-screen-20261203-v1706', '港股 · 恒科成交均價偏離'),
         ('us_implied_correlation_weighting', 'us-distinct-screen-20261203-v1707', '美股 · 隱含相關性與等權'),
         ('hk_gaoteng_periodic_income', 'hk-gaoteng-income-withdrawal-20261203-v1708', '港股 · 港幣貨基定期提款'),
+        ('hk_tech_gold_hedge', 'hk-distinct-screen-20261203-v1709', '港股 · 恒科技金對沖'),
+        ('us_credit_spread_short_bond', 'us-distinct-screen-20261203-v1710', '美股 · 信用利差短債輪換'),
+        ('hk_03195_three_month_rolling', 'hk-03195-fresh-quarter-20261203-v1711', '港股 · 03195三個月帳戶'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
