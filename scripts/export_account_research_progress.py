@@ -6387,6 +6387,9 @@ def main():
         ('us_bank_stress_spy_recheck', 'us-bank-stress-spy-boundary-recheck-20261203-v1738', '美股 · 銀行壓測補報價'),
         ('hk_reit_nav_discount_frequency', 'hk-distinct-screen-20261203-v1739', '港股 · 冠君淨值折價'),
         ('hk_03195_early_auction_availability', 'hk-03195-historical-month-open-auctions-20261203-v1740', '港股 · 03195歷史月首競價'),
+        ('hk_cgn_refueling_source_coverage', 'hk-distinct-screen-20261203-v1741', '港股 · 核電換料計劃披露'),
+        ('us_russell_position_state_coverage', 'us-distinct-screen-20261203-v1742', '美股 · 小盤期貨持倉重複性'),
+        ('hk_03195_historical_continuous_capacity', 'hk-03195-historical-continuous-availability-20261203-v1743', '港股 · 03195歷史上午價量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
