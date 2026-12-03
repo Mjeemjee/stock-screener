@@ -6557,6 +6557,10 @@ def main():
         ('us_wage_distribution_bls_repair', 'us-wage-distribution-source-repair-20261204-v1909', '美股 · 工資分位補初報'),
         ('us_spym_arca_open_codes', 'us-spym-arca-open-conditions-20261204-v1906', '美股 · SPYM開盤成交條件'),
         ('us_short_credit_dec03_intake', 'us-short-credit-dec03-intake-20261204-v1910', '紙面 · 短債12月3日收盤取證'),
+        ('us_spym_futu_route', 'us-spym-futu-route-20261204-v1911', '美股 · SPYM富途開盤委託'),
+        ('hk_hstech_directional_turnover', 'hk-distinct-screen-20261204-v1912', '港股 · 恒科ETF漲跌日成交份額'),
+        ('us_retail_supplier_financing', 'us-distinct-screen-20261204-v1913', '美股 · 零售供應商融資因子'),
+        ('us_retail_supplier_financing_repair', 'us-supplier-financing-source-20261204-v1914', '美股 · 供應商融資補兩季'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
