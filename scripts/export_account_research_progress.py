@@ -6487,6 +6487,9 @@ def main():
         ('hk_dividend_volume_close_position', 'hk-distinct-screen-20261204-v1839', '港股 · 高成交日收盤位置'),
         ('us_u6_u3_labor_shortfall', 'us-distinct-screen-20261204-v1840', '美股 · 廣義失業差'),
         ('us_schb_spym_2022_downside', 'us-schb-spym-2022-downside-20261204-v1838', '美股 · SCHB拆股前下跌段'),
+        ('hk_yen_tff_03110', 'hk-distinct-screen-20261204-v1842', '港股 · 日圓槓桿倉位與高息'),
+        ('us_cor3m_vea_spym', 'us-distinct-screen-20261204-v1843', '美股 · 隱含相關性切換'),
+        ('research_qualification_repair', 'hk-research-gates-20261204-v1841', '港美 · 高點補證與篩退原因'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
