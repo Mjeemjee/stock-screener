@@ -6358,6 +6358,9 @@ def main():
         ('hk_tech_gold_hedge', 'hk-distinct-screen-20261203-v1709', '港股 · 恒科技金對沖'),
         ('us_credit_spread_short_bond', 'us-distinct-screen-20261203-v1710', '美股 · 信用利差短債輪換'),
         ('hk_03195_three_month_rolling', 'hk-03195-fresh-quarter-20261203-v1711', '港股 · 03195三個月帳戶'),
+        ('hk_hstech_no_trade_band', 'hk-distinct-screen-20261203-v1712', '港股 · 恒科免調倉區間'),
+        ('us_card_delinquency_sector', 'us-distinct-screen-20261203-v1713', '美股 · 信用卡逾期與消費輪換'),
+        ('hk_03195_matched_holding_horizon', 'hk-03195-duration-matched-20261203-v1714', '港股 · 03195一年與提前退出'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
