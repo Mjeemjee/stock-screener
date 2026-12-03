@@ -6556,6 +6556,7 @@ def main():
         ('us_wage_distribution_alfr_only', 'us-distinct-screen-20261204-v1908', '美股 · 工資分位原快照'),
         ('us_wage_distribution_bls_repair', 'us-wage-distribution-source-repair-20261204-v1909', '美股 · 工資分位補初報'),
         ('us_spym_arca_open_codes', 'us-spym-arca-open-conditions-20261204-v1906', '美股 · SPYM開盤成交條件'),
+        ('us_short_credit_dec03_intake', 'us-short-credit-dec03-intake-20261204-v1910', '紙面 · 短債12月3日收盤取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6577,6 +6578,13 @@ def main():
                 assert (result['orders'],result['new_forward'],result['hk_evidence_writes'],
                         result['short_credit_observations'])==(0,True,3,7)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
+            elif key=='us_short_credit_dec03_intake':
+                audit = read(gate.parent/'RESULT-v1.json')
+                assert (result['orders'], audit['orders'], audit['new_fills'], audit['date']) == (0,0,0,'2026-12-03')
+                assert result['new_forward'] == audit['new_forward']
+                assert audit['original_observations'] == (9 if result['new_forward'] else 8)
+                if result['new_forward']:
+                    assert all(digest(ROOT/file)==expected for file,expected in audit['event_pins']['files'].items())
             else:
                 assert (result['orders'],result['new_forward'])==(0,False)
             assert all(digest(gate.parent/file)==expected for file,expected in result['pins'].items())
