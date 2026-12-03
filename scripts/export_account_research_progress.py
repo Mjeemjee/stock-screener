@@ -6434,6 +6434,7 @@ def main():
         ('us_spym_two_year_risk_fee_headroom', 'us-spym-two-year-risk-fee-20261203-v1784', '美股 · SPYM兩年風險與費用'),
         ('hk_fxi_spy_volume_participation', 'hk-distinct-screen-20261203-v1787', '港股 · FXI相對放量'),
         ('us_spym_public_fee_fund_timing', 'us-spym-public-fee-20261203-v1786', '美股 · SPYM公開費率與貨基時點'),
+        ('us_spym_two_year_fx_stress', 'us-spym-two-year-fx-20261203-v1788', '美股 · SPYM兩年換匯壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
