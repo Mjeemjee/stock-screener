@@ -6589,6 +6589,9 @@ def main():
         ('hk_typhoon_high_dividend', 'hk-distinct-screen-20261204-v1941', '港股 · 風球後高息ETF'),
         ('us_nasdaq_annual_reconstitution', 'us-distinct-screen-20261204-v1942', '美股 · 納指年度換樣窗口'),
         ('us_spym_delayed_entry_budget', 'us-spym-delayed-entry-budget-20261204-v1940', '美股 · SPYM延後入場價差'),
+        ('hk_wh_bio_profit_gap', 'hk-distinct-screen-20261204-v1944', '港股 · 萬洲利潤口徑差'),
+        ('us_consumer_session_spread', 'us-distinct-screen-20261204-v1945', '美股 · 消費板塊盤中隔夜差'),
+        ('us_spym_partial_fill', 'us-spym-partial-fill-20261204-v1943', '美股 · SPYM少成交一股'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
