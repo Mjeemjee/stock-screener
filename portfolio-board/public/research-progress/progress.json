@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:21:33.460829+08:00",
+  "updated_at": "2026-12-04T03:27:46.967873+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086最低現金預留",
+        "status": "snapshot",
+        "task": "三萬以歷史最低預留11241.78港元，多25.69港元；兩萬仍落後，一萬無入場。"
+      },
+      {
+        "name": "美股 · Exxon近端債務比例",
+        "status": "snapshot",
+        "task": "23期雙源，早段12季均選XLE，與同敞口等收益，回撤21.61%，篩退。"
+      },
+      {
+        "name": "港股 · 國泰航程結構",
+        "status": "snapshot",
+        "task": "一萬半倉歷史全買不起一手，前段毛虧2317.31港元且只有一段，篩退。"
+      },
       {
         "name": "美股 · PKW回購ETF跨期初篩",
         "status": "snapshot",
@@ -20797,7 +20812,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T03:21:34.869225+08:00",
+    "checked_at": "2026-12-04T03:27:48.485124+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21029,7 +21044,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T03:21:33.948726+08:00",
+    "checked_at": "2026-12-04T03:27:47.539698+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21125,7 +21140,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ad757760aeba376ba3e10c57467b4e6ff2f37e38e35a0a5742c0f7d8167b678a",
+    "mining_team": "d6ef6bd77e4a7cc9552968fef643d81e104dc274303f5490f57cb187a03981fc",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22416,7 +22431,10 @@
     "us_vti_bil_recovery_duration": "b8fe8dd8be2596017dcc4c83e6cfa39783b49e17d6ee54227d10a2d3a0e74945",
     "hk_online_retail_relative": "605fbd076b9e9c93e5e12512a788467706424460c6d9e48618cb7a57760b5c6e",
     "us_sector_dollar_volume_impact": "ebeb5930faa133ceb8470d98518b7d9fcc9303674a820e509777d2644471c7bb",
-    "us_pkw_buyback_regime": "29cf7606897e8ffc6ecfa455e679cb1405d3ad49b65363f628baea735462906f"
+    "us_pkw_buyback_regime": "29cf7606897e8ffc6ecfa455e679cb1405d3ad49b65363f628baea735462906f",
+    "hk_cathay_passenger_distance_mix": "3f6bcf39dbb2eb4e4c9ab3f50afc6563b0ee3e4d32fd69ec66a56236fb8e6b47",
+    "us_exxon_current_debt_share": "fa6f5a8aace452c292a5092877a35a5e8c934aaf46152fa49b2d354dd29d4c01",
+    "hk_03086_minimum_reserve_carry": "665bc55a5e127b14dc6d816b255e555af2a314f8f23a6d45a8bd69f9ea6a59c1"
   },
   "filing_event": {
     "sources": [

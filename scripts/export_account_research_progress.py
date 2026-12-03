@@ -6517,6 +6517,9 @@ def main():
         ('hk_online_retail_relative', 'hk-distinct-screen-20261204-v1869', '港股 · 線上零售相對增長'),
         ('us_sector_dollar_volume_impact', 'us-distinct-screen-20261204-v1870', '美股 · 行業成交額及價格變幅'),
         ('us_pkw_buyback_regime', 'us-pkw-buyback-regime-20261204-v1868', '美股 · PKW回購ETF跨期初篩'),
+        ('hk_cathay_passenger_distance_mix', 'hk-distinct-screen-20261204-v1872', '港股 · 國泰航程結構'),
+        ('us_exxon_current_debt_share', 'us-distinct-screen-20261204-v1873', '美股 · Exxon近端債務比例'),
+        ('hk_03086_minimum_reserve_carry', 'hk-03086-minimum-reserve-carry-20261204-v1871', '港股 · 03086最低現金預留'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
