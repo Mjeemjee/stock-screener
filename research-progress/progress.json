@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:22:08.468515+08:00",
+  "updated_at": "2026-12-04T01:23:59.979189+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 公司債與國債利率敏感度",
+        "status": "snapshot",
+        "task": "2012年245日雙源校準；配對半倉IEF須90.55% LQD，超過80%事前限額，未計收益。"
+      },
       {
         "name": "美股 · SPYM兩年起始日穩健性",
         "status": "snapshot",
@@ -20532,7 +20537,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T01:22:09.917024+08:00",
+    "checked_at": "2026-12-04T01:24:01.369889+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20764,7 +20769,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T01:22:09.009388+08:00",
+    "checked_at": "2026-12-04T01:24:00.506158+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20860,7 +20865,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a139677d9bf82cfbbe15c9ce54c1aa60ac1ff5d9d811bff05744c3f6d65f3762",
+    "mining_team": "71a9f0c7d54ff6df0378bd1b7b0d66ade645c931dcb2489ec35e6918ad1a9b40",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22098,7 +22103,8 @@
     "hk_office_grade_rent": "84d1a50ddacdf4bb05c22e28a2b824069e4bee74f4f1d78348839d52fe4faf85",
     "us_spym_forward_intake": "c144689f53d13ecaea0c649511ac1cf1e9ae7ee66e097146006694bbb673445f",
     "hk_hstech_intraday_range": "ff5d17340d423e50b9bdb07c626fda5753caa15ca1046c37b2c5717d12df5f8f",
-    "us_spym_two_year_cohort_robustness": "cd2dcda337bbe4a3dfb8742a1bf1ba9fab9ec28ce7048df4a6a5440261eec774"
+    "us_spym_two_year_cohort_robustness": "cd2dcda337bbe4a3dfb8742a1bf1ba9fab9ec28ce7048df4a6a5440261eec774",
+    "us_lqd_ief_rate_match": "b64a18841f61abeef64d230ac35bc69f554a3ccbdd48b4597674852f014067a8"
   },
   "filing_event": {
     "sources": [
