@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T07:39:57.206138+08:00",
+  "updated_at": "2026-12-04T07:44:50.974521+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面候選 · VTI／VTIP歷史回撤恢復",
+        "status": "snapshot",
+        "task": "VTI＋VTIP歷史最久554至567場未回舊高；對VTI＋BIL的相對淨值955場未回峰，原紙面照舊。"
+      },
+      {
+        "name": "美股 · 成長與必需消費組合",
+        "status": "snapshot",
+        "task": "成長與必需消費固定配置回撤下降但兩段均低於寬基，剔最佳年相對−8.26%。"
+      },
+      {
+        "name": "港股 · 外匯基金票據拍賣",
+        "status": "snapshot",
+        "task": "91天外汇基金票据收益率和认购倍数同时下降时持有03067。早晚各24月资格齐；每万毛亏120/686港元，全高腾毛赚159/813港元；去最佳段后两段都落后同敞口。经济筛退，零订单。"
+      },
       {
         "name": "紙面 · VTI／VTIP／BIL分派來源",
         "status": "snapshot",
@@ -21342,7 +21357,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T07:39:58.594718+08:00",
+    "checked_at": "2026-12-04T07:44:53.204816+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21574,7 +21589,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T07:39:57.723664+08:00",
+    "checked_at": "2026-12-04T07:44:51.685252+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21670,7 +21685,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "7647e2884ba732dc1fcee11eb07b77c4b90b75741f8c1c7a5362a011801bc2a5",
+    "mining_team": "c153baac02dac5cf5bc6e83a4f38e0ea8df2e56e681deddcded9257d5c94df09",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23070,7 +23085,10 @@
     "us_vtip_distribution_transition": "1295fe3c12c885391482f6c36e0638505fb4de705aac050f6a45ef9c881f17a1",
     "hk_a50_board_lot_utilization": "d7696afceddd0b74e571422a78a7cb93b5fa5db1da388998dd8e1330396ca457",
     "us_russell_sp500_futures_open_interest": "743bfccf43f5b519bfc208e9faaa6c5478c3ee00276f714e5eb6c5e3dd5a88e0",
-    "us_vtip_issuer_cash_sources": "ac9efcb717c4ba9dac72d7331e6f77eebc1e73e06bfd5df0284431be5633ba19"
+    "us_vtip_issuer_cash_sources": "ac9efcb717c4ba9dac72d7331e6f77eebc1e73e06bfd5df0284431be5633ba19",
+    "hk_exchange_fund_bill_bid_yield": "2ceca71ce1bfc81e473fee3120acb414b3bb7eb09f962c29b6dc809b7e74d3f8",
+    "us_growth_staples_static_blend": "7449013056a30cc395a5ecb03287e9386f0ffe16d448171349a174a34d76c043",
+    "us_vtip_loss_recovery": "c8ef96e0122553e892d5ef51940b92a3f9c548215f8c628e722f91f869f98bbe"
   },
   "filing_event": {
     "sources": [

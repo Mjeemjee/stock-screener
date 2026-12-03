@@ -6626,6 +6626,9 @@ def main():
         ('hk_a50_board_lot_utilization', 'hk-distinct-screen-20261204-v1978', '港股 · A50整手資金利用率'),
         ('us_russell_sp500_futures_open_interest', 'us-distinct-screen-20261204-v1979', '美股 · 羅素相對標普期貨未平倉量'),
         ('us_vtip_issuer_cash_sources', 'us-vti-vtip-bil-issuer-evidence-20261204-v1977', '紙面 · VTI／VTIP／BIL分派來源'),
+        ('hk_exchange_fund_bill_bid_yield', 'hk-distinct-screen-20261204-v1981', '港股 · 外匯基金票據拍賣'),
+        ('us_growth_staples_static_blend', 'us-distinct-screen-20261204-v1982', '美股 · 成長與必需消費組合'),
+        ('us_vtip_loss_recovery', 'us-vtip-loss-recovery-20261204-v1980', '紙面候選 · VTI／VTIP歷史回撤恢復'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
