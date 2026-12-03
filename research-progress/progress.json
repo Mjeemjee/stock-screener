@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T00:17:58.387024+08:00",
+  "updated_at": "2026-12-04T00:26:09.208910+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 港元貨基季度輪換",
+        "status": "snapshot",
+        "task": "6bp情景下，即使預知季度收益，一萬早段最多增0.08港元、後段零；實際滯後輪換兩段均落後固定高騰。"
+      },
+      {
+        "name": "美股 · SPX月結算周",
+        "status": "snapshot",
+        "task": "SPX月結算周17對，前段較同等敞口+132.14bp、後段−87.12bp，去最優−43.66bp，毛篩退。"
+      },
+      {
+        "name": "港股 · 高息ETF一年高點資格",
+        "status": "snapshot",
+        "task": "03110一年高點信號，連續雙源早0/24、晚12/24月；缺證停篩，未讀收益。"
+      },
       {
         "name": "美股 · 長假隔夜溢價",
         "status": "snapshot",
@@ -20427,7 +20442,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T00:17:59.732913+08:00",
+    "checked_at": "2026-12-04T00:26:10.472370+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20659,7 +20674,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T00:17:58.868653+08:00",
+    "checked_at": "2026-12-04T00:26:09.661931+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20755,7 +20770,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ef2be5bcf8d8f7277f0f3b9d94ea6e3fd2c8ac82c8f0b697290dfcad9581a4cd",
+    "mining_team": "e2c3dc8262702d49cd771b194f41287ba3ab50f9e78748a58c31a81fe859970e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21972,7 +21987,10 @@
     "us_spym_missed_order_retry": "0f4b045b9e0fda601ff87d5a956e017a4f6a28a10308b74195a472da73fde52b",
     "hk_03086_dec03_public_quote": "ed240957485ef81dbd2dbf23ade5174d50f6ad700f387445c5606563567adca0",
     "hk_hstech_bowley_skew": "ef55f5bf244b28b55101502528514d4af715c78c23de90ec77bb22463b925d2b",
-    "us_spym_holiday_closed_premium": "787bdcfb484f5b88fa921b577f30e1ab34c6ae1fe605222bf89fe4fb38774eb8"
+    "us_spym_holiday_closed_premium": "787bdcfb484f5b88fa921b577f30e1ab34c6ae1fe605222bf89fe4fb38774eb8",
+    "hk_03110_high_source_gate": "d66afeb965d3364f85077ae0c752f81000bb8b216007dbe9909f7319a34aedaf",
+    "us_spx_settlement_week_hold": "a76fa35a25d2c4ec90e21480eb6c2676b5b9f517a259466efa21c9e7b474113b",
+    "hk_cash_fund_quarterly_ceiling": "1e1c42c4f0b4d27178990851fa3d22629627a1f39b20c00ee2a5130d5e767eac"
   },
   "filing_event": {
     "sources": [
