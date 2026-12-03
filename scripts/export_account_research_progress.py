@@ -6381,6 +6381,9 @@ def main():
         ('hk_hstech_same_index_switch_cost', 'hk-distinct-screen-20261203-v1732', '港股 · 恒科同指數換倉回本'),
         ('us_short_credit_issuer_recheck', 'us-short-credit-issuer-recheck-20261203-v1734', '美股 · 短債發行人再核'),
         ('us_spym_joint_monthly_evidence', 'us-spym-joint-outcomes-20261203-v1733', '美股 · 標普收益與等待聯合檢驗'),
+        ('hk_hsi_otm_option_volume_ratio', 'hk-distinct-screen-20261203-v1735', '港股 · 恒指價外期權成交比'),
+        ('us_bank_stress_cet1_relative', 'us-distinct-screen-20261203-v1736', '美股 · 銀行壓測資本與金融股'),
+        ('us_spym_disjoint_annual_cohorts', 'us-spym-disjoint-cohorts-20261203-v1737', '美股 · 標普不重疊一年窗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
