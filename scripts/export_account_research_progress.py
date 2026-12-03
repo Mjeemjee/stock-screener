@@ -6614,6 +6614,9 @@ def main():
         ('hk_rrr_a50_event', 'hk-distinct-screen-20261204-v1966', '港股 · 全面降準生效'),
         ('us_commercial_paper_term_gap', 'us-distinct-screen-20261204-v1967', '美股 · 商業票據期限差'),
         ('us_vtip_live_intent_intake', 'us-vtip-live-intent-intake-20261204-v1965', '紙面 · VTI／VTIP盤前登記'),
+        ('hk_index_options_turnover_gap', 'hk-distinct-screen-20261204-v1969', '港股 · 國指恒指期權成交差'),
+        ('us_staples_inventory_turn', 'us-distinct-screen-20261204-v1970', '美股 · 消費品庫存周轉'),
+        ('us_vtip_open_observer', 'us-vtip-open-observer-20261204-v1968', '紙面 · VTI／VTIP開盤證據'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
