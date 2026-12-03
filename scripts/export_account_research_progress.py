@@ -6623,6 +6623,9 @@ def main():
         ('hk_wh_lunar_new_year', 'hk-distinct-screen-20261204-v1975', '港股 · 萬洲春節前效應'),
         ('us_fomc_growth_response', 'us-distinct-screen-20261204-v1976', '美股 · FOMC成長股反應'),
         ('us_vtip_distribution_transition', 'us-vtip-distribution-transition-20261204-v1974', '紙面 · VTI／VTIP分派再投'),
+        ('hk_a50_board_lot_utilization', 'hk-distinct-screen-20261204-v1978', '港股 · A50整手資金利用率'),
+        ('us_russell_sp500_futures_open_interest', 'us-distinct-screen-20261204-v1979', '美股 · 羅素相對標普期貨未平倉量'),
+        ('us_vtip_issuer_cash_sources', 'us-vti-vtip-bil-issuer-evidence-20261204-v1977', '紙面 · VTI／VTIP／BIL分派來源'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
