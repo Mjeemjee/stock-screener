@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:43:05.097319+08:00",
+  "updated_at": "2026-12-03T14:55:47.038126+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 14:43 HKT",
+    "team_updated_at": "2026-12-03 14:54 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 標普不重疊一年窗",
+        "status": "snapshot",
+        "task": "最多5個不重疊一年窗；日曆順排一萬聯合4/5，加63場等待敏感度3/5，獨核。"
+      },
+      {
+        "name": "美股 · 銀行壓測資本與金融股",
+        "status": "snapshot",
+        "task": "6年信號合格；SPY退出雙源差0.02美元，超0.01原門，停止至行情資格，未算收益。"
+      },
+      {
+        "name": "港股 · 恒指價外期權成交比",
+        "status": "snapshot",
+        "task": "11/11窗點時合格，一萬四輪可買，兩段各輸同敞486.40／157.08港元，篩退。"
+      },
       {
         "name": "美股 · 標普收益與等待聯合檢驗",
         "status": "snapshot",
@@ -20117,7 +20132,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T14:43:06.991500+08:00",
+    "checked_at": "2026-12-03T14:55:49.112256+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20349,7 +20364,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T14:43:05.796790+08:00",
+    "checked_at": "2026-12-03T14:55:48.029390+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20445,7 +20460,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1ec56693aafa25938ca0095115c35e1e9f4025e734d528812432620299f3adea",
+    "mining_team": "bd2585c006c4b0fff564a9298dcf01fb55f225945b1bc0475814c3c268e8cd09",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21600,7 +21615,10 @@
     "us_spym_position_recovery": "4a741b002e2e089dfc46c788ce689bd7f6111bac3db62ed74bb4f7aa3b42c2b5",
     "hk_hstech_same_index_switch_cost": "b22ba8bc0153c17d9911141dac8c18625de4f8e8ec8aa612c762734e04f58556",
     "us_short_credit_issuer_recheck": "6bd93d8689448f6f9c5bafdf96d8507ccf6390ffa8e72d687b7a2056b2ba4109",
-    "us_spym_joint_monthly_evidence": "d336d20bda3ef686152139ec4dda979aaf72262aeeae60607d2e69c2d54ad60d"
+    "us_spym_joint_monthly_evidence": "d336d20bda3ef686152139ec4dda979aaf72262aeeae60607d2e69c2d54ad60d",
+    "hk_hsi_otm_option_volume_ratio": "b79d24c5ccca6b89d37769269a1b301c5f09f038a7de3efe7d83a5eda4e2d10a",
+    "us_bank_stress_cet1_relative": "6624e35e46b6cde4624769ef2b2009506bea7cdb27b16f93a5352047ee92eeb5",
+    "us_spym_disjoint_annual_cohorts": "23a7350284d660653a00fc561def02d79fe94f3d7929642c0867d7240248ff27"
   },
   "filing_event": {
     "sources": [
