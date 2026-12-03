@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:28:35.049823+08:00",
+  "updated_at": "2026-12-03T11:36:32.453566+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 11:27 HKT",
+    "team_updated_at": "2026-12-03 11:36 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · VTI與港元貨基年度回放",
+        "status": "snapshot",
+        "task": "半倉VTI加港元貨基正常45/47/47勝全貨基；三分之一42/46/47勝，港匯壓力回撤上界約10%–12%；2022均虧。"
+      },
+      {
+        "name": "美股 · 單位人工成本與小盤股",
+        "status": "snapshot",
+        "task": "人工成本減速後加配IWM，31季雙源；早段33.08%輸39.07%同敞口，晚段去最佳落後，篩退。"
+      },
+      {
+        "name": "港股 · 下跌日風格比較",
+        "status": "snapshot",
+        "task": "港股下跌日風格原始24/24選高息；標準化後早段科技只有一個獨立持倉段，未評收益。"
+      },
       {
         "name": "美股 · 政策輪動差額調倉",
         "status": "snapshot",
@@ -19725,7 +19740,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T11:28:36.533190+08:00",
+    "checked_at": "2026-12-03T11:36:35.989184+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19957,7 +19972,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T11:28:35.615433+08:00",
+    "checked_at": "2026-12-03T11:36:32.946099+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20053,7 +20068,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b41db12dbe95d3f566e1a9fdcb563d8415a0f36532df36c4ca555af405d14083",
+    "mining_team": "9841887f6031176843b3a61e6ea09d855b7dfc09c88689c24175be6f126189cb",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21130,7 +21145,10 @@
     "us_policy_rate_settled_costs": "46d24799f9e3e7adf300fb140905dfd6c7fb53e6ac99d7fe2d3051487d1b366e",
     "hk_a50_up_down_volume": "3d33cc6e1825ed797743e44f2db42536d04bb0604f3f34616db3e2b75d5658bc",
     "us_transport_sector_policy": "61a2f88aaf22f5f5a1a1cabc49e456b9fac0ad20013c9afadc009ab4cc3c44cc",
-    "us_policy_rate_net_rebalance": "8a83dbaa4af350f4bbe3c94c2828cfcb26f024f4e3ff96c81aa0e8c27b50650f"
+    "us_policy_rate_net_rebalance": "8a83dbaa4af350f4bbe3c94c2828cfcb26f024f4e3ff96c81aa0e8c27b50650f",
+    "hk_down_day_sector_style": "a12ee45bfa4610f2f5db43a5177458e82e79571a527711d4bff9c35b17f1104c",
+    "us_unit_labor_cost_small_caps": "76e575afcaa88a40cd921c110ff167df151101070cf300a8116ded278e1d579b",
+    "us_vti_gaoteng_annual_rolling": "1e0d97e9e0a198862945b40c476d84d3daeb11dfaf2eb09882c193ddd0fe4f1c"
   },
   "filing_event": {
     "sources": [
