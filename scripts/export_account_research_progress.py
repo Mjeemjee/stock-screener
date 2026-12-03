@@ -6405,6 +6405,9 @@ def main():
         ('hk_cnh_sgd_dividend_rotation', 'hk-distinct-screen-20261203-v1756', '港股 · 人民幣相對新元'),
         ('us_ivv_drawdown_equalweight', 'us-distinct-screen-20261203-v1757', '美股 · 大盤回撤轉等權'),
         ('hk_03195_dec03_round_trip', 'hk-03195-dec03-round-trip-20261203-v1758', '港股 · 03195雙邊成本'),
+        ('us_treasury_steepening_defense', 'us-distinct-screen-20261203-v1760', '美股 · 利率曲線切換防守'),
+        ('hk_mhi_hsi_futures_turnover', 'hk-distinct-screen-20261203-v1761', '港股 · 大小恒指期貨換手'),
+        ('us_vtip_longer_entry_delay', 'us-vtip-longer-entry-delay-20261203-v1759', '美股 · VTI／VTIP延後入場'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

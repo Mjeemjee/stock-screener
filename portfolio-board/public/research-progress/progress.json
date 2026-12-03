@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T22:01:46.501265+08:00",
+  "updated_at": "2026-12-03T22:12:07.727210+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI／VTIP延後入場",
+        "status": "snapshot",
+        "task": "四個歷史窗延至第5／10場，兩虧損窗三檔均仍虧且落後VTI＋BIL及貨基；最差3萬第10場虧2,386.32港元。"
+      },
+      {
+        "name": "港股 · 大小恒指期貨換手",
+        "status": "snapshot",
+        "task": "11窗合格；一萬整手壓力兩段淨正但均輸同敞口，去最佳後仍輸，篩退。"
+      },
+      {
+        "name": "美股 · 利率曲線切換防守",
+        "status": "snapshot",
+        "task": "兩段毛收益均輸固定同敞口；2022年四季均保留長債，最大回撤20.32%，篩退。"
+      },
       {
         "name": "港股 · 03195雙邊成本",
         "status": "snapshot",
@@ -20237,7 +20252,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T22:01:56.209326+08:00",
+    "checked_at": "2026-12-03T22:12:16.427512+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20469,7 +20484,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T22:01:49.271753+08:00",
+    "checked_at": "2026-12-03T22:12:10.401858+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20565,7 +20580,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8ba2c6fa143f5e73a9fb192510feeeea154986a389cab449ceddd09172e909c5",
+    "mining_team": "941a390d5ed3b8472dd829b2947eacc554b633cf094837c65d1bac8f8618df33",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21744,7 +21759,10 @@
     "hk_us_dec03_observed_evidence": "409da43aac806a404ba8a3649813ff4add5364a7fd650c5a0059c0361821064f",
     "hk_cnh_sgd_dividend_rotation": "afab63f155f8cfd97ec682ed98cedbb13e9ec41449925b8a83c63e2a38f6d864",
     "us_ivv_drawdown_equalweight": "facb280ff132348940504c269e454941abd8d619ea04a0a2e7ca21f88461cd49",
-    "hk_03195_dec03_round_trip": "df4e1a953e8f6e5e699c016c7673203487441cca600b639088b43af633064482"
+    "hk_03195_dec03_round_trip": "df4e1a953e8f6e5e699c016c7673203487441cca600b639088b43af633064482",
+    "us_treasury_steepening_defense": "b80c735f1fdd0ca2c4663cc5f4725147c54694876f78d9272cc67783db835a90",
+    "hk_mhi_hsi_futures_turnover": "e150d6269a7af6bd72ed9753578aa0e6cc09107cee5350a492b4025f6399bce7",
+    "us_vtip_longer_entry_delay": "8841e7c46db1a90aeb1197ffedc897dfcc15bfd8a3d55adfd35a7d3c3256aa8a"
   },
   "filing_event": {
     "sources": [
