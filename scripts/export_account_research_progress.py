@@ -6572,6 +6572,10 @@ def main():
         ('us_utility_regulatory_assets', 'us-distinct-screen-20261204-v1924', '美股 · 公用事業淨監管資產'),
         ('us_spym_close_revision', 'us-spym-close-revision-20261204-v1922', '美股 · SPYM收盤資料修訂'),
         ('us_dgro_split_date_diagnostic', 'us-dgro-split-date-20261204-v1925', '紙面 · DGRO拆股日曆覆蓋'),
+        ('hk_nq_spread_position', 'hk-distinct-screen-20261204-v1927', '港股 · 納指資管價差倉'),
+        ('us_tech_stock_compensation', 'us-distinct-screen-20261204-v1928', '美股 · 股權激勵現金流佔比'),
+        ('us_dgro_issuer_publication_clock', 'us-dgro-source-clock-20261204-v1926', '紙面 · DGRO發行人資料時鐘'),
+        ('us_dgro_nyse_corporate_action_coverage', 'us-dgro-nyse-coverage-20261204-v1929', '紙面 · NYSE拆股覆蓋反例'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

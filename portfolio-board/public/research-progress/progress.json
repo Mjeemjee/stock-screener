@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:39:22.532575+08:00",
+  "updated_at": "2026-12-04T05:47:23.051258+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · NYSE拆股覆蓋反例",
+        "status": "snapshot",
+        "task": "NYSE公開公司行動表能查實同日反拆，但遺漏已知的Arca XLU拆股，不能代替原拆股證據，未續帳。"
+      },
+      {
+        "name": "紙面 · DGRO發行人資料時鐘",
+        "status": "snapshot",
+        "task": "12月3日Nasdaq兩日曆已到，三隻ETF發行人仍停12月2日。歷史一場於港時15:34首次收齊。"
+      },
+      {
+        "name": "美股 · 股權激勵現金流佔比",
+        "status": "snapshot",
+        "task": "科技股權激勵佔經營現金流因子24季，前段落後，剔最佳季後全段相對−2.32%，篩退。"
+      },
+      {
+        "name": "港股 · 納指資管價差倉",
+        "status": "snapshot",
+        "task": "納指期貨資管價差倉兩年毛虧，剔最佳後仍落後同敞口，篩退。"
+      },
       {
         "name": "紙面 · DGRO拆股日曆覆蓋",
         "status": "snapshot",
@@ -21072,7 +21092,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T05:39:26.711800+08:00",
+    "checked_at": "2026-12-04T05:47:24.343911+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21304,7 +21324,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T05:39:23.837739+08:00",
+    "checked_at": "2026-12-04T05:47:23.516169+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21400,7 +21420,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1fa702a056f33db4035a8f991a0b5a62c5a7a6a195753ef0f420cfd270c69ccf",
+    "mining_team": "cd245a251351bcbbd0e511d30b1d9065be87abd189857591fd9ec354587e9f0f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22746,7 +22766,11 @@
     "hk_foreign_repo_share": "4526951dddc6569bf9447c4eb3cdcb937262661ac03137327298196d96cc3b15",
     "us_utility_regulatory_assets": "b76e542ca2ce573d51ffe710d16089061a52fb5c7e4695d847906707b4f970a6",
     "us_spym_close_revision": "5dce699a24cb9e399789b6a2c60dca544f2e3a21feedb2f1e88fdeae0eee5a3a",
-    "us_dgro_split_date_diagnostic": "db83a6f4c3b561ec61bef6cbe6f38812d6804160a80e25d94730eae9b0076b1a"
+    "us_dgro_split_date_diagnostic": "db83a6f4c3b561ec61bef6cbe6f38812d6804160a80e25d94730eae9b0076b1a",
+    "hk_nq_spread_position": "1d823f1ae1b443da6733e1771731bd9396c552506231096f579ff908bb239ae0",
+    "us_tech_stock_compensation": "5951c856da038cad017eebb2bcc6917bf53f31bc9502e2344f235f15cf4afb80",
+    "us_dgro_issuer_publication_clock": "936fd5b623640e27f6be0306bb61111b80f05f28b98fe715483c78d924ac2c92",
+    "us_dgro_nyse_corporate_action_coverage": "20d0c66a1347f57112a3f4436982091691cfd3959ad1c546aec124e2f49a85af"
   },
   "filing_event": {
     "sources": [
