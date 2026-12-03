@@ -6579,6 +6579,10 @@ def main():
         ('hk_wh_group_shipment_mix', 'hk-distinct-screen-20261204-v1931', '港股 · 萬洲國際出貨構成'),
         ('us_industrial_receivables', 'us-distinct-screen-20261204-v1932', '美股 · 工業流動應收率'),
         ('us_dgro_same_session_archive', 'us-dgro-archive-assembly-20261204-v1930', '紙面 · DGRO同日資料組包'),
+        ('us_close_secondary_sources', 'us-close-secondary-20261204-v1933', '美股 · 收盤備用來源'),
+        ('hk_listing_count_growth', 'hk-distinct-screen-20261204-v1934', '港股 · 上市公司存量'),
+        ('us_defense_pension_liabilities', 'us-distinct-screen-20261204-v1935', '美股 · 國防企業退休負債'),
+        ('hk_03152_conditional_marks', 'hk-03152-conditional-marks-20261204-v1936', '紙面 · 03152兩日條件估值'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
