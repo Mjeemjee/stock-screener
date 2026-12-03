@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:20:49.875108+08:00",
+  "updated_at": "2026-12-03T11:28:35.049823+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 11:20 HKT",
+    "team_updated_at": "2026-12-03 11:27 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 政策輪動差額調倉",
+        "status": "snapshot",
+        "task": "只調差額使一萬港元全期由−350改為+2923，但三檔仍輸兩種半倉VTI；獨核64帳。"
+      },
+      {
+        "name": "美股 · 交通運輸候選",
+        "status": "snapshot",
+        "task": "貨運增長加配IYT，31季雙源；兩段毛收益均落後同敞口，去最佳相對−6.47%，篩退。"
+      },
+      {
+        "name": "港股 · A50漲跌日成交量差",
+        "status": "snapshot",
+        "task": "02823下跌且漲日量大，後段毛−6.06%輸同敞口−1.61%；一萬半倉5/5可買，篩退。"
+      },
       {
         "name": "美股 · 政策輪動整股交收",
         "status": "snapshot",
@@ -19710,7 +19725,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T11:20:51.816956+08:00",
+    "checked_at": "2026-12-03T11:28:36.533190+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19942,7 +19957,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T11:20:50.587443+08:00",
+    "checked_at": "2026-12-03T11:28:35.615433+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20038,7 +20053,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "f51d25a6c11ed8ab644567ff796e22426c811f766e358bfd626fdf548374e410",
+    "mining_team": "b41db12dbe95d3f566e1a9fdcb563d8415a0f36532df36c4ca555af405d14083",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21112,7 +21127,10 @@
     "us_short_credit_dec02_market_recovery": "5a01375576a999be080f0601fd46c10bc315f607998eea9f3281038649aa6fc1",
     "hk_a50_variance_ratio": "ffe8e30d2613a12772e732b715149d492155c085c98c350cd48c95966ffef4dc",
     "us_treasury_account_equity_weight": "69975c23ecf3c88e86d32d695723e1ec2681540db99175bf18caa4ceb995c981",
-    "us_policy_rate_settled_costs": "46d24799f9e3e7adf300fb140905dfd6c7fb53e6ac99d7fe2d3051487d1b366e"
+    "us_policy_rate_settled_costs": "46d24799f9e3e7adf300fb140905dfd6c7fb53e6ac99d7fe2d3051487d1b366e",
+    "hk_a50_up_down_volume": "3d33cc6e1825ed797743e44f2db42536d04bb0604f3f34616db3e2b75d5658bc",
+    "us_transport_sector_policy": "61a2f88aaf22f5f5a1a1cabc49e456b9fac0ad20013c9afadc009ab4cc3c44cc",
+    "us_policy_rate_net_rebalance": "8a83dbaa4af350f4bbe3c94c2828cfcb26f024f4e3ff96c81aa0e8c27b50650f"
   },
   "filing_event": {
     "sources": [
