@@ -6511,6 +6511,9 @@ def main():
         ('hk_gold_dealer_producer_position', 'hk-distinct-screen-20261204-v1863', '港股 · COMEX淨倉差與黃金'),
         ('us_jpm_noninterest_deposits', 'us-distinct-screen-20261204-v1864', '美股 · 無息存款與行業配置'),
         ('us_vti_bil_cash_smoothing', 'us-vti-bil-cash-smoothing-20261204-v1862', '美股 · VTI/BIL分派緩衝'),
+        ('hk_ipo_placing_funding_share', 'hk-distinct-screen-20261204-v1866', '港股 · 新上市與配售資金差'),
+        ('us_boeing_contract_liability', 'us-distinct-screen-20261204-v1867', '美股 · 預收款與待履約規模'),
+        ('us_vti_bil_recovery_duration', 'us-vti-bil-recovery-duration-20261204-v1865', '美股 · VTI/BIL回撤歷時'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
