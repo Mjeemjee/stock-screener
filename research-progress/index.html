@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="港美个股及普通ETF的小资金研究：新因子有效性、条件历史账户、当前分工与真实日期纸面记录。">
   <title>港美因子与账户研究 · 研究进展</title>
-  <link rel="stylesheet" href="progress.css?v=20261201-515">
-  <script type="module" src="progress.mjs?v=20261201-520"></script>
+  <link rel="stylesheet" href="progress.css?v=20261203-772">
+  <script type="module" src="progress.mjs?v=20261203-772"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到研究内容</a>
@@ -28,6 +28,19 @@
           <div class="focus-top"><p class="eyebrow">当前研究</p><span id="activity-tag" class="badge"></span></div>
           <h2 id="focus-title"></h2><p id="activity-summary"></p>
           <ol id="stages" class="stages" aria-label="研究里程碑与未决证据"></ol>
+          <section id="next-capture" class="next-capture" aria-labelledby="next-capture-title" hidden>
+            <div>
+              <p class="next-capture-label">纸面取证 · 香港时间</p>
+              <h3 id="next-capture-title"></h3>
+              <p id="next-capture-time"></p>
+            </div>
+            <div class="next-capture-clock">
+              <strong id="next-capture-state"></strong>
+              <span id="next-capture-countdown"></span>
+              <a id="jump-capture" href="#capture-calendar">查看取证日程 <span aria-hidden="true">↘</span></a>
+            </div>
+            <progress id="next-capture-elapsed" max="100" aria-label="取证窗口已用时段" hidden></progress>
+          </section>
         </div>
         <aside class="overview-summary" aria-label="证据概况">
           <p class="eyebrow">证据概况</p>

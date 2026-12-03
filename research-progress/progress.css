@@ -79,6 +79,16 @@ h1 { font-size: clamp(38px, 5.2vw, 69px); line-height: 1.12; letter-spacing: -.0
 .overview-main h2 { font-size: clamp(21px, 2.5vw, 31px); line-height: 1.25; margin: 9px 0; }
 #activity-summary { color: var(--muted); margin: 7px 0 0; font-size: 13px; line-height: 1.66; }
 #activity-text { color: var(--muted); margin: 0 0 13px; max-width: 100ch; font-size: 13px; line-height: 1.66; }
+.next-capture { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 9px 16px; margin-top: 20px; padding: 12px 14px; border: 1px solid #dfd7ef; border-left: 3px solid #8967cd; border-radius: 6px; background: #f9f6ff; }
+.next-capture[hidden], .next-capture progress[hidden] { display: none; }
+.next-capture-label { color: #594289; font-weight: 650; }
+.next-capture p, .next-capture-clock { margin: 0; font-size: 12px; line-height: 1.5; }
+.next-capture h3 { margin: 3px 0 2px; font-size: 15px; line-height: 1.4; }
+#next-capture-time, #next-capture-countdown { color: var(--muted); font-variant-numeric: tabular-nums; }
+.next-capture-clock { display: grid; align-content: start; justify-items: end; gap: 1px; color: #594289; }
+.next-capture-open { background: #f3fbf9; border-color: #c3ded7; border-left-color: #258776; }
+.next-capture-open .next-capture-clock { color: #185f51; }
+.next-capture progress { grid-column: 1 / -1; width: 100%; height: 5px; accent-color: #258776; }
 .focus .badge { background: #f4effe; color: #5139a2; border-color: #d5c9f1; }
 .overview-summary { background: #25203e; color: white; padding: 23px 25px; }
 .overview-summary .eyebrow { color: #c3b9ec; }
@@ -183,6 +193,8 @@ h1 { font-size: clamp(38px, 5.2vw, 69px); line-height: 1.12; letter-spacing: -.0
   .focus { border-radius: 10px; }
   .overview-grid { grid-template-columns: minmax(0, 1fr); }
   .overview-main,.overview-summary { padding: 15px; }
+  .next-capture { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .next-capture-clock { display: flex; flex-wrap: wrap; gap: 4px 10px; }
   .stages { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px 0; }
   .stage { padding-top: 20px; }
   .overview-numbers dd { font-size: 17px; }
