@@ -6586,6 +6586,9 @@ def main():
         ('hk_mainland_relative_turnover', 'hk-distinct-screen-20261204-v1938', '港股 · 內地企業相對換手'),
         ('us_retail_lease_liability', 'us-distinct-screen-20261204-v1939', '美股 · 家居零售租賃負擔'),
         ('hk_03152_friction', 'hk-03152-friction-20261204-v1937', '紙面 · 03152費用與回本價'),
+        ('hk_typhoon_high_dividend', 'hk-distinct-screen-20261204-v1941', '港股 · 風球後高息ETF'),
+        ('us_nasdaq_annual_reconstitution', 'us-distinct-screen-20261204-v1942', '美股 · 納指年度換樣窗口'),
+        ('us_spym_delayed_entry_budget', 'us-spym-delayed-entry-budget-20261204-v1940', '美股 · SPYM延後入場價差'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:06:40.561817+08:00",
+  "updated_at": "2026-12-04T06:13:03.944924+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM延後入場價差",
+        "status": "snapshot",
+        "task": "SPYM兩年六分之一倉，固定股數每股多付0.07美元仍三檔46／59；0.33美元情景一萬檔44／59。僅歷史價格壓力。"
+      },
+      {
+        "name": "美股 · 納指年度換樣窗口",
+        "status": "snapshot",
+        "task": "納指年度換樣避開QQQM，早段小勝，後段2.78%低於同敞口3.17%，剔最佳年仍落後，篩退。"
+      },
+      {
+        "name": "港股 · 風球後高息ETF",
+        "status": "snapshot",
+        "task": "八號以上風球後次月半倉，兩段均輸同季節的同敞口，去最佳段亦未見增益。"
+      },
       {
         "name": "紙面 · 03152費用與回本價",
         "status": "snapshot",
@@ -21142,7 +21157,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T06:06:41.889218+08:00",
+    "checked_at": "2026-12-04T06:13:05.371631+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21374,7 +21389,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T06:06:41.030610+08:00",
+    "checked_at": "2026-12-04T06:13:04.503441+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21470,7 +21485,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "31cb2c4aad4d377100b55bfd01cf944b91cdb9db1c56508ac6605cfa60193f8e",
+    "mining_team": "2d332347ae83adfa49a951b24be7fe536d2f1d82ae5d25ba49121f9ca4f3a247",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22830,7 +22845,10 @@
     "hk_03152_conditional_marks": "fb991fd4f0ee6cda7dbfa3a16b8049c0fec6b81355b54577cb8c7228f929337b",
     "hk_mainland_relative_turnover": "2d5e0c1f98b1aae38b45b6c3cc054a39e64f3d424d12bc39029649d0108f8eff",
     "us_retail_lease_liability": "c81d533e5366ec9e6c2e30e1b617ef1f1c3f6ea173a67510c3de9dd537279093",
-    "hk_03152_friction": "183249c7a3b96fdc255b583128683d4c54ad49f4988508c78833fb6f6afc9012"
+    "hk_03152_friction": "183249c7a3b96fdc255b583128683d4c54ad49f4988508c78833fb6f6afc9012",
+    "hk_typhoon_high_dividend": "34385704bf5167a54538b2d92c9426313a4abae0fbd913d5b52f52e2df66c17a",
+    "us_nasdaq_annual_reconstitution": "2ed1585ccd34f2b303eea212222e02b8ceccf7fd622149ed5e5ccc3297592423",
+    "us_spym_delayed_entry_budget": "9bcbcd4cb64e1b7a10c4a26fc044c3b33646df739109821e20badc556af89b96"
   },
   "filing_event": {
     "sources": [
