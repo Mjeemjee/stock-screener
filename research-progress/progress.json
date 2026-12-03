@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T00:33:06.607385+08:00",
+  "updated_at": "2026-12-04T00:39:35.285565+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI／BIL首場價量補證",
+        "status": "snapshot",
+        "task": "12月2日四券雙源收盤對齊Arca，46格市場價格量支持；VTI開盤差4美仙，無紙面成交。"
+      },
+      {
+        "name": "美股 · 普通交易日隔夜收益",
+        "status": "snapshot",
+        "task": "1159對雙源普通隔夜較日內毛領先4.94bp；三檔僅扣最低雙邊費已平均虧28–30港元。"
+      },
+      {
+        "name": "港股 · 黃金大戶持倉集中度",
+        "status": "snapshot",
+        "task": "黃金大戶淨倉集中度：2021僅一場，2022兩筆毛虧20.87港元，淘汰。"
+      },
       {
         "name": "港股 · 港元債券及貨基成交資格",
         "status": "snapshot",
@@ -20457,7 +20472,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T00:33:07.954134+08:00",
+    "checked_at": "2026-12-04T00:39:36.608172+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20689,7 +20704,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T00:33:07.089756+08:00",
+    "checked_at": "2026-12-04T00:39:35.776820+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20785,7 +20800,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "18d0dc692fc78d1abe08eac40491f1bf73ac3115a5b34950e2320075a1856ace",
+    "mining_team": "5c5bf95146b689d6c17a534c660793bd11c3360e38f46bdfb3d73a9cfac05b3a",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22008,7 +22023,10 @@
     "hk_cash_fund_quarterly_ceiling": "1e1c42c4f0b4d27178990851fa3d22629627a1f39b20c00ee2a5130d5e767eac",
     "hk_efbn_tender_tail": "ef41484dc05af1dac1be71b4497244bd5993a21d8de4e6a7db6a26c7c5f0bece",
     "us_spym_spts_band": "654ac520d2ec2b560f59222ae60bdfb033f1a2a1015b7256d8296fb3e9b926c6",
-    "hk_local_bond_cash_execution": "69198feee71ef19dd6a14bfbf486b35788cc1451bdd346ade949b990b1e588fd"
+    "hk_local_bond_cash_execution": "69198feee71ef19dd6a14bfbf486b35788cc1451bdd346ade949b990b1e588fd",
+    "hk_gold_cftc_concentration": "89673811ead37f0e855ed1e7b6f89ae52b5256269f38d1eaf5a7f2401d82f155",
+    "us_spym_weekday_overnight": "69fadfd04eb9eeb868dfaa2051b23455cb1e2df10fc215fd24a79598491975ee",
+    "us_vti_bil_dec02_market_bridge": "675c15e4d935758dbc4107d8896c6009150faa3ebeed4b2808d5a5e63d75d94f"
   },
   "filing_event": {
     "sources": [
