@@ -6376,6 +6376,8 @@ def main():
         ('us_sp500_illiquidity_wrapper', 'us-distinct-screen-20261203-v1728', '美股 · 等權與市值權重流動性'),
         ('us_spym_position_intraday_drawdown', 'us-spym-position-intraday-risk-20261203-v1729', '美股 · 標普盤中倉位回撤'),
         ('hk_hstech_short_interest_divergence', 'hk-distinct-screen-20261203-v1727', '港股 · 恒科櫃台短售背離'),
+        ('hk_hsi_positive_point_breadth', 'hk-distinct-screen-20261203-v1731', '港股 · 恒指上漲點數集中度'),
+        ('us_spym_position_recovery', 'us-spym-position-recovery-20261203-v1730', '美股 · 標普倉位與虧損修復'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
