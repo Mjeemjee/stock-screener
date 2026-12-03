@@ -6602,6 +6602,9 @@ def main():
         ('hk_approved_undrawn_mortgage', 'hk-distinct-screen-20261204-v1954', '港股 · 按揭已批未提取'),
         ('us_spym_stale_high_switch', 'us-distinct-screen-20261204-v1955', '美股 · 未創新高轉短債'),
         ('us_sgov_dec03_public_evidence', 'us-sgov-dec03-public-evidence-20261204-v1953', '紙面 · SGOV 12/03取證'),
+        ('hk_power_coal_intensity', 'hk-distinct-screen-20261204-v1957', '港股 · 供電煤耗與利用小時'),
+        ('us_tic_official_treasury_flow', 'us-distinct-screen-20261204-v1958', '美股 · 海外官方購債'),
+        ('us_spym_cash_yield_hurdle', 'us-spym-cash-yield-hurdle-20261204-v1956', '美股 · SPYM現金收益門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

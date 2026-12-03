@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:40:37.554344+08:00",
+  "updated_at": "2026-12-04T06:49:39.975063+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM現金收益門檻",
+        "status": "snapshot",
+        "task": "SPYM兩年小倉：現金淨年率4%情景下三檔59窗均淨正，同時勝現金為40／43／44窗。僅歷史情景。"
+      },
+      {
+        "name": "美股 · 海外官方購債",
+        "status": "snapshot",
+        "task": "外國官方購債久期策略早段虧7.97%，全段剔最佳季相對−7.26%，篩退。"
+      },
+      {
+        "name": "港股 · 供電煤耗與利用小時",
+        "status": "snapshot",
+        "task": "供电煤耗降且设备利用率未降才半仓03110，两段分别只触发1次及0次，去最佳后无同敞口增量，筛退。"
+      },
       {
         "name": "紙面 · SGOV 12/03取證",
         "status": "snapshot",
@@ -21222,7 +21237,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T06:40:38.854978+08:00",
+    "checked_at": "2026-12-04T06:49:41.208137+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21454,7 +21469,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T06:40:38.073151+08:00",
+    "checked_at": "2026-12-04T06:49:40.427996+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21550,7 +21565,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "22c200373a697f0b5d345dea7d9e7e13a659c6b3e1faf8ce8d91136c865c6a4d",
+    "mining_team": "d2e30c33847be39d1d01c976479584a6ef521a62c5845bd6881e1f29282ca96a",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22926,7 +22941,10 @@
     "us_dollar_position_static_priority": "99e40b412aefc75a71b033797ccceca2d6dad9cdaed31bee72250c088aef737c",
     "hk_approved_undrawn_mortgage": "e0e16c8ce35e098da2d666118c351ca74f764168be543d3907f19d6d7d8b547b",
     "us_spym_stale_high_switch": "96d81ec8ca4cfe5d4fc152bd3793ebb305fae772f32fcbac44ef4f8c5157ac97",
-    "us_sgov_dec03_public_evidence": "d45a0569b396b17adb4c4b03b4507aed849589ed3b8b8958f7b37c648b41828d"
+    "us_sgov_dec03_public_evidence": "d45a0569b396b17adb4c4b03b4507aed849589ed3b8b8958f7b37c648b41828d",
+    "hk_power_coal_intensity": "39373d6b52c3f1800d2cae419da7161e50ed31881c74ab7c2ef2c0bb8d5da11b",
+    "us_tic_official_treasury_flow": "0a6021f1526333d6042170bf4e904abd0653c1353fcce44e24ab4d18a4ed4c72",
+    "us_spym_cash_yield_hurdle": "fd1d7c75958c68482086d351a74edafe84c0b19c2a8aedb4aaecb753eaeee6b3"
   },
   "filing_event": {
     "sources": [
