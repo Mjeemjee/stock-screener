@@ -6424,6 +6424,9 @@ def main():
         ('hk_hscei_implied_vol_relative', 'hk-distinct-screen-20261203-v1776', '港股 · 國指相對引伸波幅'),
         ('us_berkshire_insurance_liquidity', 'us-distinct-screen-20261203-v1777', '美股 · 伯克希爾保險流動性'),
         ('hk_03195_quarter_predeclared_exit', 'hk-03195-quarter-predeclared-exit-20261203-v1775', '港股 · 03195事前賣出限價'),
+        ('hk_03110_cash_cost_buffer', 'hk-distinct-screen-20261203-v1779', '港股 · 03110換倉費用門檻'),
+        ('us_software_goodwill_asset_ratio', 'us-distinct-screen-20261203-v1780', '美股 · 軟件商譽佔比'),
+        ('us_spym_budget_increment_paths', 'us-spym-matched-budget-increments-20261203-v1778', '美股 · SPYM加倉代價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
