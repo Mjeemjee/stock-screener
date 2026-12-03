@@ -6287,6 +6287,11 @@ def main():
         ('us_spym_spy_carrier_2020', 'us-distinct-screen-20261203-v1638', '美股 · 同指數不同ETF'),
         ('us_spts_dividend_fee_floor', 'us-spts-dividend-fee-floor-20261203-v1640', '美股 · 短債分派費用'),
         ('us_spym_spts_gaoteng', 'us-spym-spts-gaoteng-comparison-20261203-v1639', '港美 · 股票短債對高騰'),
+        ('hk_us_semiconductor_production', 'hk-distinct-screen-20261203-v1641', '港股 · 半導體相對產出'),
+        ('us_fomc_dot_dispersion', 'us-distinct-screen-20261203-v1642', '美股 · 聯儲點陣分歧'),
+        ('us_spym_spy_2025_extension', 'us-spym-spy-2025-extension-20261203-v1644', '美股 · 同指數2025續測'),
+        ('us_spy_nov_quote_coverage', 'us-spy-nov-source-coverage-20261203-v1645', '美股 · SPY十一月四場取證'),
+        ('us_spym_spy_fractional', 'us-spym-spy-fractional-sensitivity-20261203-v1643', '美股 · 同指數碎股成本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
