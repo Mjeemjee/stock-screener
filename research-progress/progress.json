@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T22:52:40.064733+08:00",
+  "updated_at": "2026-12-03T23:00:07.867637+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195三月退出競價",
+        "status": "snapshot",
+        "task": "七個退出日五份原件皆無普通收市競價，另兩日公開原件缺；四鏈沒有完整收市競價證據。"
+      },
+      {
+        "name": "港股 · 03081兩類份額",
+        "status": "snapshot",
+        "task": "早段3/4合格未評分；後段只有一次持倉、等同整手靜持，仍輸同敞口97.44港元，篩退。"
+      },
       {
         "name": "港股 · 03195非重疊三月",
         "status": "snapshot",
@@ -20307,7 +20317,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T22:52:44.025695+08:00",
+    "checked_at": "2026-12-03T23:00:11.227481+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20539,7 +20549,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T22:52:41.598451+08:00",
+    "checked_at": "2026-12-03T23:00:09.189256+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20635,7 +20645,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "065f8934311b39d23f743b1c2662362cc979b2a6bed1730b77e47de96adafc43",
+    "mining_team": "dc183dbdf56315f059f32c93a393969f87ce5c758b42914ddf0936aefde643e5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21828,7 +21838,9 @@
     "hk_03195_morning_quarter_2025": "b469f4f0398f6bacca11f061ea7f4875d78f513bc0ad07f2f2589af92acb7223",
     "hk_03067_asymmetric_dividend_beta": "7eda5517c2694b9fab41f4bb603e0c1824cb4df9cac4615869064ea8979f4e31",
     "us_gldm_gld_whole_share_granularity": "3fe9a776f7f00f9b27bee5dded854b39b34a63ecf8d0820480de3d8e881d2dd1",
-    "hk_03195_quarter_disjoint": "f817bf1f352a438061abf220cfd9f2784e09166a9a9c6a11060e7e4e4e2748a0"
+    "hk_03195_quarter_disjoint": "f817bf1f352a438061abf220cfd9f2784e09166a9a9c6a11060e7e4e4e2748a0",
+    "hk_03081_share_class_flows": "544068f4a782f112f6cd1b7188c5ed84f49a63c6e9b3947221eb3737568aa577",
+    "hk_03195_quarter_exit_auction": "6f9e318fc25907047554e90ed2ea411c161118ded5fe378231123fa03f8e111c"
   },
   "filing_event": {
     "sources": [
