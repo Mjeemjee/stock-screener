@@ -6481,6 +6481,9 @@ def main():
         ('hk_hstech_quarter_first_week', 'hk-distinct-screen-20261204-v1833', '港股 · 恒科季首五日'),
         ('us_vig_schd_distribution_smoothness', 'us-distinct-screen-20261204-v1834', '美股 · 兩類股息基金平滑度'),
         ('hk_gaoteng_paper_cash_benchmark', 'hk-gaoteng-paper-cash-benchmark-20261204-v1832', '港股 · 高騰現金對照前向意向'),
+        ('hk_wti_term_hk_dividend', 'hk-distinct-screen-20261204-v1836', '港股 · WTI近遠月與高息股'),
+        ('us_vea_clock_gap', 'us-distinct-screen-20261204-v1837', '美股 · 兩地換鐘時間差'),
+        ('us_schb_spym_one_sixth', 'us-schb-spym-one-sixth-20261204-v1835', '美股 · SCHB與SPYM整股比較'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

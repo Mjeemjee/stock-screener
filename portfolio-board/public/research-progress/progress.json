@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:01:41.534544+08:00",
+  "updated_at": "2026-12-04T02:09:58.233240+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SCHB與SPYM整股比較",
+        "status": "snapshot",
+        "task": "1萬港元一六倉SCHB歷史10/13窗勝SPYM，中位多40.41、少閒置43.95美元；最多一個非重疊窗，保留備選。"
+      },
+      {
+        "name": "美股 · 兩地換鐘時間差",
+        "status": "snapshot",
+        "task": "14窗兩源，倫敦／紐約換鐘錯位時VEA落後SPYM，三檔扣費后均虧，篩退。"
+      },
+      {
+        "name": "港股 · WTI近遠月與高息股",
+        "status": "snapshot",
+        "task": "WTI期限斜率兩段不勝簡單趨勢，後段去最佳仍落後221.93港元，篩退。"
+      },
       {
         "name": "港股 · 高騰現金對照前向意向",
         "status": "snapshot",
@@ -20617,7 +20632,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:01:42.945105+08:00",
+    "checked_at": "2026-12-04T02:09:59.805323+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20849,7 +20864,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:01:42.055442+08:00",
+    "checked_at": "2026-12-04T02:09:58.783198+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20945,7 +20960,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "f690e9ec1f20db1d2db7fb93d099b7670ee55f2fcb136162b15d29bfb175f1c9",
+    "mining_team": "d3b9ff0551009722fbf91b1cf5da94037a0dba6ce85ee57036f9ed8ed41d9fb0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22200,7 +22215,10 @@
     "hk_gaoteng_distribution_class": "ae16c4d40937ff72f048d88d7843026ad3be16f3c5f49b1870176beb9adb82b6",
     "hk_hstech_quarter_first_week": "2f476c8580bb87dc0c53f89e8fd42bb4dbca10f64338f3636232eabe685c7642",
     "us_vig_schd_distribution_smoothness": "eae8047b5ee3a030b7a22c5d0e53d308ee937961daeb7802b055c0406b5d16a9",
-    "hk_gaoteng_paper_cash_benchmark": "6c65e7be7a51321d3e0852edd4789382fe0b34b7e445f5dd0719a072fc1f4ac8"
+    "hk_gaoteng_paper_cash_benchmark": "6c65e7be7a51321d3e0852edd4789382fe0b34b7e445f5dd0719a072fc1f4ac8",
+    "hk_wti_term_hk_dividend": "7007775b2609678104e616fcbb5f2d468b3fa776b889ef4e62ba925232ad4a38",
+    "us_vea_clock_gap": "d7f955235f890783a811d42c0a561a3b80c6a8a9a7d47577c1c96e5e27043b3b",
+    "us_schb_spym_one_sixth": "de13fb404266e4acf9de953e116ce5f2f18899171cd77ff54cb49dd5cbfa1d8a"
   },
   "filing_event": {
     "sources": [
