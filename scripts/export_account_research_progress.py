@@ -6532,6 +6532,9 @@ def main():
         ('hk_tech_ecommerce_calendar', 'hk-distinct-screen-20261204-v1884', '港股 · 電商促銷里程碑'),
         ('us_vvix_vix_divergence', 'us-distinct-screen-20261204-v1885', '美股 · 隱含波動分歧'),
         ('us_spym_early_liquidation', 'us-spym-early-liquidation-20261204-v1883', '美股 · SPYM提前退出'),
+        ('hk_relative_import_prices', 'hk-distinct-screen-20261204-v1887', '港股 · 中日相對進口價格'),
+        ('us_cadaud_sector_switch', 'us-distinct-screen-20261204-v1888', '美股 · 加元澳元與行業配置'),
+        ('us_short_credit_paper_friction', 'us-short-credit-paper-friction-20261204-v1886', '紙面 · 短債第八場成本歸因'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
