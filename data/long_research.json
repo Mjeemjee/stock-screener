@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T12:01:36.674002+00:00",
+  "generated_at": "2026-12-03T16:08:32.071261+00:00",
   "definition_hash": "ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9",
   "policy": {
     "version": "liq-momentum-forward-v2",
@@ -25,10 +25,10 @@
       "market": "HK",
       "quality": {
         "market": "HK",
-        "session": 20261202,
-        "valid": 180,
+        "session": 20261203,
+        "valid": 101,
         "total": 218,
-        "status": "ready"
+        "status": "insufficient_data"
       },
       "metrics": {
         "due": 1,
@@ -173,7 +173,7 @@
                 "code": "HK.02162",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 66.05
+                "entry_price": 67.35
               },
               {
                 "code": "HK.03759",
@@ -389,7 +389,7 @@
                 "code": "HK.02162",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 66.05
+                "entry_price": 67.35
               },
               {
                 "code": "HK.01038",
@@ -858,7 +858,7 @@
               "code": "HK.02162",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 66.05
+              "entry_price": 67.35
             },
             {
               "code": "HK.03759",
@@ -970,10 +970,10 @@
       "market": "US",
       "quality": {
         "market": "US",
-        "session": 20261201,
-        "valid": 217,
+        "session": 20261202,
+        "valid": 197,
         "total": 259,
-        "status": "ready"
+        "status": "insufficient_data"
       },
       "metrics": {
         "due": 1,
@@ -1083,7 +1083,7 @@
                 "code": "US.SLB",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 49.15
+                "entry_price": 48.858
               },
               {
                 "code": "US.PNC",
@@ -1425,7 +1425,7 @@
                 "code": "US.LRCX",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 220.96
+                "entry_price": 220.608
               },
               {
                 "code": "US.AMAT",
@@ -1653,7 +1653,7 @@
                 "code": "US.SAP",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 206.215
+                "entry_price": 206.22
               },
               {
                 "code": "US.PBR",
@@ -1701,7 +1701,7 @@
                 "code": "US.SLB",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 49.15
+                "entry_price": 48.858
               },
               {
                 "code": "US.AKAM",
@@ -1860,7 +1860,7 @@
               "code": "US.SLB",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 49.15
+              "entry_price": 48.858
             },
             {
               "code": "US.PNC",
@@ -2134,9 +2134,9 @@
             {
               "code": "US.SLB",
               "status": "matured",
-              "return_pct": -1.95524,
-              "entry_price": 49.98,
-              "exit_price": 49.15
+              "return_pct": -1.955104,
+              "entry_price": 49.683,
+              "exit_price": 48.858
             },
             {
               "code": "US.TGT",
@@ -2539,9 +2539,9 @@
             {
               "code": "US.LRCX",
               "status": "matured",
-              "return_pct": -18.679176,
-              "entry_price": 270.9,
-              "exit_price": 220.96
+              "return_pct": -18.679043,
+              "entry_price": 270.468,
+              "exit_price": 220.608
             },
             {
               "code": "US.AMAT",
@@ -2741,9 +2741,9 @@
             {
               "code": "US.SAP",
               "status": "matured",
-              "return_pct": -11.215925,
+              "return_pct": -11.213773,
               "entry_price": 231.57,
-              "exit_price": 206.215
+              "exit_price": 206.22
             },
             {
               "code": "US.TSEM",
@@ -3057,9 +3057,9 @@
           {
             "code": "US.SLB",
             "status": "matured",
-            "return_pct": -2.248935,
-            "entry_price": 49.98,
-            "exit_price": 49.15
+            "return_pct": -2.2488,
+            "entry_price": 49.683,
+            "exit_price": 48.858
           },
           {
             "code": "US.TGT",
@@ -3304,8 +3304,8 @@
             {
               "code": "HK.01070",
               "status": "matured",
-              "return_pct": -5.504546,
-              "entry_price": 16.09,
+              "return_pct": -6.549978,
+              "entry_price": 16.27,
               "exit_price": 15.25
             },
             {
@@ -3520,9 +3520,9 @@
             {
               "code": "HK.02162",
               "status": "matured",
-              "return_pct": -17.684817,
+              "return_pct": -16.064684,
               "entry_price": 80.0,
-              "exit_price": 66.05
+              "exit_price": 67.35
             },
             {
               "code": "HK.09688",
@@ -3653,8 +3653,8 @@
             {
               "code": "HK.01070",
               "status": "matured",
-              "return_pct": -5.504546,
-              "entry_price": 16.09,
+              "return_pct": -6.549978,
+              "entry_price": 16.27,
               "exit_price": 15.25
             },
             {
@@ -3826,7 +3826,7 @@
               "exit_price": 27.5
             }
           ],
-          "return_pct": -3.6098652631578956
+          "return_pct": -3.6373766315789484
         },
         "liquidity": {
           "count": 38,
@@ -4009,8 +4009,8 @@
             {
               "code": "HK.06881",
               "status": "matured",
-              "return_pct": -6.941434,
-              "entry_price": 6.905,
+              "return_pct": -4.578349,
+              "entry_price": 6.734,
               "exit_price": 6.445
             },
             {
@@ -4123,8 +4123,8 @@
           {
             "code": "HK.01070",
             "status": "matured",
-            "return_pct": -5.787609,
-            "entry_price": 16.09,
+            "return_pct": -6.82991,
+            "entry_price": 16.27,
             "exit_price": 15.25
           },
           {
@@ -4339,9 +4339,9 @@
           {
             "code": "HK.02162",
             "status": "matured",
-            "return_pct": -17.931393,
+            "return_pct": -16.316114,
             "entry_price": 80.0,
-            "exit_price": 66.05
+            "exit_price": 67.35
           },
           {
             "code": "HK.09688",
@@ -4469,7 +4469,7 @@
               "code": "US.SLB",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 49.15
+              "entry_price": 48.858
             },
             {
               "code": "US.PNC",
@@ -4811,7 +4811,7 @@
               "code": "US.LRCX",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 220.96
+              "entry_price": 220.608
             },
             {
               "code": "US.AMAT",
@@ -5039,7 +5039,7 @@
               "code": "US.SAP",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 206.215
+              "entry_price": 206.22
             },
             {
               "code": "US.PBR",
@@ -5087,7 +5087,7 @@
               "code": "US.SLB",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 49.15
+              "entry_price": 48.858
             },
             {
               "code": "US.AKAM",
@@ -5246,7 +5246,7 @@
             "code": "US.SLB",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 49.15
+            "entry_price": 48.858
           },
           {
             "code": "US.PNC",
@@ -5548,7 +5548,7 @@
               "code": "HK.02162",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 66.05
+              "entry_price": 67.35
             },
             {
               "code": "HK.03759",
@@ -5764,7 +5764,7 @@
               "code": "HK.02162",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 66.05
+              "entry_price": 67.35
             },
             {
               "code": "HK.01038",
@@ -6233,7 +6233,7 @@
             "code": "HK.02162",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 66.05
+            "entry_price": 67.35
           },
           {
             "code": "HK.03759",
