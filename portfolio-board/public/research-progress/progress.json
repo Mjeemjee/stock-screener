@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:55:38.816109+08:00",
+  "updated_at": "2026-12-04T07:02:21.985526+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 高騰贖回費用",
+        "status": "snapshot",
+        "task": "高騰P港元富途舊渠道可對；當前成交時鐘待證。若SPYM組合快贖、現金對照免費贖回，一萬檔雙勝46→44／59。"
+      },
+      {
+        "name": "美股 · 能源股與黃金",
+        "status": "snapshot",
+        "task": "能源股與實物黃金配置晚段低於同預算寬基，全段剔2022後相對−8.76%，篩退。"
+      },
+      {
+        "name": "港股 · 高息股領先恒科",
+        "status": "snapshot",
+        "task": "股息篮到恒科的隔日领先关系。早段只有2段持仓，晚段毛亏597.78港币，去最佳仍输同敞口1663.75，筛退。"
+      },
       {
         "name": "美股 · SPYM零股開盤競價",
         "status": "snapshot",
@@ -21252,7 +21267,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T06:55:40.159905+08:00",
+    "checked_at": "2026-12-04T07:02:23.265662+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21484,7 +21499,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T06:55:39.299801+08:00",
+    "checked_at": "2026-12-04T07:02:22.477671+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21580,7 +21595,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a361198a8034285e66afdce215266d2e409d1a20c13a80e85c0f1d43706c072d",
+    "mining_team": "abc4e345eda6874811149a52d2d6d82d1e5f7553653a946aa2d715e4ea5ccb16",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22962,7 +22977,10 @@
     "us_spym_cash_yield_hurdle": "fd1d7c75958c68482086d351a74edafe84c0b19c2a8aedb4aaecb753eaeee6b3",
     "hk_hstech_month_end_reversal": "2f2a07dbd0966a28d2e774a630a4d94ba475a182439cd1933415b517db2fb466",
     "us_pharma_rnd_intensity": "05dc364ee8269544a363ce1d41819f710af7fe31506289411e92fb2247b18413",
-    "us_spym_odd_lot_auction": "8bfbbf00df99ac5a40660b54a4dc2319423be02600c3b79fa788c56f1316dd71"
+    "us_spym_odd_lot_auction": "8bfbbf00df99ac5a40660b54a4dc2319423be02600c3b79fa788c56f1316dd71",
+    "hk_dividend_lead_tech": "2ec7a4c0022e7ce3044d86292d02f002373284f156db65acf279aa201ef9704f",
+    "us_energy_gold_mix": "6f11f9d295fed5f752c0be7c9bb9c36d8b3f7860ec54309036fc25c4e0a15e4b",
+    "hk_gaoteng_futu_redemption": "14cf7de597c2ad9b44426e38eba5eca6a34df8aef64cfee1fb7a6bd6346af0b6"
   },
   "filing_event": {
     "sources": [

@@ -6608,6 +6608,9 @@ def main():
         ('hk_hstech_month_end_reversal', 'hk-distinct-screen-20261204-v1960', '港股 · 恒科月末反轉'),
         ('us_pharma_rnd_intensity', 'us-distinct-screen-20261204-v1961', '美股 · 製藥研發強度'),
         ('us_spym_odd_lot_auction', 'us-spym-odd-lot-auction-20261204-v1959', '美股 · SPYM零股開盤競價'),
+        ('hk_dividend_lead_tech', 'hk-distinct-screen-20261204-v1963', '港股 · 高息股領先恒科'),
+        ('us_energy_gold_mix', 'us-distinct-screen-20261204-v1964', '美股 · 能源股與黃金'),
+        ('hk_gaoteng_futu_redemption', 'hk-gaoteng-futu-shareclass-20261204-v1962', '港美 · 高騰贖回費用'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
