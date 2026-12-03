@@ -6275,6 +6275,10 @@ def main():
         ('us_ilinet_healthcare_rotation', 'us-distinct-screen-20261203-v1626', '美股 · 流感監測與醫療ETF'),
         ('hk_03086_cash_opportunity_cost', 'hk-03086-gaoteng-cash-comparison-20261203-v1627', '港股 · 03086現金對照'),
         ('hk_03152_gaoteng_cash_pairs', 'hk-03152-gaoteng-rolling-comparison-20261203-v1628', '港股 · 03152半年現金對照'),
+        ('hk_hkma_deposit_loan_change', 'hk-distinct-screen-20261203-v1629', '港股 · 貸存比下降'),
+        ('us_dividend_reinitiation', 'us-distinct-screen-20261203-v1630', '美股 · 恢復季度股息'),
+        ('hk_03455_month_open_source', 'hk-03455-month-opening-sources-20261203-v1632', '港股 · 03455月首來源'),
+        ('hk_03440_annual_cash_stress', 'hk-03440-gaoteng-annual-comparison-20261203-v1631', '港股 · 03440一年現金對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
