@@ -6561,6 +6561,9 @@ def main():
         ('hk_hstech_directional_turnover', 'hk-distinct-screen-20261204-v1912', '港股 · 恒科ETF漲跌日成交份額'),
         ('us_retail_supplier_financing', 'us-distinct-screen-20261204-v1913', '美股 · 零售供應商融資因子'),
         ('us_retail_supplier_financing_repair', 'us-supplier-financing-source-20261204-v1914', '美股 · 供應商融資補兩季'),
+        ('hk_gold_high_dividend_spillover', 'hk-distinct-screen-20261204-v1916', '港股 · 黃金與高股息隔日反應'),
+        ('us_hkd_equity_geo_switch', 'us-distinct-screen-20261204-v1917', '美股 · 港元匯率地域輪換'),
+        ('us_spym_public_book', 'us-spym-public-book-20261204-v1915', '美股 · SPYM公開盤口'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
