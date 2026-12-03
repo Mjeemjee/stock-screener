@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:29:49.154018+08:00",
+  "updated_at": "2026-12-03T14:43:05.097319+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 14:29 HKT",
+    "team_updated_at": "2026-12-03 14:43 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 標普收益與等待聯合檢驗",
+        "status": "snapshot",
+        "task": "一萬六分之一四情景淨正勝現金且回撤合格43/60，落後限63場剩24/60，跨2022只5/23；獨核。"
+      },
+      {
+        "name": "美股 · 短債發行人再核",
+        "status": "snapshot",
+        "task": "14:41拆股日期推至12/02，市價淨值仍12/01，第8場未入原帳。"
+      },
+      {
+        "name": "港股 · 恒科同指數換倉回本",
+        "status": "snapshot",
+        "task": "一萬半倉同指數切換年省最多36.45港元，雙邊壓力90.67–105.19，兩年零回本。"
+      },
       {
         "name": "美股 · 標普倉位與虧損修復",
         "status": "snapshot",
@@ -20102,7 +20117,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T14:29:51.306150+08:00",
+    "checked_at": "2026-12-03T14:43:06.991500+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20334,7 +20349,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T14:29:49.987725+08:00",
+    "checked_at": "2026-12-03T14:43:05.796790+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20430,7 +20445,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b2c7ac6c35370f5258ee8ee45e5abf407f678f9f4d4c26f2446fb69fbdc758b9",
+    "mining_team": "1ec56693aafa25938ca0095115c35e1e9f4025e734d528812432620299f3adea",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21582,7 +21597,10 @@
     "us_spym_position_intraday_drawdown": "ba866f6e66eba3a728900d6b4ba10f9129db0f97e70311cfb9323db1a9473719",
     "hk_hstech_short_interest_divergence": "4f6984e47bbf0d791c2fd04c20be8cf0dfc93959d4975366577d91ff5820fef7",
     "hk_hsi_positive_point_breadth": "9cb1605829d55b15bcc97a2f17b9837609353a1760f897b76a68c768721d578f",
-    "us_spym_position_recovery": "4a741b002e2e089dfc46c788ce689bd7f6111bac3db62ed74bb4f7aa3b42c2b5"
+    "us_spym_position_recovery": "4a741b002e2e089dfc46c788ce689bd7f6111bac3db62ed74bb4f7aa3b42c2b5",
+    "hk_hstech_same_index_switch_cost": "b22ba8bc0153c17d9911141dac8c18625de4f8e8ec8aa612c762734e04f58556",
+    "us_short_credit_issuer_recheck": "6bd93d8689448f6f9c5bafdf96d8507ccf6390ffa8e72d687b7a2056b2ba4109",
+    "us_spym_joint_monthly_evidence": "d336d20bda3ef686152139ec4dda979aaf72262aeeae60607d2e69c2d54ad60d"
   },
   "filing_event": {
     "sources": [
