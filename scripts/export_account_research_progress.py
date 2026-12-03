@@ -6331,6 +6331,9 @@ def main():
         ('hk_quarterly_two_step_entry', 'hk-distinct-screen-20261203-v1682', '港股 · 季度分批建倉'),
         ('us_quarterly_limit_entry_wait', 'us-distinct-screen-20261203-v1683', '美股 · 季首限價等待'),
         ('us_vti_timing_smaller_static', 'us-vti-timing-smaller-static-20261203-v1684', '美股 · 均線與固定小倉'),
+        ('hk_online_game_joint_license', 'hk-distinct-screen-20261203-v1685', '港股 · 兩家遊戲商版號'),
+        ('us_xrt_delivery_fail_persistence', 'us-distinct-screen-20261203-v1686', '美股 · 零售ETF未交收'),
+        ('us_accrual_missing_label_stress', 'us-accrual-missing-label-stress-20261203-v1687', '美股 · 低應計缺口壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
