@@ -6438,6 +6438,8 @@ def main():
         ('hk_rights_direct_takeup', 'hk-pal-acceptance-20261203-v1789', '港股 · 供股直接承接率'),
         ('us_spym_start_delay_fx', 'us-spym-start-delay-fx-20261203-v1790', '美股 · SPYM延遲開倉及換匯'),
         ('hk_resumption_breadth', 'hk-resumption-breadth-20261203-v1791', '港股 · 月末復牌廣度'),
+        ('hk_buyback_mandate_usage', 'hk-buyback-mandate-usage-20261204-v1793', '港股 · 回購授權利用率'),
+        ('us_spym_missed_order_retry', 'us-spym-missed-order-retry-20261204-v1792', '美股 · SPYM未成交後重試'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
