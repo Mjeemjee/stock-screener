@@ -6390,6 +6390,9 @@ def main():
         ('hk_cgn_refueling_source_coverage', 'hk-distinct-screen-20261203-v1741', '港股 · 核電換料計劃披露'),
         ('us_russell_position_state_coverage', 'us-distinct-screen-20261203-v1742', '美股 · 小盤期貨持倉重複性'),
         ('hk_03195_historical_continuous_capacity', 'hk-03195-historical-continuous-availability-20261203-v1743', '港股 · 03195歷史上午價量'),
+        ('hk_redchips_relative_hscei', 'hk-distinct-screen-20261203-v1744', '港股 · 紅籌相對國企指數'),
+        ('us_energy_tech_diversification', 'us-distinct-screen-20261203-v1745', '美股 · 能源與科技分散'),
+        ('hk_03195_two_hour_round_trip_bounds', 'hk-03195-two-hour-round-trip-bounds-20261203-v1746', '港股 · 03195兩小時雙邊費用'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
