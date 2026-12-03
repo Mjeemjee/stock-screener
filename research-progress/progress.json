@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:12:29.605084+08:00",
+  "updated_at": "2026-12-04T05:20:13.590471+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM公開盤口",
+        "status": "snapshot",
+        "task": "Cboe BZX公開盤可見SPYM賣一股數和快照時間，缺逐檔事件時標。09:35窗口只作旁證。"
+      },
+      {
+        "name": "美股 · 港元匯率地域輪換",
+        "status": "snapshot",
+        "task": "港元匯率地域輪換補齊24季，毛收益16.71%低於同敞口22.78%，篩退。"
+      },
+      {
+        "name": "港股 · 黃金與高股息隔日反應",
+        "status": "snapshot",
+        "task": "黃金漲跌次日的高股息反應，近段比同敞口落後1051港元，去最佳仍落後，篩退。"
+      },
       {
         "name": "美股 · 供應商融資補兩季",
         "status": "snapshot",
@@ -21017,7 +21032,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T05:12:30.877285+08:00",
+    "checked_at": "2026-12-04T05:20:15.041540+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21249,7 +21264,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T05:12:30.068492+08:00",
+    "checked_at": "2026-12-04T05:20:14.098963+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21345,7 +21360,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ac493d4105146d8e2499bd5f376de620fe5cf7e6eb9e6b4709c2bdebd0bf3a93",
+    "mining_team": "a7f98654bdc1fedbe091b4056fd10b86a1ff0c253fd3627737c70ddaf5eac79d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22680,7 +22695,10 @@
     "us_spym_futu_route": "1f03948c182abc3c673d1e1a052d76af4d0071418434383517933680b3fbd635",
     "hk_hstech_directional_turnover": "b8ac1fad8f0f72154dbd5b4ba969e2c70744658262940e8698aec043209ac5d7",
     "us_retail_supplier_financing": "8d9ded66d587db76914ff268421f55733e17719fcf0af9602fb2299e3543d9b9",
-    "us_retail_supplier_financing_repair": "2c724cb0bcb8290e69bfcdbd6e73edab725e8933277d98b31ed560b5b4e005bf"
+    "us_retail_supplier_financing_repair": "2c724cb0bcb8290e69bfcdbd6e73edab725e8933277d98b31ed560b5b4e005bf",
+    "hk_gold_high_dividend_spillover": "09480b6ac67119930a268f8993d45c8c9067d4eaf56edc2e482d0cf5ae17a50e",
+    "us_hkd_equity_geo_switch": "627a36c1e92b1893c99ab24161c3ed698f90c4d08d61feb1b3d33671ee3dea92",
+    "us_spym_public_book": "072b6244d9b6596ad4e5ac59014cd02a3a36da1c110ec16cd4a37cc402fe00c1"
   },
   "filing_event": {
     "sources": [
