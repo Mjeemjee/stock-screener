@@ -6529,6 +6529,9 @@ def main():
         ('hk_mpf_net_contribution_intensity', 'hk-distinct-screen-20261204-v1881', '港股 · 強積金淨供款強度'),
         ('us_mortgage_term_spread', 'us-distinct-screen-20261204-v1882', '美股 · 房貸期限利差'),
         ('hk_03034_partial_fill_order_cost', 'hk-03034-partial-fill-order-cost-20261204-v1880', '港股 · 03034 拆單費用'),
+        ('hk_tech_ecommerce_calendar', 'hk-distinct-screen-20261204-v1884', '港股 · 電商促銷里程碑'),
+        ('us_vvix_vix_divergence', 'us-distinct-screen-20261204-v1885', '美股 · 隱含波動分歧'),
+        ('us_spym_early_liquidation', 'us-spym-early-liquidation-20261204-v1883', '美股 · SPYM提前退出'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
