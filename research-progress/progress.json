@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:36:49.941592+08:00",
+  "updated_at": "2026-12-03T10:44:36.319265+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 10:36 HKT",
+    "team_updated_at": "2026-12-03 10:44 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 股票短債對高騰",
+        "status": "snapshot",
+        "task": "SPYM／SPTS只換必要美元仍在2026壓力三檔輸高騰約185／119／53港元；2022三檔均虧。120格可比，獨核。"
+      },
+      {
+        "name": "美股 · 短債分派費用",
+        "status": "snapshot",
+        "task": "SPTS和BIL保留負分派扣減，獨立校驗96個壓力帳戶；連續和2026窗均無SPTS相對勝場，1萬2026晚場為−5.62港元。"
+      },
+      {
+        "name": "美股 · 同指數不同ETF",
+        "status": "snapshot",
+        "task": "SPYM同指數整股較貼近50%目標；五年同股票本金只多約5／15／25港元，實際倉位回撤較大。"
+      },
+      {
+        "name": "港股 · 金融與非金融短期資金差",
+        "status": "snapshot",
+        "task": "同評級商業票據7日資金壓力差，後段僅5/7季合格，收益未評；03067一萬半倉整手16/16可行。"
+      },
       {
         "name": "港股 · 03440月首補證",
         "status": "snapshot",
@@ -19620,7 +19640,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T10:36:52.002227+08:00",
+    "checked_at": "2026-12-03T10:44:38.951717+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19852,7 +19872,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T10:36:50.602062+08:00",
+    "checked_at": "2026-12-03T10:44:37.460886+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19948,7 +19968,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "e627c4547705524effaf61f3185559c07bdd1cf5e71740785aae4840b1df5a97",
+    "mining_team": "99ae9ba1b444549a8e5171e309df9d0164ca1f0087651a83a865a13c7f162607",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21004,7 +21024,11 @@
     "hk_us_real_yield_curve_tech": "682f8eddafa7c8709189a885d8dbff3e8457814c79eba2c2f9d42d3d95beaf52",
     "us_tax_deadline_muni": "b0bea1af7fc909dc57d45981cbbb7dd428c31f65d58f3b00886cd7eef86619e8",
     "hk_gaoteng_futu_product_map": "da688e5c44761ac6772f6584b1df3bc45235be552f64894faf6da988879db366",
-    "hk_03440_missing_open_sensitivity": "0d396b5c16464dbeebe78f25dbe7b9bef8ef42308434dd80de8cded3e1b115ad"
+    "hk_03440_missing_open_sensitivity": "0d396b5c16464dbeebe78f25dbe7b9bef8ef42308434dd80de8cded3e1b115ad",
+    "hk_financial_aa_credit_spread": "ed1e4bf368ffc1b1df45b3ac2720ca788562bfc314811662f8a43cb5c48c16d5",
+    "us_spym_spy_carrier_2020": "0b86e7602a16784b32625bc17ef8a2ec195b51f6c5f2eb2a7d40666b89fb4ecc",
+    "us_spts_dividend_fee_floor": "da03afa7196eeca34afc1ee3e76b7833970268ba408c7215f7a632d14c0ef1c9",
+    "us_spym_spts_gaoteng": "673b76fc8eab95664076f7d9d6bdc71961018d8001a3fa1a20662ca7220b44fa"
   },
   "filing_event": {
     "sources": [
