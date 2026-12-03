@@ -6343,6 +6343,9 @@ def main():
         ('hk_settlement_earlier_exit', 'hk-distinct-screen-20261203-v1694', '港股 · 提早交收退出'),
         ('us_fomc_quarterly_day1', 'us-distinct-screen-20261203-v1695', '美股 · 季末聯儲例會首天'),
         ('us_vtip_real_yield_regime', 'us-vtip-real-yield-regimes-20261203-v1696', '美股 · VTIP實質利率'),
+        ('hk_champion_reit_confirmed_distribution', 'hk-distinct-screen-20261203-v1697', '港股 · 冠君分派確認'),
+        ('us_confidence_recovery_equity_weight', 'us-distinct-screen-20261203-v1698', '美股 · 信心改善與股倉'),
+        ('us_vtip_fresh_two_year', 'us-vtip-fresh-two-year-entry-20261203-v1699', '美股 · VTIP兩年新帳'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
