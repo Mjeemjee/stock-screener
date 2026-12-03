@@ -6396,6 +6396,9 @@ def main():
         ('hk_03110_breakout_breadth', 'hk-distinct-screen-20261203-v1747', '港股 · 03110突破廣度'),
         ('us_growth_value_turnover_buffer', 'us-distinct-screen-20261203-v1748', '美股 · 成長價值換倉門檻'),
         ('hk_03195_limit_order_entry_retry', 'hk-03195-first-week-entry-retry-20261203-v1749', '港股 · 03195月初限價重試'),
+        ('hk_hsi_industry_earnings_breadth', 'hk-distinct-screen-20261203-v1750', '港股 · 恆指行業盈利廣度'),
+        ('us_ijr_profitability_price', 'us-distinct-screen-20261203-v1751', '美股 · 小盤盈利資格'),
+        ('hk_03195_retry_official_execution', 'hk-03195-retry-execution-evidence-20261203-v1752', '港股 · 03195重試官方價量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
