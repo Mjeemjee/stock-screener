@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T12:45:44.050630+08:00",
+  "updated_at": "2026-12-03T12:54:42.284430+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 12:45 HKT",
+    "team_updated_at": "2026-12-03 12:53 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 一年期購買力",
+        "status": "snapshot",
+        "task": "VTI＋VTIP一年期扣通脹後，一萬47/72保持購買力，28/69同時勝高騰；兩三萬45/69及46/69。"
+      },
+      {
+        "name": "美股 · 海外品質曝險",
+        "status": "snapshot",
+        "task": "美國外品質IQLT對同預算VEA、同BIL股數，早段三檔領先、後段三檔落後，未晉級。"
+      },
+      {
+        "name": "港股 · 黃金第四季持有",
+        "status": "snapshot",
+        "task": "第四季持有03081，四年全能整手；一萬早段壓力−84.45港元，後段+858.03，跨段失效。"
+      },
       {
         "name": "美股 · 債券退款時點",
         "status": "snapshot",
@@ -19890,7 +19905,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T12:45:48.956500+08:00",
+    "checked_at": "2026-12-03T12:54:44.224606+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20122,7 +20137,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T12:45:45.515321+08:00",
+    "checked_at": "2026-12-03T12:54:43.018059+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20218,7 +20233,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5f984f9f76cd4e184a92bbccefc33bd817f73a1759f38b680b557064bbf0db4e",
+    "mining_team": "cd2c6c6f84bf4d7ed19de743038e72dde20f2f9168e354ad3757f76ea3853438",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21328,7 +21343,10 @@
     "us_accrual_missing_label_stress": "e96b2c63a3eaf48ef37345c7f2dbb0c01158ae35f7e3ae45672567f6e18375f9",
     "hk_hstech_same_index_spread": "c5497c8a09425ff86b8279f454644d38750d9a3d2e7d6d878d12724c7fba05d6",
     "us_bil_buffer_withdrawal": "be44c85e56d413efd5cb5b7db5292c825fb9276f397aca4e3c4f1c6a08238480",
-    "us_term_bond_delayed_refund": "859407f298aa583d65c4d3d10a5509d4fee1188b739c7ae061031298f3931ee5"
+    "us_term_bond_delayed_refund": "859407f298aa583d65c4d3d10a5509d4fee1188b739c7ae061031298f3931ee5",
+    "hk_gold_fourth_quarter_holding": "06fd8d747dca6c348d6bd64dcab79e49cbd594fb06aa91a87ecadf28e5571fc2",
+    "us_dev_exus_quality_sleeve": "d1815affa5c2bdaafeab0bceea92fcca68fbb49f94ce9d8b4d548fd9f4f96044",
+    "us_vtip_hk_purchasing_power": "92acb86f3f78624371bfb286c87fb0392b80e9cbbdce3d40913cf5dfbf6f3ed3"
   },
   "filing_event": {
     "sources": [
