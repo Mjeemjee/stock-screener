@@ -6456,6 +6456,8 @@ def main():
         ('us_vti_open_venue_price', 'us-vti-opening-definition-20261204-v1806', '美股 · VTI開盤跨場地價差'),
         ('hk_macau_overnight_stay', 'hk-distinct-screen-20261204-v1809', '港股 · 澳門過夜旅客留宿天數'),
         ('us_vtip_listed_venue_open', 'us-vtip-open-source-split-20261204-v1808', '美股 · VTIP上市地開盤證據'),
+        ('hk_rmb_trade_remit_deposit', 'hk-distinct-screen-20261204-v1811', '港股 · 人民幣貿易匯款與存款'),
+        ('us_spym_two_year_2026_expiry', 'us-spym-two-year-2026-expiry-20261204-v1810', '美股 · SPYM兩年窗口續驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

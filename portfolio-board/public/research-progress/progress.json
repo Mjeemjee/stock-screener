@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T00:54:21.790044+08:00",
+  "updated_at": "2026-12-04T01:02:46.523808+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM兩年窗口續驗",
+        "status": "snapshot",
+        "task": "延至2026年11月，新增11個重疊兩年窗三檔均淨正且贏全高騰；合併最多3個不重疊窗。"
+      },
+      {
+        "name": "港股 · 人民幣貿易匯款與存款",
+        "status": "snapshot",
+        "task": "24份金管局報告，恒科2023毛虧371.55，2024去最大貢獻月仍落後同敞口。"
+      },
       {
         "name": "美股 · VTIP上市地開盤證據",
         "status": "snapshot",
@@ -20492,7 +20502,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T00:54:26.246203+08:00",
+    "checked_at": "2026-12-04T01:02:48.022448+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20724,7 +20734,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T00:54:23.155198+08:00",
+    "checked_at": "2026-12-04T01:02:47.044640+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20820,7 +20830,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0d1ac5ecf6d3100f26087f944dac3c6c4193e4a78cbf783ed18c8d42d8c41e99",
+    "mining_team": "41f3f4b96d3965569f9da55077e70807be46cc351df6bdeb042a7499a617ae69",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22050,7 +22060,9 @@
     "hk_champion_leverage_report": "45080ce27f5232b72b22767593221e8975198f435498e9c3622f9bcf2ffd6b09",
     "us_vti_open_venue_price": "6f34ac77a521daf328155e9edb47422ca4a96d4df063f657cbc6c68675b37c2b",
     "hk_macau_overnight_stay": "7b8fb5bb2f494ac0456b155a95940721a1aab147ec36fc67f90bb47368523496",
-    "us_vtip_listed_venue_open": "dc578df3f4e1490b43cde335f56e46b3d687996261d744f965d97a4c9836ab7f"
+    "us_vtip_listed_venue_open": "dc578df3f4e1490b43cde335f56e46b3d687996261d744f965d97a4c9836ab7f",
+    "hk_rmb_trade_remit_deposit": "234475a41ddf153bfd3366c00b7acda9cff88c5e7c649a3e1303f94bf41aeafb",
+    "us_spym_two_year_2026_expiry": "62d50d253b92ed5aaad422e3dee060d86bd325e6fd6993488d674a6d16c00a80"
   },
   "filing_event": {
     "sources": [
