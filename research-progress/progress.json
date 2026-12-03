@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:48:47.576026+08:00",
+  "updated_at": "2026-12-03T09:43:59.312299+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 07:47 HKT",
+    "team_updated_at": "2026-12-03 09:43 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 00977申購取證",
+        "status": "snapshot",
+        "task": "00977一手6,626.16港元；公開提示10:00，未證實個股富途現金通道，08:30沒有原紙面決策。"
+      },
+      {
+        "name": "美股 · 原紙面來源",
+        "status": "snapshot",
+        "task": "失連後09:39美股原票仍到12/01；Yahoo目標日收盤空值，OpenD端口超時，原帳無新增。"
+      },
+      {
+        "name": "美股 · 遞延收入增長",
+        "status": "snapshot",
+        "task": "遞延收入20/20可評，後段4.50%低於同曝險11.79%，全段亦落後，篩退。"
+      },
+      {
+        "name": "港股 · 結構產品成交佔比",
+        "status": "snapshot",
+        "task": "結構產品佔比下降後半倉03067，2023及2024兩段均落後同曝險，篩退。"
+      },
       {
         "name": "美股 · 分派預扣四年檢驗",
         "status": "snapshot",
@@ -19500,7 +19520,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T07:48:48.865387+08:00",
+    "checked_at": "2026-12-03T09:44:08.914889+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19732,7 +19752,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T07:48:48.018914+08:00",
+    "checked_at": "2026-12-03T09:44:02.043525+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19828,7 +19848,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "e1120f30570fba9fe0f1954cd490e4cfa819d137274e4e2dd1d942a0f7443afe",
+    "mining_team": "5de85f75d32e11db756b4be47f42c20f159569014b6d859d41062601d7d571f7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20860,7 +20880,11 @@
     "hk_private_housing_holdout": "d85fe7f5833ebc63b859d9bde51639a7d80c3488625205fe3e6dadae36ed7246",
     "hk_stale_quote_event": "a0fea712ddd797dd4191a2883fb4f63a5e0e9b23721fb5fdbab465a6ae911ce9",
     "us_bill_auction_demand_gap": "2c05adff0b6c1913c41a06537d6e6f20016592fcea8b4f1f7427a12c8b4321e7",
-    "us_term_corporate_qii_wallet": "060406a8474e103451d085d5fef8f2662da4898e7c336127279ef90db11a8638"
+    "us_term_corporate_qii_wallet": "060406a8474e103451d085d5fef8f2662da4898e7c336127279ef90db11a8638",
+    "hk_structured_turnover_share": "f6a5a71460cdfff567aa319aefcb125966bc57f2c162be8f9ef0492c9ed7701e",
+    "us_deferred_revenue_growth": "b4dde8d7388b190bf7e10ab6c03dd3ed5332b40af38f9f9213875296733e6983",
+    "us_dec02_paper_delayed_check": "4119f76f4d5c8b60462fa1c1f05bd1460e90aad131910d6479878ac44baa295c",
+    "hk_ipo_00977_cash_terms": "9368097f0d6e4b1cbec57ff81b491406d2709629b0299b10434fcca6ca5f835f"
   },
   "filing_event": {
     "sources": [
