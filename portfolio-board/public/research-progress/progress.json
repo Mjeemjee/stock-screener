@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:38:26.463453+08:00",
+  "updated_at": "2026-12-04T01:44:27.308229+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM開盤後價格",
+        "status": "snapshot",
+        "task": "五場開盤後1及5分鐘共10個價窗均在原限價內；三檔2／4／7股，只有一場NASDAQ點價確認，路由待證。"
+      },
+      {
+        "name": "美股 · 商品與能源半倉比較",
+        "status": "snapshot",
+        "task": "PDBC兩主段費後均輸XLE；2022年三檔淨虧304／533／686港幣，零預扣仍虧。"
+      },
+      {
+        "name": "港股 · 恒指剔除成份",
+        "status": "snapshot",
+        "task": "16份公告及15場價源合格；恒指剔除生效後持03110早晚段毛虧100.79／279.76港元，淘汰。"
+      },
       {
         "name": "美股 · SPYM公開分派費核對",
         "status": "snapshot",
@@ -20572,7 +20587,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T01:38:28.106516+08:00",
+    "checked_at": "2026-12-04T01:44:28.791327+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20804,7 +20819,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T01:38:27.108395+08:00",
+    "checked_at": "2026-12-04T01:44:27.827380+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20900,7 +20915,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "66779499be709ee85404c8b39a27d40d9ee27b5f32a34af96201e2a0bcddf4ba",
+    "mining_team": "0c6790e63dff2ddd05a4c0e4ce60d74c6e28febac404be1c3ea7d4d69a9a35ee",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22146,7 +22161,10 @@
     "us_spym_earned_cash": "3815e8976835203e04fe07f0924fbc3a9331c0c6be4353456ca66a739ea94b4b",
     "hk_hstech_quarter_auction": "c38fd9a3d0cffc52ba67457b6a2a01a47e5565f3d2a731d8dbc73a76ef40d78e",
     "us_sector_overnight_downside": "a4316978fa74173e791e90ac26e4fa443602dc2cdafacde3ad6f89903432c7f7",
-    "us_spym_public_dividend_fee": "7313d8d0ca10ba0f13cf02ecca6cce25daecaa08a6f357bb8d3752b7dfdf7284"
+    "us_spym_public_dividend_fee": "7313d8d0ca10ba0f13cf02ecca6cce25daecaa08a6f357bb8d3752b7dfdf7284",
+    "hk_hsi_deletion_03110": "90876013fe8f026e54e0166f0677d06902e0a15fb38062b947cc6b0f4eed423c",
+    "us_pdbc_xle_fixed_split": "14515c943e531bf6340c81577cdf5ce04cfd240be6c69786a267827fbaebcb10",
+    "us_spym_post_open_sensitivity": "a50279427fade29c409aa0270a1c57fdb6c6d85f47015a95528db8be1bd76e4f"
   },
   "filing_event": {
     "sources": [

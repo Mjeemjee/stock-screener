@@ -6472,6 +6472,9 @@ def main():
         ('hk_hstech_quarter_auction', 'hk-distinct-screen-20261204-v1824', '港股 · 恒科季初開收市競價'),
         ('us_sector_overnight_downside', 'us-distinct-screen-20261204-v1825', '美股 · 行業隔夜下跌風險'),
         ('us_spym_public_dividend_fee', 'us-spym-public-dividend-fee-20261204-v1823', '美股 · SPYM公開分派費核對'),
+        ('hk_hsi_deletion_03110', 'hk-distinct-screen-20261204-v1827', '港股 · 恒指剔除成份'),
+        ('us_pdbc_xle_fixed_split', 'us-distinct-screen-20261204-v1828', '美股 · 商品與能源半倉比較'),
+        ('us_spym_post_open_sensitivity', 'us-spym-post-open-sensitivity-20261204-v1826', '美股 · SPYM開盤後價格'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
