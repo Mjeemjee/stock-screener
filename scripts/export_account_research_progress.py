@@ -6542,6 +6542,9 @@ def main():
         ('hk_high_low_spread_03110', 'hk-distinct-screen-20261204-v1894', '港股 · 高低價估計買賣價差'),
         ('us_rsp_rebalance_window', 'us-distinct-screen-20261204-v1895', '美股 · 標普等權季調窗口'),
         ('us_sgov_dec02_source_bridge', 'us-sgov-dec02-source-bridge-20261204-v1893', '紙面 · SGOV現金及來源缺口'),
+        ('hk_hstech_low_friction_carrier', 'hk-distinct-screen-20261204-v1897', '港股 · 恒科成本選櫃台'),
+        ('us_treasury_quarter_end_duration', 'us-distinct-screen-20261204-v1898', '美股 · 季末國債久期'),
+        ('hk_03195_exit_hourly_proxy', 'hk-03195-historical-hourly-20261204-v1896', '港股 · 03195歷史下午小時線'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
