@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:32:18.519253+08:00",
+  "updated_at": "2026-12-04T01:38:26.463453+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM公開分派費核對",
+        "status": "snapshot",
+        "task": "富途公開費表未列普通ETF每筆1美元分派費；按零服務費復算，三檔淨正兼勝高騰46／47／48場（各59場）。"
+      },
+      {
+        "name": "美股 · 行業隔夜下跌風險",
+        "status": "snapshot",
+        "task": "23季雙源，後段毛收益7.76%低於同曝險13.65%，淘汰。"
+      },
+      {
+        "name": "港股 · 恒科季初開收市競價",
+        "status": "snapshot",
+        "task": "恒科季初收市競價早段毛虧135.45港元，全高騰增199.34；後段只2/4季有完整證據，淘汰。"
+      },
       {
         "name": "美股 · SPYM分派與淨值",
         "status": "snapshot",
@@ -20557,7 +20572,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T01:32:20.000284+08:00",
+    "checked_at": "2026-12-04T01:38:28.106516+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20789,7 +20804,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T01:32:19.070700+08:00",
+    "checked_at": "2026-12-04T01:38:27.108395+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20885,7 +20900,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9151fe1deadce6e24221cf1cf0e7cbb39b23e13c1944061fd06274843e7331c6",
+    "mining_team": "66779499be709ee85404c8b39a27d40d9ee27b5f32a34af96201e2a0bcddf4ba",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22128,7 +22143,10 @@
     "hk_terms_of_trade_03110": "3da414fbec54a52694b041f1abd7cb0d8d582acae0d1a9c152c07f45b68d6a51",
     "us_industrial_capacity_relative": "0e19f7205bd02c3a10c57174213ef83f3fdc9cd5e3d9f3d6cd432e4ad47efef1",
     "hk_trade_terms_quote_repair": "a8ad81d971f77e92a929c51aa9a0f69a7d0aaaf3a53e7884e70bd93231528ea8",
-    "us_spym_earned_cash": "3815e8976835203e04fe07f0924fbc3a9331c0c6be4353456ca66a739ea94b4b"
+    "us_spym_earned_cash": "3815e8976835203e04fe07f0924fbc3a9331c0c6be4353456ca66a739ea94b4b",
+    "hk_hstech_quarter_auction": "c38fd9a3d0cffc52ba67457b6a2a01a47e5565f3d2a731d8dbc73a76ef40d78e",
+    "us_sector_overnight_downside": "a4316978fa74173e791e90ac26e4fa443602dc2cdafacde3ad6f89903432c7f7",
+    "us_spym_public_dividend_fee": "7313d8d0ca10ba0f13cf02ecca6cce25daecaa08a6f357bb8d3752b7dfdf7284"
   },
   "filing_event": {
     "sources": [
