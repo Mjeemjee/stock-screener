@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:55:47.038126+08:00",
+  "updated_at": "2026-12-03T15:05:46.434720+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 14:54 HKT",
+    "team_updated_at": "2026-12-03 15:05 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195歷史月首競價",
+        "status": "snapshot",
+        "task": "16場中15場日報核對通過；13場日線合格，普通競價覆蓋三檔份數僅1場，抽獨核。"
+      },
+      {
+        "name": "港股 · 冠君淨值折價",
+        "status": "snapshot",
+        "task": "冠君折讓信號32/34月合格，兩段各一輪、不觸發退出，頻率篩退。"
+      },
+      {
+        "name": "美股 · 銀行壓測補報價",
+        "status": "snapshot",
+        "task": "Nasdaq開盤與Yahoo同247.75美元；六窗補證後晚段毛2.67%輸同倉4.29%，篩退。"
+      },
       {
         "name": "美股 · 標普不重疊一年窗",
         "status": "snapshot",
@@ -20132,7 +20147,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T14:55:49.112256+08:00",
+    "checked_at": "2026-12-03T15:05:47.983883+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20364,7 +20379,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T14:55:48.029390+08:00",
+    "checked_at": "2026-12-03T15:05:47.053135+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20460,7 +20475,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "bd2585c006c4b0fff564a9298dcf01fb55f225945b1bc0475814c3c268e8cd09",
+    "mining_team": "7018a7107d079a7ff99be02450bf54a6f8f532a84e9660ec87174badecff4582",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21618,7 +21633,10 @@
     "us_spym_joint_monthly_evidence": "d336d20bda3ef686152139ec4dda979aaf72262aeeae60607d2e69c2d54ad60d",
     "hk_hsi_otm_option_volume_ratio": "b79d24c5ccca6b89d37769269a1b301c5f09f038a7de3efe7d83a5eda4e2d10a",
     "us_bank_stress_cet1_relative": "6624e35e46b6cde4624769ef2b2009506bea7cdb27b16f93a5352047ee92eeb5",
-    "us_spym_disjoint_annual_cohorts": "23a7350284d660653a00fc561def02d79fe94f3d7929642c0867d7240248ff27"
+    "us_spym_disjoint_annual_cohorts": "23a7350284d660653a00fc561def02d79fe94f3d7929642c0867d7240248ff27",
+    "us_bank_stress_spy_recheck": "155e4ca7bc31be0fd4661eab37820a872f9b03f148fa0234274b89f45d1256c4",
+    "hk_reit_nav_discount_frequency": "f0f42d190b2847dc95c6c86269ece2ed22ff302e1d42b6e84645d6907452573f",
+    "hk_03195_early_auction_availability": "bc659c02d3104c6d09cb72b39a66d747995fb7ca37d8cdbb3174a54133612988"
   },
   "filing_event": {
     "sources": [
