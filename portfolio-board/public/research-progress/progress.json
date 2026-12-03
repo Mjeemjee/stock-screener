@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:06:07.713484+08:00",
+  "updated_at": "2026-12-03T11:20:49.875108+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 11:06 HKT",
+    "team_updated_at": "2026-12-03 11:20 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 政策輪動整股交收",
+        "status": "snapshot",
+        "task": "VTI／VEA輪動早段壓力三檔均虧；全期−350／+2693／+6255港元且均輸半倉VTI，獨核288帳。"
+      },
+      {
+        "name": "美股 · 財政部現金與股倉",
+        "status": "snapshot",
+        "task": "財政部現金下降配置SPYM，31季雙源；早段24.53%輸同敞口29.69%，去最佳季全段相對−1.67%。"
+      },
+      {
+        "name": "港股 · A50多日趨勢",
+        "status": "snapshot",
+        "task": "02823正趨勢加五日方差比，後段毛−14.04%輸同敞口−3.18%，一萬半倉入場9/9，篩退。"
+      },
       {
         "name": "美股 · 短債市場證據恢復",
         "status": "snapshot",
@@ -19695,7 +19710,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T11:06:09.598723+08:00",
+    "checked_at": "2026-12-03T11:20:51.816956+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19927,7 +19942,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T11:06:08.406631+08:00",
+    "checked_at": "2026-12-03T11:20:50.587443+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20023,7 +20038,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "50aaba66040200bf55f948cc3581ac4d4fd7bff53cbb81c549457586a99b7b79",
+    "mining_team": "f51d25a6c11ed8ab644567ff796e22426c811f766e358bfd626fdf548374e410",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21094,7 +21109,10 @@
     "us_spym_spy_2026_extension": "ec2bef21a297cd1317d3e9e988557bb25b7981c10fc6b6631210d8e5e1a11488",
     "hk_cn_pmi_size_spread": "b7f58f46643ff0093318060cde3c7619f4a365573bd0c88e08654879d7c9435b",
     "us_policy_rate_difference": "a59f168c61b55112dc43c32d8ab39e95bf00bf0b1286825ea2fa02ce4af45bae",
-    "us_short_credit_dec02_market_recovery": "5a01375576a999be080f0601fd46c10bc315f607998eea9f3281038649aa6fc1"
+    "us_short_credit_dec02_market_recovery": "5a01375576a999be080f0601fd46c10bc315f607998eea9f3281038649aa6fc1",
+    "hk_a50_variance_ratio": "ffe8e30d2613a12772e732b715149d492155c085c98c350cd48c95966ffef4dc",
+    "us_treasury_account_equity_weight": "69975c23ecf3c88e86d32d695723e1ec2681540db99175bf18caa4ceb995c981",
+    "us_policy_rate_settled_costs": "46d24799f9e3e7adf300fb140905dfd6c7fb53e6ac99d7fe2d3051487d1b366e"
   },
   "filing_event": {
     "sources": [
