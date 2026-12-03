@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:29:52.816568+08:00",
+  "updated_at": "2026-12-04T05:39:22.532575+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · DGRO拆股日曆覆蓋",
+        "status": "snapshot",
+        "task": "DGRO／VGSH／VTI同日雙行情齊。Nasdaq拆股日曆71／66／50行，目標日16行，原日期門未過；27帳診斷零成交。"
+      },
+      {
+        "name": "美股 · SPYM收盤資料修訂",
+        "status": "snapshot",
+        "task": "SPYM同一Yahoo日線的12月3日收盤欄由87.01變87.00；Nasdaq歷史仍缺該日，未封前收及限價。"
+      },
+      {
+        "name": "美股 · 公用事業淨監管資產",
+        "status": "snapshot",
+        "task": "公用事業淨監管資產因子24季齊，早段5.02%落後同敞口11.42%，去最佳季後全段亦落後，篩退。"
+      },
+      {
+        "name": "港股 · 外國官方逆回購份額",
+        "status": "snapshot",
+        "task": "外國官方逆回購份額：早段毛虧3167港元、後段零觸發，篩退。"
+      },
       {
         "name": "美股 · SPYM前收與預算",
         "status": "snapshot",
@@ -21052,7 +21072,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T05:29:54.228745+08:00",
+    "checked_at": "2026-12-04T05:39:26.711800+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21284,7 +21304,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T05:29:53.344353+08:00",
+    "checked_at": "2026-12-04T05:39:23.837739+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21380,7 +21400,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "7783abb753c3d41f96c5ff3d3de204bc93605f2eb90426e629f2db6b73bf73c3",
+    "mining_team": "1fa702a056f33db4035a8f991a0b5a62c5a7a6a195753ef0f420cfd270c69ccf",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22722,7 +22742,11 @@
     "hk_hstech_ordered_path": "56af1ae338541491c09e7306ad2f0d6fad68ff32f724f6eaba95fafb6fab0f3f",
     "us_insurance_claims_rotation": "48dd005ecb30209b2d848597be20730d73aaae2fe1e589aff4a266b20122f23b",
     "us_insurance_claims_2026_holdout": "b48e68fc12cc86872b7eb5d5c7ed40d47c8ed097a16e7f5a93691ad3d8e96db6",
-    "us_spym_dec04_budget": "dac3c848d886b36c666644ccb56afd7a080275d68786d33138335863a53276fb"
+    "us_spym_dec04_budget": "dac3c848d886b36c666644ccb56afd7a080275d68786d33138335863a53276fb",
+    "hk_foreign_repo_share": "4526951dddc6569bf9447c4eb3cdcb937262661ac03137327298196d96cc3b15",
+    "us_utility_regulatory_assets": "b76e542ca2ce573d51ffe710d16089061a52fb5c7e4695d847906707b4f970a6",
+    "us_spym_close_revision": "5dce699a24cb9e399789b6a2c60dca544f2e3a21feedb2f1e88fdeae0eee5a3a",
+    "us_dgro_split_date_diagnostic": "db83a6f4c3b561ec61bef6cbe6f38812d6804160a80e25d94730eae9b0076b1a"
   },
   "filing_event": {
     "sources": [
