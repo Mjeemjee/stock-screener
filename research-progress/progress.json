@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:52:46.575913+08:00",
+  "updated_at": "2026-12-03T11:00:19.889247+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 10:52 HKT",
+    "team_updated_at": "2026-12-03 11:00 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 同指數2026續測",
+        "status": "snapshot",
+        "task": "SPYM/BIL二月正常較高騰−127／+18／+122港元；晚一場三檔全輸零費高騰。SPY一萬整股0份，230日及獨核。"
+      },
+      {
+        "name": "美股 · 股票弱市防守配置",
+        "status": "snapshot",
+        "task": "上季股票最弱5日選黃金或長債，18季雙源，早段毛−7.61%、回撤24.58%，未過同敞口和風險門。"
+      },
+      {
+        "name": "港股 · 製造業投入產出價格差",
+        "status": "snapshot",
+        "task": "製造業出廠與購進價格差改善選03110，兩段毛收益均落後同敞口，篩退；一萬半倉可買。"
+      },
       {
         "name": "美股 · 同指數碎股成本",
         "status": "snapshot",
@@ -19665,7 +19680,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T10:52:48.464299+08:00",
+    "checked_at": "2026-12-03T11:00:21.662410+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19897,7 +19912,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T10:52:47.294324+08:00",
+    "checked_at": "2026-12-03T11:00:20.551733+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19993,7 +20008,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4146193e504e5c0a69767639ea866e805bbaf69b0ed327678085a34c8b8468a6",
+    "mining_team": "6d419fe50d83863f08958a942d26d9e22fa2f39ab2cf0722a73a1aa7b4d3bec5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21058,7 +21073,10 @@
     "us_fomc_dot_dispersion": "56277667dba8ce7681d508d7aef963d93aa077fdd1ab91d6b1736dee7721cab8",
     "us_spym_spy_2025_extension": "804066cff1a8dfbe86a108b03ed3b91d23a8e70174bc435782f47cb85ed7b636",
     "us_spy_nov_quote_coverage": "91271a3bc8bf884e5a3e8f324ed82d7546c961ebbc1a5c7499ca1cd09c36c8da",
-    "us_spym_spy_fractional": "069f260933bfe8b70625cbabcab26759a39ab795ecd99ead1c7179c09c176fc2"
+    "us_spym_spy_fractional": "069f260933bfe8b70625cbabcab26759a39ab795ecd99ead1c7179c09c176fc2",
+    "hk_cn_manufacturing_price_spread": "205e2a0252ffa0d3aaa87c45f4bb62c0cfb08045f887bf0f7d4d8c64487ff179",
+    "us_stock_tail_defense_choice": "c1c52d38794052a2a9a726f90f300bf57aae5261cd51cf27d03ab21e5455878f",
+    "us_spym_spy_2026_extension": "ec2bef21a297cd1317d3e9e988557bb25b7981c10fc6b6631210d8e5e1a11488"
   },
   "filing_event": {
     "sources": [
