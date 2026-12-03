@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T23:32:33.338970+08:00",
+  "updated_at": "2026-12-03T23:40:54.154470+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM公開費率與貨基時點",
+        "status": "snapshot",
+        "task": "公開固定佣金與平台費情景下一萬48/48淨正、35/48贏高騰；最薄勝幅31.26港元。"
+      },
+      {
+        "name": "港股 · FXI相對放量",
+        "status": "snapshot",
+        "task": "FXI相對SPY放量切換03067，2023及2024各一筆，分別淨虧160.12及31.50港元，淘汰。"
+      },
       {
         "name": "美股 · SPYM兩年風險與費用",
         "status": "snapshot",
@@ -20372,7 +20382,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T23:32:37.091903+08:00",
+    "checked_at": "2026-12-03T23:40:58.022158+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20604,7 +20614,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T23:32:34.953391+08:00",
+    "checked_at": "2026-12-03T23:40:55.644384+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20700,7 +20710,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8328ebe38da74bcbe4282489111dade2cf6e4eda324ce781f66c61e6e8d0b8c9",
+    "mining_team": "e0a8f52b7b6784044cf3c37e0de9622ce68b6c5b222f9febfa7529c0c6377716",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21906,7 +21916,9 @@
     "us_mub_ief_tax_cost": "aa9f58aded73f476e78a1ff17650f486d3193656dca391d94e6ef49bc2be5312",
     "us_spym_sixth_budget_two_years": "c7da9b3c74e68112b4a6f58c96860db9a697e9c8fca80296ce7746406d01469a",
     "hk_wh_group_dividend_increase": "47ef6319ce2e08d49a9bfa7d0a32558e6746d5d4b8a145a347f61a7f54b47f96",
-    "us_spym_two_year_risk_fee_headroom": "9cfc7e05c7bccda2fea34dcb314284e9528e49d414175f62779f31e3933f3220"
+    "us_spym_two_year_risk_fee_headroom": "9cfc7e05c7bccda2fea34dcb314284e9528e49d414175f62779f31e3933f3220",
+    "hk_fxi_spy_volume_participation": "513e4bd355dffef393ab3b4667071eb156987d87a1007f65e3f50f9424ceb653",
+    "us_spym_public_fee_fund_timing": "fb1ed4193c8eb0f09d87388eba4250e7d946ff6e8b7363bf6fdf6b54d0986e82"
   },
   "filing_event": {
     "sources": [
