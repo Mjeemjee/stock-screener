@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:44:36.319265+08:00",
+  "updated_at": "2026-12-03T10:52:46.575913+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 10:44 HKT",
+    "team_updated_at": "2026-12-03 10:52 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 同指數碎股成本",
+        "status": "snapshot",
+        "task": "兩隻標普ETF碎股假設下五年三檔差約7／14／21港元；SPYM額外雙邊各15基點即落後，獨核。"
+      },
+      {
+        "name": "美股 · SPY十一月四場取證",
+        "status": "snapshot",
+        "task": "SPY十一月補四場Yahoo／Nasdaq，對原新浪3/4；半日場異價，SEC申報佐證728.32替代價，收益未評。"
+      },
+      {
+        "name": "美股 · 同指數2025續測",
+        "status": "snapshot",
+        "task": "2025 SPYM相對SPY三檔−40.82／+3.03／+46.65港元，同股票本金差各不足6港元，已核股息應收。"
+      },
+      {
+        "name": "美股 · 聯儲點陣分歧",
+        "status": "snapshot",
+        "task": "聯儲點陣分歧選防守或非必需消費，早段毛17.23%輸同季同敞口30.39%，篩退。"
+      },
+      {
+        "name": "港股 · 半導體相對產出",
+        "status": "snapshot",
+        "task": "半導體相對產出選03067，2023至24毛優勢集中在單一18月持倉，篩退；一萬半倉4/4可買。"
+      },
       {
         "name": "港美 · 股票短債對高騰",
         "status": "snapshot",
@@ -19640,7 +19665,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T10:44:38.951717+08:00",
+    "checked_at": "2026-12-03T10:52:48.464299+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19872,7 +19897,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T10:44:37.460886+08:00",
+    "checked_at": "2026-12-03T10:52:47.294324+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19968,7 +19993,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "99ae9ba1b444549a8e5171e309df9d0164ca1f0087651a83a865a13c7f162607",
+    "mining_team": "4146193e504e5c0a69767639ea866e805bbaf69b0ed327678085a34c8b8468a6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21028,7 +21053,12 @@
     "hk_financial_aa_credit_spread": "ed1e4bf368ffc1b1df45b3ac2720ca788562bfc314811662f8a43cb5c48c16d5",
     "us_spym_spy_carrier_2020": "0b86e7602a16784b32625bc17ef8a2ec195b51f6c5f2eb2a7d40666b89fb4ecc",
     "us_spts_dividend_fee_floor": "da03afa7196eeca34afc1ee3e76b7833970268ba408c7215f7a632d14c0ef1c9",
-    "us_spym_spts_gaoteng": "673b76fc8eab95664076f7d9d6bdc71961018d8001a3fa1a20662ca7220b44fa"
+    "us_spym_spts_gaoteng": "673b76fc8eab95664076f7d9d6bdc71961018d8001a3fa1a20662ca7220b44fa",
+    "hk_us_semiconductor_production": "c7325ad505d173aaa2f5f611ec6f0b55a4843421ca34a57c4e933896fb6615d5",
+    "us_fomc_dot_dispersion": "56277667dba8ce7681d508d7aef963d93aa077fdd1ab91d6b1736dee7721cab8",
+    "us_spym_spy_2025_extension": "804066cff1a8dfbe86a108b03ed3b91d23a8e70174bc435782f47cb85ed7b636",
+    "us_spy_nov_quote_coverage": "91271a3bc8bf884e5a3e8f324ed82d7546c961ebbc1a5c7499ca1cd09c36c8da",
+    "us_spym_spy_fractional": "069f260933bfe8b70625cbabcab26759a39ab795ecd99ead1c7179c09c176fc2"
   },
   "filing_event": {
     "sources": [
