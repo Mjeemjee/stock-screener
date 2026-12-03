@@ -6490,6 +6490,9 @@ def main():
         ('hk_yen_tff_03110', 'hk-distinct-screen-20261204-v1842', '港股 · 日圓槓桿倉位與高息'),
         ('us_cor3m_vea_spym', 'us-distinct-screen-20261204-v1843', '美股 · 隱含相關性切換'),
         ('research_qualification_repair', 'hk-research-gates-20261204-v1841', '港美 · 高點補證與篩退原因'),
+        ('hk_rail_intermodal_03110', 'hk-distinct-screen-20261204-v1845', '港股 · 鐵路聯運訊號'),
+        ('us_walmart_cash_retention', 'us-distinct-screen-20261204-v1846', '美股 · 零售現金與行業切換'),
+        ('hk_yen_tff_friction_bridge', 'hk-yen-tff-friction-bridge-20261204-v1844', '港股 · 日圓訊號成本拆解'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

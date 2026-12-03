@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:22:59.049898+08:00",
+  "updated_at": "2026-12-04T02:30:21.883746+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 日圓訊號成本拆解",
+        "status": "snapshot",
+        "task": "一万早段原费零滑点仍落后货基175.73，平台费减15后各一档仍落后54.67，三万早段出场量不足。"
+      },
+      {
+        "name": "美股 · 零售現金與行業切換",
+        "status": "snapshot",
+        "task": "零售现金轮动早段毛亏5.57%，两段均只有一次独立零售持仓，淘汰。"
+      },
+      {
+        "name": "港股 · 鐵路聯運訊號",
+        "status": "snapshot",
+        "task": "铁路联运讯号前段输简单趋势，后段只一个持仓段，剔除后无超额，淘汰。"
+      },
       {
         "name": "港美 · 高點補證與篩退原因",
         "status": "snapshot",
@@ -20662,7 +20677,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:23:00.375570+08:00",
+    "checked_at": "2026-12-04T02:30:23.365251+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20894,7 +20909,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:22:59.539799+08:00",
+    "checked_at": "2026-12-04T02:30:22.405762+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20990,7 +21005,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a36100e6e47df8140790f5cf491d940f4420ef488423ae1d5b881981c61505f7",
+    "mining_team": "a58ea12e79048518fbcc872bb113c7437a6a3f3d24a338d7fddd78fc4fbf6393",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22254,7 +22269,10 @@
     "us_schb_spym_2022_downside": "4192b57fcd97a146db8ec262a95c4797eab905782c65b9d6dddfe329ad64d08c",
     "hk_yen_tff_03110": "263909158b2a603a79ec7feb5cffab0c9b82b95c042f4a3698a13a2df8a76b10",
     "us_cor3m_vea_spym": "b68b33355900d4ab10070edefea42540d16181bf0e34cde7e5afb594fdb5d549",
-    "research_qualification_repair": "bd2055c4130cd5341e7e2f1825e8159376640ddaff3b2f3748f6271a8703fddc"
+    "research_qualification_repair": "bd2055c4130cd5341e7e2f1825e8159376640ddaff3b2f3748f6271a8703fddc",
+    "hk_rail_intermodal_03110": "fa7614833388c3e7cfe44ce45c20dd1e3ec367a86e4264cb4ba817c14bf3aed8",
+    "us_walmart_cash_retention": "b53c0a1b09567bdb6a57157ef4647d1541dbb10f781bf73bca9d6ff4e35ff920",
+    "hk_yen_tff_friction_bridge": "a7bcb87898d677e319b1a2b74cd82d7b2ae758120cba863ba07d308695cf4659"
   },
   "filing_event": {
     "sources": [
