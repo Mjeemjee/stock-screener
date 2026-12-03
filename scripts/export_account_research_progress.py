@@ -6520,6 +6520,9 @@ def main():
         ('hk_cathay_passenger_distance_mix', 'hk-distinct-screen-20261204-v1872', '港股 · 國泰航程結構'),
         ('us_exxon_current_debt_share', 'us-distinct-screen-20261204-v1873', '美股 · Exxon近端債務比例'),
         ('hk_03086_minimum_reserve_carry', 'hk-03086-minimum-reserve-carry-20261204-v1871', '港股 · 03086最低現金預留'),
+        ('hk_wh_group_pork_cut_spread', 'hk-distinct-screen-20261204-v1875', '港股 · 豬肉分切價格與萬洲'),
+        ('us_railroad_margin_pair', 'us-distinct-screen-20261204-v1876', '美股 · 兩家鐵路公司利潤率'),
+        ('hk_nasdaq_four_counters_december', 'hk-nasdaq-four-counters-december-open-20261204-v1874', '港股 · 四個納指港元櫃台'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
