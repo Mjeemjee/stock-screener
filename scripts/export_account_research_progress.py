@@ -6508,6 +6508,9 @@ def main():
         ('hk_a50_us_equal_down_days', 'hk-distinct-screen-20261204-v1860', '港股 · 美股跌日等權與A50'),
         ('us_spym_capital_floor', 'us-distinct-screen-20261204-v1861', '美股 · SPYM半年本金下限'),
         ('us_sgov_gaoteng_calendar_regimes', 'us-sgov-gaoteng-calendar-regimes-20261204-v1859', '美股 · SGOV對港元貨基年度比較'),
+        ('hk_gold_dealer_producer_position', 'hk-distinct-screen-20261204-v1863', '港股 · COMEX淨倉差與黃金'),
+        ('us_jpm_noninterest_deposits', 'us-distinct-screen-20261204-v1864', '美股 · 無息存款與行業配置'),
+        ('us_vti_bil_cash_smoothing', 'us-vti-bil-cash-smoothing-20261204-v1862', '美股 · VTI/BIL分派緩衝'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
