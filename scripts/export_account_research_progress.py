@@ -6295,6 +6295,9 @@ def main():
         ('hk_cn_manufacturing_price_spread', 'hk-distinct-screen-20261203-v1646', '港股 · 製造業投入產出價格差'),
         ('us_stock_tail_defense_choice', 'us-distinct-screen-20261203-v1647', '美股 · 股票弱市防守配置'),
         ('us_spym_spy_2026_extension', 'us-spym-spy-2026-extension-20261203-v1648', '美股 · 同指數2026續測'),
+        ('hk_cn_pmi_size_spread', 'hk-distinct-screen-20261203-v1649', '港股 · 製造業規模景氣差'),
+        ('us_policy_rate_difference', 'us-distinct-screen-20261203-v1650', '美股 · 歐美政策利率分歧'),
+        ('us_short_credit_dec02_market_recovery', 'us-dec02-paper-source-qualification-20261203-v1651', '美股 · 短債市場證據恢復'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
