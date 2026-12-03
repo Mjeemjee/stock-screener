@@ -6370,6 +6370,9 @@ def main():
         ('hk_hsi_earnings_yield_cash_spread', 'hk-distinct-screen-20261203-v1721', '港股 · 恒指盈利收益差'),
         ('us_xrt_holiday_season', 'us-distinct-screen-20261203-v1722', '美股 · 零售旺季持倉'),
         ('us_spym_five_open_sensitivity', 'us-spym-five-open-sensitivity-20261203-v1723', '美股 · 標普前五場入市敏感度'),
+        ('hk_consumption_voucher_landlord', 'hk-distinct-screen-20261203-v1724', '港股 · 消費券與商場業主'),
+        ('us_japan_partial_currency_hedge', 'us-distinct-screen-20261203-v1725', '美股 · 日本股票固定半對沖'),
+        ('us_spym_position_budget_comparison', 'us-spym-position-budget-paired-20261203-v1726', '美股 · 標普倉位與回撤'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
