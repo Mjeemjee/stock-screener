@@ -6301,6 +6301,9 @@ def main():
         ('hk_a50_variance_ratio', 'hk-distinct-screen-20261203-v1653', '港股 · A50多日趨勢'),
         ('us_treasury_account_equity_weight', 'us-distinct-screen-20261203-v1654', '美股 · 財政部現金與股倉'),
         ('us_policy_rate_settled_costs', 'us-policy-rate-rotation-settled-20261203-v1652', '美股 · 政策輪動整股交收'),
+        ('hk_a50_up_down_volume', 'hk-distinct-screen-20261203-v1656', '港股 · A50漲跌日成交量差'),
+        ('us_transport_sector_policy', 'us-distinct-screen-20261203-v1657', '美股 · 交通運輸候選'),
+        ('us_policy_rate_net_rebalance', 'us-policy-rate-net-rebalance-20261203-v1655', '美股 · 政策輪動差額調倉'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
