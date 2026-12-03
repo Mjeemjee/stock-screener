@@ -6427,6 +6427,9 @@ def main():
         ('hk_03110_cash_cost_buffer', 'hk-distinct-screen-20261203-v1779', '港股 · 03110換倉費用門檻'),
         ('us_software_goodwill_asset_ratio', 'us-distinct-screen-20261203-v1780', '美股 · 軟件商譽佔比'),
         ('us_spym_budget_increment_paths', 'us-spym-matched-budget-increments-20261203-v1778', '美股 · SPYM加倉代價'),
+        ('hk_hsi_dividend_futures_trading', 'hk-distinct-screen-20261203-v1782', '港股 · 股息期貨成交資格'),
+        ('us_mub_ief_tax_cost', 'us-distinct-screen-20261203-v1783', '美股 · 市政債與中期國債'),
+        ('us_spym_sixth_budget_two_years', 'us-spym-two-year-low-exposure-20261203-v1781', '美股 · SPYM小倉持兩年'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
