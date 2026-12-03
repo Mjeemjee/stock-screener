@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:35:40.950285+08:00",
+  "updated_at": "2026-12-04T02:42:32.517651+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195退出缺證的影響",
+        "status": "snapshot",
+        "task": "四種排序三種已缺足量，只有8月29日下午普通成交滿1000份的證據可能使剩餘一種完成核驗。"
+      },
+      {
+        "name": "美股 · 印度巴西ETF等額配置",
+        "status": "snapshot",
+        "task": "三檔兩段扣費後為正但均未達半倉EEM九成淨額，一萬兩段+202及+649港元，篩退。"
+      },
+      {
+        "name": "港股 · 美高息債折價與03110",
+        "status": "snapshot",
+        "task": "兩段48個月可評，前段不及只看最後一場折價，後段始終半倉等同簡單對照，篩退。"
+      },
       {
         "name": "美股 · SCHB与SPYM仓位归因",
         "status": "snapshot",
@@ -20692,7 +20707,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:35:42.292569+08:00",
+    "checked_at": "2026-12-04T02:42:33.925090+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20924,7 +20939,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:35:41.433090+08:00",
+    "checked_at": "2026-12-04T02:42:33.044404+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21020,7 +21035,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c809730b31b01a0089065a92cdd7424fb167250c8d2bbd590b6ae6601f1ac4d7",
+    "mining_team": "ce0814bd7b284f76bac6fa36c5318409e5fa32566631f64be2a3643ccc1022b0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22290,7 +22305,10 @@
     "hk_yen_tff_friction_bridge": "a7bcb87898d677e319b1a2b74cd82d7b2ae758120cba863ba07d308695cf4659",
     "hk_pmi_purchase_production": "d901ef2f61c01d662909b9185b0cfa3936ed288fa2ed2ffbb7c89c2a1376b923",
     "us_unh_claims_reserve": "d3a0cbfffa7c7bc8812b2872f42ea921e844f040d4f81121557008a30625e25e",
-    "us_schb_spym_exposure_attribution": "73fc2e404f63b71fd22ab6dfcf2b37b0f38fe5e62d0b12f81d002fc80249b7c4"
+    "us_schb_spym_exposure_attribution": "73fc2e404f63b71fd22ab6dfcf2b37b0f38fe5e62d0b12f81d002fc80249b7c4",
+    "hk_hyg_discount_03110": "8ad8075797ed0fa6711c7e3219fbc1fd8b0933b99728733a211e3fead2e52b26",
+    "us_india_brazil_equal": "2c240168e6d86eae595fb22a6389847ea509a6dad91bb298a987ee44c61c9bb1",
+    "hk_03195_exit_evidence_value": "c2ab1638cf8a4d79bf74e023f82a3f5a9fea3e8e50fb23c3118b57d65932d85e"
   },
   "filing_event": {
     "sources": [

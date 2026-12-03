@@ -6496,6 +6496,9 @@ def main():
         ('hk_pmi_purchase_production', 'hk-distinct-screen-20261204-v1848', '港股 · PMI采购与生产差'),
         ('us_unh_claims_reserve', 'us-distinct-screen-20261204-v1849', '美股 · 医疗赔款准备'),
         ('us_schb_spym_exposure_attribution', 'us-schb-spym-exposure-attribution-20261204-v1847', '美股 · SCHB与SPYM仓位归因'),
+        ('hk_hyg_discount_03110', 'hk-distinct-screen-20261204-v1851', '港股 · 美高息債折價與03110'),
+        ('us_india_brazil_equal', 'us-distinct-screen-20261204-v1852', '美股 · 印度巴西ETF等額配置'),
+        ('hk_03195_exit_evidence_value', 'hk-03195-exit-evidence-value-20261204-v1850', '港股 · 03195退出缺證的影響'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
