@@ -6539,6 +6539,9 @@ def main():
         ('us_high_volume_up_days', 'us-distinct-screen-20261204-v1891', '美股 · 行業放量上漲日'),
         ('us_sector_win_frequency', 'us-sector-win-frequency-control-20261204-v1892', '美股 · 行業上漲頻率對照'),
         ('hk_03086_cash_gap', 'hk-03086-cash-gap-20261204-v1889', '紙面 · 03086缺口現金診斷'),
+        ('hk_high_low_spread_03110', 'hk-distinct-screen-20261204-v1894', '港股 · 高低價估計買賣價差'),
+        ('us_rsp_rebalance_window', 'us-distinct-screen-20261204-v1895', '美股 · 標普等權季調窗口'),
+        ('us_sgov_dec02_source_bridge', 'us-sgov-dec02-source-bridge-20261204-v1893', '紙面 · SGOV現金及來源缺口'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
