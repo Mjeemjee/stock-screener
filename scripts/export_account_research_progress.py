@@ -6443,6 +6443,9 @@ def main():
         ('hk_03086_dec03_public_quote', 'hk-03086-dec03-public-evidence-20261204-v1794', '港股 · 03086十二月三日價量'),
         ('hk_hstech_bowley_skew', 'hk-distinct-screen-20261204-v1795', '港股 · 恆科日收益偏度'),
         ('us_spym_holiday_closed_premium', 'us-spym-holiday-closed-premium-20261204-v1796', '美股 · 長假隔夜溢價'),
+        ('hk_03110_high_source_gate', 'hk-distinct-screen-20261204-v1798', '港股 · 高息ETF一年高點資格'),
+        ('us_spx_settlement_week_hold', 'us-distinct-screen-20261204-v1799', '美股 · SPX月結算周'),
+        ('hk_cash_fund_quarterly_ceiling', 'hk-cash-fund-quarterly-ceiling-20261204-v1797', '港股 · 港元貨基季度輪換'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
