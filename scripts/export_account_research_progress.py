@@ -6307,6 +6307,9 @@ def main():
         ('hk_down_day_sector_style', 'hk-distinct-screen-20261203-v1659', '港股 · 下跌日風格比較'),
         ('us_unit_labor_cost_small_caps', 'us-distinct-screen-20261203-v1660', '美股 · 單位人工成本與小盤股'),
         ('us_vti_gaoteng_annual_rolling', 'us-vti-gaoteng-annual-rolling-20261203-v1658', '港美 · VTI與港元貨基年度回放'),
+        ('hk_tencent_ads_relative', 'hk-distinct-screen-20261203-v1662', '港股 · 騰訊廣告相對增速'),
+        ('us_long_short_yield_variance', 'us-distinct-screen-20261203-v1663', '美股 · 長短利率波動差'),
+        ('us_vti_gaoteng_2026_funding', 'us-vti-gaoteng-2026-funding-20261203-v1661', '港美 · VTI只換必要美元'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

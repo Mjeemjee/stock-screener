@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:36:32.453566+08:00",
+  "updated_at": "2026-12-03T11:45:08.542466+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 11:36 HKT",
+    "team_updated_at": "2026-12-03 11:44 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · VTI只換必要美元",
+        "status": "snapshot",
+        "task": "一萬兩股倉預算均只買1股VTI；只換約2738港元，2026前十一月正常／延後較全高騰多29／22港元。"
+      },
+      {
+        "name": "美股 · 長短利率波動差",
+        "status": "snapshot",
+        "task": "長短名義利率波動差選長債防守，晚段10.05%輸同敞口18.18%且回撤較大；31季雙源，篩退。"
+      },
+      {
+        "name": "港股 · 騰訊廣告相對增速",
+        "status": "snapshot",
+        "task": "騰訊廣告相對增長買03067，後段毛−2.16%輸同敞口+6.33%，兩段去最佳均輸，篩退。"
+      },
       {
         "name": "港美 · VTI與港元貨基年度回放",
         "status": "snapshot",
@@ -19740,7 +19755,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T11:36:35.989184+08:00",
+    "checked_at": "2026-12-03T11:45:12.621932+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19972,7 +19987,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T11:36:32.946099+08:00",
+    "checked_at": "2026-12-03T11:45:11.057934+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20068,7 +20083,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9841887f6031176843b3a61e6ea09d855b7dfc09c88689c24175be6f126189cb",
+    "mining_team": "c7938d1d476149e656e8dd5ce19fb7d9b95fcbebc33254b2dc24fbe7cc4abcce",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21148,7 +21163,10 @@
     "us_policy_rate_net_rebalance": "8a83dbaa4af350f4bbe3c94c2828cfcb26f024f4e3ff96c81aa0e8c27b50650f",
     "hk_down_day_sector_style": "a12ee45bfa4610f2f5db43a5177458e82e79571a527711d4bff9c35b17f1104c",
     "us_unit_labor_cost_small_caps": "76e575afcaa88a40cd921c110ff167df151101070cf300a8116ded278e1d579b",
-    "us_vti_gaoteng_annual_rolling": "1e0d97e9e0a198862945b40c476d84d3daeb11dfaf2eb09882c193ddd0fe4f1c"
+    "us_vti_gaoteng_annual_rolling": "1e0d97e9e0a198862945b40c476d84d3daeb11dfaf2eb09882c193ddd0fe4f1c",
+    "hk_tencent_ads_relative": "918af9ed267e57476700a47cd512f05a8eb9d4f85a1293894f26a7b12d7ec57b",
+    "us_long_short_yield_variance": "89be739c5e7fa37b2b510ecbb4b1907447c39af66e0b0c19e28fd91c39a0c6f8",
+    "us_vti_gaoteng_2026_funding": "7d28753cd411c79b5ba3cd4bdb82b0bcf3c4f43099e7ec331939af1735e1256e"
   },
   "filing_event": {
     "sources": [
