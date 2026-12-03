@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:27:35.058332+08:00",
+  "updated_at": "2026-12-03T10:36:49.941592+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 10:27 HKT",
+    "team_updated_at": "2026-12-03 10:36 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03440月首補證",
+        "status": "snapshot",
+        "task": "03440補3月首筆雙行情敏感度，三檔對高騰1/9、4/9、4/9，差額中位均負；官方開盤未證。"
+      },
+      {
+        "name": "港股 · 高騰富途份額",
+        "status": "snapshot",
+        "task": "富途高騰港元880002對上P類HK0000478930；活動申購零，公開通用快贖0.06%，份額當前申贖時鐘未證。"
+      },
+      {
+        "name": "美股 · 報稅限期市政債",
+        "status": "snapshot",
+        "task": "美國繳稅限期切換BIL／MUB，早段毛2.57%輸3.95%同敞口；去最佳年後相對落後1.60%，篩退。"
+      },
+      {
+        "name": "港股 · 美國實質利率曲線",
+        "status": "snapshot",
+        "task": "美國5／10年實質利率差收窄後買03067，兩段毛收益皆落後同敞口；一萬港幣半倉可買9/9，篩退。"
+      },
       {
         "name": "港股 · 03440一年現金對照",
         "status": "snapshot",
@@ -19600,7 +19620,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T10:27:37.143502+08:00",
+    "checked_at": "2026-12-03T10:36:52.002227+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19832,7 +19852,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T10:27:35.849055+08:00",
+    "checked_at": "2026-12-03T10:36:50.602062+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19928,7 +19948,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c6d8b3688450f7ee091f23675942e99ecc743306cdb7d846c12adba64470f41d",
+    "mining_team": "e627c4547705524effaf61f3185559c07bdd1cf5e71740785aae4840b1df5a97",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20980,7 +21000,11 @@
     "hk_hkma_deposit_loan_change": "310175158054f545bff3fadb72145d0e5f485d6e2b196192371a04130e406d09",
     "us_dividend_reinitiation": "9290a88e2d58af93859c6a4b3326789b61963e4577da06d6dde913083589829c",
     "hk_03455_month_open_source": "55bc155001552a510fd1918a8cbc4fb2e12f236cf4f2edfed6ef8b6c70757d36",
-    "hk_03440_annual_cash_stress": "4d6e1e57fe5f892f78644818fe9d7525d21bf3b7439bc0a6e257cfbc08174a7b"
+    "hk_03440_annual_cash_stress": "4d6e1e57fe5f892f78644818fe9d7525d21bf3b7439bc0a6e257cfbc08174a7b",
+    "hk_us_real_yield_curve_tech": "682f8eddafa7c8709189a885d8dbff3e8457814c79eba2c2f9d42d3d95beaf52",
+    "us_tax_deadline_muni": "b0bea1af7fc909dc57d45981cbbb7dd428c31f65d58f3b00886cd7eef86619e8",
+    "hk_gaoteng_futu_product_map": "da688e5c44761ac6772f6584b1df3bc45235be552f64894faf6da988879db366",
+    "hk_03440_missing_open_sensitivity": "0d396b5c16464dbeebe78f25dbe7b9bef8ef42308434dd80de8cded3e1b115ad"
   },
   "filing_event": {
     "sources": [
