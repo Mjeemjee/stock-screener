@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:27:46.967873+08:00",
+  "updated_at": "2026-12-04T03:34:47.608218+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 四個納指港元櫃台",
+        "status": "snapshot",
+        "task": "12/1–3四櫃台普通競價均為零，03034可容一萬檔整手，03455月首覆蓋4/12。"
+      },
+      {
+        "name": "美股 · 兩家鐵路公司利潤率",
+        "status": "snapshot",
+        "task": "18季僅5季口徑合格，早段0季，來源門停止，收益未評。"
+      },
+      {
+        "name": "港股 · 豬肉分切價格與萬洲",
+        "status": "snapshot",
+        "task": "後段只有一個持有段，刪除後優勢歸零，篩退。"
+      },
       {
         "name": "港股 · 03086最低現金預留",
         "status": "snapshot",
@@ -20812,7 +20827,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T03:27:48.485124+08:00",
+    "checked_at": "2026-12-04T03:34:49.023727+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21044,7 +21059,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T03:27:47.539698+08:00",
+    "checked_at": "2026-12-04T03:34:48.120278+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21140,7 +21155,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d6ef6bd77e4a7cc9552968fef643d81e104dc274303f5490f57cb187a03981fc",
+    "mining_team": "c24d676875289be57ebaf95a5c41068266e2b7931a00949ef4a91202b6856f53",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22434,7 +22449,10 @@
     "us_pkw_buyback_regime": "29cf7606897e8ffc6ecfa455e679cb1405d3ad49b65363f628baea735462906f",
     "hk_cathay_passenger_distance_mix": "3f6bcf39dbb2eb4e4c9ab3f50afc6563b0ee3e4d32fd69ec66a56236fb8e6b47",
     "us_exxon_current_debt_share": "fa6f5a8aace452c292a5092877a35a5e8c934aaf46152fa49b2d354dd29d4c01",
-    "hk_03086_minimum_reserve_carry": "665bc55a5e127b14dc6d816b255e555af2a314f8f23a6d45a8bd69f9ea6a59c1"
+    "hk_03086_minimum_reserve_carry": "665bc55a5e127b14dc6d816b255e555af2a314f8f23a6d45a8bd69f9ea6a59c1",
+    "hk_wh_group_pork_cut_spread": "34598a7e7cac7b05c77e6ee0fc7f62452202215b44dd486513998b245813d717",
+    "us_railroad_margin_pair": "3f3f33a36598643e6698e5f9bf242bf75888604daa59dcc4f29f25b27cbe0608",
+    "hk_nasdaq_four_counters_december": "597563ac52d3c34b5583a67dc91fc469c3add409c7c925229d7d623f2e31658b"
   },
   "filing_event": {
     "sources": [
