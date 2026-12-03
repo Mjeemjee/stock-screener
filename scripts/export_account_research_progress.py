@@ -6464,6 +6464,7 @@ def main():
         ('us_spym_forward_intake', 'us-spym-forward-intake-20261204-v1814', '美股 · SPYM盤前登記演練'),
         ('hk_hstech_intraday_range', 'hk-distinct-screen-20261204-v1817', '港股 · 恒科日內極差及收盤波動'),
         ('us_spym_two_year_cohort_robustness', 'us-spym-two-year-cohort-robustness-20261204-v1816', '美股 · SPYM兩年起始日穩健性'),
+        ('us_lqd_ief_rate_match', 'us-distinct-screen-20261204-v1818', '美股 · 公司債與國債利率敏感度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
