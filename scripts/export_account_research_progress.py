@@ -6259,6 +6259,10 @@ def main():
         ('hk_stale_quote_event', 'hk-distinct-screen-20261203-v1610', '港股 · 零成交日'),
         ('us_bill_auction_demand_gap', 'us-distinct-screen-20261203-v1611', '美股 · 短債拍賣需求差'),
         ('us_term_corporate_qii_wallet', 'us-term-corporate-qii-wallet-20261203-v1612', '美股 · 分派預扣四年檢驗'),
+        ('hk_structured_turnover_share', 'hk-distinct-screen-20261203-v1613', '港股 · 結構產品成交佔比'),
+        ('us_deferred_revenue_growth', 'us-distinct-screen-20261203-v1614', '美股 · 遞延收入增長'),
+        ('us_dec02_paper_delayed_check', 'us-dec02-paper-source-delayed-20261203-v1615', '美股 · 原紙面來源'),
+        ('hk_ipo_00977_cash_terms', 'hk-ipo-00977-terms-20261203-v1616', '港股 · 00977申購取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
