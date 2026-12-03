@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T07:53:01.632213+08:00",
+  "updated_at": "2026-12-04T07:58:50.627108+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM聯合交易壓力",
+        "status": "snapshot",
+        "task": "SPYM少一股、餘股遲價及4%現金聯合測：1／2／3萬港元勝現金38／41／43個起點，共59個。"
+      },
+      {
+        "name": "美股 · 黃金及廣義商品分散",
+        "status": "snapshot",
+        "task": "同股倉加實物黃金及廣義商品雖兩段增收，對同股倉現金兩段皆增回撤，篩退。"
+      },
+      {
+        "name": "港股 · 03086月評前現金預留",
+        "status": "snapshot",
+        "task": "03086月评前三场预留现金，2万档按每次赎回0.06%两段相对高腾+4686/+371港元，原买入4/1均覆盖；后段唯一买入用初始现款，真实赎回到账待证。零订单。"
+      },
       {
         "name": "紙面 · 短債行情及發行人憑據",
         "status": "snapshot",
@@ -21372,7 +21387,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T07:53:02.889369+08:00",
+    "checked_at": "2026-12-04T07:58:52.081005+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21604,7 +21619,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T07:53:02.088602+08:00",
+    "checked_at": "2026-12-04T07:58:51.141939+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21700,7 +21715,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a7c0f6ac5c180e15a539922b06932f83c9560af0d28597081e3c755359163c31",
+    "mining_team": "86d9f8290434e16d1f55b7d3da7d3efe5942ea968b0de29fdcaeeb7d8cb0e6a9",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23106,7 +23121,10 @@
     "us_vtip_loss_recovery": "c8ef96e0122553e892d5ef51940b92a3f9c548215f8c628e722f91f869f98bbe",
     "hk_style_momentum_winsor_single_day": "95768e930bf8f394ce4393435e20a26c3447ab2aea9a1ab4bc24608ed626e0ac",
     "us_auto_serious_delinquency_transition": "6dcd3d95d9bc1c66682b583f883a5011519324c28da73e05151934c087ee201e",
-    "us_short_credit_source_reuse": "e3f56631cbbed09785a0c55e12a874af260ebc888dcd0704f4dc57f865de456d"
+    "us_short_credit_source_reuse": "e3f56631cbbed09785a0c55e12a874af260ebc888dcd0704f4dc57f865de456d",
+    "hk_03086_review_cash_reserve": "7668e4db13e5fac114430ef72e3b547f4f10f23c60331b12ac9288968aeac657",
+    "us_gold_broad_commodity_cash_blend": "cbfd84c25a66023deacc9035557f60cbec322e332dd799250faa7277843959e8",
+    "us_spym_joint_execution_cash": "52c203d94ceccb8638646639e0b214dbc14e8acd210e08dcd111c27eb70f085b"
   },
   "filing_event": {
     "sources": [
