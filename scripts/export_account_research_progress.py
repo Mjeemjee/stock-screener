@@ -6592,6 +6592,9 @@ def main():
         ('hk_wh_bio_profit_gap', 'hk-distinct-screen-20261204-v1944', '港股 · 萬洲利潤口徑差'),
         ('us_consumer_session_spread', 'us-distinct-screen-20261204-v1945', '美股 · 消費板塊盤中隔夜差'),
         ('us_spym_partial_fill', 'us-spym-partial-fill-20261204-v1943', '美股 · SPYM少成交一股'),
+        ('hk_hkd_narrow_money_spread', 'hk-distinct-screen-20261204-v1947', '港股 · 港元狹義貨幣增速差'),
+        ('us_rate_shock_defensive', 'us-distinct-screen-20261204-v1948', '美股 · 長債衝擊行業輪換'),
+        ('us_short_credit_stability_review', 'us-short-credit-stability-review-20261204-v1946', '紙面 · 短債穩定性驗收'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

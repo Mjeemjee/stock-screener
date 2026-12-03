@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:19:25.221942+08:00",
+  "updated_at": "2026-12-04T06:27:05.363026+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債穩定性驗收",
+        "status": "snapshot",
+        "task": "短債只讀驗收接通原帳8場、12個虛擬帳、0完整月；VCSH四分支暫低於現金，36月結清才評分。"
+      },
+      {
+        "name": "美股 · 長債衝擊行業輪換",
+        "status": "snapshot",
+        "task": "長債衝擊下金融／公用事業輪換晚段19.54%落後同敞口19.98%，剔最好季相對−1.25%。"
+      },
+      {
+        "name": "港股 · 港元狹義貨幣增速差",
+        "status": "snapshot",
+        "task": "港元 M1 对 M2 增速差扩大后半仓03110。2023 开发过筛，2024毛额落后同敞口225.64港币、去最佳落后308.19，筛退。"
+      },
       {
         "name": "美股 · SPYM少成交一股",
         "status": "snapshot",
@@ -21172,7 +21187,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T06:19:26.653797+08:00",
+    "checked_at": "2026-12-04T06:27:06.763321+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21404,7 +21419,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T06:19:25.796204+08:00",
+    "checked_at": "2026-12-04T06:27:05.856847+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21500,7 +21515,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "3c3277329f1311bfdc65c1377ae950464230797cf42da7d408eefbfee2bb5d93",
+    "mining_team": "da72c390cd9e9a2aa6f017eba6f0005146eea6199fd0d366fc20e9f03551e6c0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22866,7 +22881,10 @@
     "us_spym_delayed_entry_budget": "9bcbcd4cb64e1b7a10c4a26fc044c3b33646df739109821e20badc556af89b96",
     "hk_wh_bio_profit_gap": "6649544556a551e40645ee4fb97c6c30eef73237cd5726ea7183b3d37c385377",
     "us_consumer_session_spread": "b12f2ffdd44dd484b9c3ec12bd2040ba9a51da3fee27cdc0b82a183e02bbb7fe",
-    "us_spym_partial_fill": "a4b833740cc1f1a43b4d0b57f610129d042e63c2ea59c298e23839d77fe6fa01"
+    "us_spym_partial_fill": "a4b833740cc1f1a43b4d0b57f610129d042e63c2ea59c298e23839d77fe6fa01",
+    "hk_hkd_narrow_money_spread": "8d745c86c18edab3da932881398de612ecb4bf1267f71d87c936d40a1384eb76",
+    "us_rate_shock_defensive": "69e7c767226582f2dc4cabe87511a4e9e471bc00070a1b6d63609b1e3311429f",
+    "us_short_credit_stability_review": "cc6f9f350ce5fe72365eb9921a39649de6293cef071f97a6904d7f5349ad593b"
   },
   "filing_event": {
     "sources": [
