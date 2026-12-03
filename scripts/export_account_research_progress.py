@@ -6279,6 +6279,10 @@ def main():
         ('us_dividend_reinitiation', 'us-distinct-screen-20261203-v1630', '美股 · 恢復季度股息'),
         ('hk_03455_month_open_source', 'hk-03455-month-opening-sources-20261203-v1632', '港股 · 03455月首來源'),
         ('hk_03440_annual_cash_stress', 'hk-03440-gaoteng-annual-comparison-20261203-v1631', '港股 · 03440一年現金對照'),
+        ('hk_us_real_yield_curve_tech', 'hk-distinct-screen-20261203-v1633', '港股 · 美國實質利率曲線'),
+        ('us_tax_deadline_muni', 'us-distinct-screen-20261203-v1634', '美股 · 報稅限期市政債'),
+        ('hk_gaoteng_futu_product_map', 'hk-gaoteng-futu-channel-20261203-v1635', '港股 · 高騰富途份額'),
+        ('hk_03440_missing_open_sensitivity', 'hk-03440-missing-open-sensitivity-20261203-v1636', '港股 · 03440月首補證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
