@@ -6595,6 +6595,10 @@ def main():
         ('hk_hkd_narrow_money_spread', 'hk-distinct-screen-20261204-v1947', '港股 · 港元狹義貨幣增速差'),
         ('us_rate_shock_defensive', 'us-distinct-screen-20261204-v1948', '美股 · 長債衝擊行業輪換'),
         ('us_short_credit_stability_review', 'us-short-credit-stability-review-20261204-v1946', '紙面 · 短債穩定性驗收'),
+        ('hk_reit_property_income_gap', 'hk-distinct-screen-20261204-v1950', '港股 · 冠君物業收入差'),
+        ('us_cftc_position_factor', 'us-distinct-screen-20261204-v1951', '美股 · CFTC持倉因子'),
+        ('us_short_credit_late_evidence', 'us-short-credit-late-qualification-20261204-v1949', '紙面 · 短債美東17:30取證'),
+        ('us_dollar_position_static_priority', 'us-dollar-position-static-priority-20261204-v1952', '美股 · 美元期貨因子對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
