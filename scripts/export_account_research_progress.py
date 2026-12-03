@@ -6583,6 +6583,9 @@ def main():
         ('hk_listing_count_growth', 'hk-distinct-screen-20261204-v1934', '港股 · 上市公司存量'),
         ('us_defense_pension_liabilities', 'us-distinct-screen-20261204-v1935', '美股 · 國防企業退休負債'),
         ('hk_03152_conditional_marks', 'hk-03152-conditional-marks-20261204-v1936', '紙面 · 03152兩日條件估值'),
+        ('hk_mainland_relative_turnover', 'hk-distinct-screen-20261204-v1938', '港股 · 內地企業相對換手'),
+        ('us_retail_lease_liability', 'us-distinct-screen-20261204-v1939', '美股 · 家居零售租賃負擔'),
+        ('hk_03152_friction', 'hk-03152-friction-20261204-v1937', '紙面 · 03152費用與回本價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
