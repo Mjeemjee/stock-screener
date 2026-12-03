@@ -6401,6 +6401,7 @@ def main():
         ('hk_03195_retry_official_execution', 'hk-03195-retry-execution-evidence-20261203-v1752', '港股 · 03195重試官方價量'),
         ('us_ijr_issuer_distribution', 'us-ijr-distributions-20261203-v1753', '美股 · 小盤股息復算'),
         ('hk_hstech_gap_reversal_rate', 'hk-distinct-screen-20261203-v1754', '港股 · 恆科低開收復率'),
+        ('hk_us_dec03_observed_evidence', 'hk-us-dec03-evidence-20261203-v1755', '紙面 · 03195價量與短債第八場'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6413,6 +6414,10 @@ def main():
             elif key=='us_dgro_first_observation':
                 assert (result['orders'],result['new_forward'],result['observations'],
                         result['session'],result['new_fills'])==(0,True,1,'2026-12-01',0)
+                assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
+            elif key=='hk_us_dec03_observed_evidence':
+                assert (result['orders'],result['new_forward'],result['hk_capacity_records'],
+                        result['short_credit_observations'],result['new_fills'])==(0,True,2,8,0)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
             elif key=='hk_us_dec02_paper_close_receipts':
                 assert (result['orders'],result['new_forward'],result['hk_evidence_writes'],
