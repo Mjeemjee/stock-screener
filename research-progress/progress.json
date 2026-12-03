@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:30:21.883746+08:00",
+  "updated_at": "2026-12-04T02:35:40.950285+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SCHB与SPYM仓位归因",
+        "status": "snapshot",
+        "task": "一万档原中位优势40.41港元，用款差贡献中位32.77，等用款差中位6.51。二三万等用款中位略负，SCHB保留备选。"
+      },
+      {
+        "name": "美股 · 医疗赔款准备",
+        "status": "snapshot",
+        "task": "前段医疗轮动毛16.82%低于同敞口21.51%，后段虽领先但回撤较高，筛退。"
+      },
+      {
+        "name": "港股 · PMI采购与生产差",
+        "status": "snapshot",
+        "task": "前段去最佳持有段后输等敞口585.80港元，后段输固定半仓37.70港元，筛退。"
+      },
       {
         "name": "港股 · 日圓訊號成本拆解",
         "status": "snapshot",
@@ -20677,7 +20692,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:30:23.365251+08:00",
+    "checked_at": "2026-12-04T02:35:42.292569+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20909,7 +20924,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:30:22.405762+08:00",
+    "checked_at": "2026-12-04T02:35:41.433090+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21005,7 +21020,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a58ea12e79048518fbcc872bb113c7437a6a3f3d24a338d7fddd78fc4fbf6393",
+    "mining_team": "c809730b31b01a0089065a92cdd7424fb167250c8d2bbd590b6ae6601f1ac4d7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22272,7 +22287,10 @@
     "research_qualification_repair": "bd2055c4130cd5341e7e2f1825e8159376640ddaff3b2f3748f6271a8703fddc",
     "hk_rail_intermodal_03110": "fa7614833388c3e7cfe44ce45c20dd1e3ec367a86e4264cb4ba817c14bf3aed8",
     "us_walmart_cash_retention": "b53c0a1b09567bdb6a57157ef4647d1541dbb10f781bf73bca9d6ff4e35ff920",
-    "hk_yen_tff_friction_bridge": "a7bcb87898d677e319b1a2b74cd82d7b2ae758120cba863ba07d308695cf4659"
+    "hk_yen_tff_friction_bridge": "a7bcb87898d677e319b1a2b74cd82d7b2ae758120cba863ba07d308695cf4659",
+    "hk_pmi_purchase_production": "d901ef2f61c01d662909b9185b0cfa3936ed288fa2ed2ffbb7c89c2a1376b923",
+    "us_unh_claims_reserve": "d3a0cbfffa7c7bc8812b2872f42ea921e844f040d4f81121557008a30625e25e",
+    "us_schb_spym_exposure_attribution": "73fc2e404f63b71fd22ab6dfcf2b37b0f38fe5e62d0b12f81d002fc80249b7c4"
   },
   "filing_event": {
     "sources": [
