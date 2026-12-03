@@ -6271,6 +6271,10 @@ def main():
         ('hk_market_breadth_low_codes', 'hk-distinct-screen-20261203-v1622', '港股 · 上漲寬度'),
         ('us_major_restructuring_filing', 'us-distinct-screen-20261203-v1623', '美股 · 重大重組公告'),
         ('hk_gaoteng_liquid_cash_baseline', 'hk-gaoteng-hkd-cash-source-20261203-v1624', '港股 · 高騰港元現金基準'),
+        ('hk_fxi_relative_market_window', 'hk-distinct-screen-20261203-v1625', '港股 · FXI相對強弱'),
+        ('us_ilinet_healthcare_rotation', 'us-distinct-screen-20261203-v1626', '美股 · 流感監測與醫療ETF'),
+        ('hk_03086_cash_opportunity_cost', 'hk-03086-gaoteng-cash-comparison-20261203-v1627', '港股 · 03086現金對照'),
+        ('hk_03152_gaoteng_cash_pairs', 'hk-03152-gaoteng-rolling-comparison-20261203-v1628', '港股 · 03152半年現金對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

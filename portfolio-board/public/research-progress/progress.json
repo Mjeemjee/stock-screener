@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:04:19.377580+08:00",
+  "updated_at": "2026-12-03T10:17:57.479840+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 10:04 HKT",
+    "team_updated_at": "2026-12-03 10:17 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03152半年現金對照",
+        "status": "snapshot",
+        "task": "03152半年壓力成本與高騰同日比較，貨基一次扣0.06%後，928窗ETF仍無領先；3窗缺同日NAV未評。"
+      },
+      {
+        "name": "港股 · 03086現金對照",
+        "status": "snapshot",
+        "task": "03086後段原三檔輸貨基849／867／969港元；保留四成可用現金後壓力仍輸342／177／39，已獨核。"
+      },
+      {
+        "name": "美股 · 流感監測與醫療ETF",
+        "status": "snapshot",
+        "task": "CDC初刊資料34窗可評，一萬全數可買，早段策略完全等同按周配置對照，篩退。"
+      },
+      {
+        "name": "港股 · FXI相對強弱",
+        "status": "snapshot",
+        "task": "FXI相對SPY領先後買03067，2023四段皆虧、低於同曝險，篩退；一萬半倉7/7可買。"
+      },
       {
         "name": "港股 · 高騰港元現金基準",
         "status": "snapshot",
@@ -19560,7 +19580,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T10:04:21.475453+08:00",
+    "checked_at": "2026-12-03T10:17:59.302576+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19792,7 +19812,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T10:04:20.373356+08:00",
+    "checked_at": "2026-12-03T10:17:58.154766+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19888,7 +19908,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c7dd550e78fec57050ebc3d5ae0b8d4c17bf3fa0d85bc104b528e3cc8dce01d7",
+    "mining_team": "0964b5cd2570796ceb4cbc2b89db4a657b7f65b29696fccd7f6c99e716fdc161",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20932,7 +20952,11 @@
     "us_short_credit_dec02_intake": "7167d3ccee5f5f0814122cae7a57bc1ff2c905a1e737369c674fdf35cb969e32",
     "hk_market_breadth_low_codes": "e1d6ba7e742c78faf068d8f4ef73c3d106f223894f21fadee81e3feebde4b9fc",
     "us_major_restructuring_filing": "56b27be9f85a6975d551d52ac4f28371d84aa816f81a3cce142741d269f73eda",
-    "hk_gaoteng_liquid_cash_baseline": "5177eb6fee38a8c33e4619485395b72e7f2aacc3d21088fe694b2019fee8b0c9"
+    "hk_gaoteng_liquid_cash_baseline": "5177eb6fee38a8c33e4619485395b72e7f2aacc3d21088fe694b2019fee8b0c9",
+    "hk_fxi_relative_market_window": "4314e6abc6d45452085d3d49c0788db4b50cfdafa6e193312b3604e74f533aa7",
+    "us_ilinet_healthcare_rotation": "347aa89e22abb7b0dfc0421f19b18a791fbc2e9abf21414f65c8ec246d2383ea",
+    "hk_03086_cash_opportunity_cost": "cb5d1fee65df9a9263934da71f692e590e4da271eaeaf3ac0d08e96acdbd68cf",
+    "hk_03152_gaoteng_cash_pairs": "5b3ed9136f763ffe537e43f1d0723d3711bebcf39fd7277dca1cf5b6ec84b7d1"
   },
   "filing_event": {
     "sources": [
