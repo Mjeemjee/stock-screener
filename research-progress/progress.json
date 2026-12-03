@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T04:33:58.353361+08:00",
+  "updated_at": "2026-12-04T04:43:07.918840+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM三個月固定費",
+        "status": "snapshot",
+        "task": "SPYM三個月：固定股數全退最低訂單費後，三檔淨正且勝全高騰33／35／37個（各59），最差仍落後，已獨核。"
+      },
+      {
+        "name": "美股 · 免固定費後重新定股",
+        "status": "snapshot",
+        "task": "SPYM三個月事前免最低費，部分窗口可多買一股，但相對固定股數返費不增加淨正且勝高騰的月份。"
+      },
+      {
+        "name": "美股 · 企業股權估值與倉位",
+        "status": "snapshot",
+        "task": "美聯儲企業股權估值代理24季齊，早段毛2.94%輸同股倉8.40%，未進費後。"
+      },
+      {
+        "name": "港股 · 高息ETF折價門檻",
+        "status": "snapshot",
+        "task": "03110等待折價付足往返費，16季只有一場觸發，後段仍略輸同期高騰。"
+      },
       {
         "name": "港股 · 03195小時線對賬",
         "status": "snapshot",
@@ -20952,7 +20972,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T04:33:59.731001+08:00",
+    "checked_at": "2026-12-04T04:43:09.371191+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21184,7 +21204,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T04:33:58.851335+08:00",
+    "checked_at": "2026-12-04T04:43:08.430031+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21280,7 +21300,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4cd1ded341a63dd8895296b903a19c2947601e53ff39759a1dd6748c4d970906",
+    "mining_team": "5e929ad1e24f6da174e13582de16d17394a61b2aeeadf83ad8e8e81e8c06bbff",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22583,13 +22603,13 @@
     "hk_nasdaq_continuous_capacity": "e7eeb5b6de83329a30ad794b469b44b657a211057ce00034c970164bce2c062a",
     "hk_mpf_net_contribution_intensity": "8e25f5e7055787571c149152126d02eabfe39362ec20dfa647c8b9d8717e0401",
     "us_mortgage_term_spread": "11a906394bd5e1618b9c4ee42870f5a49261da0009b55689e902e4bdb1d2c58e",
-    "hk_03034_partial_fill_order_cost": "e2a2404d2c2d9dbe9b396ed3b77071171fea42752327413a3cdb13112cfa13eb",
+    "hk_03034_partial_fill_order_cost": "dab2c6530b84d2bd93d7b9e947a50a29e38383f9b07b705c643b5838ebdba8c2",
     "hk_tech_ecommerce_calendar": "0456e0be0fccdfe20058b6ca7f4eefeecde38c4fe1dbcbce6dfc423f3384bcea",
     "us_vvix_vix_divergence": "28357867eea712b76d438ece30e8b4d792f27ad8b780ff0518bb8b07b3b3cb59",
-    "us_spym_early_liquidation": "3e3f4246f022957a287f8988b6c7e3d3cff83fe1c776dbb943dbbafe61cbdb75",
+    "us_spym_early_liquidation": "c1b8ed532f0903af6640fdd91bfa8ae9670d1d55c806c19f670656bc4e47233c",
     "hk_relative_import_prices": "e1b0f2d01ec8d8be6c8df6e60865f0a381e005118b48cf1fd87307de4a024589",
     "us_cadaud_sector_switch": "562fa16d945b27fa92c68f93a1e058727157ef9104e167ed139b28c864ffed00",
-    "us_short_credit_paper_friction": "601cea35e49fa7ebdf9d91c200f13c11f175ea12ffc52b0b4dcfe40a87012b4c",
+    "us_short_credit_paper_friction": "7674a3433b23de1261d286cf25995b3e30e3a0ffd142d6918bcccb91bc28dd68",
     "hk_private_vacancy_employment": "5d77b68778750a6e71c39d22db820c498d88ba3c8ee9304abbd0267866842b25",
     "us_high_volume_up_days": "febf28cb37f4868512a514cbf36801be34434cff6314c2c6b2ac5419a2e6881b",
     "us_sector_win_frequency": "e09b151b1bc807ec23fc7eff67af096a51eae7f6f4a303657e63a48a4f6e1d27",
@@ -22602,7 +22622,11 @@
     "hk_03195_exit_hourly_proxy": "08e04cc679cafdeea3b8d971cb85c2a1ff29883ec4d71d49c80925a5c8dcf572",
     "hk_03110_overnight_intraday": "a0249dcc389ba8c2e7bd1f089979f5a18b9f62fead6c2c22bfc762cfe0064f9e",
     "us_fomc_dissent_duration": "f5a42d2dd6d0acdf1e2653a0c7999de1d713282862d55d6a6a5415a783d3ab70",
-    "hk_03195_hourly_provider_calibration": "864ffe45ae2f8c276e019d6343801182cc52379254bffbce51f7096146321b0e"
+    "hk_03195_hourly_provider_calibration": "864ffe45ae2f8c276e019d6343801182cc52379254bffbce51f7096146321b0e",
+    "hk_03110_friction_discount": "34e90466bbce8f7e2eaf759e7da32447c3ae9168bc527fd961ca8f8cc5591e86",
+    "us_z1_company_equity_valuation": "faa8c38fe16a1cb895d36552ae45419cec8e58e39fcf72a29cc5b76c741ac5c7",
+    "us_spym_fee_size_change": "311be83632d088270efd8009da2fd9132b78729aba7f331722bfe628bff5e473",
+    "us_spym_three_month_flat_fee": "7ac027ddc92027ce94b90cd3bd5510d7028069006a8b1c1638ad0451c670c481"
   },
   "filing_event": {
     "sources": [
