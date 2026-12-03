@@ -6337,6 +6337,9 @@ def main():
         ('hk_hstech_same_index_spread', 'hk-distinct-screen-20261203-v1688', '港股 · 恒科ETF價差'),
         ('us_bil_buffer_withdrawal', 'us-distinct-screen-20261203-v1689', '美股 · BIL分派緩衝'),
         ('us_term_bond_delayed_refund', 'us-term-bond-delayed-refund-20261203-v1690', '美股 · 債券退款時點'),
+        ('hk_gold_fourth_quarter_holding', 'hk-distinct-screen-20261203-v1691', '港股 · 黃金第四季持有'),
+        ('us_dev_exus_quality_sleeve', 'us-distinct-screen-20261203-v1692', '美股 · 海外品質曝險'),
+        ('us_vtip_hk_purchasing_power', 'us-vtip-hk-purchasing-power-20261203-v1693', '港美 · 一年期購買力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
