@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:17:57.479840+08:00",
+  "updated_at": "2026-12-03T10:27:35.058332+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 10:17 HKT",
+    "team_updated_at": "2026-12-03 10:27 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03440一年現金對照",
+        "status": "snapshot",
+        "task": "03440一年：買在限價、賣出再壓五檔，三檔月首各只贏高騰1/8、3/8、3/8。實際成交尚未驗證。"
+      },
+      {
+        "name": "港股 · 03455月首來源",
+        "status": "snapshot",
+        "task": "03455補查八個固定月首的官方開盤，兩路16份回應均404，合格場次仍為3/11。"
+      },
+      {
+        "name": "美股 · 恢復季度股息",
+        "status": "snapshot",
+        "task": "恢復普通季度股息在2020–22僅一個合格歷史池事件，未達四個的預定門檻，覆蓋篩退。"
+      },
+      {
+        "name": "港股 · 貸存比下降",
+        "status": "snapshot",
+        "task": "貸存比下降加速後買03067，2023毛輸同倉；2024去最佳持倉落後10.76個百分點，篩退。"
+      },
       {
         "name": "港股 · 03152半年現金對照",
         "status": "snapshot",
@@ -19580,7 +19600,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T10:17:59.302576+08:00",
+    "checked_at": "2026-12-03T10:27:37.143502+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19812,7 +19832,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T10:17:58.154766+08:00",
+    "checked_at": "2026-12-03T10:27:35.849055+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19908,7 +19928,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0964b5cd2570796ceb4cbc2b89db4a657b7f65b29696fccd7f6c99e716fdc161",
+    "mining_team": "c6d8b3688450f7ee091f23675942e99ecc743306cdb7d846c12adba64470f41d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20956,7 +20976,11 @@
     "hk_fxi_relative_market_window": "4314e6abc6d45452085d3d49c0788db4b50cfdafa6e193312b3604e74f533aa7",
     "us_ilinet_healthcare_rotation": "347aa89e22abb7b0dfc0421f19b18a791fbc2e9abf21414f65c8ec246d2383ea",
     "hk_03086_cash_opportunity_cost": "cb5d1fee65df9a9263934da71f692e590e4da271eaeaf3ac0d08e96acdbd68cf",
-    "hk_03152_gaoteng_cash_pairs": "5b3ed9136f763ffe537e43f1d0723d3711bebcf39fd7277dca1cf5b6ec84b7d1"
+    "hk_03152_gaoteng_cash_pairs": "5b3ed9136f763ffe537e43f1d0723d3711bebcf39fd7277dca1cf5b6ec84b7d1",
+    "hk_hkma_deposit_loan_change": "310175158054f545bff3fadb72145d0e5f485d6e2b196192371a04130e406d09",
+    "us_dividend_reinitiation": "9290a88e2d58af93859c6a4b3326789b61963e4577da06d6dde913083589829c",
+    "hk_03455_month_open_source": "55bc155001552a510fd1918a8cbc4fb2e12f236cf4f2edfed6ef8b6c70757d36",
+    "hk_03440_annual_cash_stress": "4d6e1e57fe5f892f78644818fe9d7525d21bf3b7439bc0a6e257cfbc08174a7b"
   },
   "filing_event": {
     "sources": [
