@@ -6620,6 +6620,9 @@ def main():
         ('hk_ccass_isi_si', 'hk-distinct-screen-20261204-v1972', '港股 · 投資者交收筆數'),
         ('us_sofr_distribution_width', 'us-distinct-screen-20261204-v1973', '美股 · SOFR成交分布'),
         ('us_vtip_first_session_valuation', 'us-vtip-first-session-valuations-20261204-v1971', '紙面 · VTI／VTIP首日估值'),
+        ('hk_wh_lunar_new_year', 'hk-distinct-screen-20261204-v1975', '港股 · 萬洲春節前效應'),
+        ('us_fomc_growth_response', 'us-distinct-screen-20261204-v1976', '美股 · FOMC成長股反應'),
+        ('us_vtip_distribution_transition', 'us-vtip-distribution-transition-20261204-v1974', '紙面 · VTI／VTIP分派再投'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

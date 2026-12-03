@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T07:25:18.389150+08:00",
+  "updated_at": "2026-12-04T07:32:59.130811+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · VTI／VTIP分派再投",
+        "status": "snapshot",
+        "task": "VTI／VTIP分派核算驗證，BIL 12/23模型確認後跳過半市與假日，12/26才考慮再投；原帳未啟。"
+      },
+      {
+        "name": "美股 · FOMC成長股反應",
+        "status": "snapshot",
+        "task": "FOMC聲明日成長股相對反應早段−2.91%，全剔最好季相對−4.15%，篩退。"
+      },
+      {
+        "name": "港股 · 萬洲春節前效應",
+        "status": "snapshot",
+        "task": "春节前十个完整交易日半仓万洲。早段缺一安慰剂，晚段不胜静持且去最佳输同敞口271.22港币，筛退。"
+      },
       {
         "name": "紙面 · VTI／VTIP首日估值",
         "status": "snapshot",
@@ -21312,7 +21327,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T07:25:19.862106+08:00",
+    "checked_at": "2026-12-04T07:33:00.587535+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21544,7 +21559,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T07:25:18.932081+08:00",
+    "checked_at": "2026-12-04T07:32:59.679262+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21640,7 +21655,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6ae8cb9b66b19c5f567c85155940eae813747afa2024834a4fd7c03574a75ed5",
+    "mining_team": "131c9aa747f1c47774fd4c8901fc657470abd0834577f62bafb0a5194bd0c8b2",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23034,7 +23049,10 @@
     "us_vtip_open_observer": "4191323bb74ccf9ad891f369f4714710c8a9b3b90a5cb14f7f97ae4b311047d3",
     "hk_ccass_isi_si": "59a3d6726c77a000c33e6a58966983383b21a2d240272c5e1724f7388b00195d",
     "us_sofr_distribution_width": "e011354a77870fabda767c2f67f2d284ebc8c2d3677d43fd6f71668c85275dd2",
-    "us_vtip_first_session_valuation": "ccba0920979f143b20945fbe0178468d1c4b6ef9a9604a642c1d29cdbee6790b"
+    "us_vtip_first_session_valuation": "ccba0920979f143b20945fbe0178468d1c4b6ef9a9604a642c1d29cdbee6790b",
+    "hk_wh_lunar_new_year": "f9b7c890f343cd18ec53a966177e5b200eb95b3b292f2d630b1373f1c9161d3c",
+    "us_fomc_growth_response": "849a322789eb0d01f61f9adc9efb7865f9a25b3139a4616082ada16c738e5cdd",
+    "us_vtip_distribution_transition": "1295fe3c12c885391482f6c36e0638505fb4de705aac050f6a45ef9c881f17a1"
   },
   "filing_event": {
     "sources": [
