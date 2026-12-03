@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T12:40:02.971866+08:00",
+  "updated_at": "2026-12-03T12:45:44.050630+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 12:40 HKT",
+    "team_updated_at": "2026-12-03 12:45 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 債券退款時點",
+        "status": "snapshot",
+        "task": "QII若次年3月底才退，SGOV期末可用資金下降，仍48/48高於到期公司債，僅歷史模型。"
+      },
+      {
+        "name": "美股 · BIL分派緩衝",
+        "status": "snapshot",
+        "task": "BIL分派留一年再定額領，一萬檔早段每月10港元僅4/36足額，晚段24/24，篩退。"
+      },
+      {
+        "name": "港股 · 恒科ETF價差",
+        "status": "snapshot",
+        "task": "03033／03067同指數價差最大0.74%，最低壓力摩擦1.91%，36月零觸發。"
+      },
       {
         "name": "美股 · 低應計缺口壓力",
         "status": "snapshot",
@@ -19875,7 +19890,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T12:40:04.537018+08:00",
+    "checked_at": "2026-12-03T12:45:48.956500+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20107,7 +20122,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T12:40:03.567988+08:00",
+    "checked_at": "2026-12-03T12:45:45.515321+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20203,7 +20218,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9d00fc4c694b05d644612f5589228dc162ff5e162cabfe95c0e5d10ece1a7996",
+    "mining_team": "5f984f9f76cd4e184a92bbccefc33bd817f73a1759f38b680b557064bbf0db4e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21310,7 +21325,10 @@
     "us_vti_timing_smaller_static": "cee386fb08ecaa5fda503add03a9402ee3863406bc60b0337c175dac74741b98",
     "hk_online_game_joint_license": "dfb74152161782abdabbe58e41b34a264528f135f616d8a9fba701517440d036",
     "us_xrt_delivery_fail_persistence": "8d95966c65610925b5221850913b05a0d28689a0bb9d7194a4c81314e5e5f923",
-    "us_accrual_missing_label_stress": "e96b2c63a3eaf48ef37345c7f2dbb0c01158ae35f7e3ae45672567f6e18375f9"
+    "us_accrual_missing_label_stress": "e96b2c63a3eaf48ef37345c7f2dbb0c01158ae35f7e3ae45672567f6e18375f9",
+    "hk_hstech_same_index_spread": "c5497c8a09425ff86b8279f454644d38750d9a3d2e7d6d878d12724c7fba05d6",
+    "us_bil_buffer_withdrawal": "be44c85e56d413efd5cb5b7db5292c825fb9276f397aca4e3c4f1c6a08238480",
+    "us_term_bond_delayed_refund": "859407f298aa583d65c4d3d10a5509d4fee1188b739c7ae061031298f3931ee5"
   },
   "filing_event": {
     "sources": [
