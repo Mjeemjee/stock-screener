@@ -6292,6 +6292,9 @@ def main():
         ('us_spym_spy_2025_extension', 'us-spym-spy-2025-extension-20261203-v1644', '美股 · 同指數2025續測'),
         ('us_spy_nov_quote_coverage', 'us-spy-nov-source-coverage-20261203-v1645', '美股 · SPY十一月四場取證'),
         ('us_spym_spy_fractional', 'us-spym-spy-fractional-sensitivity-20261203-v1643', '美股 · 同指數碎股成本'),
+        ('hk_cn_manufacturing_price_spread', 'hk-distinct-screen-20261203-v1646', '港股 · 製造業投入產出價格差'),
+        ('us_stock_tail_defense_choice', 'us-distinct-screen-20261203-v1647', '美股 · 股票弱市防守配置'),
+        ('us_spym_spy_2026_extension', 'us-spym-spy-2026-extension-20261203-v1648', '美股 · 同指數2026續測'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
