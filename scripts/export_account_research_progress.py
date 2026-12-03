@@ -6346,6 +6346,9 @@ def main():
         ('hk_champion_reit_confirmed_distribution', 'hk-distinct-screen-20261203-v1697', '港股 · 冠君分派確認'),
         ('us_confidence_recovery_equity_weight', 'us-distinct-screen-20261203-v1698', '美股 · 信心改善與股倉'),
         ('us_vtip_fresh_two_year', 'us-vtip-fresh-two-year-entry-20261203-v1699', '美股 · VTIP兩年新帳'),
+        ('hk_cgn_on_grid_ratio', 'hk-distinct-screen-20261203-v1700', '港股 · 核電上網率'),
+        ('us_confidence_timestamp_qualified', 'us-distinct-screen-20261203-v1701', '美股 · 消費者信心補證'),
+        ('hk_03195_capture_next_window', 'research-next-capture-20261203-v1702', '港股 · 03195取证日程'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6368,6 +6371,18 @@ def main():
             assert all(digest(gate.parent/file)==expected for file,expected in result['pins'].items())
             extra_sources[key]=gate
             current_work['owners'].insert(0,dict(name=title,status='snapshot',task=result['site_summary']))
+            if key == 'hk_03195_dec03_registration':
+                receipt = read(gate.parent/'RESULT-v1.json')
+                ticket = MINING/'hk-03195-opening-shadow-20261201-v1296/live/tickets/2026-12-03/PLAN.json'
+                opened, cutoff = receipt['observation_window']
+                assert digest(ticket) == receipt['plan_sha256'] and receipt['orders'] == receipt['fills'] == 0
+                assert datetime.fromisoformat(receipt['cutoff']) <= datetime.fromisoformat(opened) < datetime.fromisoformat(cutoff)
+                window = dict(id='hk-03195-dec03-close', title='03195 开盘竞价证据',
+                              **{'from': opened, 'until': cutoff},
+                              detail='盘前纸面条件已封存。盘后比对港交所日报和腾讯行情，再核当日普通竞价价格和数量。')
+                current_work['capture_windows'] = sorted([*current_work.get('capture_windows', []), window],
+                                                         key=lambda row: row['from'])
+                extra_sources['hk_03195_dec03_ticket'] = ticket
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,

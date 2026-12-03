@@ -337,11 +337,13 @@ if (typeof document !== 'undefined') {
   }
   function updateFreshness() {
     if (!snapshot) return
+    const now = Date.now()
     for (const status of find('capture-windows').querySelectorAll('[data-from]')) {
-      const text = captureWindowState(status.dataset.from, status.dataset.until)
+      const text = captureWindowState(status.dataset.from, status.dataset.until, now)
       status.textContent = text
       status.classList.toggle('capture-open', text === '时段开放')
     }
+    renderNextCapture(snapshot.current_work?.capture_windows ?? [], now)
     const state = freshness(snapshot.updated_at, snapshot.activity.fresh_for_minutes)
     const active = !failed && state === 'fresh' && snapshot.activity.active_at_snapshot
     document.body.classList.toggle('is-active', active)
@@ -352,6 +354,26 @@ if (typeof document !== 'undefined') {
       : state === 'stale' ? '快照超过 15 分钟 · 显示上次同步的结论'
         : '同步时间暂无法确认 · 显示已保存的结论'
     find('activity-tag').textContent = active ? '同步时进行中' : state === 'fresh' ? '阶段快照' : '上次同步阶段'
+  }
+  function renderNextCapture(windows, now) {
+    const strip = find('next-capture')
+    const next = windows.map(window => ({ ...window, start: Date.parse(window.from), end: Date.parse(window.until) }))
+      .filter(window => Number.isFinite(window.start) && window.start < window.end && window.end > now)
+      .sort((a, b) => a.start - b.start || a.end - b.end)[0]
+    strip.hidden = !next
+    if (!next) return
+    const opened = next.start <= now
+    const remaining = Math.ceil(((opened ? next.end : next.start) - now) / 60000)
+    const hours = Math.floor(remaining / 60)
+    const duration = hours ? `${hours} 小时 ${remaining % 60} 分` : `${remaining} 分`
+    strip.classList.toggle('next-capture-open', opened)
+    find('next-capture-title').textContent = next.title
+    find('next-capture-time').textContent = `${dateText(next.from)} 至 ${dateText(next.until)}`
+    find('next-capture-state').textContent = opened ? '时段开放' : '待开窗'
+    find('next-capture-countdown').textContent = `距${opened ? '截止' : '开放'} ${duration}`
+    const elapsed = find('next-capture-elapsed')
+    elapsed.hidden = !opened
+    elapsed.value = opened ? 100 * (now - next.start) / (next.end - next.start) : 0
   }
   function renderCaptureCalendar(windows = []) {
     find('capture-calendar').hidden = !windows.length
@@ -1067,6 +1089,7 @@ if (typeof document !== 'undefined') {
   find('factor-search').addEventListener('input', () => { if (snapshot) renderFactors(snapshot) })
   find('archive-link').addEventListener('click', () => { find('scope').value = 'factor-archive'; find('search').value = ''; resetRecords() })
   find('jump-paper').addEventListener('click', () => selectEvidenceView('paper'))
+  find('jump-capture').addEventListener('click', () => { find('capture-calendar').open = true })
   find('strategy-paper-link').addEventListener('click', () => selectEvidenceView('paper'))
   const refreshStrategies = () => { if (snapshot) renderCards(snapshot) }
   for (const id of ['strategy-market', 'strategy-type', 'strategy-capital']) find(id).addEventListener('change', refreshStrategies)
