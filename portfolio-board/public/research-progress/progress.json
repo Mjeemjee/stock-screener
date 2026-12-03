@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:34:47.608218+08:00",
+  "updated_at": "2026-12-04T03:42:12.099684+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 納指四櫃台連續成交",
+        "status": "snapshot",
+        "task": "03034首日買量上午200下午300，較大兩檔全天不足。其餘三櫃台可預留檔兩邊上午足量。"
+      },
+      {
+        "name": "美股 · 小盤弱市韌性",
+        "status": "snapshot",
+        "task": "28季雙源一致，早段回撤20.71%，晚段始終半倉SPYM，去全期最佳相對落後0.94%。"
+      },
+      {
+        "name": "港股 · 信貸條件與版本修訂",
+        "status": "snapshot",
+        "task": "嚴格原時鐘僅21/24及22/24月，常規發布假設下晚段也只觸發一次並輸貨基。"
+      },
       {
         "name": "港股 · 四個納指港元櫃台",
         "status": "snapshot",
@@ -20827,7 +20842,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T03:34:49.023727+08:00",
+    "checked_at": "2026-12-04T03:42:13.495204+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21059,7 +21074,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T03:34:48.120278+08:00",
+    "checked_at": "2026-12-04T03:42:12.599430+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21155,7 +21170,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c24d676875289be57ebaf95a5c41068266e2b7931a00949ef4a91202b6856f53",
+    "mining_team": "b21e7c5d23941bfa700581bbb32a60346a1e21b7324fb1c573330d724face3db",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22452,7 +22467,10 @@
     "hk_03086_minimum_reserve_carry": "665bc55a5e127b14dc6d816b255e555af2a314f8f23a6d45a8bd69f9ea6a59c1",
     "hk_wh_group_pork_cut_spread": "34598a7e7cac7b05c77e6ee0fc7f62452202215b44dd486513998b245813d717",
     "us_railroad_margin_pair": "3f3f33a36598643e6698e5f9bf242bf75888604daa59dcc4f29f25b27cbe0608",
-    "hk_nasdaq_four_counters_december": "597563ac52d3c34b5583a67dc91fc469c3add409c7c925229d7d623f2e31658b"
+    "hk_nasdaq_four_counters_december": "597563ac52d3c34b5583a67dc91fc469c3add409c7c925229d7d623f2e31658b",
+    "hk_credit_conditions_vintage_gate": "5719dcf145d59e91bb745dc62d2f2b4b5f4bcdc1c3a7401da58c3bc5f96a83c6",
+    "us_iwm_downside_relative_response": "0fc0e4dec3623fcaeacb55efdf198bb5c773bda60dbf44cde107b9d21e0c879b",
+    "hk_nasdaq_continuous_capacity": "e7eeb5b6de83329a30ad794b469b44b657a211057ce00034c970164bce2c062a"
   },
   "filing_event": {
     "sources": [

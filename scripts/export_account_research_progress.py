@@ -6523,6 +6523,9 @@ def main():
         ('hk_wh_group_pork_cut_spread', 'hk-distinct-screen-20261204-v1875', '港股 · 豬肉分切價格與萬洲'),
         ('us_railroad_margin_pair', 'us-distinct-screen-20261204-v1876', '美股 · 兩家鐵路公司利潤率'),
         ('hk_nasdaq_four_counters_december', 'hk-nasdaq-four-counters-december-open-20261204-v1874', '港股 · 四個納指港元櫃台'),
+        ('hk_credit_conditions_vintage_gate', 'hk-distinct-screen-20261204-v1878', '港股 · 信貸條件與版本修訂'),
+        ('us_iwm_downside_relative_response', 'us-distinct-screen-20261204-v1879', '美股 · 小盤弱市韌性'),
+        ('hk_nasdaq_continuous_capacity', 'hk-nasdaq-continuous-capacity-20261204-v1877', '港股 · 納指四櫃台連續成交'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
