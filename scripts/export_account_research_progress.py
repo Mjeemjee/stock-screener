@@ -6632,6 +6632,9 @@ def main():
         ('hk_style_momentum_winsor_single_day', 'hk-distinct-screen-20261204-v1984', '港股 · 去極值風格動量'),
         ('us_auto_serious_delinquency_transition', 'us-distinct-screen-20261204-v1985', '美股 · 汽車貸款嚴重拖欠與可選消費'),
         ('us_short_credit_source_reuse', 'us-short-credit-source-reuse-20261204-v1983', '紙面 · 短債行情及發行人憑據'),
+        ('hk_03086_review_cash_reserve', 'hk-distinct-screen-20261204-v1987', '港股 · 03086月評前現金預留'),
+        ('us_gold_broad_commodity_cash_blend', 'us-distinct-screen-20261204-v1988', '美股 · 黃金及廣義商品分散'),
+        ('us_spym_joint_execution_cash', 'us-spym-joint-friction-20261204-v1986', '美股 · SPYM聯合交易壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
