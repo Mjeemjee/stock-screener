@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T00:26:09.208910+08:00",
+  "updated_at": "2026-12-04T00:33:06.607385+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 港元債券及貨基成交資格",
+        "status": "snapshot",
+        "task": "02819一手約9917–9957港元，03457可買一份；兩隻連續三場無普通開盤競價成交。"
+      },
+      {
+        "name": "美股 · 股票短債偏離帶",
+        "status": "snapshot",
+        "task": "股票短債偏離帶主段減少調倉及回撤，2023–25每萬毛收益少208.54，2022回撤未改善。"
+      },
+      {
+        "name": "港股 · 港元票據中標尾差",
+        "status": "snapshot",
+        "task": "202份金管局原件，港元票據尾差配03110早段淨虧331.29，晚段仍落後同敞口。"
+      },
       {
         "name": "港股 · 港元貨基季度輪換",
         "status": "snapshot",
@@ -20442,7 +20457,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T00:26:10.472370+08:00",
+    "checked_at": "2026-12-04T00:33:07.954134+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20674,7 +20689,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T00:26:09.661931+08:00",
+    "checked_at": "2026-12-04T00:33:07.089756+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20770,7 +20785,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "e2c3dc8262702d49cd771b194f41287ba3ab50f9e78748a58c31a81fe859970e",
+    "mining_team": "18d0dc692fc78d1abe08eac40491f1bf73ac3115a5b34950e2320075a1856ace",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21990,7 +22005,10 @@
     "us_spym_holiday_closed_premium": "787bdcfb484f5b88fa921b577f30e1ab34c6ae1fe605222bf89fe4fb38774eb8",
     "hk_03110_high_source_gate": "d66afeb965d3364f85077ae0c752f81000bb8b216007dbe9909f7319a34aedaf",
     "us_spx_settlement_week_hold": "a76fa35a25d2c4ec90e21480eb6c2676b5b9f517a259466efa21c9e7b474113b",
-    "hk_cash_fund_quarterly_ceiling": "1e1c42c4f0b4d27178990851fa3d22629627a1f39b20c00ee2a5130d5e767eac"
+    "hk_cash_fund_quarterly_ceiling": "1e1c42c4f0b4d27178990851fa3d22629627a1f39b20c00ee2a5130d5e767eac",
+    "hk_efbn_tender_tail": "ef41484dc05af1dac1be71b4497244bd5993a21d8de4e6a7db6a26c7c5f0bece",
+    "us_spym_spts_band": "654ac520d2ec2b560f59222ae60bdfb033f1a2a1015b7256d8296fb3e9b926c6",
+    "hk_local_bond_cash_execution": "69198feee71ef19dd6a14bfbf486b35788cc1451bdd346ade949b990b1e588fd"
   },
   "filing_event": {
     "sources": [

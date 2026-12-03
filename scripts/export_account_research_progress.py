@@ -6446,6 +6446,9 @@ def main():
         ('hk_03110_high_source_gate', 'hk-distinct-screen-20261204-v1798', '港股 · 高息ETF一年高點資格'),
         ('us_spx_settlement_week_hold', 'us-distinct-screen-20261204-v1799', '美股 · SPX月結算周'),
         ('hk_cash_fund_quarterly_ceiling', 'hk-cash-fund-quarterly-ceiling-20261204-v1797', '港股 · 港元貨基季度輪換'),
+        ('hk_efbn_tender_tail', 'hk-distinct-screen-20261204-v1801', '港股 · 港元票據中標尾差'),
+        ('us_spym_spts_band', 'us-distinct-screen-20261204-v1802', '美股 · 股票短債偏離帶'),
+        ('hk_local_bond_cash_execution', 'hk-local-bond-cash-execution-20261204-v1800', '港股 · 港元債券及貨基成交資格'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
