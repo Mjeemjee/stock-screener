@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T23:00:07.867637+08:00",
+  "updated_at": "2026-12-03T23:09:43.110083+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195事前賣出限價",
+        "status": "snapshot",
+        "task": "三萬六個需退出日：2足量、2不足、2缺原件；四鏈無完整新終值。"
+      },
+      {
+        "name": "美股 · 伯克希爾保險流動性",
+        "status": "snapshot",
+        "task": "16份SEC首次原報；早段輸同敞口，後段一直持伯克希爾且輸半倉SPYM，毛篩退。"
+      },
+      {
+        "name": "港股 · 國指相對引伸波幅",
+        "status": "snapshot",
+        "task": "一萬壓力早段虧219.80港元、後段賺642.11港元，但兩段均輸貨基、靜持及同敞口，篩退。"
+      },
       {
         "name": "港股 · 03195三月退出競價",
         "status": "snapshot",
@@ -20317,7 +20332,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T23:00:11.227481+08:00",
+    "checked_at": "2026-12-03T23:09:47.066467+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20549,7 +20564,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T23:00:09.189256+08:00",
+    "checked_at": "2026-12-03T23:09:44.648346+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20645,7 +20660,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "dc183dbdf56315f059f32c93a393969f87ce5c758b42914ddf0936aefde643e5",
+    "mining_team": "41151dfd1624a3a5ce4c5e81536b80792d476df47e035b170319fc4da3f6c8a9",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21840,7 +21855,10 @@
     "us_gldm_gld_whole_share_granularity": "3fe9a776f7f00f9b27bee5dded854b39b34a63ecf8d0820480de3d8e881d2dd1",
     "hk_03195_quarter_disjoint": "f817bf1f352a438061abf220cfd9f2784e09166a9a9c6a11060e7e4e4e2748a0",
     "hk_03081_share_class_flows": "544068f4a782f112f6cd1b7188c5ed84f49a63c6e9b3947221eb3737568aa577",
-    "hk_03195_quarter_exit_auction": "6f9e318fc25907047554e90ed2ea411c161118ded5fe378231123fa03f8e111c"
+    "hk_03195_quarter_exit_auction": "6f9e318fc25907047554e90ed2ea411c161118ded5fe378231123fa03f8e111c",
+    "hk_hscei_implied_vol_relative": "dc903eebf6f7d16daaa8f73096827508fff8a253d15cd89d4e92dc88f947cbd0",
+    "us_berkshire_insurance_liquidity": "64edcd2436f8cbdf66e351d217b8982380edb4301533cdb7d0898c5ea354b341",
+    "hk_03195_quarter_predeclared_exit": "a8ac1a8f3715b4eb3f4c1abece357969419da3914ea70004d9bd1081c5de1b85"
   },
   "filing_event": {
     "sources": [

@@ -6421,6 +6421,9 @@ def main():
         ('hk_03195_quarter_disjoint', 'hk-03195-quarter-disjoint-20261203-v1770', '港股 · 03195非重疊三月'),
         ('hk_03081_share_class_flows', 'hk-distinct-screen-20261203-v1774', '港股 · 03081兩類份額'),
         ('hk_03195_quarter_exit_auction', 'hk-03195-quarter-exit-auction-20261203-v1773', '港股 · 03195三月退出競價'),
+        ('hk_hscei_implied_vol_relative', 'hk-distinct-screen-20261203-v1776', '港股 · 國指相對引伸波幅'),
+        ('us_berkshire_insurance_liquidity', 'us-distinct-screen-20261203-v1777', '美股 · 伯克希爾保險流動性'),
+        ('hk_03195_quarter_predeclared_exit', 'hk-03195-quarter-predeclared-exit-20261203-v1775', '港股 · 03195事前賣出限價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
