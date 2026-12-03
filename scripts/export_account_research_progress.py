@@ -6599,6 +6599,9 @@ def main():
         ('us_cftc_position_factor', 'us-distinct-screen-20261204-v1951', '美股 · CFTC持倉因子'),
         ('us_short_credit_late_evidence', 'us-short-credit-late-qualification-20261204-v1949', '紙面 · 短債美東17:30取證'),
         ('us_dollar_position_static_priority', 'us-dollar-position-static-priority-20261204-v1952', '美股 · 美元期貨因子對照'),
+        ('hk_approved_undrawn_mortgage', 'hk-distinct-screen-20261204-v1954', '港股 · 按揭已批未提取'),
+        ('us_spym_stale_high_switch', 'us-distinct-screen-20261204-v1955', '美股 · 未創新高轉短債'),
+        ('us_sgov_dec03_public_evidence', 'us-sgov-dec03-public-evidence-20261204-v1953', '紙面 · SGOV 12/03取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
