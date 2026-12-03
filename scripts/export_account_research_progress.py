@@ -6361,6 +6361,9 @@ def main():
         ('hk_hstech_no_trade_band', 'hk-distinct-screen-20261203-v1712', '港股 · 恒科免調倉區間'),
         ('us_card_delinquency_sector', 'us-distinct-screen-20261203-v1713', '美股 · 信用卡逾期與消費輪換'),
         ('hk_03195_matched_holding_horizon', 'hk-03195-duration-matched-20261203-v1714', '港股 · 03195一年與提前退出'),
+        ('hk_03110_dividend_fee_skip', 'hk-distinct-screen-20261203-v1715', '港股 · 03110除淨換手'),
+        ('us_dividend_rebalancing_low_weight', 'us-distinct-screen-20261203-v1716', '美股 · 股息補低配'),
+        ('us_spym_one_third_annual_stress', 'us-spym-one-third-budget-stress-20261203-v1717', '美股 · 標普三分之一倉早期壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
