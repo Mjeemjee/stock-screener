@@ -6414,6 +6414,8 @@ def main():
         ('us_spym_dividend_cash_hurdle', 'us-distinct-screen-20261203-v1765', '美股 · 股息超過現金利息'),
         ('us_industrial_loan_delinquency', 'us-distinct-screen-20261203-v1767', '美股 · 企業逾期與工業股'),
         ('hk_03195_morning_quarter', 'hk-03195-morning-quarter-20261203-v1766', '港股 · 03195上午入場持三月'),
+        ('us_payroll_withholding_equity', 'us-distinct-screen-20261203-v1769', '美股 · 工資預扣稅與股倉'),
+        ('hk_03195_morning_quarter_2025', 'hk-03195-morning-quarter-2025-20261203-v1768', '港股 · 03195上午持三月後段'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
