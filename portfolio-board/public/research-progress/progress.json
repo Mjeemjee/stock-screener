@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T21:54:33.051427+08:00",
+  "updated_at": "2026-12-03T22:01:46.501265+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195雙邊成本",
+        "status": "snapshot",
+        "task": "12月3日三檔壓力下全上午樂觀上界仍虧約81／94／106港元；累計兩小時0/8、全上午0/9淨正。"
+      },
+      {
+        "name": "美股 · 大盤回撤轉等權",
+        "status": "snapshot",
+        "task": "後段毛23.98%低於同敞口25.47%，回撤亦更高；一萬檔有一季半倉買不起一股IVV，篩退。"
+      },
+      {
+        "name": "港股 · 人民幣相對新元",
+        "status": "snapshot",
+        "task": "早段去最佳後落後同敞口；晚段一萬檔淨虧159.66港元，落後貨基，篩退。"
+      },
       {
         "name": "紙面 · 03195價量與短債第八場",
         "status": "snapshot",
@@ -20222,7 +20237,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T21:54:37.746101+08:00",
+    "checked_at": "2026-12-03T22:01:56.209326+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20454,7 +20469,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T21:54:34.701041+08:00",
+    "checked_at": "2026-12-03T22:01:49.271753+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20550,7 +20565,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "e3d92c56d4aa196ec2ae4b75c87d04e133599b2984ded585990dbde7464d577c",
+    "mining_team": "8ba2c6fa143f5e73a9fb192510feeeea154986a389cab449ceddd09172e909c5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21726,7 +21741,10 @@
     "hk_03195_retry_official_execution": "c2c2563adcb316780085d730486d8b6b8feef8a25550027632051974d57ed9af",
     "us_ijr_issuer_distribution": "8c5f265fce7f810d7d4e9ddda9e31c2f00a98271400cd2540460cd9cdd7cc70e",
     "hk_hstech_gap_reversal_rate": "cf684193766a778880dd6cdbe6129a62b68dbda40ef94679eb7cbc8ddc96053b",
-    "hk_us_dec03_observed_evidence": "409da43aac806a404ba8a3649813ff4add5364a7fd650c5a0059c0361821064f"
+    "hk_us_dec03_observed_evidence": "409da43aac806a404ba8a3649813ff4add5364a7fd650c5a0059c0361821064f",
+    "hk_cnh_sgd_dividend_rotation": "afab63f155f8cfd97ec682ed98cedbb13e9ec41449925b8a83c63e2a38f6d864",
+    "us_ivv_drawdown_equalweight": "facb280ff132348940504c269e454941abd8d619ea04a0a2e7ca21f88461cd49",
+    "hk_03195_dec03_round_trip": "df4e1a953e8f6e5e699c016c7673203487441cca600b639088b43af633064482"
   },
   "filing_event": {
     "sources": [

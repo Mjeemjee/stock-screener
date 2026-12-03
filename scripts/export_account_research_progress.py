@@ -6402,6 +6402,9 @@ def main():
         ('us_ijr_issuer_distribution', 'us-ijr-distributions-20261203-v1753', '美股 · 小盤股息復算'),
         ('hk_hstech_gap_reversal_rate', 'hk-distinct-screen-20261203-v1754', '港股 · 恆科低開收復率'),
         ('hk_us_dec03_observed_evidence', 'hk-us-dec03-evidence-20261203-v1755', '紙面 · 03195價量與短債第八場'),
+        ('hk_cnh_sgd_dividend_rotation', 'hk-distinct-screen-20261203-v1756', '港股 · 人民幣相對新元'),
+        ('us_ivv_drawdown_equalweight', 'us-distinct-screen-20261203-v1757', '美股 · 大盤回撤轉等權'),
+        ('hk_03195_dec03_round_trip', 'hk-03195-dec03-round-trip-20261203-v1758', '港股 · 03195雙邊成本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
