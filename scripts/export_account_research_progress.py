@@ -6268,6 +6268,9 @@ def main():
         ('progress_export_input_read_audit', 'progress-export-read-audit-20261203-v1619', '研究頁 · 原件重驗耗時'),
         ('us_dec02_nasdaq_ranges', 'us-dec02-nasdaq-range-check-20261203-v1620', '美股 · Nasdaq區間核查'),
         ('us_short_credit_dec02_intake', 'us-short-credit-dec02-intake-20261203-v1621', '美股 · 短債原帳取證'),
+        ('hk_market_breadth_low_codes', 'hk-distinct-screen-20261203-v1622', '港股 · 上漲寬度'),
+        ('us_major_restructuring_filing', 'us-distinct-screen-20261203-v1623', '美股 · 重大重組公告'),
+        ('hk_gaoteng_liquid_cash_baseline', 'hk-gaoteng-hkd-cash-source-20261203-v1624', '港股 · 高騰港元現金基準'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T09:54:45.610751+08:00",
+  "updated_at": "2026-12-03T10:04:19.377580+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 09:54 HKT",
+    "team_updated_at": "2026-12-03 10:04 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 高騰港元現金基準",
+        "status": "snapshot",
+        "task": "高騰港元P類1,900日雙源，一次0.06%費三月79/88窗正，三檔中位44／88／132港元；仍待券商精確份額條款。"
+      },
+      {
+        "name": "美股 · 重大重組公告",
+        "status": "snapshot",
+        "task": "重大重組15窗雙源，14窗一萬可買；全段毛−30.33%輸同日SPY−9.82%，篩退。"
+      },
+      {
+        "name": "港股 · 上漲寬度",
+        "status": "snapshot",
+        "task": "180份港交所日报与25双源开盘。03067一萬半倉8/8可買，兩開發段仍虧，篩退。"
+      },
       {
         "name": "美股 · 短債原帳取證",
         "status": "snapshot",
@@ -19545,7 +19560,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T09:54:47.734306+08:00",
+    "checked_at": "2026-12-03T10:04:21.475453+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19777,7 +19792,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T09:54:46.471150+08:00",
+    "checked_at": "2026-12-03T10:04:20.373356+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19873,7 +19888,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "507fbaec91fc3bff6224aea7001bf0bfa29c627cfae3b45dc39352b5704b47c2",
+    "mining_team": "c7dd550e78fec57050ebc3d5ae0b8d4c17bf3fa0d85bc104b528e3cc8dce01d7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20914,7 +20929,10 @@
     "us_leisure_quits": "e5cb4dad8232ed69d93891be41e8eab2c52114462d2d94c34b1ef785fce91e2b",
     "progress_export_input_read_audit": "e6a4b5af3c1499f88505eb152610e862d18f4765db0474ad4bef0f8b151a6b24",
     "us_dec02_nasdaq_ranges": "16bbcca9493c3e25e12bdc0a46b96ff9ff3ffb48cf91161a1d98a99921e19acd",
-    "us_short_credit_dec02_intake": "7167d3ccee5f5f0814122cae7a57bc1ff2c905a1e737369c674fdf35cb969e32"
+    "us_short_credit_dec02_intake": "7167d3ccee5f5f0814122cae7a57bc1ff2c905a1e737369c674fdf35cb969e32",
+    "hk_market_breadth_low_codes": "e1d6ba7e742c78faf068d8f4ef73c3d106f223894f21fadee81e3feebde4b9fc",
+    "us_major_restructuring_filing": "56b27be9f85a6975d551d52ac4f28371d84aa816f81a3cce142741d269f73eda",
+    "hk_gaoteng_liquid_cash_baseline": "5177eb6fee38a8c33e4619485395b72e7f2aacc3d21088fe694b2019fee8b0c9"
   },
   "filing_event": {
     "sources": [
