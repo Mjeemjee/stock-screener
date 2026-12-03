@@ -6568,6 +6568,10 @@ def main():
         ('us_insurance_claims_rotation', 'us-distinct-screen-20261204-v1920', '美股 · 保險行業因子'),
         ('us_insurance_claims_2026_holdout', 'us-insurance-2026-holdout-20261204-v1921', '美股 · 保險因子2026留存'),
         ('us_spym_dec04_budget', 'us-spym-dec04-budget-20261204-v1918', '美股 · SPYM前收與預算'),
+        ('hk_foreign_repo_share', 'hk-distinct-screen-20261204-v1923', '港股 · 外國官方逆回購份額'),
+        ('us_utility_regulatory_assets', 'us-distinct-screen-20261204-v1924', '美股 · 公用事業淨監管資產'),
+        ('us_spym_close_revision', 'us-spym-close-revision-20261204-v1922', '美股 · SPYM收盤資料修訂'),
+        ('us_dgro_split_date_diagnostic', 'us-dgro-split-date-20261204-v1925', '紙面 · DGRO拆股日曆覆蓋'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
