@@ -6462,6 +6462,8 @@ def main():
         ('us_spym_forward_budget_precheck', 'us-spym-forward-budget-precheck-20261204-v1812', '美股 · SPYM小倉前向資格'),
         ('hk_office_grade_rent', 'hk-distinct-screen-20261204-v1815', '港股 · 甲乙級寫字樓租金'),
         ('us_spym_forward_intake', 'us-spym-forward-intake-20261204-v1814', '美股 · SPYM盤前登記演練'),
+        ('hk_hstech_intraday_range', 'hk-distinct-screen-20261204-v1817', '港股 · 恒科日內極差及收盤波動'),
+        ('us_spym_two_year_cohort_robustness', 'us-spym-two-year-cohort-robustness-20261204-v1816', '美股 · SPYM兩年起始日穩健性'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
