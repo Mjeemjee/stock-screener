@@ -6373,9 +6373,9 @@ def main():
         ('hk_consumption_voucher_landlord', 'hk-distinct-screen-20261203-v1724', '港股 · 消費券與商場業主'),
         ('us_japan_partial_currency_hedge', 'us-distinct-screen-20261203-v1725', '美股 · 日本股票固定半對沖'),
         ('us_spym_position_budget_comparison', 'us-spym-position-budget-paired-20261203-v1726', '美股 · 標普倉位與回撤'),
-        ('hk_hstech_short_interest_divergence', 'hk-distinct-screen-20261203-v1727', '港股 · 恒科櫃台短售背離'),
         ('us_sp500_illiquidity_wrapper', 'us-distinct-screen-20261203-v1728', '美股 · 等權與市值權重流動性'),
         ('us_spym_position_intraday_drawdown', 'us-spym-position-intraday-risk-20261203-v1729', '美股 · 標普盤中倉位回撤'),
+        ('hk_hstech_short_interest_divergence', 'hk-distinct-screen-20261203-v1727', '港股 · 恒科櫃台短售背離'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
