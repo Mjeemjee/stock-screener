@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:57:25.156730+08:00",
+  "updated_at": "2026-12-04T04:03:18.019374+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債第八場成本歸因",
+        "status": "snapshot",
+        "task": "短債第八場：兩萬VCSH正常場模型−302.20港元，換匯約−199；相對美元現金仍−103.14。八帳已獨核。"
+      },
+      {
+        "name": "美股 · 加元澳元與行業配置",
+        "status": "snapshot",
+        "task": "加元對澳元行業配置24季，後段勝同敞口，早段回撤21.56%越風險線，篩退。"
+      },
+      {
+        "name": "港股 · 中日相對進口價格",
+        "status": "snapshot",
+        "task": "中日進口價相對因子16季齊，早段持有毛虧，晚段零觸發，同全高騰。"
+      },
       {
         "name": "美股 · SPYM提前退出",
         "status": "snapshot",
@@ -20872,7 +20887,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T03:57:26.599130+08:00",
+    "checked_at": "2026-12-04T04:03:19.501679+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21104,7 +21119,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T03:57:25.659871+08:00",
+    "checked_at": "2026-12-04T04:03:18.580166+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21200,7 +21215,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ed07a75705eb4cd3c78b65493fd80635f501744e7ae6a0d25090177cbc03d202",
+    "mining_team": "dd7d0392c29870e9f89b85a6c2ccea396ed36d56cbf1a067b6c28c4a3f129c34",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22506,7 +22521,10 @@
     "hk_03034_partial_fill_order_cost": "e2a2404d2c2d9dbe9b396ed3b77071171fea42752327413a3cdb13112cfa13eb",
     "hk_tech_ecommerce_calendar": "0456e0be0fccdfe20058b6ca7f4eefeecde38c4fe1dbcbce6dfc423f3384bcea",
     "us_vvix_vix_divergence": "28357867eea712b76d438ece30e8b4d792f27ad8b780ff0518bb8b07b3b3cb59",
-    "us_spym_early_liquidation": "3e3f4246f022957a287f8988b6c7e3d3cff83fe1c776dbb943dbbafe61cbdb75"
+    "us_spym_early_liquidation": "3e3f4246f022957a287f8988b6c7e3d3cff83fe1c776dbb943dbbafe61cbdb75",
+    "hk_relative_import_prices": "e1b0f2d01ec8d8be6c8df6e60865f0a381e005118b48cf1fd87307de4a024589",
+    "us_cadaud_sector_switch": "562fa16d945b27fa92c68f93a1e058727157ef9104e167ed139b28c864ffed00",
+    "us_short_credit_paper_friction": "601cea35e49fa7ebdf9d91c200f13c11f175ea12ffc52b0b4dcfe40a87012b4c"
   },
   "filing_event": {
     "sources": [
