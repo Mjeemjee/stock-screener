@@ -6340,6 +6340,9 @@ def main():
         ('hk_gold_fourth_quarter_holding', 'hk-distinct-screen-20261203-v1691', '港股 · 黃金第四季持有'),
         ('us_dev_exus_quality_sleeve', 'us-distinct-screen-20261203-v1692', '美股 · 海外品質曝險'),
         ('us_vtip_hk_purchasing_power', 'us-vtip-hk-purchasing-power-20261203-v1693', '港美 · 一年期購買力'),
+        ('hk_settlement_earlier_exit', 'hk-distinct-screen-20261203-v1694', '港股 · 提早交收退出'),
+        ('us_fomc_quarterly_day1', 'us-distinct-screen-20261203-v1695', '美股 · 季末聯儲例會首天'),
+        ('us_vtip_real_yield_regime', 'us-vtip-real-yield-regimes-20261203-v1696', '美股 · VTIP實質利率'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
