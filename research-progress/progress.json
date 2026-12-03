@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:15:56.952615+08:00",
+  "updated_at": "2026-12-04T02:22:59.049898+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 高點補證與篩退原因",
+        "status": "snapshot",
+        "task": "20條機制初始14條經濟落後；來源補後15條。另補03110三日，後段24/24可評分，毛910.70低於同敞口1057.83。"
+      },
+      {
+        "name": "美股 · 隱含相關性切換",
+        "status": "snapshot",
+        "task": "隱含相關性切換後段20.54%落後同地域21.15%，且回撤較大，篩退。"
+      },
+      {
+        "name": "港股 · 日圓槓桿倉位與高息",
+        "status": "snapshot",
+        "task": "日圓槓桿倉位兩段毛過，但一萬整手壓力早段淨虧261.57，後段淨正467.05，篩退。"
+      },
       {
         "name": "美股 · SCHB拆股前下跌段",
         "status": "snapshot",
@@ -20647,7 +20662,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:15:58.353577+08:00",
+    "checked_at": "2026-12-04T02:23:00.375570+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20879,7 +20894,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:15:57.453543+08:00",
+    "checked_at": "2026-12-04T02:22:59.539799+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20975,7 +20990,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b9c049eaf901db438f6a77f36c732538a624924681c6a1bf7b4aeba942b7a9c4",
+    "mining_team": "a36100e6e47df8140790f5cf491d940f4420ef488423ae1d5b881981c61505f7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22236,7 +22251,10 @@
     "us_schb_spym_one_sixth": "de13fb404266e4acf9de953e116ce5f2f18899171cd77ff54cb49dd5cbfa1d8a",
     "hk_dividend_volume_close_position": "e92d02309ae479275a6a041ff8e7b472c4eee0db64f984e4bc597edd9d1c0fc3",
     "us_u6_u3_labor_shortfall": "20dfa6ce111df8dc91afd9dc33f56888ba1806d48c47678a5703222cb6183517",
-    "us_schb_spym_2022_downside": "4192b57fcd97a146db8ec262a95c4797eab905782c65b9d6dddfe329ad64d08c"
+    "us_schb_spym_2022_downside": "4192b57fcd97a146db8ec262a95c4797eab905782c65b9d6dddfe329ad64d08c",
+    "hk_yen_tff_03110": "263909158b2a603a79ec7feb5cffab0c9b82b95c042f4a3698a13a2df8a76b10",
+    "us_cor3m_vea_spym": "b68b33355900d4ab10070edefea42540d16181bf0e34cde7e5afb594fdb5d549",
+    "research_qualification_repair": "bd2055c4130cd5341e7e2f1825e8159376640ddaff3b2f3748f6271a8703fddc"
   },
   "filing_event": {
     "sources": [
