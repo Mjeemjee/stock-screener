@@ -6283,6 +6283,10 @@ def main():
         ('us_tax_deadline_muni', 'us-distinct-screen-20261203-v1634', '美股 · 報稅限期市政債'),
         ('hk_gaoteng_futu_product_map', 'hk-gaoteng-futu-channel-20261203-v1635', '港股 · 高騰富途份額'),
         ('hk_03440_missing_open_sensitivity', 'hk-03440-missing-open-sensitivity-20261203-v1636', '港股 · 03440月首補證'),
+        ('hk_financial_aa_credit_spread', 'hk-distinct-screen-20261203-v1637', '港股 · 金融與非金融短期資金差'),
+        ('us_spym_spy_carrier_2020', 'us-distinct-screen-20261203-v1638', '美股 · 同指數不同ETF'),
+        ('us_spts_dividend_fee_floor', 'us-spts-dividend-fee-floor-20261203-v1640', '美股 · 短債分派費用'),
+        ('us_spym_spts_gaoteng', 'us-spym-spts-gaoteng-comparison-20261203-v1639', '港美 · 股票短債對高騰'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
