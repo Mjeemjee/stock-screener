@@ -6449,6 +6449,9 @@ def main():
         ('hk_efbn_tender_tail', 'hk-distinct-screen-20261204-v1801', '港股 · 港元票據中標尾差'),
         ('us_spym_spts_band', 'us-distinct-screen-20261204-v1802', '美股 · 股票短債偏離帶'),
         ('hk_local_bond_cash_execution', 'hk-local-bond-cash-execution-20261204-v1800', '港股 · 港元債券及貨基成交資格'),
+        ('hk_gold_cftc_concentration', 'hk-distinct-screen-20261204-v1804', '港股 · 黃金大戶持倉集中度'),
+        ('us_spym_weekday_overnight', 'us-distinct-screen-20261204-v1805', '美股 · 普通交易日隔夜收益'),
+        ('us_vti_bil_dec02_market_bridge', 'us-vti-bil-dec02-market-bridge-20261204-v1803', '美股 · VTI／BIL首場價量補證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
