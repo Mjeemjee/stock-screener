@@ -6393,6 +6393,9 @@ def main():
         ('hk_redchips_relative_hscei', 'hk-distinct-screen-20261203-v1744', '港股 · 紅籌相對國企指數'),
         ('us_energy_tech_diversification', 'us-distinct-screen-20261203-v1745', '美股 · 能源與科技分散'),
         ('hk_03195_two_hour_round_trip_bounds', 'hk-03195-two-hour-round-trip-bounds-20261203-v1746', '港股 · 03195兩小時雙邊費用'),
+        ('hk_03110_breakout_breadth', 'hk-distinct-screen-20261203-v1747', '港股 · 03110突破廣度'),
+        ('us_growth_value_turnover_buffer', 'us-distinct-screen-20261203-v1748', '美股 · 成長價值換倉門檻'),
+        ('hk_03195_limit_order_entry_retry', 'hk-03195-first-week-entry-retry-20261203-v1749', '港股 · 03195月初限價重試'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
