@@ -6399,6 +6399,8 @@ def main():
         ('hk_hsi_industry_earnings_breadth', 'hk-distinct-screen-20261203-v1750', '港股 · 恆指行業盈利廣度'),
         ('us_ijr_profitability_price', 'us-distinct-screen-20261203-v1751', '美股 · 小盤盈利資格'),
         ('hk_03195_retry_official_execution', 'hk-03195-retry-execution-evidence-20261203-v1752', '港股 · 03195重試官方價量'),
+        ('us_ijr_issuer_distribution', 'us-ijr-distributions-20261203-v1753', '美股 · 小盤股息復算'),
+        ('hk_hstech_gap_reversal_rate', 'hk-distinct-screen-20261203-v1754', '港股 · 恆科低開收復率'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
