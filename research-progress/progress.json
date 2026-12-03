@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T09:43:59.312299+08:00",
+  "updated_at": "2026-12-03T09:54:45.610751+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9007,7 +9007,7 @@
     "milestone_label": "历史候选交付完成（里程碑）",
     "evidence_label": "稳定盈利与持续性尚未证实",
     "task": "T-012",
-    "team_updated_at": "2026-12-03 09:43 HKT",
+    "team_updated_at": "2026-12-03 09:54 HKT",
     "active_work": {
       "account": false,
       "registration": false,
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短債原帳取證",
+        "status": "snapshot",
+        "task": "VCSH／VGSH原帳七場、8筆模型成交；12/02行情與發行人都未達門檻，零新增。"
+      },
+      {
+        "name": "美股 · Nasdaq區間核查",
+        "status": "snapshot",
+        "task": "09:49 Nasdaq對VTI/BIL三種範圍各測，六份均缺12/02，原紙面無新增。"
+      },
+      {
+        "name": "研究頁 · 原件重驗耗時",
+        "status": "snapshot",
+        "task": "隔離重驗讀取1.439 GB，重複雜湊僅約2.9%；保留完整原件驗證。"
+      },
+      {
+        "name": "美股 · 休閒酒店離職差",
+        "status": "snapshot",
+        "task": "休閒酒店相對離職差38窗，後段-0.88%低於同曝險+0.62%，篩退。"
+      },
+      {
+        "name": "港股 · 恒指權證成交結構",
+        "status": "snapshot",
+        "task": "恒指認購權證佔比上升信號，兩段去最佳持股後均輸同曝險，一萬半倉0/8可買一手，篩退。"
+      },
       {
         "name": "港股 · 00977申購取證",
         "status": "snapshot",
@@ -19520,7 +19545,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T09:44:08.914889+08:00",
+    "checked_at": "2026-12-03T09:54:47.734306+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -19752,7 +19777,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T09:44:02.043525+08:00",
+    "checked_at": "2026-12-03T09:54:46.471150+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -19848,7 +19873,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5de85f75d32e11db756b4be47f42c20f159569014b6d859d41062601d7d571f7",
+    "mining_team": "507fbaec91fc3bff6224aea7001bf0bfa29c627cfae3b45dc39352b5704b47c2",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -20884,7 +20909,12 @@
     "hk_structured_turnover_share": "f6a5a71460cdfff567aa319aefcb125966bc57f2c162be8f9ef0492c9ed7701e",
     "us_deferred_revenue_growth": "b4dde8d7388b190bf7e10ab6c03dd3ed5332b40af38f9f9213875296733e6983",
     "us_dec02_paper_delayed_check": "4119f76f4d5c8b60462fa1c1f05bd1460e90aad131910d6479878ac44baa295c",
-    "hk_ipo_00977_cash_terms": "9368097f0d6e4b1cbec57ff81b491406d2709629b0299b10434fcca6ca5f835f"
+    "hk_ipo_00977_cash_terms": "9368097f0d6e4b1cbec57ff81b491406d2709629b0299b10434fcca6ca5f835f",
+    "hk_hsi_warrant_activity": "ef3c1599c5a7e4701e9e395a1120bee3f72598786722e515c9cbe12f469a8044",
+    "us_leisure_quits": "e5cb4dad8232ed69d93891be41e8eab2c52114462d2d94c34b1ef785fce91e2b",
+    "progress_export_input_read_audit": "e6a4b5af3c1499f88505eb152610e862d18f4765db0474ad4bef0f8b151a6b24",
+    "us_dec02_nasdaq_ranges": "16bbcca9493c3e25e12bdc0a46b96ff9ff3ffb48cf91161a1d98a99921e19acd",
+    "us_short_credit_dec02_intake": "7167d3ccee5f5f0814122cae7a57bc1ff2c905a1e737369c674fdf35cb969e32"
   },
   "filing_event": {
     "sources": [
