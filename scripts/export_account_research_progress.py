@@ -6313,6 +6313,9 @@ def main():
         ('hk_gold_producer_short_oi', 'hk-distinct-screen-20261203-v1665', '港股 · 黃金生產商空倉'),
         ('us_high_propensity_business_share', 'us-distinct-screen-20261203-v1666', '美股 · 潛在僱主企業申請佔比'),
         ('us_vti_gaoteng_rolling_funding', 'us-vti-gaoteng-rolling-funding-20261203-v1664', '港美 · 一年期按股數換匯'),
+        ('hk_disclosure_date_compression', 'hk-distinct-screen-20261203-v1667', '港股 · 科技業績披露時間差'),
+        ('us_personal_savings_retail_tilt', 'us-distinct-screen-20261203-v1668', '美股 · 居民儲蓄率與零售'),
+        ('us_vti_gaoteng_pricing_stress', 'us-vti-gaoteng-pricing-stress-20261203-v1669', '港美 · 貨基申贖價格壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
