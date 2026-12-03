@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:54:18.396761+08:00",
+  "updated_at": "2026-12-04T02:01:41.534544+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 高騰現金對照前向意向",
+        "status": "snapshot",
+        "task": "12/04 01:58已封三檔虛擬意向；待同日三類NAV，零持倉，排除舊12/08付款。"
+      },
+      {
+        "name": "美股 · 兩類股息基金平滑度",
+        "status": "snapshot",
+        "task": "VIG＋SCHD季度現金波動未低於SCHD單腿，一萬兩段均虧，淘汰。"
+      },
+      {
+        "name": "港股 · 恒科季首五日",
+        "status": "snapshot",
+        "task": "恒科季首五場早晚相比同季對照落後142.69／327.29港元，雙段毛篩淘汰。"
+      },
       {
         "name": "港股 · 高騰派息類現金流",
         "status": "snapshot",
@@ -20602,7 +20617,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T01:54:19.834504+08:00",
+    "checked_at": "2026-12-04T02:01:42.945105+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20834,7 +20849,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T01:54:18.921545+08:00",
+    "checked_at": "2026-12-04T02:01:42.055442+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20930,7 +20945,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "54ff8dfb23ad2ac7012860b49b9317a9d44aa744bb457beaa5a17f4adb7354f7",
+    "mining_team": "f690e9ec1f20db1d2db7fb93d099b7670ee55f2fcb136162b15d29bfb175f1c9",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22182,7 +22197,10 @@
     "us_spym_post_open_sensitivity": "a50279427fade29c409aa0270a1c57fdb6c6d85f47015a95528db8be1bd76e4f",
     "hk_hstech_path_efficiency": "18e42378dbac737fb4f3f1b90230babec883014741f89be6253b4d4b21901761",
     "us_ijr_iwm_turnover": "0770ef52ad414078e2ed49b686ddf3c39aa7ad632de47625e01bfdfb2e53a6f2",
-    "hk_gaoteng_distribution_class": "ae16c4d40937ff72f048d88d7843026ad3be16f3c5f49b1870176beb9adb82b6"
+    "hk_gaoteng_distribution_class": "ae16c4d40937ff72f048d88d7843026ad3be16f3c5f49b1870176beb9adb82b6",
+    "hk_hstech_quarter_first_week": "2f476c8580bb87dc0c53f89e8fd42bb4dbca10f64338f3636232eabe685c7642",
+    "us_vig_schd_distribution_smoothness": "eae8047b5ee3a030b7a22c5d0e53d308ee937961daeb7802b055c0406b5d16a9",
+    "hk_gaoteng_paper_cash_benchmark": "6c65e7be7a51321d3e0852edd4789382fe0b34b7e445f5dd0719a072fc1f4ac8"
   },
   "filing_event": {
     "sources": [

@@ -6478,6 +6478,9 @@ def main():
         ('hk_hstech_path_efficiency', 'hk-distinct-screen-20261204-v1830', '港股 · 恒科價格路徑效率'),
         ('us_ijr_iwm_turnover', 'us-distinct-screen-20261204-v1831', '美股 · 小盤成交額輪動'),
         ('hk_gaoteng_distribution_class', 'hk-gaoteng-distribution-class-20261204-v1829', '港股 · 高騰派息類現金流'),
+        ('hk_hstech_quarter_first_week', 'hk-distinct-screen-20261204-v1833', '港股 · 恒科季首五日'),
+        ('us_vig_schd_distribution_smoothness', 'us-distinct-screen-20261204-v1834', '美股 · 兩類股息基金平滑度'),
+        ('hk_gaoteng_paper_cash_benchmark', 'hk-gaoteng-paper-cash-benchmark-20261204-v1832', '港股 · 高騰現金對照前向意向'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
