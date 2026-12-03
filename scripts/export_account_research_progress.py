@@ -6535,6 +6535,10 @@ def main():
         ('hk_relative_import_prices', 'hk-distinct-screen-20261204-v1887', '港股 · 中日相對進口價格'),
         ('us_cadaud_sector_switch', 'us-distinct-screen-20261204-v1888', '美股 · 加元澳元與行業配置'),
         ('us_short_credit_paper_friction', 'us-short-credit-paper-friction-20261204-v1886', '紙面 · 短債第八場成本歸因'),
+        ('hk_private_vacancy_employment', 'hk-distinct-screen-20261204-v1890', '港股 · 私營職缺與就業'),
+        ('us_high_volume_up_days', 'us-distinct-screen-20261204-v1891', '美股 · 行業放量上漲日'),
+        ('us_sector_win_frequency', 'us-sector-win-frequency-control-20261204-v1892', '美股 · 行業上漲頻率對照'),
+        ('hk_03086_cash_gap', 'hk-03086-cash-gap-20261204-v1889', '紙面 · 03086缺口現金診斷'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
