@@ -6484,6 +6484,9 @@ def main():
         ('hk_wti_term_hk_dividend', 'hk-distinct-screen-20261204-v1836', '港股 · WTI近遠月與高息股'),
         ('us_vea_clock_gap', 'us-distinct-screen-20261204-v1837', '美股 · 兩地換鐘時間差'),
         ('us_schb_spym_one_sixth', 'us-schb-spym-one-sixth-20261204-v1835', '美股 · SCHB與SPYM整股比較'),
+        ('hk_dividend_volume_close_position', 'hk-distinct-screen-20261204-v1839', '港股 · 高成交日收盤位置'),
+        ('us_u6_u3_labor_shortfall', 'us-distinct-screen-20261204-v1840', '美股 · 廣義失業差'),
+        ('us_schb_spym_2022_downside', 'us-schb-spym-2022-downside-20261204-v1838', '美股 · SCHB拆股前下跌段'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
