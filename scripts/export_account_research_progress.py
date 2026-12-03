@@ -6552,6 +6552,10 @@ def main():
         ('us_z1_company_equity_valuation', 'us-distinct-screen-20261204-v1904', '美股 · 企業股權估值與倉位'),
         ('us_spym_fee_size_change', 'us-spym-three-month-fee-resize-20261204-v1905', '美股 · 免固定費後重新定股'),
         ('us_spym_three_month_flat_fee', 'us-spym-three-month-flat-fee-20261204-v1902', '美股 · SPYM三個月固定費'),
+        ('hk_03110_price_staleness', 'hk-distinct-screen-20261204-v1907', '港股 · 高息ETF一檔內收盤'),
+        ('us_wage_distribution_alfr_only', 'us-distinct-screen-20261204-v1908', '美股 · 工資分位原快照'),
+        ('us_wage_distribution_bls_repair', 'us-wage-distribution-source-repair-20261204-v1909', '美股 · 工資分位補初報'),
+        ('us_spym_arca_open_codes', 'us-spym-arca-open-conditions-20261204-v1906', '美股 · SPYM開盤成交條件'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

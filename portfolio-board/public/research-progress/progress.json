@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T04:43:07.918840+08:00",
+  "updated_at": "2026-12-04T04:55:13.930190+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM開盤成交條件",
+        "status": "snapshot",
+        "task": "SPYM Arca 12月2日一筆開市成交86.85／102074股；官方免費競價工具未列SPYM，路由仍待證。"
+      },
+      {
+        "name": "美股 · 工資分位補初報",
+        "status": "snapshot",
+        "task": "七份BLS原表補齊24季；工資分位規則兩段毛輸同敞口，三萬費後回撤20.40%，篩退。"
+      },
+      {
+        "name": "美股 · 工資分位原快照",
+        "status": "snapshot",
+        "task": "低收入工資分位原快照只有17／24季合規，原版本停在來源檢查，未計收益。"
+      },
+      {
+        "name": "港股 · 高息ETF一檔內收盤",
+        "status": "snapshot",
+        "task": "03110一檔內收盤相對頻率，36月齊；後段毛輸同敞口，去最佳後落後441港元，篩退。"
+      },
       {
         "name": "美股 · SPYM三個月固定費",
         "status": "snapshot",
@@ -20972,7 +20992,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T04:43:09.371191+08:00",
+    "checked_at": "2026-12-04T04:55:15.403103+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21204,7 +21224,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T04:43:08.430031+08:00",
+    "checked_at": "2026-12-04T04:55:14.465766+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21300,7 +21320,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5e929ad1e24f6da174e13582de16d17394a61b2aeeadf83ad8e8e81e8c06bbff",
+    "mining_team": "3712d30e497845bf8db41c28f8da08c87df571dfdb524cfa9a18090ebecf2d95",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22626,7 +22646,11 @@
     "hk_03110_friction_discount": "34e90466bbce8f7e2eaf759e7da32447c3ae9168bc527fd961ca8f8cc5591e86",
     "us_z1_company_equity_valuation": "faa8c38fe16a1cb895d36552ae45419cec8e58e39fcf72a29cc5b76c741ac5c7",
     "us_spym_fee_size_change": "311be83632d088270efd8009da2fd9132b78729aba7f331722bfe628bff5e473",
-    "us_spym_three_month_flat_fee": "7ac027ddc92027ce94b90cd3bd5510d7028069006a8b1c1638ad0451c670c481"
+    "us_spym_three_month_flat_fee": "7ac027ddc92027ce94b90cd3bd5510d7028069006a8b1c1638ad0451c670c481",
+    "hk_03110_price_staleness": "acf02885e5fef9f6be267223a25cd71c8b6f1d6be8eb3406087eb5580ba472b1",
+    "us_wage_distribution_alfr_only": "01197219715f6aab26a9be763c8ca8029e1c54357c5029fe35c87b952dfecec4",
+    "us_wage_distribution_bls_repair": "0066fd2b9c336c15f9cf88312e0f68c875a08bfcbfe130358b8c8a28ff1e3395",
+    "us_spym_arca_open_codes": "b55ebe5c1232eebe64c674fabc5b44775d53b92baaa1dc354c4014f7fcd26a26"
   },
   "filing_event": {
     "sources": [
