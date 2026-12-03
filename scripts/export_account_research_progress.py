@@ -6328,6 +6328,9 @@ def main():
         ('hk_gold_cross_listing_ratio', 'hk-distinct-screen-20261203-v1679', '港股 · 港紐黃金相對價'),
         ('us_bil_coupons_fund_spym', 'us-distinct-screen-20261203-v1680', '美股 · 短債分派買股票'),
         ('hk_03195_cash_hurdle', 'hk-03195-cash-hurdle-20261203-v1681', '港股 · 03195有息現金門檻'),
+        ('hk_quarterly_two_step_entry', 'hk-distinct-screen-20261203-v1682', '港股 · 季度分批建倉'),
+        ('us_quarterly_limit_entry_wait', 'us-distinct-screen-20261203-v1683', '美股 · 季首限價等待'),
+        ('us_vti_timing_smaller_static', 'us-vti-timing-smaller-static-20261203-v1684', '美股 · 均線與固定小倉'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
