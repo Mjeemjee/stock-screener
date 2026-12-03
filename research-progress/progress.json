@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T04:12:33.575460+08:00",
+  "updated_at": "2026-12-04T04:19:45.540357+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · SGOV現金及來源缺口",
+        "status": "snapshot",
+        "task": "SGOV 12月2日公開三路收100.42，四組現金不動。原入口連線逾時，11月17日量修訂仍阻斷，已獨核。"
+      },
+      {
+        "name": "美股 · 標普等權季調窗口",
+        "status": "snapshot",
+        "task": "等權季調27窗，早晚兩段RSP均輸同窗IVV，去最佳落後4.05%，篩退。"
+      },
+      {
+        "name": "港股 · 高低價估計買賣價差",
+        "status": "snapshot",
+        "task": "03110買賣價差估計48月雙源齊，前段毛虧、後段輸同敞口及高低比例，篩退。"
+      },
       {
         "name": "紙面 · 03086缺口現金診斷",
         "status": "snapshot",
@@ -20907,7 +20922,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T04:12:35.004713+08:00",
+    "checked_at": "2026-12-04T04:19:46.846339+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21139,7 +21154,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T04:12:34.082758+08:00",
+    "checked_at": "2026-12-04T04:19:46.011240+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21235,7 +21250,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5ef8b0df5de25c513b2c5ffe1a7a738a5d5b31d160a725c95d0ea5fd9482d926",
+    "mining_team": "6e6dd3f483d55e55d6f85abc8fdb6ea4257bcc2c0664084baa8598ef7b8dd353",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22548,7 +22563,10 @@
     "hk_private_vacancy_employment": "5d77b68778750a6e71c39d22db820c498d88ba3c8ee9304abbd0267866842b25",
     "us_high_volume_up_days": "febf28cb37f4868512a514cbf36801be34434cff6314c2c6b2ac5419a2e6881b",
     "us_sector_win_frequency": "e09b151b1bc807ec23fc7eff67af096a51eae7f6f4a303657e63a48a4f6e1d27",
-    "hk_03086_cash_gap": "126df1af961a7e7d2abf370b29c4147ee63d781a658aa1f8b62b4604d11700b0"
+    "hk_03086_cash_gap": "126df1af961a7e7d2abf370b29c4147ee63d781a658aa1f8b62b4604d11700b0",
+    "hk_high_low_spread_03110": "a4e4b100ce425d587c0e5319d20eb211ba26b55f1d819dacf784a204b299ae72",
+    "us_rsp_rebalance_window": "1b7748a0259110598bb9335fb32abcdf1381d88271bd4ec5c991c2ecb78d0a96",
+    "us_sgov_dec02_source_bridge": "284a0350c840db51c7a8870d04fb1ba00c86aed7829ecfa41ddaa602494a5033"
   },
   "filing_event": {
     "sources": [
