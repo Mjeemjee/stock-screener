@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:23:59.979189+08:00",
+  "updated_at": "2026-12-04T01:32:18.519253+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM分派與淨值",
+        "status": "snapshot",
+        "task": "一萬港元檔59個歷史窗口在每筆1美元壓力下股息淨額均為零；零服務費中位HK$31.91／兩年。高騰收益留在淨值中。"
+      },
+      {
+        "name": "港股 · 貿易條件補價核算",
+        "status": "snapshot",
+        "task": "補齊三場；後段毛賺102.03港元，低於同曝險957.62及固定半倉1,693.88，淘汰。"
+      },
+      {
+        "name": "美股 · 公用事業產能利用",
+        "status": "snapshot",
+        "task": "19份同期報告合格，19季均未切換XLU，與固定半倉SPYM逐季一致，未計收益。"
+      },
+      {
+        "name": "港股 · 出入口貿易條件",
+        "status": "snapshot",
+        "task": "48份公報合格；原四個固定開盤缺第二報價，轉續證。"
+      },
       {
         "name": "美股 · 公司債與國債利率敏感度",
         "status": "snapshot",
@@ -20537,7 +20557,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T01:24:01.369889+08:00",
+    "checked_at": "2026-12-04T01:32:20.000284+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20769,7 +20789,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T01:24:00.506158+08:00",
+    "checked_at": "2026-12-04T01:32:19.070700+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20865,7 +20885,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "71a9f0c7d54ff6df0378bd1b7b0d66ade645c931dcb2489ec35e6918ad1a9b40",
+    "mining_team": "9151fe1deadce6e24221cf1cf0e7cbb39b23e13c1944061fd06274843e7331c6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22104,7 +22124,11 @@
     "us_spym_forward_intake": "c144689f53d13ecaea0c649511ac1cf1e9ae7ee66e097146006694bbb673445f",
     "hk_hstech_intraday_range": "ff5d17340d423e50b9bdb07c626fda5753caa15ca1046c37b2c5717d12df5f8f",
     "us_spym_two_year_cohort_robustness": "cd2dcda337bbe4a3dfb8742a1bf1ba9fab9ec28ce7048df4a6a5440261eec774",
-    "us_lqd_ief_rate_match": "b64a18841f61abeef64d230ac35bc69f554a3ccbdd48b4597674852f014067a8"
+    "us_lqd_ief_rate_match": "b64a18841f61abeef64d230ac35bc69f554a3ccbdd48b4597674852f014067a8",
+    "hk_terms_of_trade_03110": "3da414fbec54a52694b041f1abd7cb0d8d582acae0d1a9c152c07f45b68d6a51",
+    "us_industrial_capacity_relative": "0e19f7205bd02c3a10c57174213ef83f3fdc9cd5e3d9f3d6cd432e4ad47efef1",
+    "hk_trade_terms_quote_repair": "a8ad81d971f77e92a929c51aa9a0f69a7d0aaaf3a53e7884e70bd93231528ea8",
+    "us_spym_earned_cash": "3815e8976835203e04fe07f0924fbc3a9331c0c6be4353456ca66a739ea94b4b"
   },
   "filing_event": {
     "sources": [
