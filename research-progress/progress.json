@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:42:32.517651+08:00",
+  "updated_at": "2026-12-04T02:48:02.093115+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM三段逐月損益",
+        "status": "snapshot",
+        "task": "三段二年終值盈利仍有5至8個負月；一萬2022起24個月有12個月底低於本金。前向規則不變。"
+      },
+      {
+        "name": "美股 · 地產ETF分散度",
+        "status": "snapshot",
+        "task": "IYR回撤較XLRE淺，前段三檔虧，後段三檔低於美元現金利息情景，篩退。"
+      },
+      {
+        "name": "港股 · 百貨與超市增長差",
+        "status": "snapshot",
+        "task": "香港首報48月合格，前段毛虧317.48港元，後段輸高騰326.27且只有一個持有段，篩退。"
+      },
       {
         "name": "港股 · 03195退出缺證的影響",
         "status": "snapshot",
@@ -20707,7 +20722,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:42:33.925090+08:00",
+    "checked_at": "2026-12-04T02:48:03.545327+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20939,7 +20954,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:42:33.044404+08:00",
+    "checked_at": "2026-12-04T02:48:02.613200+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21035,7 +21050,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ce0814bd7b284f76bac6fa36c5318409e5fa32566631f64be2a3643ccc1022b0",
+    "mining_team": "85ac45180427bf56ec9a031a6c2343424e2a563dad4a722cc30ab12734df1fd4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22308,7 +22323,10 @@
     "us_schb_spym_exposure_attribution": "73fc2e404f63b71fd22ab6dfcf2b37b0f38fe5e62d0b12f81d002fc80249b7c4",
     "hk_hyg_discount_03110": "8ad8075797ed0fa6711c7e3219fbc1fd8b0933b99728733a211e3fead2e52b26",
     "us_india_brazil_equal": "2c240168e6d86eae595fb22a6389847ea509a6dad91bb298a987ee44c61c9bb1",
-    "hk_03195_exit_evidence_value": "c2ab1638cf8a4d79bf74e023f82a3f5a9fea3e8e50fb23c3118b57d65932d85e"
+    "hk_03195_exit_evidence_value": "c2ab1638cf8a4d79bf74e023f82a3f5a9fea3e8e50fb23c3118b57d65932d85e",
+    "hk_department_supermarket_growth": "db4107d3de9ffeee2f5a1b44c3768c07fa6d4818c7a606a5c0a67020e080a6b9",
+    "us_iyr_wider_real_estate": "6345198b579c234ca881bbbcf8a07bb7119fdc6849014859264ba6242250b79a",
+    "us_spym_disjoint_monthly_path": "db607962766518a3a0cfd2f793ac6412bae0487cc0c3b9d3a5c475537c81d700"
   },
   "filing_event": {
     "sources": [
