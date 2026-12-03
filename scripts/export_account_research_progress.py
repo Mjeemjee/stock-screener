@@ -6440,6 +6440,9 @@ def main():
         ('hk_resumption_breadth', 'hk-resumption-breadth-20261203-v1791', '港股 · 月末復牌廣度'),
         ('hk_buyback_mandate_usage', 'hk-buyback-mandate-usage-20261204-v1793', '港股 · 回購授權利用率'),
         ('us_spym_missed_order_retry', 'us-spym-missed-order-retry-20261204-v1792', '美股 · SPYM未成交後重試'),
+        ('hk_03086_dec03_public_quote', 'hk-03086-dec03-public-evidence-20261204-v1794', '港股 · 03086十二月三日價量'),
+        ('hk_hstech_bowley_skew', 'hk-distinct-screen-20261204-v1795', '港股 · 恆科日收益偏度'),
+        ('us_spym_holiday_closed_premium', 'us-spym-holiday-closed-premium-20261204-v1796', '美股 · 長假隔夜溢價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
