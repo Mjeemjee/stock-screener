@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:54:54.535437+08:00",
+  "updated_at": "2026-12-04T03:00:36.066115+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SGOV對港元貨基年度比較",
+        "status": "snapshot",
+        "task": "50bp每側下年度2/5勝高騰，五年一次往返+399.62港元，年度重複換匯−57.14港元，均為一萬歷史估值。"
+      },
+      {
+        "name": "美股 · SPYM半年本金下限",
+        "status": "snapshot",
+        "task": "兩主段淨正，2022僅一萬達回撤改善，連續期三檔淨額低於固定40%且回撤更高。"
+      },
+      {
+        "name": "港股 · 美股跌日等權與A50",
+        "status": "snapshot",
+        "task": "早段毛虧919.92港元，晚段雖領先且去最佳仍正，兩段未共同通過。"
+      },
       {
         "name": "美股 · USFR低息環境換匯",
         "status": "snapshot",
@@ -20737,7 +20752,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T02:54:55.922956+08:00",
+    "checked_at": "2026-12-04T03:00:37.460705+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20969,7 +20984,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T02:54:55.045314+08:00",
+    "checked_at": "2026-12-04T03:00:36.570157+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21065,7 +21080,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "199c78e7d93794a284b3f401c91d534739a258aa871f9748f9aa19e90d04b1e6",
+    "mining_team": "affbc07c8f78a02117f9a4fc7bc483a459fe54f0ab28eb11741ed5dba482c3d4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22344,7 +22359,10 @@
     "us_spym_disjoint_monthly_path": "db607962766518a3a0cfd2f793ac6412bae0487cc0c3b9d3a5c475537c81d700",
     "hk_nonmanufacturing_expectation": "96631f7169cb19570c573a62b6b8580baa054ef3dda9a2b6427113f6e6b5d2c7",
     "us_spym_loss_concentration": "da949d7b9f74bd386d604c25dd3c733ef8107f506bcbb1b7d20ee436119a1b13",
-    "us_usfr_low_rate_falsification": "2c65bfa52625036b38b39202d08414b44ba5dc078c8335675f136f8271214ae2"
+    "us_usfr_low_rate_falsification": "2c65bfa52625036b38b39202d08414b44ba5dc078c8335675f136f8271214ae2",
+    "hk_a50_us_equal_down_days": "3fa96d66216abfd9a9142773c46414569c460b93bfbbfdbf092ab8cb69a2c53d",
+    "us_spym_capital_floor": "4243796716e44a601fa024690e89a49fc20ebdc5f2913ad0312f68576b861fc3",
+    "us_sgov_gaoteng_calendar_regimes": "07e6dd5366eb29de2e02b393c9e8d9cedcd7e664fdf4a611d11a7a4f92b3e168"
   },
   "filing_event": {
     "sources": [
