@@ -6367,6 +6367,9 @@ def main():
         ('hk_bank_efbn_share_signal', 'hk-distinct-screen-20261203-v1718', '港股 · 銀行票據持有占比'),
         ('us_treasury_barbell_vs_ief', 'us-distinct-screen-20261203-v1719', '美股 · 長債短券對中期國債'),
         ('us_spym_annual_funding_attribution', 'us-spym-one-third-cost-attribution-20261203-v1720', '美股 · 標普按需換匯壓力歸因'),
+        ('hk_hsi_earnings_yield_cash_spread', 'hk-distinct-screen-20261203-v1721', '港股 · 恒指盈利收益差'),
+        ('us_xrt_holiday_season', 'us-distinct-screen-20261203-v1722', '美股 · 零售旺季持倉'),
+        ('us_spym_five_open_sensitivity', 'us-spym-five-open-sensitivity-20261203-v1723', '美股 · 標普前五場入市敏感度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
