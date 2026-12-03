@@ -6416,6 +6416,9 @@ def main():
         ('hk_03195_morning_quarter', 'hk-03195-morning-quarter-20261203-v1766', '港股 · 03195上午入場持三月'),
         ('us_payroll_withholding_equity', 'us-distinct-screen-20261203-v1769', '美股 · 工資預扣稅與股倉'),
         ('hk_03195_morning_quarter_2025', 'hk-03195-morning-quarter-2025-20261203-v1768', '港股 · 03195上午持三月後段'),
+        ('hk_03067_asymmetric_dividend_beta', 'hk-distinct-screen-20261203-v1771', '港股 · 恆科非對稱敏感度'),
+        ('us_gldm_gld_whole_share_granularity', 'us-distinct-screen-20261203-v1772', '美股 · 黃金整股與現金'),
+        ('hk_03195_quarter_disjoint', 'hk-03195-quarter-disjoint-20261203-v1770', '港股 · 03195非重疊三月'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

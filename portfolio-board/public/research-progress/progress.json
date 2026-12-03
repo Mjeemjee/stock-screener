@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T22:45:56.895703+08:00",
+  "updated_at": "2026-12-03T22:52:40.064733+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03195非重疊三月",
+        "status": "snapshot",
+        "task": "最多4個互不重疊窗；三萬晚一場保守四鏈均3/4勝，四鏈共享同一個2024年5月開盤。"
+      },
+      {
+        "name": "美股 · 黃金整股與現金",
+        "status": "snapshot",
+        "task": "較低股價縮小閒置現金，但GLDM三檔2021與2022均輸港幣現金，篩退。"
+      },
+      {
+        "name": "港股 · 恆科非對稱敏感度",
+        "status": "snapshot",
+        "task": "16季均合；一萬早段淨賺1,086.16港元，後段淨虧608.77，兩筆均輸貨基，篩退。"
+      },
       {
         "name": "港股 · 03195上午持三月後段",
         "status": "snapshot",
@@ -20292,7 +20307,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-03T22:45:59.678746+08:00",
+    "checked_at": "2026-12-03T22:52:44.025695+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20524,7 +20539,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-03T22:45:57.889034+08:00",
+    "checked_at": "2026-12-03T22:52:41.598451+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20620,7 +20635,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a9e2f88b8e1efbcfc2e0158394e633793de748b1cba5ce6abdce85ab9ed441ab",
+    "mining_team": "065f8934311b39d23f743b1c2662362cc979b2a6bed1730b77e47de96adafc43",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -21810,7 +21825,10 @@
     "us_industrial_loan_delinquency": "541fcbb72cbbf7469e6402fccd1937689cdf2a9d27f05d8d4c0680d344f140e4",
     "hk_03195_morning_quarter": "e371b4e4aba020ace664be41e8e6a3bc0d7955304d9612342f1d2cc1105c13bc",
     "us_payroll_withholding_equity": "ad89d958fadbd1cb1db5ef77a65dd41e19e9e3242797cf642e9d4882f1a67842",
-    "hk_03195_morning_quarter_2025": "b469f4f0398f6bacca11f061ea7f4875d78f513bc0ad07f2f2589af92acb7223"
+    "hk_03195_morning_quarter_2025": "b469f4f0398f6bacca11f061ea7f4875d78f513bc0ad07f2f2589af92acb7223",
+    "hk_03067_asymmetric_dividend_beta": "7eda5517c2694b9fab41f4bb603e0c1824cb4df9cac4615869064ea8979f4e31",
+    "us_gldm_gld_whole_share_granularity": "3fe9a776f7f00f9b27bee5dded854b39b34a63ecf8d0820480de3d8e881d2dd1",
+    "hk_03195_quarter_disjoint": "f817bf1f352a438061abf220cfd9f2784e09166a9a9c6a11060e7e4e4e2748a0"
   },
   "filing_event": {
     "sources": [
