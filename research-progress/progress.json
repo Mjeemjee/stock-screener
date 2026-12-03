@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:51:02.774027+08:00",
+  "updated_at": "2026-12-04T03:57:25.156730+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM提前退出",
+        "status": "snapshot",
+        "task": "SPYM六分之一倉：三個月淨正且勝全高騰為21／29／30個（各59）；不重疊15窗內7／8／8，已獨核。"
+      },
+      {
+        "name": "美股 · 隱含波動分歧",
+        "status": "snapshot",
+        "task": "VVIX與VIX分歧28季齊，早段回撤21.56%，後段毛輸同敞口，篩退。"
+      },
+      {
+        "name": "港股 · 電商促銷里程碑",
+        "status": "snapshot",
+        "task": "618及雙十一恒科事件，前段只2/4窗口合格；後段4/4且毛勝，兩段未通過。"
+      },
       {
         "name": "港股 · 03034 拆單費用",
         "status": "snapshot",
@@ -20857,7 +20872,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T03:51:04.448832+08:00",
+    "checked_at": "2026-12-04T03:57:26.599130+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21089,7 +21104,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T03:51:03.360807+08:00",
+    "checked_at": "2026-12-04T03:57:25.659871+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21185,7 +21200,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "3c1f971bfdaf338130d66963c1608def1cc88b33ccee6518bdd5515843173b6d",
+    "mining_team": "ed07a75705eb4cd3c78b65493fd80635f501744e7ae6a0d25090177cbc03d202",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22488,7 +22503,10 @@
     "hk_nasdaq_continuous_capacity": "e7eeb5b6de83329a30ad794b469b44b657a211057ce00034c970164bce2c062a",
     "hk_mpf_net_contribution_intensity": "8e25f5e7055787571c149152126d02eabfe39362ec20dfa647c8b9d8717e0401",
     "us_mortgage_term_spread": "11a906394bd5e1618b9c4ee42870f5a49261da0009b55689e902e4bdb1d2c58e",
-    "hk_03034_partial_fill_order_cost": "e2a2404d2c2d9dbe9b396ed3b77071171fea42752327413a3cdb13112cfa13eb"
+    "hk_03034_partial_fill_order_cost": "e2a2404d2c2d9dbe9b396ed3b77071171fea42752327413a3cdb13112cfa13eb",
+    "hk_tech_ecommerce_calendar": "0456e0be0fccdfe20058b6ca7f4eefeecde38c4fe1dbcbce6dfc423f3384bcea",
+    "us_vvix_vix_divergence": "28357867eea712b76d438ece30e8b4d792f27ad8b780ff0518bb8b07b3b3cb59",
+    "us_spym_early_liquidation": "3e3f4246f022957a287f8988b6c7e3d3cff83fe1c776dbb943dbbafe61cbdb75"
   },
   "filing_event": {
     "sources": [
