@@ -6378,6 +6378,9 @@ def main():
         ('hk_hstech_short_interest_divergence', 'hk-distinct-screen-20261203-v1727', '港股 · 恒科櫃台短售背離'),
         ('hk_hsi_positive_point_breadth', 'hk-distinct-screen-20261203-v1731', '港股 · 恒指上漲點數集中度'),
         ('us_spym_position_recovery', 'us-spym-position-recovery-20261203-v1730', '美股 · 標普倉位與虧損修復'),
+        ('hk_hstech_same_index_switch_cost', 'hk-distinct-screen-20261203-v1732', '港股 · 恒科同指數換倉回本'),
+        ('us_short_credit_issuer_recheck', 'us-short-credit-issuer-recheck-20261203-v1734', '美股 · 短債發行人再核'),
+        ('us_spym_joint_monthly_evidence', 'us-spym-joint-outcomes-20261203-v1733', '美股 · 標普收益與等待聯合檢驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
