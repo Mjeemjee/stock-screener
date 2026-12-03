@@ -6505,6 +6505,9 @@ def main():
         ('hk_nonmanufacturing_expectation', 'hk-distinct-screen-20261204-v1857', '港股 · 非製造業預期與恒科'),
         ('us_spym_loss_concentration', 'us-distinct-screen-20261204-v1858', '美股 · SPYM月內虧損集中'),
         ('us_usfr_low_rate_falsification', 'us-usfr-low-rate-falsification-20261204-v1856', '美股 · USFR低息環境換匯'),
+        ('hk_a50_us_equal_down_days', 'hk-distinct-screen-20261204-v1860', '港股 · 美股跌日等權與A50'),
+        ('us_spym_capital_floor', 'us-distinct-screen-20261204-v1861', '美股 · SPYM半年本金下限'),
+        ('us_sgov_gaoteng_calendar_regimes', 'us-sgov-gaoteng-calendar-regimes-20261204-v1859', '美股 · SGOV對港元貨基年度比較'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
