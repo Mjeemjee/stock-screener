@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:44:27.308229+08:00",
+  "updated_at": "2026-12-04T01:54:18.396761+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 高騰派息類現金流",
+        "status": "snapshot",
+        "task": "29筆官方派息核對；1萬港元歷史月收中位17.35、已到付款日累計522.25，期末淨額低於P累積27.46港元。2026中報六筆存在來源衝突。"
+      },
+      {
+        "name": "美股 · 小盤成交額輪動",
+        "status": "snapshot",
+        "task": "IJR/IWM成交額33月雙源一致；2022三檔淨虧、全段三檔低於對照且回撤超20%，淘汰。"
+      },
+      {
+        "name": "港股 · 恒科價格路徑效率",
+        "status": "snapshot",
+        "task": "恒科路徑效率前段毛虧1069.14，後段毛正2272.85，未跨段復現，淘汰。"
+      },
       {
         "name": "美股 · SPYM開盤後價格",
         "status": "snapshot",
@@ -20587,7 +20602,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T01:44:28.791327+08:00",
+    "checked_at": "2026-12-04T01:54:19.834504+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -20819,7 +20834,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T01:44:27.827380+08:00",
+    "checked_at": "2026-12-04T01:54:18.921545+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -20915,7 +20930,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0c6790e63dff2ddd05a4c0e4ce60d74c6e28febac404be1c3ea7d4d69a9a35ee",
+    "mining_team": "54ff8dfb23ad2ac7012860b49b9317a9d44aa744bb457beaa5a17f4adb7354f7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -22164,7 +22179,10 @@
     "us_spym_public_dividend_fee": "7313d8d0ca10ba0f13cf02ecca6cce25daecaa08a6f357bb8d3752b7dfdf7284",
     "hk_hsi_deletion_03110": "90876013fe8f026e54e0166f0677d06902e0a15fb38062b947cc6b0f4eed423c",
     "us_pdbc_xle_fixed_split": "14515c943e531bf6340c81577cdf5ce04cfd240be6c69786a267827fbaebcb10",
-    "us_spym_post_open_sensitivity": "a50279427fade29c409aa0270a1c57fdb6c6d85f47015a95528db8be1bd76e4f"
+    "us_spym_post_open_sensitivity": "a50279427fade29c409aa0270a1c57fdb6c6d85f47015a95528db8be1bd76e4f",
+    "hk_hstech_path_efficiency": "18e42378dbac737fb4f3f1b90230babec883014741f89be6253b4d4b21901761",
+    "us_ijr_iwm_turnover": "0770ef52ad414078e2ed49b686ddf3c39aa7ad632de47625e01bfdfb2e53a6f2",
+    "hk_gaoteng_distribution_class": "ae16c4d40937ff72f048d88d7843026ad3be16f3c5f49b1870176beb9adb82b6"
   },
   "filing_event": {
     "sources": [
