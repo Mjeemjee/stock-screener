@@ -6499,6 +6499,9 @@ def main():
         ('hk_hyg_discount_03110', 'hk-distinct-screen-20261204-v1851', '港股 · 美高息債折價與03110'),
         ('us_india_brazil_equal', 'us-distinct-screen-20261204-v1852', '美股 · 印度巴西ETF等額配置'),
         ('hk_03195_exit_evidence_value', 'hk-03195-exit-evidence-value-20261204-v1850', '港股 · 03195退出缺證的影響'),
+        ('hk_department_supermarket_growth', 'hk-distinct-screen-20261204-v1854', '港股 · 百貨與超市增長差'),
+        ('us_iyr_wider_real_estate', 'us-distinct-screen-20261204-v1855', '美股 · 地產ETF分散度'),
+        ('us_spym_disjoint_monthly_path', 'us-spym-disjoint-monthly-path-20261204-v1853', '美股 · SPYM三段逐月損益'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
