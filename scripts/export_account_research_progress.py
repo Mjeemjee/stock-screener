@@ -6605,6 +6605,9 @@ def main():
         ('hk_power_coal_intensity', 'hk-distinct-screen-20261204-v1957', '港股 · 供電煤耗與利用小時'),
         ('us_tic_official_treasury_flow', 'us-distinct-screen-20261204-v1958', '美股 · 海外官方購債'),
         ('us_spym_cash_yield_hurdle', 'us-spym-cash-yield-hurdle-20261204-v1956', '美股 · SPYM現金收益門檻'),
+        ('hk_hstech_month_end_reversal', 'hk-distinct-screen-20261204-v1960', '港股 · 恒科月末反轉'),
+        ('us_pharma_rnd_intensity', 'us-distinct-screen-20261204-v1961', '美股 · 製藥研發強度'),
+        ('us_spym_odd_lot_auction', 'us-spym-odd-lot-auction-20261204-v1959', '美股 · SPYM零股開盤競價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
