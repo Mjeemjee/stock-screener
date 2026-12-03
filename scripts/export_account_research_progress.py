@@ -6322,6 +6322,9 @@ def main():
         ('hk_pmi_delivery_orders_joint', 'hk-distinct-screen-20261203-v1673', '港股 · 交貨與新訂單'),
         ('us_equity_etf_discount_execution', 'us-distinct-screen-20261203-v1674', '美股 · ETF相對折價'),
         ('us_short_credit_distribution_coverage', 'us-short-credit-distribution-coverage-20261203-v1675', '美股 · 短債分派覆蓋'),
+        ('hk_cash_relative_profit_exit', 'hk-distinct-screen-20261203-v1676', '港股 · 相對現金止盈'),
+        ('us_gold_inflation_bond_reserve', 'us-distinct-screen-20261203-v1677', '美股 · 黃金與通脹債'),
+        ('us_short_credit_gross_ceiling', 'us-short-credit-gross-ceiling-20261203-v1678', '美股 · 短債無摩擦上限'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
