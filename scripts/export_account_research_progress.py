@@ -6756,6 +6756,9 @@ def main():
         ('hk_ccb_dividend_entry_clock', 'hk-distinct-screen-20261205-v2108', '港股 · 建行除淨入場'),
         ('us_spy_ex_dividend_avoidance', 'us-distinct-screen-20261205-v2109', '美股 · SPY避除息成本'),
         ('us_vti_bil_forward_exposure', 'us-vti-bil-forward-exposure-20261205-v2110', '紙面 · VTI／BIL整股敞口'),
+        ('hk_cash_scheme_court_window', 'hk-distinct-screen-20261205-v2111', '港股 · 現金私有化法院窗口'),
+        ('us_gold_treasury_half_year', 'us-distinct-screen-20261205-v2112', '美股 · 黃金短債半年切換'),
+        ('us_vti_bil_rebased_integer', 'us-vti-bil-rebased-integer-20261205-v2113', '美股 · VTI／BIL整股壓力重算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
