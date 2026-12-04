@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T05:01:39.727060+08:00",
+  "updated_at": "2026-12-05T05:08:50.266836+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 股債整股與賣一邊界",
+        "status": "snapshot",
+        "task": "以舊封存前收作錨：三檔組合VTI 1／2／3股和BIL 8／17／26股；一萬檔VTI前收400.77美元即零股。舊壓力賣一界382.24／95.85；未封新票。"
+      },
+      {
+        "name": "美股 · 再融資長債供給",
+        "status": "snapshot",
+        "task": "30年／10年初发金额比下降才加长债，前段三档比全短票少893／1,559／2,151港币，后段再少359／637／918港币。"
+      },
+      {
+        "name": "港股 · 中國鐵塔經營利潤率",
+        "status": "snapshot",
+        "task": "中国铁塔经营利润率确认。巡检12/12份发行人原件，早晚触发上界1/2，均小于3次。核实历史每手2,000股；停止于样本资格，无收益评分。"
+      },
       {
         "name": "紙面 · 紐約12月4日收盤取證",
         "status": "snapshot",
@@ -22417,7 +22432,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T05:01:41.058127+08:00",
+    "checked_at": "2026-12-05T05:08:51.764245+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22649,7 +22664,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T05:01:40.212620+08:00",
+    "checked_at": "2026-12-05T05:08:50.853280+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22745,7 +22760,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "845032a844af1286e2a756f76a7800ba9808c108c06837ff920812fbe6fcaea8",
+    "mining_team": "fedca559314d78462d05fc1de109488e09e0c796aebad8c77d039456bdcdb772",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24360,7 +24375,10 @@
     "us_vti_bil_quarter_equity_crisis_intraday": "71580738f5c522659150c55d89ee2dfa8d7aad89fd208953c61273e2593fbdfc",
     "hk_thermal_hydro_substitution": "f2cacc681ca4b04e47ac247178126f992d14c2799d4aafa25e858f10f45abe13",
     "us_factset_eps_revision_vs_seasonal": "e96c03a723e2fcf3711c6bf1c90fdb45b65a21a3f3abae7f1f6df7d5ea00e6f9",
-    "us_dec04_close_intake": "72e200fa9bdfa9328f784e41887b6dea84ffc0b1b7014b8d68ebe1e112062f2d"
+    "us_dec04_close_intake": "72e200fa9bdfa9328f784e41887b6dea84ffc0b1b7014b8d68ebe1e112062f2d",
+    "hk_china_tower_margin_confirmation": "03924b6a368cf44bf32324c3ab290e4e26ae86ffbb44083eb8ab3680a7bb8dd6",
+    "us_treasury_refunding_supply_ratio": "531810f32e97f9798898e34f6798f6cd8fb7e535c54e6ad5db7622869ce984fe",
+    "us_vti_bil_ticket_quantity_bounds": "c767f3bc4f1e5e39056c2c13024503bc1b700410a8eb374254d322ed9934eb09"
   },
   "filing_event": {
     "sources": [

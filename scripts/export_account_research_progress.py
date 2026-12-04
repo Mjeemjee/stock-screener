@@ -6841,6 +6841,9 @@ def main():
         ('hk_thermal_hydro_substitution', 'hk-distinct-screen-20261205-v2193', '港股 · 水火發電替代'),
         ('us_factset_eps_revision_vs_seasonal', 'us-distinct-screen-20261205-v2194', '美股 · 盈利預測修訂'),
         ('us_dec04_close_intake', 'us-dec04-close-intake-20261205-v2195', '紙面 · 紐約12月4日收盤取證'),
+        ('hk_china_tower_margin_confirmation', 'hk-distinct-screen-20261205-v2196', '港股 · 中國鐵塔經營利潤率'),
+        ('us_treasury_refunding_supply_ratio', 'us-distinct-screen-20261205-v2197', '美股 · 再融資長債供給'),
+        ('us_vti_bil_ticket_quantity_bounds', 'us-vti-bil-ticket-quantity-bounds-20261205-v2198', '紙面 · 股債整股與賣一邊界'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
