@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T04:16:42.717469+08:00",
+  "updated_at": "2026-12-05T04:22:59.494868+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03110擇時收益拆解",
+        "status": "snapshot",
+        "task": "03110銀行期貨擇時：晚段兩輪三檔均無分派；有息現金對照約占總淨額51%–64%；兩／三萬均輸相近敞口的兩個整手靜持。"
+      },
+      {
+        "name": "美股 · 國防撥款與航空航天",
+        "status": "snapshot",
+        "task": "国防拨款信号8年触发4年，2020回撤25%–27%；2022–25三档比固定SPYM少378／686／1,071港币。"
+      },
+      {
+        "name": "港股 · 貼現窗借款沖回與恒科",
+        "status": "snapshot",
+        "task": "港元贴现窗大额借款完全冲回→恒科：43信号，早7晚16次实际整手。1/2/3万早晚6格全亏，均输高腾现金及同敞口。逐日首发时钟未证，零订单。"
+      },
       {
         "name": "紙面 · 03086歷史入場條件",
         "status": "snapshot",
@@ -22342,7 +22357,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T04:16:44.070351+08:00",
+    "checked_at": "2026-12-05T04:23:01.667346+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22574,7 +22589,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T04:16:43.215580+08:00",
+    "checked_at": "2026-12-05T04:23:00.518378+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22670,7 +22685,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "addb1759b6a4eb19411185fe128b297c2e5f71cda648fb7e62eefb32ba94cafb",
+    "mining_team": "4bbb1dd28f0d99c9f23e0d23b3e2c5cd9e88fa2810ecfc9735c74e994a0ecab9",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24270,7 +24285,10 @@
     "hk_03086_january_lot_envelope": "2306e522ef10ad3e588d1024c85ed364bf7ea2e55245b54e4d1dcfdcd3ad1d2a",
     "hk_bank_futures_position_hk_dividend": "b73bf8cd6ba73fc97f0fcf201f8eccd4999fafe37d0fc375c2df4d89912498f9",
     "us_official_repo_currency_hedge": "1de4b1e7972659c381585eddae9ec50b739bce0be67f219defa126160fcd4a18",
-    "hk_03086_monthly_entry_funnel": "ae62217e69f9839d2250d194228120bd18937e10f1e1024df579f4902d06d5d1"
+    "hk_03086_monthly_entry_funnel": "ae62217e69f9839d2250d194228120bd18937e10f1e1024df579f4902d06d5d1",
+    "hk_discount_window_reversal_tech": "9573f5ed7529be838f0d8109a2081ed698ceb19b3d7341e14c7b20eeb8323359",
+    "us_defense_appropriation_xar": "0d7bb44f2f6f1fa9963c5ab8cbb84ad32cd9ee8d0cf0f61b8ef0e129efb423e5",
+    "hk_03110_bank_signal_attribution": "8b194ea5d857abad7b38b03f8b80e7a5e3eac273a80d41efffcf91afdcc57123"
   },
   "filing_event": {
     "sources": [

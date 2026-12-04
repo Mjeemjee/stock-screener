@@ -6826,6 +6826,9 @@ def main():
         ('hk_bank_futures_position_hk_dividend', 'hk-distinct-screen-20261205-v2178', '港股 · 銀行期貨持倉與高息ETF'),
         ('us_official_repo_currency_hedge', 'us-distinct-screen-20261205-v2179', '美股 · 官方逆回購與匯率對沖'),
         ('hk_03086_monthly_entry_funnel', 'hk-03086-monthly-entry-funnel-20261205-v2180', '紙面 · 03086歷史入場條件'),
+        ('hk_discount_window_reversal_tech', 'hk-distinct-screen-20261205-v2181', '港股 · 貼現窗借款沖回與恒科'),
+        ('us_defense_appropriation_xar', 'us-distinct-screen-20261205-v2182', '美股 · 國防撥款與航空航天'),
+        ('hk_03110_bank_signal_attribution', 'hk-03110-bank-signal-attribution-20261205-v2183', '港股 · 03110擇時收益拆解'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
