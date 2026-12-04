@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:45:32.984911+08:00",
+  "updated_at": "2026-12-04T12:57:04.222187+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM現金年率壓力",
+        "status": "snapshot",
+        "task": "SPYM兩年少一股、遲價加兩次訂單費後，現金年化4%三檔雙勝35/40/42，6%變32/37/39。2022-03各檔勝現金的門檻約0.58%／3.78%／5.05%。"
+      },
+      {
+        "name": "美股 · 材料與設備費後復算",
+        "status": "snapshot",
+        "task": "压力全段轮动净利1,710／4,388／7,189港元，低于固定40% XLI的2,699／6,016／9,334港元。早段去最佳三档相对−1.91%／−0.85%／−0.99%，整股费后淘汰。"
+      },
+      {
+        "name": "美股 · 材料與設備產量",
+        "status": "snapshot",
+        "task": "历史双源毛筛通过。早／晚 6.21%／23.13%，同敞口 5.32%／18.77%。早段去最强季度仅余0.0075%，全段31.09%仍低于静态40% XLI的33.26%，待扣费审计。"
+      },
+      {
+        "name": "港股 · 恒生科技ETF替代",
+        "status": "snapshot",
+        "task": "恒科03067季首未达限价，次日改03033作为备选。16/16季双源；5次首日落空，备选和次日重试原基金都恰成4次，新增0。1万晚段盈利219.83，落后全高腾785.88。"
+      },
       {
         "name": "港股 · 03086年初備款成本",
         "status": "snapshot",
@@ -21707,7 +21727,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:45:34.680014+08:00",
+    "checked_at": "2026-12-04T12:57:12.444780+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21939,7 +21959,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:45:33.610666+08:00",
+    "checked_at": "2026-12-04T12:57:06.996898+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22035,7 +22055,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0666f63e8d364043546f19a2a51cb90f295a6887e485de652050febd89a43c29",
+    "mining_team": "cd145beb701213b513fea22729201de94a9b3cb4a6b8f3a1320ecdab565996f3",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23508,7 +23528,11 @@
     "us_short_credit_issuer_arrival": "c86f41612d92a57acc579d471310eb0ff344f25d3f2b9f5b4bf64c560ffef0da",
     "hk_two_lot_accumulation": "53d9bd594dbe3b6a2caf196a674916d1ac7e1073ab71eb4bac9f739107a0d42e",
     "us_vix_dealer_positioning": "d629c900b9aeee894ecfa7be99efdcff288045eb356fe2c0ca1b70a82f76e157",
-    "hk_03086_reserve_carry": "29504f5bdcbc6ca78b586e0fa268b89c34cc4b41ba2abca464307df572733269"
+    "hk_03086_reserve_carry": "29504f5bdcbc6ca78b586e0fa268b89c34cc4b41ba2abca464307df572733269",
+    "hk_hstech_limit_fallback": "da29087e2a739192eec1fc5d17f42b45cd8ceb0d1e26686210b5806241b321bc",
+    "us_industrial_material_equipment": "9bb966d9b34d9d2ec46c543fa0d856600bf8a4733531b5676cfd57b4fa5724b8",
+    "us_g17_material_equipment_net": "1907a7a56daba10ae6429ce624df7911f2092586b1f1cb525ed0890cbc93c124",
+    "us_spym_stressed_cash_grid": "d2cb613d1b6b8db08372a52e4efa81b9a5a477225c1651b99a57e5f09be96c7d"
   },
   "filing_event": {
     "sources": [
