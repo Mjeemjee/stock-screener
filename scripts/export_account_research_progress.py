@@ -6642,6 +6642,9 @@ def main():
         ('us_short_credit_issuer_year_boundary', 'us-short-credit-year-boundary-20261204-v1993', '紙面 · 短債跨年分派驗證'),
         ('us_implied_realized_variance_gap', 'us-distinct-screen-20261204-v1995', '美股 · 隱含及實現波動差'),
         ('hk_03086_redemption_missed_entries', 'hk-distinct-screen-20261204-v1994', '港股 · 03086備款漏單重算'),
+        ('hk_02819_cash_payment_vs_cash_yield', 'hk-distinct-screen-20261204-v1997', '港股 · 02819分派與貨基收益'),
+        ('us_energy_retirement_liability_share', 'us-distinct-screen-20261204-v1998', '美股 · 能源退役義務比率'),
+        ('hk_03086_all_original_entry_miss_sets', 'hk-03086-missed-combinations-20261204-v1996', '港股 · 03086原入場日多次漏單'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
