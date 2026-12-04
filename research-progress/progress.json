@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T10:11:06.817817+08:00",
+  "updated_at": "2026-12-04T10:19:02.542453+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM遲價限價容量",
+        "status": "snapshot",
+        "task": "SPYM加0.33美元再施加壓力滑點，236個歷史入場全未穿限，最薄可加0.53美元；09:35實際成交待證。"
+      },
+      {
+        "name": "美股 · 醫療器械召回",
+        "status": "snapshot",
+        "task": "FDA一级医疗器械召回季频信号，24/24季度双源。2020–22策略毛+10.30%／同敞口+13.82%，2023–25为+20.06%／+25.25%；后段XLV只有一轮，去最佳季两段相对−4.56%／−5.24%，毛筛淘汰。零订单。"
+      },
+      {
+        "name": "港股 · 淡倉持續減倉",
+        "status": "snapshot",
+        "task": "SFC应报淡仓连续缩减相对指标，港股高息ETF每万毛−948/+1023港元，持有10/11月，各21月合格，两段均落后同敞口，去最佳仍负，零订单。"
+      },
+      {
+        "name": "美股 · 商品總風險預算",
+        "status": "snapshot",
+        "task": "黃金及商品組合縮至原來2/3，兩段回撤改善，晚段去最佳年落後1.04%，暫不做費後。"
+      },
       {
         "name": "港股 · 03086原入場日多次漏單",
         "status": "snapshot",
@@ -21437,7 +21457,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T10:11:08.181544+08:00",
+    "checked_at": "2026-12-04T10:19:03.945424+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21669,7 +21689,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T10:11:07.326853+08:00",
+    "checked_at": "2026-12-04T10:19:03.045245+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21765,7 +21785,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b93c0b33d56ea41118fb1d3ddbb1499d6338005919dc8efd5dfd564a530d8035",
+    "mining_team": "f26bb241ac53284a3f81187fc7130cddf22e360ee05a3b16c68f32c6c96af3fb",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23184,7 +23204,11 @@
     "hk_03086_redemption_missed_entries": "b96e51243326a81d6aff29f60340f6da0d9b8740daaf64e9536df21e81b7382a",
     "hk_02819_cash_payment_vs_cash_yield": "210b39b22e550beeec45609e8c335138a55aaff203a46a224a7cda6b24950e3c",
     "us_energy_retirement_liability_share": "7f4e874c15d8590d79ffa17a604c7707751e9bd72085b2b92535964508adaabd",
-    "hk_03086_all_original_entry_miss_sets": "75457bafbcbbe045b66af443e9a5f3bd60b124fc48c654f7077f613601b7fe45"
+    "hk_03086_all_original_entry_miss_sets": "75457bafbcbbe045b66af443e9a5f3bd60b124fc48c654f7077f613601b7fe45",
+    "us_gold_commodity_reduced_risk_budget": "c3508db9ee1ea32fa3dab0eaa2d34f3f50f6cb951e89f681091875035adaefb3",
+    "hk_sfc_short_reduction_persistence": "ee678878e03677ade22d203e90b5ee5815540a32e01b598d67b21a22027cec7f",
+    "us_fda_medical_device_recall": "c21fc7aeea9a10172ee4dad2a895af8c8c86d11eeb404b4195234ff6d08ec533",
+    "us_spym_delay_stressed_limit": "63b79da4585de579bb6ff865840278edbcb4e400115312750fa09494a86ad596"
   },
   "filing_event": {
     "sources": [
