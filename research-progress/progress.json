@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:25:39.487819+08:00",
+  "updated_at": "2026-12-05T01:33:32.133384+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · VTI／BIL連續盤取證",
+        "status": "snapshot",
+        "task": "VTI／BIL連續盤兩批16個Cboe回執，11份新鮮雙邊且單場股數足；第一批無同場雙標的，第二批三場。旁證無原紙面成交。"
+      },
+      {
+        "name": "美股 · 融資上尾壓力",
+        "status": "snapshot",
+        "task": "无抵押相对有抵押的高端融资成本较低才选金融股。早段四季均选XLF且三档亏约1,067／1,602／2,092港币；后段净正并超固定宽基，仍未通过早晚均领先的门槛。"
+      },
+      {
+        "name": "港股 · 建行成本收入比",
+        "status": "snapshot",
+        "task": "建行成本收入比年度择建行／高息ETF：6/6原报告和报价合格，早晚净−1328.37／−1318.64港币均输高腾，晚段始终只选高息ETF。"
+      },
       {
         "name": "美股 · VTI／BIL整股壓力重算",
         "status": "snapshot",
@@ -22007,7 +22022,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T01:25:40.878516+08:00",
+    "checked_at": "2026-12-05T01:33:33.449748+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22239,7 +22254,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T01:25:40.061276+08:00",
+    "checked_at": "2026-12-05T01:33:32.628124+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22335,7 +22350,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "877e8404447fc5209204d5c8e56929d3b5f2dbee2fdbfb8e250cd32933c48e42",
+    "mining_team": "ce6842c5f878342040a02b1180d5e2105c94bd41ce1e1c734752bc65e2404526",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23868,7 +23883,10 @@
     "us_vti_bil_forward_exposure": "afa1abd8730b6160772eeb3b7cfc4d6480472339fc6a5968ec73c30f61ac5f07",
     "hk_cash_scheme_court_window": "0db03d079e076aa1b3c55bb960bdb2f1253bc64d4bfe43401bba488886dc321f",
     "us_gold_treasury_half_year": "6d97b33e570bf9a6cd34145145cea5776a569476db65305f25f4c9922cc9cbcf",
-    "us_vti_bil_rebased_integer": "62dfe4859bb6c549166bc964400a72871f89398808e679e092e4bbb5ba595c9e"
+    "us_vti_bil_rebased_integer": "62dfe4859bb6c549166bc964400a72871f89398808e679e092e4bbb5ba595c9e",
+    "hk_ccb_efficiency_rotation": "9c778a2faf7e8420141f3ecaaab0c3110d84eabc99bc187cdda67f0812e1be44",
+    "us_funding_relative_tail": "481d92271b18c53127b4ce3739bb8d4931c91bbe80d2d25c198665f26163b569",
+    "us_vti_bil_continuous_book": "5efb433559bac79df0227e125c132004bba1508ae6193d715d69c612f9d0902a"
   },
   "filing_event": {
     "sources": [
