@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T07:26:36.433177+08:00",
+  "updated_at": "2026-12-05T07:35:20.708112+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "流程 · 近期24條機制各階段結果",
+        "status": "snapshot",
+        "task": "24條新機制，2條資料、10條訊號、11條賬戶關停止。唯一首版歷史通過者後續落後固定配置。先核訊號，再按本金核整手和固定基準。"
+      },
+      {
+        "name": "美股 · 蘋果服務毛利",
+        "status": "snapshot",
+        "task": "苹果服务与产品毛利率同比比较，2022–23选股与宽基3/5，2024–25为7/1。后段只有一次宽基状态，未进入收益回放。"
+      },
+      {
+        "name": "港股 · 03110限價退出",
+        "status": "snapshot",
+        "task": "03110低开延卖：合格早5/8、晚12/12，17窗均首场卖；无延卖增量。晚段三档落后高腾843/919/1396港元。"
+      },
       {
         "name": "紙面 · 短債與兩種現金對照",
         "status": "snapshot",
@@ -22667,7 +22682,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T07:26:37.856571+08:00",
+    "checked_at": "2026-12-05T07:35:22.040491+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22899,7 +22914,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T07:26:36.969795+08:00",
+    "checked_at": "2026-12-05T07:35:21.191869+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22995,7 +23010,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c73f32e67104996105989f3b22010383790ff211acc2fcde15bdac34db9f8958",
+    "mining_team": "b54f729a365f05522062c6990f222acf4d955a16638e0ed165381aa35356330e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24660,7 +24675,10 @@
     "hk_business_tendency_breadth": "6d03aba0eb465e031fbcddd636690c01e0b2c9ca6ca7c6e2a6f220cb1d59c27d",
     "us_passenger_freight": "633441a72a2f61e953d229ad2cdb657b610b4f50cac69e3503fd5b0d1a09ba7a",
     "us_passenger_freight_common_month": "6d74cdbb9bdc52e3910700de46d0d4a0f0dd050fb1bbf4635716eadf23062dee",
-    "us_short_credit_cash_valuation": "d6c536ba931221dd686de9e01e12480a948fee1aa8c413a72ce62063048f9da0"
+    "us_short_credit_cash_valuation": "d6c536ba931221dd686de9e01e12480a948fee1aa8c413a72ce62063048f9da0",
+    "hk_03110_limit_exit_delay": "5acdedc4af1dbbb586e9ffa16a3a369819f442d064ad42caa1cf0fa4f41204f5",
+    "us_aapl_service_margin": "ada50e2bb9c67b7eea541e4a6ef799266a755269324d54bb37b67ab5c0753263",
+    "recent_screen_attrition": "f2b10e92ecf4f2133bbcdaeba0f287e43df8c9062bbd6b585bf16ebd988d3b5e"
   },
   "filing_event": {
     "sources": [

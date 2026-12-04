@@ -6891,6 +6891,9 @@ def main():
         ('us_passenger_freight', 'us-distinct-screen-20261205-v2243', '美股 · 客運與貨運'),
         ('us_passenger_freight_common_month', 'us-passenger-freight-common-month-20261205-v2245', '美股 · 客貨運共同月份'),
         ('us_short_credit_cash_valuation', 'us-short-credit-dec04-third-hour-20261205-v2244', '紙面 · 短債與兩種現金對照'),
+        ('hk_03110_limit_exit_delay', 'hk-distinct-screen-20261205-v2246', '港股 · 03110限價退出'),
+        ('us_aapl_service_margin', 'us-distinct-screen-20261205-v2247', '美股 · 蘋果服務毛利'),
+        ('recent_screen_attrition', 'recent-screen-attrition-20261205-v2248', '流程 · 近期24條機制各階段結果'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
