@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:00:25.048668+08:00",
+  "updated_at": "2026-12-05T03:08:15.842505+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 03086月末條件門檻",
+        "status": "snapshot",
+        "task": "03086若月底前無新公司行動，12/31收盤嚴格高於57.6997才觸發1/4趨勢；較12/04收盤門檻高4.95%，跨年備款仍待實證。"
+      },
+      {
+        "name": "美股 · 管理期貨收益對照",
+        "status": "snapshot",
+        "task": "管理期货2022年缓和回撤，却挡不住三档亏496／827／1,128港币；2023–25虽赚1,709／4,035／6,367港币，但比同股数SPYM加SGOV少691／1,267／1,914港币。"
+      },
+      {
+        "name": "港股 · 比亞迪車型結構",
+        "status": "snapshot",
+        "task": "比亚迪纯电较插混销量同比与港股电池ETF 02845：8/8公告可复算，早段1/4、晚段2/4触发，晚段连续。两段都只有1次独立入场，未达每段2次；未评收益、零订单。"
+      },
       {
         "name": "港股 · 穩價盤中估值上界",
         "status": "snapshot",
@@ -22202,7 +22217,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T03:00:26.368855+08:00",
+    "checked_at": "2026-12-05T03:08:17.417538+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22434,7 +22449,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T03:00:25.535851+08:00",
+    "checked_at": "2026-12-05T03:08:16.406863+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22530,7 +22545,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "868fa3655c41e448f218359d7b26c877c20226e0fac23a848d3c750b20793967",
+    "mining_team": "cba83e86833b13245f08abad75a788ae0742364f386bf98582f9f922dc6ca50d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24102,7 +24117,10 @@
     "hk_ipo_stabilizing_miss_one": "030b859ceca044e2375f98b8053f751e2c71f36a3b7d7a22ab3e74216da0d5d1",
     "hk_a50_management_fee_gap": "6c1df83216ed7afb7a4bf6985432ad28091419c1a008dab450ef4db679bb44c5",
     "us_pjan_continuous": "b5a040806f81d36cbdb31951230698663923828f94a02a325d69afebdb937c22",
-    "hk_ipo_stabilizing_intraday_envelope": "dab47ea4c826d9e40518aee5fe16f00a92111227f8e1749790a147a90b1ec60e"
+    "hk_ipo_stabilizing_intraday_envelope": "dab47ea4c826d9e40518aee5fe16f00a92111227f8e1749790a147a90b1ec60e",
+    "hk_byd_ev_mix": "c4f79b6b53126157103847fd2b9b0897fd3876af467e09cc2f1d032dae8b9b05",
+    "us_kmlm_diversification": "32cf0b27d2b40ff68b997689e42ab816300ed6f870d38cad74aa9afbb39870ad",
+    "hk_03086_december_threshold": "bc99ff19c072b44d9946f42cb89d94f2653e2423fc1f4e53b127bf784e6ffa01"
   },
   "filing_event": {
     "sources": [
