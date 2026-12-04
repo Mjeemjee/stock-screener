@@ -6814,6 +6814,9 @@ def main():
         ('hk_large_turnover_breadth', 'hk-distinct-screen-20261205-v2166', '港股 · 高成交額股票廣度'),
         ('us_aok_short_bond_comparison', 'us-distinct-screen-20261205-v2167', '美股 · 單基金股債對照'),
         ('us_vti_bil_orphan_hkd_cash', 'us-vti-bil-orphan-hkd-cash-20261205-v2168', '美股 · 單腿對照港元有息現金'),
+        ('hk_chats_turnover_relative', 'hk-distinct-screen-20261205-v2169', '港股 · 人民幣與港元清算額'),
+        ('us_fdic_failures_financial_stock', 'us-distinct-screen-20261205-v2170', '美股 · 銀行倒閉與金融股'),
+        ('us_itot_bil_investability', 'us-itot-bil-investability-20261205-v2171', '美股 · 全市場整股預算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:45:07.725806+08:00",
+  "updated_at": "2026-12-05T03:53:03.613142+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 全市場整股預算",
+        "status": "snapshot",
+        "task": "ITOT與VTI同BIL股數，2023–25一／二萬少262／11港幣，三萬多245；2022全部輸全BIL，24格獨核。"
+      },
+      {
+        "name": "美股 · 銀行倒閉與金融股",
+        "status": "snapshot",
+        "task": "银行关闭数信号在2022–25比固定SPYM多161／381／759港币；去掉贡献最大的2022后转为少168／322／439港币。"
+      },
+      {
+        "name": "港股 · 人民幣與港元清算額",
+        "status": "snapshot",
+        "task": "香港人民币清算额相对港元同比→恒科：48月、49/49双源开盘，早3轮晚2轮。1/2/3万早晚六格均输现金、静持与同敞口，逐月首发未验证，零订单。"
+      },
       {
         "name": "美股 · 單腿對照港元有息現金",
         "status": "snapshot",
@@ -22282,7 +22297,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T03:45:09.043970+08:00",
+    "checked_at": "2026-12-05T03:53:04.985901+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22514,7 +22529,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T03:45:08.199365+08:00",
+    "checked_at": "2026-12-05T03:53:04.110925+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22610,7 +22625,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "f12c2d97f160cedb394c5b2c5b263c6fdec6f05c860008a002fea37859e76b6a",
+    "mining_team": "fe19fa22196dc1b32e9fad1406fcf80bce6035aa87f7e5d3babd46fa614bd4da",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24198,7 +24213,10 @@
     "us_vti_bil_orphan_leg": "8d412c7758989442add43eca66322220342007a59cd5096c08c52b19c0d60695",
     "hk_large_turnover_breadth": "0f6f5c77d31b2fcb098f2a00dcc888bda9b87bffa27ec234007b7d59eb5f7520",
     "us_aok_short_bond_comparison": "604306dea956c574594726848b414304d67bf2d9c11127b7988de8d0d3dd2002",
-    "us_vti_bil_orphan_hkd_cash": "87ae97d45a254b3d226f10cfa9b25e9e50430b6544f6f6a2bb95ee7b5c4badac"
+    "us_vti_bil_orphan_hkd_cash": "87ae97d45a254b3d226f10cfa9b25e9e50430b6544f6f6a2bb95ee7b5c4badac",
+    "hk_chats_turnover_relative": "cd7cbd55c21e3ce8dd35e41e0b6462657d660f48c3c59d0b6ca0c9787910d428",
+    "us_fdic_failures_financial_stock": "d11936675999b7fcef196117917f82ef12f945b563259479eee9e33d7d3645e8",
+    "us_itot_bil_investability": "130aad0c21f1c7ae4188f56f34893a17e92dd9b98bddeff7888f6655ea4011c2"
   },
   "filing_event": {
     "sources": [
