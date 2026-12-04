@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:37:30.914278+08:00",
+  "updated_at": "2026-12-05T02:44:02.492569+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 通脹保值債保留美元",
+        "status": "snapshot",
+        "task": "保留美元及交收後才復投，TIPS訊號2022三檔仍虧；2023–25三萬檔+136.44港幣，較連續SGOV少2,133.17。"
+      },
+      {
+        "name": "美股 · 實發股數同比變化",
+        "status": "snapshot",
+        "task": "半年选择已披露实发股数同比收缩者。14窗全选苹果，晚段三档分别较同股票支出的SPYM落后约837／963／1,457港币。"
+      },
+      {
+        "name": "港股 · 穩價連續帳戶",
+        "status": "snapshot",
+        "task": "稳价条件连续账户：一万8/10、两三万10/10，含T+2压力净6492.40/10296.71/10296.71；2024三档仅+30.82、去最佳−1067.50，未晋级纸面。"
+      },
       {
         "name": "紙面 · 短債追平現金門檻",
         "status": "snapshot",
@@ -22152,7 +22167,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T02:37:32.303309+08:00",
+    "checked_at": "2026-12-05T02:44:03.817465+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22384,7 +22399,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T02:37:31.437042+08:00",
+    "checked_at": "2026-12-05T02:44:02.980258+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22480,7 +22495,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b5f9cb7d94df2200afa874526d7d6222d6d6b967715a78231ef724f05f3e7025",
+    "mining_team": "7e812b30a36187250a947f98e26b7f82ce27dac27291241cd785529484824006",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24042,7 +24057,10 @@
     "us_tips_cpi_source": "d071389d617a1fb32ff2146f5bd6ef439b59acdedb822579c42c10fb41de32d9",
     "hk_ipo_stabilizing_full": "6403ed4b349f165f8903f5a152259494d26c3de18e88ba0982c82bfe80df757f",
     "us_tips_contract_cpi": "c40b68f0d23a0476db2358510e37362ddbd80d9ff629aca2fab84ac02cdff44c",
-    "us_short_credit_cash_parity": "b04d1deba4809ff86720f0dd347d3d150927584443928d3428af00085bfa337e"
+    "us_short_credit_cash_parity": "b04d1deba4809ff86720f0dd347d3d150927584443928d3428af00085bfa337e",
+    "hk_ipo_stabilizing_continuous": "665d5961fccacbd07f1154c5591e27244dd5c0b68b191cf491b36cbd6a0f097b",
+    "us_share_count_net": "7cf011ef9ba86d64334a27d0fcb40d42fa4928686ee062f540ea50e710ef0642",
+    "us_tips_continuous_usd": "12ab4438f3fd757f1eb28bbece00f7e51e1d44c5006936600a70ccf9bf83e45a"
   },
   "filing_event": {
     "sources": [
