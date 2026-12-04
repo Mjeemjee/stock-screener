@@ -6709,6 +6709,9 @@ def main():
         ('hk_03086_cash_release_early', 'hk-distinct-screen-20261204-v2060', '港股 · 03086提前備款'),
         ('us_two_etf_integer_rebalance', 'us-distinct-screen-20261204-v2061', '美股 · 雙ETF整股再平衡'),
         ('us_spym_disjoint_joint_cost', 'us-spym-disjoint-joint-cost-20261204-v2062', '美股 · SPYM不重疊成本壓力'),
+        ('hk_gold_silver_confirmation', 'hk-distinct-screen-20261204-v2063', '港股 · 金銀訊號'),
+        ('us_etf_split_entry_timing', 'us-distinct-screen-20261204-v2064', '美股 · ETF拆股入場時點'),
+        ('hk_03086_cash_release_by_capital', 'hk-03086-advance-size-grid-20261204-v2065', '港股 · 03086三檔備款'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:14:48.069573+08:00",
+  "updated_at": "2026-12-04T13:22:11.639571+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086三檔備款",
+        "status": "snapshot",
+        "task": "03086提前備款：3萬晚段覆蓋1/3→3/3，早段仍缺一筆，需毛備款至少12,493.81港元；1萬晚段無開倉仍付備款成本。假設到款，原紙面未變。"
+      },
+      {
+        "name": "美股 · ETF拆股入場時點",
+        "status": "snapshot",
+        "task": "比较拆后首开与拆前最后一场买入。1万档三个独立批次费后分别少13.68／7.78／1.81港元。同实际总份额比较及去最佳后仍落后，筛退。"
+      },
+      {
+        "name": "港股 · 金銀訊號",
+        "status": "snapshot",
+        "task": "纽约黄金上涨且跑赢白银，下一季买香港03081。11季双源、早晚各触发一轮。1万早段胜高腾217.02港元，2023反而输266.75；2/3万后段同输，筛退。"
+      },
       {
         "name": "美股 · SPYM不重疊成本壓力",
         "status": "snapshot",
@@ -21757,7 +21772,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T13:14:49.915901+08:00",
+    "checked_at": "2026-12-04T13:22:13.458966+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21989,7 +22004,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T13:14:48.707241+08:00",
+    "checked_at": "2026-12-04T13:22:12.427071+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22085,7 +22100,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "43c1064adf562057c8f103402b14e0ec420345c320ebff339b68730da5f57785",
+    "mining_team": "76076638adff1d4f1ad9368ab1caf0bde509ee87fca507c6503ab0dd7a8cd363",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23568,7 +23583,10 @@
     "research_export_io_profile": "93a52f7d61f0db9cca7976377953753c6e983a1207a3bc18f1036868c69e31bd",
     "hk_03086_cash_release_early": "fdb7886aa0b71752872dd273aef2ffac31315f6a0a91896f7e64bfa6798ee9db",
     "us_two_etf_integer_rebalance": "08fbd41a373db370aef5c0257c72f88c3f32f49721a487337c0ee53e1da274a6",
-    "us_spym_disjoint_joint_cost": "1ceb09bc55fb53186b32927161a05433f5a947f2573d08ced8dbf227fa8be944"
+    "us_spym_disjoint_joint_cost": "1ceb09bc55fb53186b32927161a05433f5a947f2573d08ced8dbf227fa8be944",
+    "hk_gold_silver_confirmation": "d9ce97f4495077f96270cdb370a13b494b1ead41da1091d8e5af522e85a6a826",
+    "us_etf_split_entry_timing": "21a40480e9f5d4f3ef84b9227087e90d83ec0438ad8ee56514a2cd4de67d1713",
+    "hk_03086_cash_release_by_capital": "c87466d7e57d7e3cd497094a5c0583ae41f62e9aa506b68e533dcc94e88cf47e"
   },
   "filing_event": {
     "sources": [
