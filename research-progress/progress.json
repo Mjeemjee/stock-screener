@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T11:30:50.658529+08:00",
+  "updated_at": "2026-12-04T11:37:40.441933+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086年初備款日曆",
+        "status": "snapshot",
+        "task": "03086兩萬檔年初備款：12月31日有交易無結算。按結算日T+2晚間壓力，原12月29日備款晚於1月4日開盤；2、3月可趕上。富途基金實際到賬仍待證。"
+      },
+      {
+        "name": "美股 · EMLC分派復核及費後結果",
+        "status": "snapshot",
+        "task": "EMLC分派补齐28/28，完整60笔。三万30%压力同34股SPYM，连续+9561 vs BIL +11114，回撤15.91% vs 11.02%；早段全档亏，后段相对净额正但回撤更深。费后筛退，零订单。"
+      },
+      {
+        "name": "港股 · 貸款用途增長差",
+        "status": "snapshot",
+        "task": "港内贷款增速为正且高于港外才持03110，两段各12月合格。每万毛+203/+1191港元，前段落后高腾，后段比固定半仓少496港元。经济筛退，零订单。"
+      },
       {
         "name": "港股 · 03086臨時備款日末風險",
         "status": "snapshot",
@@ -21557,7 +21572,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T11:30:53.623200+08:00",
+    "checked_at": "2026-12-04T11:37:42.339711+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21789,7 +21804,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T11:30:52.004777+08:00",
+    "checked_at": "2026-12-04T11:37:41.157053+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21885,7 +21900,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "2121b19bb0ae354020c4f71b5c6310b4eb6d4cfb51809a5cbf4d1f3ef5626267",
+    "mining_team": "b8771d58dc06de74701e2a2f97896abb1724ddd1425f6d7acdcfdf0fe520bccf",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23328,7 +23343,10 @@
     "us_spym_bzx_snapshot_coverage_review": "11a9b52eaa8fd8140d85d49be2cfe9a286d56615e82e37b70e9c6ec794944d5b",
     "hk_a50_dividend_fx_batching": "f3cb623b89a8ba288a1db370366bbc253d4096517a4c83f2c221924f436f23eb",
     "us_em_local_bond_stock_cash": "8e5ecc6c30117b7a901b3410e11924582ce000e118b73f08cb0526fab03fa8e5",
-    "hk_03086_temporary_reserve_drawdown": "7da0e6078ca6f02685c3e81cb786b87e9ca51bf5909a63e5b10ec74d047c901f"
+    "hk_03086_temporary_reserve_drawdown": "7da0e6078ca6f02685c3e81cb786b87e9ca51bf5909a63e5b10ec74d047c901f",
+    "hk_loan_use_growth": "5640301b5354bbe08bf71029ab245281acef182c9a48344cde7432b3d074c704",
+    "us_emlc_distributions_verified": "aa5ad804b2d6acdfc0c25a2bc2e90666691c5a4e7788fc84bbbb5d5ff0915916",
+    "hk_03086_q1_reserve_calendar": "c0a612e8dce40abf2ecf30770c4e6806f6d19c355d6e255330a04bf534963296"
   },
   "filing_event": {
     "sources": [
