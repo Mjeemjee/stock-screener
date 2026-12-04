@@ -6795,6 +6795,9 @@ def main():
         ('us_pjan_defined_outcome', 'us-distinct-screen-20261205-v2147', '美股 · 年度緩衝基金'),
         ('hk_ipo_stabilizing_risk_tick', 'hk-ipo-stabilizing-risk-tick-20261205-v2149', '港股 · 穩價價格檔位複核'),
         ('hk_ipo_stabilizing_miss_one', 'hk-ipo-stabilizing-miss-one-20261205-v2148', '港股 · 穩價逐筆漏單'),
+        ('hk_a50_management_fee_gap', 'hk-distinct-screen-20261205-v2150', '港股 · A50基金管理費差'),
+        ('us_pjan_continuous', 'us-pjan-continuous-20261205-v2151', '美股 · 緩衝基金連續持有'),
+        ('hk_ipo_stabilizing_intraday_envelope', 'hk-ipo-stabilizing-intraday-envelope-20261205-v2152', '港股 · 穩價盤中估值上界'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:52:36.479653+08:00",
+  "updated_at": "2026-12-05T03:00:25.048668+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 穩價盤中估值上界",
+        "status": "snapshot",
+        "task": "固定開盤成交模型，443日盤中回撤上界14.78%／8.50%／5.88%，1,329帳戶日獨核；2024現金對照仍未過。"
+      },
+      {
+        "name": "美股 · 緩衝基金連續持有",
+        "status": "snapshot",
+        "task": "2023–25 PJAN只买卖各一次，三档净赚2,528／5,767／8,893港币，但比40% SPYM少371／817／1,377，低回撤敏感性保留。"
+      },
+      {
+        "name": "港股 · A50基金管理費差",
+        "status": "snapshot",
+        "task": "同指数A50低费ETF 02823：01/02/03万早晚共6格均胜02822等投入，均输高腾现金，早段去最佳3档皆负。旧持仓仅靠0.64个百分点费差回本，1万本金半仓的五跳模型需4.60–9.52年。12/12个整手模型实验，零订单。"
+      },
       {
         "name": "港股 · 穩價逐筆漏單",
         "status": "snapshot",
@@ -22187,7 +22202,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T02:52:37.802112+08:00",
+    "checked_at": "2026-12-05T03:00:26.368855+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22419,7 +22434,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T02:52:36.958825+08:00",
+    "checked_at": "2026-12-05T03:00:25.535851+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22515,7 +22530,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "905451d7ced606ac22fb417ad1c5da7217032808770d147a22ed98cb39b6efc1",
+    "mining_team": "868fa3655c41e448f218359d7b26c877c20226e0fac23a848d3c750b20793967",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24084,7 +24099,10 @@
     "hk_ipo_stabilizing_risk": "f0c785c9bb74f7be86fba27da330d3279046eec749eaf644ae64fa2aa8798db3",
     "us_pjan_defined_outcome": "954657570197cc16083a4b35fe924c81abb4fe0a1bfd30435ba5317600e66f52",
     "hk_ipo_stabilizing_risk_tick": "3358f07e2e0f36ade3322fe8a4423cb9dfc9fb7f5434e38a65f79fea55d69c3d",
-    "hk_ipo_stabilizing_miss_one": "030b859ceca044e2375f98b8053f751e2c71f36a3b7d7a22ab3e74216da0d5d1"
+    "hk_ipo_stabilizing_miss_one": "030b859ceca044e2375f98b8053f751e2c71f36a3b7d7a22ab3e74216da0d5d1",
+    "hk_a50_management_fee_gap": "6c1df83216ed7afb7a4bf6985432ad28091419c1a008dab450ef4db679bb44c5",
+    "us_pjan_continuous": "b5a040806f81d36cbdb31951230698663923828f94a02a325d69afebdb937c22",
+    "hk_ipo_stabilizing_intraday_envelope": "dab47ea4c826d9e40518aee5fe16f00a92111227f8e1749790a147a90b1ec60e"
   },
   "filing_event": {
     "sources": [
