@@ -6872,6 +6872,9 @@ def main():
         ('us_short_credit_joint_timing', 'us-short-credit-joint-source-timing-20261205-v2225', '紙面 · 短債双組件時差'),
         ('us_core_capex_forward_preflight', 'us-core-capex-forward-preflight-20261205-v2226', '紙面 · 資本品因子取證時點'),
         ('us_core_capex_orders_shipments', 'us-distinct-screen-20261205-v2224', '美股 · 核心資本品訂單與出貨'),
+        ('hk_electric_heat_warning', 'hk-distinct-screen-20261205-v2228', '港股 · 酷熱警告與港燈'),
+        ('us_capex_fee_headroom', 'us-capex-fee-headroom-20261205-v2229', '美股 · 資本品因子費用餘量'),
+        ('us_capex_holdout', 'us-core-capex-holdout-20261205-v2227', '美股 · 資本品因子歷史延伸'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
