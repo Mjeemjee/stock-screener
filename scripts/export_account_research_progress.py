@@ -6894,6 +6894,9 @@ def main():
         ('hk_03110_limit_exit_delay', 'hk-distinct-screen-20261205-v2246', '港股 · 03110限價退出'),
         ('us_aapl_service_margin', 'us-distinct-screen-20261205-v2247', '美股 · 蘋果服務毛利'),
         ('recent_screen_attrition', 'recent-screen-attrition-20261205-v2248', '流程 · 近期24條機制各階段結果'),
+        ('hk_hstech_trimmed_momentum', 'hk-distinct-screen-20261205-v2249', '港股 · 恆科去掉最大上漲日'),
+        ('us_sector_down_volume', 'us-distinct-screen-20261205-v2250', '美股 · 工業與公用下跌量'),
+        ('us_vti_bil_relative_recovery', 'us-vti-bil-relative-recovery-20261205-v2251', '歷史 · 股債相對回撤與恢復'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
