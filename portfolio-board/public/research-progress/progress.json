@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T05:08:50.266836+08:00",
+  "updated_at": "2026-12-05T05:19:48.403201+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債收盤後11分鐘複查",
+        "status": "snapshot",
+        "task": "12/04短債收盤11分鐘再取：單日Yahoo仍標16:00，七日窗兩隻09:30合格；Nasdaq兩端點與Vanguard仍止12/03，未續第十場。"
+      },
+      {
+        "name": "美股 · 首仿批准與製藥股",
+        "status": "snapshot",
+        "task": "首仿批准下降时切到制药，2024–25三档较固定宽基少339／734／1,101港币。去全段最佳半年，落后551／1,154／1,728港币。"
+      },
+      {
+        "name": "港股 · H股全流通供給",
+        "status": "snapshot",
+        "task": "H股全流通公告按单月检索修复跨月漏记，40份原件齐全，早晚各4只已过初步文档阈值。27份待完整分类、边界及整手验证，未评收益。"
+      },
       {
         "name": "紙面 · 股債整股與賣一邊界",
         "status": "snapshot",
@@ -22432,7 +22447,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T05:08:51.764245+08:00",
+    "checked_at": "2026-12-05T05:19:49.857766+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22664,7 +22679,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T05:08:50.853280+08:00",
+    "checked_at": "2026-12-05T05:19:48.917280+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22760,7 +22775,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "fedca559314d78462d05fc1de109488e09e0c796aebad8c77d039456bdcdb772",
+    "mining_team": "c826366d3e7d16de31c54917ed999fc2dd980e20f9a9640f094bd7b685b9d890",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24378,7 +24393,10 @@
     "us_dec04_close_intake": "72e200fa9bdfa9328f784e41887b6dea84ffc0b1b7014b8d68ebe1e112062f2d",
     "hk_china_tower_margin_confirmation": "03924b6a368cf44bf32324c3ab290e4e26ae86ffbb44083eb8ab3680a7bb8dd6",
     "us_treasury_refunding_supply_ratio": "531810f32e97f9798898e34f6798f6cd8fb7e535c54e6ad5db7622869ce984fe",
-    "us_vti_bil_ticket_quantity_bounds": "c767f3bc4f1e5e39056c2c13024503bc1b700410a8eb374254d322ed9934eb09"
+    "us_vti_bil_ticket_quantity_bounds": "c767f3bc4f1e5e39056c2c13024503bc1b700410a8eb374254d322ed9934eb09",
+    "hk_hshare_full_circulation_supply": "8b75e8d7a770db4697ee867d0b4f090f91b2ff3cfda7fe7f4681928f098fa965",
+    "us_fda_first_generic_competition": "29509725984542cd094a28d509d02e55bea30961cb4e8e0cd039a68dc25e1166",
+    "us_short_credit_dec04_early_refresh": "4457720024b3927036ff882b50d7472331ce28b04f13f4111febd7a68ab82509"
   },
   "filing_event": {
     "sources": [

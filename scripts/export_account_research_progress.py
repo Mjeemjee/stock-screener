@@ -6844,6 +6844,9 @@ def main():
         ('hk_china_tower_margin_confirmation', 'hk-distinct-screen-20261205-v2196', '港股 · 中國鐵塔經營利潤率'),
         ('us_treasury_refunding_supply_ratio', 'us-distinct-screen-20261205-v2197', '美股 · 再融資長債供給'),
         ('us_vti_bil_ticket_quantity_bounds', 'us-vti-bil-ticket-quantity-bounds-20261205-v2198', '紙面 · 股債整股與賣一邊界'),
+        ('hk_hshare_full_circulation_supply', 'hk-distinct-screen-20261205-v2199', '港股 · H股全流通供給'),
+        ('us_fda_first_generic_competition', 'us-distinct-screen-20261205-v2200', '美股 · 首仿批准與製藥股'),
+        ('us_short_credit_dec04_early_refresh', 'us-short-credit-dec04-early-refresh-20261205-v2201', '紙面 · 短債收盤後11分鐘複查'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
