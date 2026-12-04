@@ -6675,6 +6675,9 @@ def main():
         ('hk_credit_card_distress', 'hk-distinct-screen-20261204-v2026', '港股 · 信用卡壞賬訊號'),
         ('us_beverage_effective_tax', 'us-distinct-screen-20261204-v2027', '美股 · 飲料企業所得稅負'),
         ('us_sgov_revision_offline', 'us-sgov-revision-reconcile-20261204-v2028', '美股 · SGOV成交量修訂離線復核'),
+        ('hk_a50_distribution_selection', 'hk-distinct-screen-20261204-v2029', '港股 · A50分派率選基'),
+        ('us_jaaa_cash_event_source', 'us-distinct-screen-20261204-v2030', '美股 · JAAA分派核驗'),
+        ('us_dgro_split_positive_control', 'us-dgro-split-control-20261204-v2031', '美股 · DGRO拆股資料正對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
