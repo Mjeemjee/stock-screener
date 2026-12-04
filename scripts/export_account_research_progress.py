@@ -6727,6 +6727,9 @@ def main():
         ('hk_wh_group_ocf_margin', 'hk-distinct-screen-20261204-v2078', '港股 · 萬洲現金流率'),
         ('us_eafe_hedge_stock_cash', 'us-distinct-screen-20261204-v2079', '美股 · EAFE匯率對沖'),
         ('us_dgro_same_session_early_parts', 'us-dgro-issuer-reuse-boundary-20261204-v2080', '美股 · DGRO同日取證復用'),
+        ('hk_macao_ivs_share_mgm', 'hk-distinct-screen-20261204-v2081', '港股 · 澳門個人遊佔比'),
+        ('us_mbb_iei_sgov', 'us-distinct-screen-20261204-v2082', '美股 · 按揭債與中期國債'),
+        ('us_dgro_dec03_original_source', 'us-dgro-dec03-issuer-progress-20261204-v2083', '美股 · DGRO原生資料進度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
