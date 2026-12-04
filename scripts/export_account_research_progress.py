@@ -6731,8 +6731,10 @@ def main():
         ('us_mbb_iei_sgov', 'us-distinct-screen-20261204-v2082', '美股 · 按揭債與中期國債'),
         ('us_dgro_dec03_original_source', 'us-dgro-dec03-issuer-progress-20261204-v2083', '美股 · DGRO原生資料進度'),
         ('hk_hibor_mortgage_share', 'hk-distinct-screen-20261204-v2084', '港股 · 拆息按揭份額'),
-        ('us_ndx_equal_weight_eligibility', 'us-distinct-screen-20261204-v2085', '美股 · 納指等權資料資格'),
         ('us_dgro_two_structure_probe', 'us-dgro-structure-only-intake-20261204-v2086', '美股 · DGRO兩端點探測'),
+        ('us_qqqe_distribution_archive', 'us-qqqe-issuer-cash-20261204-v2087', '美股 · QQQE發行人分派核對'),
+        ('hk_exports_diffusion', 'hk-distinct-screen-20261204-v2088', '港股 · 出口地區廣度'),
+        ('us_short_credit_dec03_cash_bridge', 'us-short-credit-dec03-cash-bridge-20261204-v2089', '美股 · 短債第九場條件估值'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
