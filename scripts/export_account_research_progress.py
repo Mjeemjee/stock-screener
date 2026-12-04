@@ -6868,6 +6868,10 @@ def main():
         ('hk_great_wall_production_sales', 'hk-distinct-screen-20261205-v2220', '港股 · 長城汽車產銷差'),
         ('us_spym_cost_recovery_once', 'us-distinct-screen-20261205-v2221', '美股 · 寬基單次回收本金'),
         ('us_short_credit_second_hour', 'us-short-credit-dec04-second-hour-20261205-v2222', '紙面 · 短債收市後缺件'),
+        ('hk_mpf_deferred_03115', 'hk-distinct-screen-20261205-v2223', '港股 · 強積金供款順延'),
+        ('us_short_credit_joint_timing', 'us-short-credit-joint-source-timing-20261205-v2225', '紙面 · 短債双組件時差'),
+        ('us_core_capex_forward_preflight', 'us-core-capex-forward-preflight-20261205-v2226', '紙面 · 資本品因子取證時點'),
+        ('us_core_capex_orders_shipments', 'us-distinct-screen-20261205-v2224', '美股 · 核心資本品訂單與出貨'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
