@@ -6718,6 +6718,9 @@ def main():
         ('hk_a50_price_quantile_shift', 'hk-distinct-screen-20261204-v2069', '港股 · A50價格分位'),
         ('us_hyg_spread_tactical', 'us-distinct-screen-20261204-v2070', '美股 · 高收益債利差'),
         ('hk_03086_same_cash_static_lot', 'hk-03086-carry-matched-lot-20261204-v2071', '港股 · 03086同息靜持對照'),
+        ('hk_03067_entry_cost_hurdle', 'hk-distinct-screen-20261204-v2072', '港股 · 恒科入場成本門檻'),
+        ('us_usmv_beta_matched_cash', 'us-distinct-screen-20261204-v2073', '美股 · 最低波動與市場敏感度'),
+        ('us_spym_cash_income_dependence', 'us-spym-cash-income-dependence-20261204-v2074', '美股 · SPYM現金利息佔比'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
