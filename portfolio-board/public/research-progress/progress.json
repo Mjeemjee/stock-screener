@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:44:33.352968+08:00",
+  "updated_at": "2026-12-04T13:52:28.945643+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SGOV修訂與原生缺口",
+        "status": "snapshot",
+        "task": "SGOV同一成交量修訂可隔離識別，11/18只可離線診斷。其後至12/03仍缺10場原生行情，12/01月度事前意向缺失，原四臂維持UNKNOWN。"
+      },
+      {
+        "name": "美股 · 小盤盈利與利率曲線",
+        "status": "snapshot",
+        "task": "2023–24只有一次连续倒挂状态；全段净利1,399／3,178／4,944港元仍输同敞口，去最佳半年相对−3.77%／−3.15%／−2.97%。费用后淘汰。"
+      },
+      {
+        "name": "港股 · 領展實物分派",
+        "status": "snapshot",
+        "task": "领展00823以股代息六笔原件及双源齐。1万每笔只获1–3碎股，免差额费早晚增1.50和27.20；早去最佳亏3.95。30元差额费、3%碎股折让时三档都不触发，筛退。"
+      },
       {
         "name": "美股 · SPYM現金利息佔比",
         "status": "snapshot",
@@ -21817,7 +21832,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T13:44:35.090796+08:00",
+    "checked_at": "2026-12-04T13:52:30.679841+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22049,7 +22064,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T13:44:34.004865+08:00",
+    "checked_at": "2026-12-04T13:52:29.614497+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22145,7 +22160,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "09739c4534db425aa36a0944d45097e50180f5705c69d98c92a191681bde960e",
+    "mining_team": "6195f59f09221577404bdb6302eb115943604ce8ccd89150886ef9b4734516c3",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23640,7 +23655,10 @@
     "hk_03086_same_cash_static_lot": "42c0bbd8e461a71fc0e824c8b62f8ea46c4c6c699ad240a1b10ea1dacd2998bf",
     "hk_03067_entry_cost_hurdle": "881ce5a1c0b9290c6c59cb53479e191772e4562c2418e8e11af97c1b6b010750",
     "us_usmv_beta_matched_cash": "f400954a1fb6c9429341fe67de123c73f1920f9d70bc8e16fbbfdbd0ff25445e",
-    "us_spym_cash_income_dependence": "560732c2735d510d830f579a45c78a97b41957017c2636ccb68ad45ea1663456"
+    "us_spym_cash_income_dependence": "560732c2735d510d830f579a45c78a97b41957017c2636ccb68ad45ea1663456",
+    "hk_link_scrip_cash_comparison": "49985bb60603855fcf80851a086d16ef94c22a2852453a5466eab73df0af7ed6",
+    "us_small_cap_curve_profitability": "f9023692cbe2f001dd25b3051a98cb1b924e4d8ba09a4e084d8292793109a6c6",
+    "us_sgov_known_revision_gap": "3f99e9a2de7abf73df2dec4624c105051312a452e97f82454ba63450002a6272"
   },
   "filing_event": {
     "sources": [
