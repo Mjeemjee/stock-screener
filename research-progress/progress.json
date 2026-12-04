@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:08:37.792723+08:00",
+  "updated_at": "2026-12-04T13:14:48.069573+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM不重疊成本壓力",
+        "status": "snapshot",
+        "task": "SPYM兩年聯合成本壓力，所有最長排法各含3段不重疊周期。1/2/3萬各165/165三段均淨正，三段均勝4%現金為73/136/161種。各排法重用同段歷史。"
+      },
+      {
+        "name": "美股 · 雙ETF整股再平衡",
+        "status": "snapshot",
+        "task": "XLP/XLI的55%年度再平衡带和无阈值年度对照，在1／2／3万港币均无法凑成一卖一买。压力净利1,634／4,195／6,756港元与持续持有完全相同，调仓无增量。"
+      },
+      {
+        "name": "港股 · 03086提前備款",
+        "status": "snapshot",
+        "task": "03086两万档所有合格月把备款提前一场，错过截点且T+2晚到压力下，早段覆盖0/4→4/4，额外成本15.15港元，仍领先高腾4,671.11；晚段期初1/1，实际到账待证。"
+      },
       {
         "name": "研究 · 看板證據讀取",
         "status": "snapshot",
@@ -21742,7 +21757,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T13:08:39.570333+08:00",
+    "checked_at": "2026-12-04T13:14:49.915901+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21974,7 +21989,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T13:08:38.446122+08:00",
+    "checked_at": "2026-12-04T13:14:48.707241+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22070,7 +22085,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "df69ad8597d7820c8534f1f9ae335dc5ff2ff9eb363aa309ac16b6d4f92ff05b",
+    "mining_team": "43c1064adf562057c8f103402b14e0ec420345c320ebff339b68730da5f57785",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23550,7 +23565,10 @@
     "us_spym_stressed_cash_grid": "d2cb613d1b6b8db08372a52e4efa81b9a5a477225c1651b99a57e5f09be96c7d",
     "hk_champion_leasing_signal": "a8ac62bfd2412a9aca6ccda8f71a8326e0a11ceb8b8c73bce753f05f29b4ced5",
     "us_sector_downside_beta": "7dc03dd55aee519c64f4acc2f1485c759b28dd45a581ddb8602bc7b03d5a3d8a",
-    "research_export_io_profile": "93a52f7d61f0db9cca7976377953753c6e983a1207a3bc18f1036868c69e31bd"
+    "research_export_io_profile": "93a52f7d61f0db9cca7976377953753c6e983a1207a3bc18f1036868c69e31bd",
+    "hk_03086_cash_release_early": "fdb7886aa0b71752872dd273aef2ffac31315f6a0a91896f7e64bfa6798ee9db",
+    "us_two_etf_integer_rebalance": "08fbd41a373db370aef5c0257c72f88c3f32f49721a487337c0ee53e1da274a6",
+    "us_spym_disjoint_joint_cost": "1ceb09bc55fb53186b32927161a05433f5a947f2573d08ced8dbf227fa8be944"
   },
   "filing_event": {
     "sources": [
