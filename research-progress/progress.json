@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T04:46:39.782295+08:00",
+  "updated_at": "2026-12-05T05:01:39.727060+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 紐約12月4日收盤取證",
+        "status": "snapshot",
+        "task": "DGRO紐約12/04現金及拆股日曆已封並通過（41／57行），12/02缺口仍在。VCSH／VGSH首批無合格雙源價格，發行人水位早於目標，正式仍9場。"
+      },
+      {
+        "name": "美股 · 盈利預測修訂",
+        "status": "snapshot",
+        "task": "盈利下修低于历史平均时买宽基，早段三档亏566／654／714港币；后段去掉最好季度，比固定同平均敞口少60／180／303港币。"
+      },
+      {
+        "name": "港股 · 水火發電替代",
+        "status": "snapshot",
+        "task": "大唐发电水火替代20期原报告、5/3独立触发。三档两段费后诊断全亏且输现金/同敞口，1万亏约HK$1,483/948；历史整手及公司行动原件未闭环，不晋级。"
+      },
       {
         "name": "美股 · 四分之一股倉危機風險",
         "status": "snapshot",
@@ -22402,7 +22417,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T04:46:41.030494+08:00",
+    "checked_at": "2026-12-05T05:01:41.058127+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22634,7 +22649,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T04:46:40.233902+08:00",
+    "checked_at": "2026-12-05T05:01:40.212620+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22730,7 +22745,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "47b92f61d463280aafb347ea771a6294d51537685fe8ff53df4f1374f7343233",
+    "mining_team": "845032a844af1286e2a756f76a7800ba9808c108c06837ff920812fbe6fcaea8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24342,7 +24357,10 @@
     "us_vti_bil_annual_edge_concentration": "c102fea139a4127f7d1ca7188f9c25fbde36c8a252517ccfd07bde8cce0d353b",
     "hk_shipping_composite_vs_spot": "53f08cd7f860b3d6a734f747244ba150279b0328ebc9034e917d91e4b3c66983",
     "us_home_prices_lumber_input": "1c444f4d146b028605e2b796c3d56f2f7dc4bf766250e72579330e11155fdcfb",
-    "us_vti_bil_quarter_equity_crisis_intraday": "71580738f5c522659150c55d89ee2dfa8d7aad89fd208953c61273e2593fbdfc"
+    "us_vti_bil_quarter_equity_crisis_intraday": "71580738f5c522659150c55d89ee2dfa8d7aad89fd208953c61273e2593fbdfc",
+    "hk_thermal_hydro_substitution": "f2cacc681ca4b04e47ac247178126f992d14c2799d4aafa25e858f10f45abe13",
+    "us_factset_eps_revision_vs_seasonal": "e96c03a723e2fcf3711c6bf1c90fdb45b65a21a3f3abae7f1f6df7d5ea00e6f9",
+    "us_dec04_close_intake": "72e200fa9bdfa9328f784e41887b6dea84ffc0b1b7014b8d68ebe1e112062f2d"
   },
   "filing_event": {
     "sources": [
