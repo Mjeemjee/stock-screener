@@ -6884,6 +6884,9 @@ def main():
         ('us_nyfed_lending_unfilled', 'us-distinct-screen-20261205-v2236', '美股 · 紐約聯儲借券需求'),
         ('hk_loaded_port_containers', 'hk-distinct-screen-20261205-v2237', '港股 · 港口重箱佔比'),
         ('us_vti_bil_disagreement_capacity', 'us-vti-bil-close-disagreement-capacity-20261205-v2238', '紙面 · 股債整股與本金餘量'),
+        ('hk_dividend_currency_election', 'hk-distinct-screen-20261205-v2239', '港股 · 現金股息幣種選擇'),
+        ('us_inflation_term_expectations', 'us-distinct-screen-20261205-v2240', '美股 · 通脹預期差'),
+        ('paper_evidence_next', 'paper-evidence-next-20261205-v2241', '紙面 · 原賬本與待補證據'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
