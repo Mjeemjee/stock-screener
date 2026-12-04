@@ -6684,6 +6684,9 @@ def main():
         ('hk_quarterly_spending_reserve', 'hk-distinct-screen-20261204-v2035', '港股 · 季度支出備款'),
         ('us_sector_leadership_persistence', 'us-distinct-screen-20261204-v2036', '美股 · 行業領漲延續'),
         ('us_dgro_symbol_actions', 'us-dgro-symbol-actions-20261204-v2037', '美股 · DGRO逐標的公司行動'),
+        ('hk_03115_inverse_lot_hedge', 'hk-distinct-screen-20261204-v2038', '港股 · 03115零散對沖'),
+        ('us_bond_holiday_financials', 'us-distinct-screen-20261204-v2039', '美股 · 債市假期金融股'),
+        ('us_spym_four_cboe_venues', 'us-spym-cboe-four-venues-20261204-v2040', '美股 · SPYM四場地盤口'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

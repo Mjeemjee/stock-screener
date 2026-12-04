@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:11:04.762371+08:00",
+  "updated_at": "2026-12-04T12:17:37.404671+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM四場地盤口",
+        "status": "snapshot",
+        "task": "SPYM及SPY在四個Cboe場地匿名取回8/8；當次全為閉市空盤。22:35逐場比原89.61美元與2、4、7股，旁證不合併股數。"
+      },
+      {
+        "name": "美股 · 債市假期金融股",
+        "status": "snapshot",
+        "task": "SIFMA债市推荐休市后持XLF五场，13个成对窗口，双源三本金。三万压力后段单窗均−157港元、全段均−45，去最佳后相对配对两段均负。费后筛退，零订单。"
+      },
+      {
+        "name": "港股 · 03115零散對沖",
+        "status": "snapshot",
+        "task": "用07300每日反向基金减轻已有一手03115的暴露。1万档早晚有反向整手5/12与16/17，扣费相对原持仓少464.81与968.24；2/3万两段输等敞口。反向单源为受限经济诊断。"
+      },
       {
         "name": "美股 · DGRO逐標的公司行動",
         "status": "snapshot",
@@ -21632,7 +21647,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:11:06.619266+08:00",
+    "checked_at": "2026-12-04T12:17:39.118340+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21864,7 +21879,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:11:05.446096+08:00",
+    "checked_at": "2026-12-04T12:17:38.028166+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21960,7 +21975,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1ae9c411217c391dffa9e5a6f24480990207d5d5821255800713ea8ed3c8d68a",
+    "mining_team": "8cafcdead4e5bbf975922a9bf7b5f1c703ab8434d66b88e1436b1e3620a37812",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23418,7 +23433,10 @@
     "hk_reit_prime_hibor": "1a98e80686d5cd4b26b7d2b645f11ba6e737c885c1b7f38a3141e94f137cf732",
     "hk_quarterly_spending_reserve": "948b2a61ff2cba2f323fcd700d348fe9ce540dcdcc57fd0f56c6a413a4085e73",
     "us_sector_leadership_persistence": "8599f3bd997b25eb20d737d906c979dd4fd02cb3ec45ebabdaa95c538b11a70a",
-    "us_dgro_symbol_actions": "4c6d541eaa983da84cc09b7d2bad620442256a8f274c923f1704a1d8374013b1"
+    "us_dgro_symbol_actions": "4c6d541eaa983da84cc09b7d2bad620442256a8f274c923f1704a1d8374013b1",
+    "hk_03115_inverse_lot_hedge": "b0ce34424c705bfba7df56ec07f0cdc69ab0e302ab98a681dde7f30f85a84a3e",
+    "us_bond_holiday_financials": "b608eb349332aea118bf19ea4d8056872c25d5ff91b953497d0293d32ffdc117",
+    "us_spym_four_cboe_venues": "7d54aa8b89eee773ec68bdfb53b9a97c87bd082c939db38cc64a7324ee46447f"
   },
   "filing_event": {
     "sources": [
