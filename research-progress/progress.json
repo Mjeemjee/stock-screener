@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:01:32.662828+08:00",
+  "updated_at": "2026-12-04T12:03:48.803360+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,14 +9017,14 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "港股 · 冠君利率差",
+        "status": "snapshot",
+        "task": "冠君受港元浮息影响；按汇丰最优惠贷款利率与三月HIBOR差复核，19窗配置与仅看HIBOR下降完全相同。1万费后早段亏321.97、晚段亏1,576.77，均输有息现金，筛退。"
+      },
+      {
         "name": "美股 · DGRO跨來源拆股核驗",
         "status": "snapshot",
         "task": "DGRO備用拆股源：ProShares 15筆及Tradr 12筆全中，SXTP亦相符；同日卻缺BNY公告的SVRE存託憑證換比。限ETF診斷，原12/02紙面門未解除。"
-      },
-      {
-        "name": "港股 · 領展利率差",
-        "status": "snapshot",
-        "task": "冠君受港元浮息影响；按汇丰最优惠贷款利率与三月HIBOR差复核，19窗配置与仅看HIBOR下降完全相同。1万费后早段亏321.97、晚段亏1,576.77，均输有息现金，筛退。"
       },
       {
         "name": "美股 · JAAA分派補證及費後復算",
@@ -21617,7 +21617,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:01:34.453172+08:00",
+    "checked_at": "2026-12-04T12:03:50.589658+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21849,7 +21849,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:01:33.332811+08:00",
+    "checked_at": "2026-12-04T12:03:49.484115+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21945,7 +21945,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6ba2f66d48e12e40d3c7a13f61b9a1a18e674d456368ebb1fd7bcd28eeb04f1e",
+    "mining_team": "9dd595ee656e90f478aee49d90c0847c7de8368010e11645ecb74c197b17853c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23399,8 +23399,8 @@
     "us_jaaa_cash_event_source": "3f16312b0df4dcaa872e6eebf0074cad595c0c6d96d219b94901090952413bfc",
     "us_dgro_split_positive_control": "a56bbf85fcda8d46f356ea5e5d8b674f8b4933359445b64d6d29527128d72ddf",
     "us_jaaa_tax_archive_replay": "d2e725702145f923371753d613fa492ad26c8a61b4f0ec073bfa51a93e6d2f78",
-    "hk_reit_prime_hibor": "1a98e80686d5cd4b26b7d2b645f11ba6e737c885c1b7f38a3141e94f137cf732",
-    "us_dgro_split_cross_issuer": "bf89aaa135e79858bfe56c1cf797a416e16ab2ae0200951db14f2d366158da39"
+    "us_dgro_split_cross_issuer": "bf89aaa135e79858bfe56c1cf797a416e16ab2ae0200951db14f2d366158da39",
+    "hk_reit_prime_hibor": "1a98e80686d5cd4b26b7d2b645f11ba6e737c885c1b7f38a3141e94f137cf732"
   },
   "filing_event": {
     "sources": [
