@@ -6649,6 +6649,9 @@ def main():
         ('hk_sfc_short_reduction_persistence', 'hk-distinct-screen-20261204-v2000', '港股 · 淡倉持續減倉'),
         ('us_fda_medical_device_recall', 'us-distinct-screen-20261204-v2001', '美股 · 醫療器械召回'),
         ('us_spym_delay_stressed_limit', 'us-spym-delayed-limit-qualification-20261204-v2002', '美股 · SPYM遲價限價容量'),
+        ('hk_a50_net_creation_price_decline', 'hk-distinct-screen-20261204-v2004', '港股 · A50淨創設與下跌'),
+        ('us_industrial_restructuring_breadth', 'us-distinct-screen-20261204-v2005', '美股 · 工業重組支出與寬基'),
+        ('us_short_credit_dec03_morning', 'us-short-credit-dec03-morning-20261204-v2003', '紙面 · 短債第九場核對'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6670,7 +6673,7 @@ def main():
                 assert (result['orders'],result['new_forward'],result['hk_evidence_writes'],
                         result['short_credit_observations'])==(0,True,3,7)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
-            elif key=='us_short_credit_dec03_intake':
+            elif key in {'us_short_credit_dec03_intake', 'us_short_credit_dec03_morning'}:
                 audit = read(gate.parent/'RESULT-v1.json')
                 assert (result['orders'], audit['orders'], audit['new_fills'], audit['date']) == (0,0,0,'2026-12-03')
                 assert result['new_forward'] == audit['new_forward']
