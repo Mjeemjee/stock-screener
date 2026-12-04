@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:06:54.113963+08:00",
+  "updated_at": "2026-12-04T14:15:53.709153+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · DGRO兩端點探測",
+        "status": "snapshot",
+        "task": "DGRO等待期探測已縮至2個Vanguard端點。14:10兩份真實原件仍標紐約12/02，未觸發12份全量重取。原帳未新增。"
+      },
+      {
+        "name": "美股 · 納指等權資料資格",
+        "status": "snapshot",
+        "task": "FT补齐QQQE转板前报价，纯行情双源完整。2025-12-10同期公告有每股0.14717美元，Yahoo无事件；完整分派资格未过，保留原口径，零账户评分。"
+      },
+      {
+        "name": "港股 · 拆息按揭份額",
+        "status": "snapshot",
+        "task": "HKMA拆息定价按揭占比月升择03110。22份现页可提取，旧HTML哈希0/22；条件回放早4晚2轮，一万元费后亏476.60及351.35，均输现金与同敞口。"
+      },
       {
         "name": "美股 · DGRO原生資料進度",
         "status": "snapshot",
@@ -21862,7 +21877,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T14:06:55.767314+08:00",
+    "checked_at": "2026-12-04T14:15:55.546498+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22094,7 +22109,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T14:06:54.718929+08:00",
+    "checked_at": "2026-12-04T14:15:54.424231+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22190,7 +22205,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "38b526a5415d4c3341bd85e8055460decc1a765342aeccf8303907a8a2c92c1f",
+    "mining_team": "6957126710c8812b085142b497bffe66193b93ca9d828c57b66f204ed5ba1c26",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23694,7 +23709,10 @@
     "us_dgro_same_session_early_parts": "7402df80a83a6a75b080aafb2ed9899d5b122a4e92beebe48ed08d29865fa2d2",
     "hk_macao_ivs_share_mgm": "1cad8be784a302e0e8ff3aa6f76ebbd7c3aed8a280a5d36126dc3847a2b55edd",
     "us_mbb_iei_sgov": "8aecf756c18db44ea955816a4f61351194dbbedfd0a9b757750715ff1a99a423",
-    "us_dgro_dec03_original_source": "5d7a29a5a66dea939de94fc928fef55d0c5492377040b8aded87033a042eb790"
+    "us_dgro_dec03_original_source": "5d7a29a5a66dea939de94fc928fef55d0c5492377040b8aded87033a042eb790",
+    "hk_hibor_mortgage_share": "c2e70a1fa5a80ee117c7a692964c397eda00a8f649a3dc9410f73af2037be5ee",
+    "us_ndx_equal_weight_eligibility": "06b44ffd546ee8f69d7d09495995279689684d756a36e16b24c11717a3f433c5",
+    "us_dgro_two_structure_probe": "b44bb7eebe956391d393ef23550767594b31dd7b6236ee362530a26bed786cc4"
   },
   "filing_event": {
     "sources": [

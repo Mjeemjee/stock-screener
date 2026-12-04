@@ -6730,6 +6730,9 @@ def main():
         ('hk_macao_ivs_share_mgm', 'hk-distinct-screen-20261204-v2081', '港股 · 澳門個人遊佔比'),
         ('us_mbb_iei_sgov', 'us-distinct-screen-20261204-v2082', '美股 · 按揭債與中期國債'),
         ('us_dgro_dec03_original_source', 'us-dgro-dec03-issuer-progress-20261204-v2083', '美股 · DGRO原生資料進度'),
+        ('hk_hibor_mortgage_share', 'hk-distinct-screen-20261204-v2084', '港股 · 拆息按揭份額'),
+        ('us_ndx_equal_weight_eligibility', 'us-distinct-screen-20261204-v2085', '美股 · 納指等權資料資格'),
+        ('us_dgro_two_structure_probe', 'us-dgro-structure-only-intake-20261204-v2086', '美股 · DGRO兩端點探測'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
