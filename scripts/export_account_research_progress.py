@@ -6712,6 +6712,9 @@ def main():
         ('hk_gold_silver_confirmation', 'hk-distinct-screen-20261204-v2063', '港股 · 金銀訊號'),
         ('us_etf_split_entry_timing', 'us-distinct-screen-20261204-v2064', '美股 · ETF拆股入場時點'),
         ('hk_03086_cash_release_by_capital', 'hk-03086-advance-size-grid-20261204-v2065', '港股 · 03086三檔備款'),
+        ('hk_hti_far_month_open_interest', 'hk-distinct-screen-20261204-v2066', '港股 · 恒科遠月持倉'),
+        ('us_schd_sgov_low_equity_weight', 'us-distinct-screen-20261204-v2067', '美股 · SCHD與短債組合'),
+        ('us_short_credit_common_entry_path', 'us-short-credit-entry-relative-20261204-v2068', '美股 · 短債入場敏感度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

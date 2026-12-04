@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:22:11.639571+08:00",
+  "updated_at": "2026-12-04T13:28:23.890742+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短債入場敏感度",
+        "status": "snapshot",
+        "task": "短債共持7場，VCSH正常分支7場勝VGSH、漏首只4場；差額由每股貴0.07美元解釋。兩萬及三萬相對優勢期間各減4.97／6.75港元，仍落後美元現金。"
+      },
+      {
+        "name": "美股 · SCHD與短債組合",
+        "status": "snapshot",
+        "task": "20% SCHD＋80% SGOV压力早段−217／−265／−304，晚段−77／+154／+357港元；两段三档都落后全SGOV，零税零分派费亦不翻转。"
+      },
+      {
+        "name": "港股 · 恒科遠月持倉",
+        "status": "snapshot",
+        "task": "恒科第三月未平仓占比升才买03067。15份原报、13窗无缺。早段一轮等于静持；1万晚段赚957.34，但输同敞口1,278.46和静持2,481.74，筛退。"
+      },
       {
         "name": "港股 · 03086三檔備款",
         "status": "snapshot",
@@ -21772,7 +21787,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T13:22:13.458966+08:00",
+    "checked_at": "2026-12-04T13:28:25.629002+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22004,7 +22019,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T13:22:12.427071+08:00",
+    "checked_at": "2026-12-04T13:28:24.552027+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22100,7 +22115,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "76076638adff1d4f1ad9368ab1caf0bde509ee87fca507c6503ab0dd7a8cd363",
+    "mining_team": "c6eeab751d5746def3051dae873779379dd01931f4ec8b33c01b89495ad0715c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23586,7 +23601,10 @@
     "us_spym_disjoint_joint_cost": "1ceb09bc55fb53186b32927161a05433f5a947f2573d08ced8dbf227fa8be944",
     "hk_gold_silver_confirmation": "d9ce97f4495077f96270cdb370a13b494b1ead41da1091d8e5af522e85a6a826",
     "us_etf_split_entry_timing": "21a40480e9f5d4f3ef84b9227087e90d83ec0438ad8ee56514a2cd4de67d1713",
-    "hk_03086_cash_release_by_capital": "c87466d7e57d7e3cd497094a5c0583ae41f62e9aa506b68e533dcc94e88cf47e"
+    "hk_03086_cash_release_by_capital": "c87466d7e57d7e3cd497094a5c0583ae41f62e9aa506b68e533dcc94e88cf47e",
+    "hk_hti_far_month_open_interest": "688795840b1aaa66900dd51034202ddf725347b708a3d9b06e53d1117d1cc8d0",
+    "us_schd_sgov_low_equity_weight": "565ddf899fd0d0554c4fc97f066dd7674f9116aa235d5556e80894be89c20622",
+    "us_short_credit_common_entry_path": "f02cc596ae9d87fafb0b39f63eac55974d133d9fc3ed5d1036251d7413a0012f"
   },
   "filing_event": {
     "sources": [
