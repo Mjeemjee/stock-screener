@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T04:39:29.506317+08:00",
+  "updated_at": "2026-12-05T04:46:39.782295+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 四分之一股倉危機風險",
+        "status": "snapshot",
+        "task": "四分之一VTI初始股倉：危機連續窗盤中上界一／二／三萬16.65%／22.59%／22.25%，三檔終值均虧；二／三萬是否越20%仍無法確認。"
+      },
+      {
+        "name": "美股 · 新屋與軟木成本",
+        "status": "snapshot",
+        "task": "按新屋价格与软木成本差切换，三档2024–25较固定宽基少280／769／1,322港币，去掉全段最佳季度差距进一步扩大。"
+      },
+      {
+        "name": "港股 · 出口運價與即期運價",
+        "status": "snapshot",
+        "task": "01919 综合与即期运价背离。交通运输部24份月报齐全，2023年1次、2024年3次，早段低于每段3次的门槛；历史首次上架未独立证明，未评收益。"
+      },
       {
         "name": "美股 · 股債年度收益集中度",
         "status": "snapshot",
@@ -22387,7 +22402,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T04:39:30.787858+08:00",
+    "checked_at": "2026-12-05T04:46:41.030494+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22619,7 +22634,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T04:39:29.973512+08:00",
+    "checked_at": "2026-12-05T04:46:40.233902+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22715,7 +22730,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d46df04ef4229b89fff241ed30637389cc73457348526bae12c8130a61a2aa40",
+    "mining_team": "47b92f61d463280aafb347ea771a6294d51537685fe8ff53df4f1374f7343233",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24324,7 +24339,10 @@
     "us_vti_bil_monthly_loss_frequency": "d400ab71262e41e469e77ea281f790371c19ccf9926debce24e20663885d75ec",
     "hk_mgm_table_drop_win": "c480a07838ec701da26f948be2ad05789611d60cbf612847befe95524e1235fa",
     "us_sector_ohlc_liquidity": "9bc48956f1dd16a7783f0dcd99fbe4fc639b421e3669343de84f1639be31fe81",
-    "us_vti_bil_annual_edge_concentration": "c102fea139a4127f7d1ca7188f9c25fbde36c8a252517ccfd07bde8cce0d353b"
+    "us_vti_bil_annual_edge_concentration": "c102fea139a4127f7d1ca7188f9c25fbde36c8a252517ccfd07bde8cce0d353b",
+    "hk_shipping_composite_vs_spot": "53f08cd7f860b3d6a734f747244ba150279b0328ebc9034e917d91e4b3c66983",
+    "us_home_prices_lumber_input": "1c444f4d146b028605e2b796c3d56f2f7dc4bf766250e72579330e11155fdcfb",
+    "us_vti_bil_quarter_equity_crisis_intraday": "71580738f5c522659150c55d89ee2dfa8d7aad89fd208953c61273e2593fbdfc"
   },
   "filing_event": {
     "sources": [
