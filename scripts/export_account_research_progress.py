@@ -6659,6 +6659,10 @@ def main():
         ('hk_electric_tariff_plan_surprise', 'hk-distinct-screen-20261204-v2010', '港股 · 港燈基本費偏差'),
         ('us_period_filings_reporting_lag', 'us-distinct-screen-20261204-v2011', '美股 · 公司財報提交速度'),
         ('us_spym_per_10k_net_value', 'us-spym-net-value-per-10k-20261204-v2009', '美股 · SPYM每萬港元收益'),
+        ('hk_xiaomi_handset_gross_per_unit', 'hk-distinct-screen-20261204-v2014', '港股 · 小米手機單台毛利'),
+        ('us_covered_call_vs_small_nasdaq', 'us-distinct-screen-20261204-v2015', '美股 · 備兌基金與低倉納指'),
+        ('us_spym_dec04_late_previous_close', 'us-spym-dec04-prev-close-late-20261204-v2016', '美股 · SPYM前收覆核'),
+        ('us_short_credit_dec03_after1100', 'us-short-credit-dec03-after1100-20261204-v2013', '紙面 · 短債11時後核對'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6680,7 +6684,7 @@ def main():
                 assert (result['orders'],result['new_forward'],result['hk_evidence_writes'],
                         result['short_credit_observations'])==(0,True,3,7)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
-            elif key in {'us_short_credit_dec03_intake', 'us_short_credit_dec03_morning'}:
+            elif key in {'us_short_credit_dec03_intake', 'us_short_credit_dec03_morning', 'us_short_credit_dec03_after1100'}:
                 audit = read(gate.parent/'RESULT-v1.json')
                 assert (result['orders'], audit['orders'], audit['new_fills'], audit['date']) == (0,0,0,'2026-12-03')
                 assert result['new_forward'] == audit['new_forward']
