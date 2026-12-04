@@ -6744,6 +6744,9 @@ def main():
         ('hk_03067_weekend_return_signal', 'hk-distinct-screen-20261204-v2096', '港股 · 恒科周末前收益'),
         ('us_sgov_quarterly_cash_income', 'us-distinct-screen-20261204-v2097', '美股 · 短債季度現金目標'),
         ('us_short_credit_crossyear_readiness', 'us-short-credit-crossyear-readiness-20261204-v2098', '美股 · 短債年末分派門檻'),
+        ('hk_a50_inside_outside_days', 'hk-distinct-screen-20261204-v2099', '港股 · A50區間包含'),
+        ('us_schd_qqqm_equity_mix', 'us-distinct-screen-20261204-v2100', '美股 · 股息與納指組合'),
+        ('us_sgov_quarterly_income_bound', 'us-sgov-quarterly-income-bound-20261204-v2101', '美股 · SGOV季提上限'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
