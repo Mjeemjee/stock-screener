@@ -6829,6 +6829,9 @@ def main():
         ('hk_discount_window_reversal_tech', 'hk-distinct-screen-20261205-v2181', '港股 · 貼現窗借款沖回與恒科'),
         ('us_defense_appropriation_xar', 'us-distinct-screen-20261205-v2182', '美股 · 國防撥款與航空航天'),
         ('hk_03110_bank_signal_attribution', 'hk-03110-bank-signal-attribution-20261205-v2183', '港股 · 03110擇時收益拆解'),
+        ('hk_hstech_relative_short_sales', 'hk-distinct-screen-20261205-v2184', '港股 · 恒科ETF相對沽空'),
+        ('us_temp_employment_small_caps', 'us-distinct-screen-20261205-v2185', '美股 · 派遣用工與小盤配置'),
+        ('us_vti_bil_monthly_loss_frequency', 'us-vti-bil-monthly-loss-frequency-20261205-v2186', '美股 · 股債整股虧損月'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
