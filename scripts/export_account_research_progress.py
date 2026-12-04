@@ -6887,6 +6887,10 @@ def main():
         ('hk_dividend_currency_election', 'hk-distinct-screen-20261205-v2239', '港股 · 現金股息幣種選擇'),
         ('us_inflation_term_expectations', 'us-distinct-screen-20261205-v2240', '美股 · 通脹預期差'),
         ('paper_evidence_next', 'paper-evidence-next-20261205-v2241', '紙面 · 原賬本與待補證據'),
+        ('hk_business_tendency_breadth', 'hk-distinct-screen-20261205-v2242', '港股 · 經營景氣行業廣度'),
+        ('us_passenger_freight', 'us-distinct-screen-20261205-v2243', '美股 · 客運與貨運'),
+        ('us_passenger_freight_common_month', 'us-passenger-freight-common-month-20261205-v2245', '美股 · 客貨運共同月份'),
+        ('us_short_credit_cash_valuation', 'us-short-credit-dec04-third-hour-20261205-v2244', '紙面 · 短債與兩種現金對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

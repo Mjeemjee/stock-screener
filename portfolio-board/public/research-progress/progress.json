@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T07:17:23.891945+08:00",
+  "updated_at": "2026-12-05T07:26:36.433177+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債與兩種現金對照",
+        "status": "snapshot",
+        "task": "短債九場紙面估值：2萬較港元現金少約300–308，3萬少419–432；均落後同換匯美元現金。12/04原兩組資料仍欠。"
+      },
+      {
+        "name": "美股 · 客貨運共同月份",
+        "status": "snapshot",
+        "task": "客货运信号改用两者共同最新月，资料齐，但2024–25Q3仅一次持宽基，三档未评分。"
+      },
+      {
+        "name": "美股 · 客運與貨運",
+        "status": "snapshot",
+        "task": "客运月环比与货运比较。客运在指定最新月无一期完整；逐期后移诊断已记录滞后，原规则未变。"
+      },
+      {
+        "name": "港股 · 經營景氣行業廣度",
+        "status": "snapshot",
+        "task": "港股十行业经营展望广度→03115。16季原表齐，早段5次、晚段2次，未达每段3次；三档未评分。"
+      },
       {
         "name": "紙面 · 原賬本與待補證據",
         "status": "snapshot",
@@ -22647,7 +22667,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T07:17:25.288984+08:00",
+    "checked_at": "2026-12-05T07:26:37.856571+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22879,7 +22899,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T07:17:24.403381+08:00",
+    "checked_at": "2026-12-05T07:26:36.969795+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22975,7 +22995,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4b99477e7bc41254bcbfcf6561f244c2939711cee5204866ec99d56e5761995e",
+    "mining_team": "c73f32e67104996105989f3b22010383790ff211acc2fcde15bdac34db9f8958",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24636,7 +24656,11 @@
     "us_vti_bil_disagreement_capacity": "3157c1ff7db2485e09b47d64e050a278a08c5e2fbc6d014308298e684164e812",
     "hk_dividend_currency_election": "4641f47d25225b9e798ed2b7fb773d752e0e4901021979fa4788f5168096cef9",
     "us_inflation_term_expectations": "2c1bbb25fec15dca1cce87e84276fb3f08d25b39f129cf30fbfbc7bd386ca6dd",
-    "paper_evidence_next": "37bf439df77fc3c6dd14ad3dbe01c223f26e2c2568f8b13b7013eaf950466be4"
+    "paper_evidence_next": "37bf439df77fc3c6dd14ad3dbe01c223f26e2c2568f8b13b7013eaf950466be4",
+    "hk_business_tendency_breadth": "6d03aba0eb465e031fbcddd636690c01e0b2c9ca6ca7c6e2a6f220cb1d59c27d",
+    "us_passenger_freight": "633441a72a2f61e953d229ad2cdb657b610b4f50cac69e3503fd5b0d1a09ba7a",
+    "us_passenger_freight_common_month": "6d74cdbb9bdc52e3910700de46d0d4a0f0dd050fb1bbf4635716eadf23062dee",
+    "us_short_credit_cash_valuation": "d6c536ba931221dd686de9e01e12480a948fee1aa8c413a72ce62063048f9da0"
   },
   "filing_event": {
     "sources": [
