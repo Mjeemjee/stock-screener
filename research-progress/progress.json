@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:33:32.133384+08:00",
+  "updated_at": "2026-12-05T01:41:30.313356+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · VTI／BIL固定窗口復驗",
+        "status": "snapshot",
+        "task": "VTI／BIL預封三批同場雙腿合格3／1／2；BZX及EDGX各兩批。24次請求中15份新鮮雙邊，23份原件獨核；零正式成交。"
+      },
+      {
+        "name": "美股 · 房屋信用與消費股",
+        "status": "snapshot",
+        "task": "HELOC季度变化年化快于同表年度变化才持XLY。2022三档亏1,409／2,604／3,646港币，均低于固定宽基和全SGOV。后段仅2万档略胜固定对照，全部筛退。"
+      },
+      {
+        "name": "港股 · 四月財年邊界",
+        "status": "snapshot",
+        "task": "香港财政年四月首季持03110：16/16季度合格，1万港币早晚净−292.79／+178.58均落后高腾，晚段剔除2024最佳轮后输等敞口。"
+      },
       {
         "name": "紙面 · VTI／BIL連續盤取證",
         "status": "snapshot",
@@ -22022,7 +22037,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T01:33:33.449748+08:00",
+    "checked_at": "2026-12-05T01:41:31.641059+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22254,7 +22269,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T01:33:32.628124+08:00",
+    "checked_at": "2026-12-05T01:41:30.786288+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22350,7 +22365,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ce6842c5f878342040a02b1180d5e2105c94bd41ce1e1c734752bc65e2404526",
+    "mining_team": "726227cdf6b0504ff2f5c0cc14bc691d12082b3cbcf0a9db57e33932923da123",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23886,7 +23901,10 @@
     "us_vti_bil_rebased_integer": "62dfe4859bb6c549166bc964400a72871f89398808e679e092e4bbb5ba595c9e",
     "hk_ccb_efficiency_rotation": "9c778a2faf7e8420141f3ecaaab0c3110d84eabc99bc187cdda67f0812e1be44",
     "us_funding_relative_tail": "481d92271b18c53127b4ce3739bb8d4931c91bbe80d2d25c198665f26163b569",
-    "us_vti_bil_continuous_book": "5efb433559bac79df0227e125c132004bba1508ae6193d715d69c612f9d0902a"
+    "us_vti_bil_continuous_book": "5efb433559bac79df0227e125c132004bba1508ae6193d715d69c612f9d0902a",
+    "hk_april_fiscal_boundary": "aa4751d4e8060bca1d124544f78227739ea14522760e6b567a73e4e088f92e5c",
+    "us_heloc_acceleration_rotation": "7837eb546f6daca9e44d55081556316dbcb5a66f0a747141fee38c7e5fcf3da1",
+    "us_vti_bil_timed_book": "6b0ce5a79ec39a68c8f5a7d1cab1bc90ef609940ac629e79d1b561c0110c3723"
   },
   "filing_event": {
     "sources": [
