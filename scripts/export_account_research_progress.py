@@ -6897,6 +6897,10 @@ def main():
         ('hk_hstech_trimmed_momentum', 'hk-distinct-screen-20261205-v2249', '港股 · 恆科去掉最大上漲日'),
         ('us_sector_down_volume', 'us-distinct-screen-20261205-v2250', '美股 · 工業與公用下跌量'),
         ('us_vti_bil_relative_recovery', 'us-vti-bil-relative-recovery-20261205-v2251', '歷史 · 股債相對回撤與恢復'),
+        ('hk_fomc_hstech_relative', 'hk-distinct-screen-20261205-v2252', '港股 · 議息後恆科相對強勢'),
+        ('us_sector_prior_low_reclaim', 'us-distinct-screen-20261205-v2253', '美股 · 收復前低的行業輪動'),
+        ('us_sector_reclaim_later_review', 'us-sector-reclaim-later-review-20261205-v2255', '美股 · 行業輪動2026年延伸'),
+        ('us_sgov_payable_check', 'us-sgov-dec04-payable-check-20261205-v2254', '紙面 · SGOV分派付款日覆核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
