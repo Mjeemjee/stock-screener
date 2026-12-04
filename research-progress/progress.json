@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T11:07:06.380881+08:00",
+  "updated_at": "2026-12-04T11:20:05.614176+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM BZX旁證驗收",
+        "status": "snapshot",
+        "task": "SPYM 22:35 BZX旁證驗收就緒；賣一89.52美元可合限，顯示股數直接核2／4／7，七項樣例已核。"
+      },
+      {
+        "name": "美股 · 併購價差ETF對照",
+        "status": "snapshot",
+        "task": "MNA并购套利40%预算静持对BIL40%。2021–22全档亏、2021–25全档落后短债。三万档30%压力：早段−636／+15、后段+1528／+1032、连续+888／+1134；回撤4.25%／0.34%。费后筛退，零订单。"
+      },
+      {
+        "name": "港股 · 綠色零售債券利率比較",
+        "status": "snapshot",
+        "task": "港府零售绿债一手认购持有到期，两期都过事前票息门，但每万相对高腾分别−298和+499港元，受三年锁款且同期重叠，规则未过。零订单。"
+      },
       {
         "name": "紙面 · 短債11時後核對",
         "status": "snapshot",
@@ -21527,7 +21542,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T11:07:11.654253+08:00",
+    "checked_at": "2026-12-04T11:20:06.973834+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21759,7 +21774,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T11:07:07.842450+08:00",
+    "checked_at": "2026-12-04T11:20:06.125237+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21855,7 +21870,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "58976ceb237cf7db0729ea3e2b6575055c5fe4021200c0bedd58e6886fcf66d1",
+    "mining_team": "263756b990f0520678dff43814cbf9c0b6989c6f77aee8f5056662e67e64a9b8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23292,7 +23307,10 @@
     "hk_xiaomi_handset_gross_per_unit": "28c0955ed21dba4a3f42708f2e48146d7741664da387291cc6431905b27d3a51",
     "us_covered_call_vs_small_nasdaq": "fdfa170fbd82062230621db9325304b8335f3844a60aac6ffe542917fe500bc4",
     "us_spym_dec04_late_previous_close": "ec0516b111d8dfb8e6980595f6c78053f88640d93c3eb7c56907786752bd5335",
-    "us_short_credit_dec03_after1100": "e3b79ab3b44b944275da7610db3c3741d06cf88e34146b62424b881ac0c4e012"
+    "us_short_credit_dec03_after1100": "e3b79ab3b44b944275da7610db3c3741d06cf88e34146b62424b881ac0c4e012",
+    "hk_green_retail_bond_cash_reference": "5bbf8fcc6c00c5dfd7372ba017d29b82b30c216560294e2025b3df4b5aab715a",
+    "us_merger_arbitrage_etf_bil": "2a673f3e348bb2179c78eb18764baba6d4762f7194a1975b580499bdbdceed41",
+    "us_spym_bzx_snapshot_coverage_review": "11a9b52eaa8fd8140d85d49be2cfe9a286d56615e82e37b70e9c6ec794944d5b"
   },
   "filing_event": {
     "sources": [
