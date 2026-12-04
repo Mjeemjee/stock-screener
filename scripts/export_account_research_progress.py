@@ -6808,6 +6808,9 @@ def main():
         ('hk_reit_stamp_duty_event', 'hk-distinct-screen-20261205-v2160', '港股 · 房託印花稅豁免'),
         ('us_commodity_covariance', 'us-distinct-screen-20261205-v2161', '美股 · 商品與股市共振'),
         ('us_income_funded_spym_share_match', 'us-income-funded-spym-share-match-20261205-v2162', '美股 · 分派補倉同股數'),
+        ('hk_dual_counter_launch', 'hk-distinct-screen-20261205-v2163', '港股 · 人民幣雙櫃台啟動'),
+        ('us_spym_two_stage_quarter', 'us-distinct-screen-20261205-v2164', '美股 · 季內分兩批建倉'),
+        ('us_vti_bil_orphan_leg', 'us-vti-bil-orphan-leg-20261205-v2165', '美股 · 股債只成交一腿'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
