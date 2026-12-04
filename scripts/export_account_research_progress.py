@@ -6696,6 +6696,9 @@ def main():
         ('us_dia_cash_repair_replay', 'us-dia-distribution-repair-20261204-v2047', '美股 · DIA分派補證及費後復算'),
         ('hk_low_correlation_two_etfs', 'hk-distinct-screen-20261204-v2048', '港股 · 低相關ETF配置'),
         ('us_short_credit_issuer_arrival', 'us-short-credit-issuer-arrival-20261204-v2049', '美股 · 短債發行人資料到達'),
+        ('hk_two_lot_accumulation', 'hk-distinct-screen-20261204-v2050', '港股 · 03110攢兩手費用'),
+        ('us_vix_dealer_positioning', 'us-distinct-screen-20261204-v2051', '美股 · VIX期貨經紀商倉位'),
+        ('hk_03086_reserve_carry', 'hk-03086-reserve-carry-20261204-v2052', '港股 · 03086年初備款成本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
