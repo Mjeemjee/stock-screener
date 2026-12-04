@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:00:58.212919+08:00",
+  "updated_at": "2026-12-05T02:07:35.015674+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "研究 · 19個候選費後淘汰線",
+        "status": "snapshot",
+        "task": "19個港美候選：17個經濟淘汰、1個缺源且回看不過、1個未評經濟；港9/9至少一段輸現金，美9/9分派税費歸零仍不過。"
+      },
+      {
+        "name": "美股 · 資本開支後現金餘量",
+        "status": "snapshot",
+        "task": "半年按经营现金扣开支、分派和回购后的留存选股。两个时段三档净额都正，但早段全选CVX且依赖2022上半年，删掉后相对SPY落后525／1,366／2,151港币。"
+      },
+      {
+        "name": "港股 · 黃金方向倉及價差倉",
+        "status": "snapshot",
+        "task": "03081黄金ETF，管理资金方向多头升且价差仓降：36/36月、7/2次一手，压力净−1339.56/−165.97，均输高腾和同敞口。"
+      },
       {
         "name": "紙面 · 03086十二日現金復算",
         "status": "snapshot",
@@ -22082,7 +22097,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T02:00:59.724664+08:00",
+    "checked_at": "2026-12-05T02:07:36.587129+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22314,7 +22329,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T02:00:58.771669+08:00",
+    "checked_at": "2026-12-05T02:07:35.584167+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22410,7 +22425,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "63d65f485aee7477bdd06a4b2a52531665225b47370979160106c2e3d0dc4518",
+    "mining_team": "a7235be0e1ac6db4e486c3577203e6eb5db60a0845770c776fda0349c916b311",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23958,7 +23973,10 @@
     "us_dgro_two_day_cash_diagnostic": "a5e0d1999e002f7d86aec06125169da60d6ea6ccaea364c05b05f99dfa59681f",
     "hk_champion_liability_coverage": "a952cc5b33915bb87a2b99b0ac01dac30490bd78c125fa665928c5a8bdd26419",
     "us_eps_negative_open_gap": "73adc9d92b9003e0e5fb9efe93ef4fba18c67885ffdfebc588d3402ab2486d33",
-    "hk_03086_dec04_cash": "06483636138a8b98c8706ebc988649a12f217347f40b5af77c33a96ee914b2d3"
+    "hk_03086_dec04_cash": "06483636138a8b98c8706ebc988649a12f217347f40b5af77c33a96ee914b2d3",
+    "hk_gold_direction_spread_cot": "2a15f035399b660af00b0841b5452e95c25493d1deb3b94845e72becd218b37c",
+    "us_cash_after_capex_payout": "e7b2ecc04c0f5f190061a4388f05e17428ad24582a0187a3263af5da1a575495",
+    "recent_candidate_economics": "f4b13e851be36edc2f9e9e6fae90dff3860efb98be43f1e1b73bb24a86b99ee6"
   },
   "filing_event": {
     "sources": [
