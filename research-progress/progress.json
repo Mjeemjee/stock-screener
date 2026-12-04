@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:17:37.404671+08:00",
+  "updated_at": "2026-12-04T12:24:38.330058+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM額外訂單費",
+        "status": "snapshot",
+        "task": "SPYM兩年聯合壓力再扣兩次獨立訂單費31.31港元，三檔勝現金35/40/42個（各59）；2022年3月兩萬檔由+15.97變−15.34。已獨立復算。"
+      },
+      {
+        "name": "美股 · 瑞郎信託避險",
+        "status": "snapshot",
+        "task": "SPYM同股数加FXF或BIL。三万压力连续净额+10641/+10815，回撤12.72%/11.06%。FXF后段改善但早段与2022反例失败。双源三档费后筛退，零订单。"
+      },
+      {
+        "name": "港股 · 建行貸款質素",
+        "status": "snapshot",
+        "task": "建行集团不良贷款率下降且拨备覆盖率上升，六窗双源整手都可。1万费后早晚分别亏1,138.71及1,529.26，均输高腾；2/3万同样两段亏损，筛退。"
+      },
       {
         "name": "美股 · SPYM四場地盤口",
         "status": "snapshot",
@@ -21647,7 +21662,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:17:39.118340+08:00",
+    "checked_at": "2026-12-04T12:24:39.963705+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21879,7 +21894,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:17:38.028166+08:00",
+    "checked_at": "2026-12-04T12:24:38.922557+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21975,7 +21990,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8cafcdead4e5bbf975922a9bf7b5f1c703ab8434d66b88e1436b1e3620a37812",
+    "mining_team": "d6dc56e783ada2350ab954662cdf12580038964bc02199e4b278d1ce027c4d1d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23436,7 +23451,10 @@
     "us_dgro_symbol_actions": "4c6d541eaa983da84cc09b7d2bad620442256a8f274c923f1704a1d8374013b1",
     "hk_03115_inverse_lot_hedge": "b0ce34424c705bfba7df56ec07f0cdc69ab0e302ab98a681dde7f30f85a84a3e",
     "us_bond_holiday_financials": "b608eb349332aea118bf19ea4d8056872c25d5ff91b953497d0293d32ffdc117",
-    "us_spym_four_cboe_venues": "7d54aa8b89eee773ec68bdfb53b9a97c87bd082c939db38cc64a7324ee46447f"
+    "us_spym_four_cboe_venues": "7d54aa8b89eee773ec68bdfb53b9a97c87bd082c939db38cc64a7324ee46447f",
+    "hk_ccb_loan_quality": "9fcc0214096f3815203c34b1823466f066f18f8376a3833ad76ebbc38124de7e",
+    "us_chf_hedge_fxf": "f37d53c944fa6cc82b5c370e072ddb91ea247d92598fbe4d3ff52c25cc0e8efc",
+    "us_spym_extra_ticket_cost": "635f98f8977a69d8d1e3583a06ff913ecc2f791cb533afd28e673b413ebe72eb"
   },
   "filing_event": {
     "sources": [
