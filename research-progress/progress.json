@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T11:37:40.441933+08:00",
+  "updated_at": "2026-12-04T11:44:14.686942+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SGOV成交量修訂離線復核",
+        "status": "snapshot",
+        "task": "SGOV富途兩原包重疊285場、77筆分派一致；只一筆成交量修訂。保留舊值離線逐日核11/18四臂，現金、淨值及持股未變。後續合資格原生資料待證，原正式紙面仍11/17。"
+      },
+      {
+        "name": "美股 · 飲料企業所得稅負",
+        "status": "snapshot",
+        "task": "KO／PEP原报所得税负同比择时XLP／SPYM，24季双源。前段约+11.85%vs同敞+11.78%，后段+19.53%vs+20.48%；两段去最强相对−2.43%/−2.23%，毛筛淘汰。零订单。"
+      },
+      {
+        "name": "港股 · 信用卡壞賬訊號",
+        "status": "snapshot",
+        "task": "香港信用卡合并逾期下降且撇账不升。两段各8份当期原稿，早段5触发2段，晚段0触发。按规则停在频率门，未读收益，零订单。"
+      },
       {
         "name": "港股 · 03086年初備款日曆",
         "status": "snapshot",
@@ -21572,7 +21587,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T11:37:42.339711+08:00",
+    "checked_at": "2026-12-04T11:44:16.637996+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21804,7 +21819,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T11:37:41.157053+08:00",
+    "checked_at": "2026-12-04T11:44:15.407515+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21900,7 +21915,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b8771d58dc06de74701e2a2f97896abb1724ddd1425f6d7acdcfdf0fe520bccf",
+    "mining_team": "fd54577e821b3b9f2cc3140bbd6d299767c8df64af430255ab852727899b7c67",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23346,7 +23361,10 @@
     "hk_03086_temporary_reserve_drawdown": "7da0e6078ca6f02685c3e81cb786b87e9ca51bf5909a63e5b10ec74d047c901f",
     "hk_loan_use_growth": "5640301b5354bbe08bf71029ab245281acef182c9a48344cde7432b3d074c704",
     "us_emlc_distributions_verified": "aa5ad804b2d6acdfc0c25a2bc2e90666691c5a4e7788fc84bbbb5d5ff0915916",
-    "hk_03086_q1_reserve_calendar": "c0a612e8dce40abf2ecf30770c4e6806f6d19c355d6e255330a04bf534963296"
+    "hk_03086_q1_reserve_calendar": "c0a612e8dce40abf2ecf30770c4e6806f6d19c355d6e255330a04bf534963296",
+    "hk_credit_card_distress": "f7a5db36f08d165acae7e59abc3d33a2d63198ce85976bb3293942153bc68016",
+    "us_beverage_effective_tax": "d0f6c8a58742912c0867044d72637728edf6119ba5bbcf0b1c3631efa40af4b3",
+    "us_sgov_revision_offline": "d0573e1d8e51aba4aba82d01345fd5507a548ee67f4a64cbd2b334cf9d6a691e"
   },
   "filing_event": {
     "sources": [
