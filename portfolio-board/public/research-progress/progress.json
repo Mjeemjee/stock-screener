@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:21:20.743735+08:00",
+  "updated_at": "2026-12-05T02:37:30.914278+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,31 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債追平現金門檻",
+        "status": "snapshot",
+        "task": "短債第九場，正常兩／三萬檔需從 12/03 收盤上升 0.842%–1.148% 才追平同本金美元現金；八分支俱獨核。"
+      },
+      {
+        "name": "美股 · 通脹保值債費後實驗",
+        "status": "snapshot",
+        "task": "财政部正式指数补全2025年12月，按原信号配SGOV。2022三档亏734／1,218／1,707港币；2023–25仍亏698／609／521港币。"
+      },
+      {
+        "name": "港股 · 穩價全樣本",
+        "status": "snapshot",
+        "task": "港股稳价价格带25/32可评、10笔触发，2024/25独立窗净+419.12/+10447.38。2024超现金仅10.35，删最佳后输现金1077.98；2025四笔并发预留15522.31，未验证一万连续账户或晋级纸面。"
+      },
+      {
+        "name": "美股 · 通脹保值債原值取證",
+        "status": "snapshot",
+        "task": "TIPS本金指数化已知幅度与短票比较，15个窗口七次指向VTIP。2025年12月需未发布的10月BLS CPI，按冻结门停止，财政部合约备援指数只作取证。"
+      },
+      {
+        "name": "港股 · 穩價事件行情補件",
+        "status": "snapshot",
+        "task": "稳价价格带补齐02431与同批报价，12/12双源、整手和现金锚点齐。2024触发/未触发1/5，2025为5/1，两年都差一个少数组，未评收益。"
+      },
       {
         "name": "紙面 · SGOV 12月3日公開補件",
         "status": "snapshot",
@@ -22127,7 +22152,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T02:21:22.118302+08:00",
+    "checked_at": "2026-12-05T02:37:32.303309+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22359,7 +22384,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T02:21:21.244086+08:00",
+    "checked_at": "2026-12-05T02:37:31.437042+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22455,7 +22480,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9dae919012c70cb874b176a393aea758deee405b1e69c270c35e71253bdb3bf5",
+    "mining_team": "b5f9cb7d94df2200afa874526d7d6222d6d6b967715a78231ef724f05f3e7025",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24012,7 +24037,12 @@
     "us_small_budget_spym_comparator": "6dcdfa54cd12a3d642c670c30ba82aeb32eef9fe4947f9d776199a9c36b12503",
     "hk_ipo_stabilizing_ceiling": "1c00bd026e4abf9ec3cb98581d577f58c6164fab60cf1c0e7f2ac13ab8ff9455",
     "us_vea_efa_composition": "fb270c45f76ba96d58b66e1255201b433bba8512611aec54ea464697c4801621",
-    "us_sgov_dec03_late_public": "44a7d93c86f2c1e7861038b21dc92c332268255feb36d7c0fd85c21e18f9270b"
+    "us_sgov_dec03_late_public": "44a7d93c86f2c1e7861038b21dc92c332268255feb36d7c0fd85c21e18f9270b",
+    "hk_ipo_stabilizing_source_fill": "b2f18e1c54de1bb8e60c70ed01a391d25969b025108bcfa148c940acc885bb55",
+    "us_tips_cpi_source": "d071389d617a1fb32ff2146f5bd6ef439b59acdedb822579c42c10fb41de32d9",
+    "hk_ipo_stabilizing_full": "6403ed4b349f165f8903f5a152259494d26c3de18e88ba0982c82bfe80df757f",
+    "us_tips_contract_cpi": "c40b68f0d23a0476db2358510e37362ddbd80d9ff629aca2fab84ac02cdff44c",
+    "us_short_credit_cash_parity": "b04d1deba4809ff86720f0dd347d3d150927584443928d3428af00085bfa337e"
   },
   "filing_event": {
     "sources": [

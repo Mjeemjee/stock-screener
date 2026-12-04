@@ -6783,6 +6783,11 @@ def main():
         ('hk_ipo_stabilizing_ceiling', 'hk-distinct-screen-20261205-v2135', '港股 · 新股穩價成交高位'),
         ('us_vea_efa_composition', 'us-distinct-screen-20261205-v2136', '美股 · 發達市場地域與規模'),
         ('us_sgov_dec03_late_public', 'us-sgov-dec03-late-public-20261205-v2137', '紙面 · SGOV 12月3日公開補件'),
+        ('hk_ipo_stabilizing_source_fill', 'hk-distinct-screen-20261205-v2138', '港股 · 穩價事件行情補件'),
+        ('us_tips_cpi_source', 'us-distinct-screen-20261205-v2139', '美股 · 通脹保值債原值取證'),
+        ('hk_ipo_stabilizing_full', 'hk-ipo-stabilizing-full-20261205-v2141', '港股 · 穩價全樣本'),
+        ('us_tips_contract_cpi', 'us-tips-contract-cpi-20261205-v2142', '美股 · 通脹保值債費後實驗'),
+        ('us_short_credit_cash_parity', 'us-short-credit-cash-parity-20261205-v2140', '紙面 · 短債追平現金門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
