@@ -6747,12 +6747,18 @@ def main():
         ('hk_a50_inside_outside_days', 'hk-distinct-screen-20261204-v2099', '港股 · A50區間包含'),
         ('us_schd_qqqm_equity_mix', 'us-distinct-screen-20261204-v2100', '美股 · 股息與納指組合'),
         ('us_sgov_quarterly_income_bound', 'us-sgov-quarterly-income-bound-20261204-v2101', '美股 · SGOV季提上限'),
+        ('hk_retail_durables_first_release', 'hk-distinct-screen-20261204-v2102', '港股 · 耐用品零售首發'),
+        ('paper_resume_dec03', 'paper-resume-dec03-20261205-v2103', '紙面 · 短債第九場正式續記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
         if gate.exists():
             result=read(gate)
-            if key=='us_short_credit_nov30_paper':
+            if key=='paper_resume_dec03':
+                assert (result['orders'],result['new_forward'],result['observations'],
+                        result['session'],result['new_fills'])==(0,True,9,'2026-12-03',0)
+                assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
+            elif key=='us_short_credit_nov30_paper':
                 assert (result['orders'],result['new_forward'],result['observations'],
                         result['session'],result['new_fills'])==(0,True,6,'2026-11-30',0)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
