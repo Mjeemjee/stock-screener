@@ -6777,6 +6777,9 @@ def main():
         ('hk_gold_direction_spread_cot', 'hk-distinct-screen-20261205-v2129', '港股 · 黃金方向倉及價差倉'),
         ('us_cash_after_capex_payout', 'us-distinct-screen-20261205-v2130', '美股 · 資本開支後現金餘量'),
         ('recent_candidate_economics', 'recent-candidate-economics-20261205-v2131', '研究 · 19個候選費後淘汰線'),
+        ('hk_wh_depreciation_intensity', 'hk-distinct-screen-20261205-v2132', '港股 · 萬洲折舊強度'),
+        ('us_floating_credit_pair', 'us-distinct-screen-20261205-v2133', '美股 · 浮息信用配平'),
+        ('us_small_budget_spym_comparator', 'us-small-budget-spym-comparator-20261205-v2134', '美股 · 一萬港元寬基對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
