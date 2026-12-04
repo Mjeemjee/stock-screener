@@ -6853,6 +6853,9 @@ def main():
         ('hk_qtech_camera_mix', 'hk-distinct-screen-20261205-v2205', '港股 · 手機攝像模組升級'),
         ('us_early_close_demand', 'us-distinct-screen-20261205-v2206', '美股 · 半日市後交易需求'),
         ('us_nasdaq_dec04_query_boundary', 'us-nasdaq-dec04-query-boundary-20261205-v2207', '紙面 · Nasdaq日線日期邊界'),
+        ('hk_greentown_attributable_sales', 'hk-distinct-screen-20261205-v2208', '港股 · 綠城權益銷售'),
+        ('us_fomc_minutes_attention', 'us-distinct-screen-20261205-v2209', '美股 · 聯儲紀要關注重心'),
+        ('us_vti_bil_nasdaq_precheck', 'us-vti-bil-nasdaq-precheck-20261205-v2210', '紙面 · 股債缺件預檢'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
