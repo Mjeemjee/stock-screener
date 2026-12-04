@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T06:06:31.966722+08:00",
+  "updated_at": "2026-12-05T06:15:59.541527+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 股債持有期限與虧損",
+        "status": "snapshot",
+        "task": "股債三檔歷史一年有約14–15%滾動窗淨虧。兩年區塊重抽仍約7–10%歷史情景淨虧，不作未來概率；獨核通過。"
+      },
+      {
+        "name": "美股 · 電商份額變化",
+        "status": "snapshot",
+        "task": "电商占比增长放缓时换等权零售，早晚多次交替但三档费后亏。晚段亏1,077／1,090／1,047港币。"
+      },
+      {
+        "name": "港股 · 滬深300期指交割",
+        "status": "snapshot",
+        "task": "沪深300交割后02846。24/24对双源行情，三档两段全亏并落后现金。万档−989/−232港元，早段去最佳三档均输同整手。"
+      },
       {
         "name": "紙面 · 交易所及發行人收盤日期",
         "status": "snapshot",
@@ -22522,7 +22537,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T06:06:33.293396+08:00",
+    "checked_at": "2026-12-05T06:16:00.967578+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22754,7 +22769,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T06:06:32.452279+08:00",
+    "checked_at": "2026-12-05T06:16:00.072884+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22850,7 +22865,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "237ca3465a42f95868fe02089327884aade1d8ce7e88d59d3255b36d145d7e02",
+    "mining_team": "d8c5cb3da11700b1c6927d755c1fee93b8baedcebd572a19e1cc44d7849b4972",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24486,7 +24501,10 @@
     "us_short_credit_advisor_coverage": "9b82b683caa532aa726f2fe05d453a176a97e2e57ebd7c5aeabcae7785f8a847",
     "hk_a50_futures_settlement_identity": "fc56afb05847826588580975337e8914a54135357ab6ef852358a44d7696bbbe",
     "us_business_bankruptcy_small_cap": "697adac637e7e8929e04ac2538e6fc6b2a2751d1d41be6f131d45a4a50743432",
-    "us_dec04_issuer_close_marks": "37504a6d39f090e67d30b4aa7ac2fd484acdc5a50e61e178f5f8a3239e792d9b"
+    "us_dec04_issuer_close_marks": "37504a6d39f090e67d30b4aa7ac2fd484acdc5a50e61e178f5f8a3239e792d9b",
+    "hk_distinct_v2217": "df4e538fcad34b82b16d34f3e62b94fd1ab87a71daa699af7c6c70c5464b403f",
+    "us_distinct_v2218": "1107b398170bdd821e5e48ea220a470888d090156a553cad01b9809393918cc0",
+    "us_vti_bil_block_resampling": "a4555423a251654704cc1700457eb3f1e6a89e4f2eefefd4fe7ebe72d63e7092"
   },
   "filing_event": {
     "sources": [
