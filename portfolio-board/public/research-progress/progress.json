@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:11:55.969224+08:00",
+  "updated_at": "2026-12-05T01:18:22.985039+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · VTI／BIL整股敞口",
+        "status": "snapshot",
+        "task": "VTI／BIL歷史2／4／6股VTI，原封存票1／2／3股；壓力股票市值約占28.57%，未用現金9.03%–13.39%。仍無正式成交。"
+      },
+      {
+        "name": "美股 · SPY避除息成本",
+        "status": "snapshot",
+        "task": "SPY每季除息前卖、到账交收后回补。两段三档额外交易成本均高于可省分派税费，全部落后持续持有。1万档后段少约794港币。"
+      },
+      {
+        "name": "港股 · 建行除淨入場",
+        "status": "snapshot",
+        "task": "新买建行00939等除净日：6/6场同股数改善，合计+96.84／+283.38港币；早晚段绝对均亏，输全高腾。仅保留执行比较。"
+      },
       {
         "name": "紙面 · 短債現金平價",
         "status": "snapshot",
@@ -21977,7 +21992,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T01:11:57.262760+08:00",
+    "checked_at": "2026-12-05T01:18:24.382554+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22209,7 +22224,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T01:11:56.447923+08:00",
+    "checked_at": "2026-12-05T01:18:23.501931+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22305,7 +22320,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "bc53e96ebe18889542a64489049b970997ffe4a8583af30836bf3094729f04f0",
+    "mining_team": "c81dae772f116a81ea273449d760568fcdf4e5a9890cf4655c7daa28052b7bd0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23832,7 +23847,10 @@
     "hk_stamp_change_rotation": "1a8ebcdee38525750834d7fb9e59cd6d522b8717b6c015a02ffee2f0a069fa30",
     "us_overnight_downside_quarters": "3922a51abcf8eae1cc7848533460916d4abcd451d95c8340a93d6dce8f68e287",
     "us_dgro_calendar_first": "2e84b1fa68c0a2368f0f95f28bba138bf4c8c21f03f014d346eebe1fd44dad3a",
-    "us_short_credit_cash_recovery": "75c9b2f975a5cbc20ae4bf673e14543f0592d763f09598a062e338afe2d312a4"
+    "us_short_credit_cash_recovery": "75c9b2f975a5cbc20ae4bf673e14543f0592d763f09598a062e338afe2d312a4",
+    "hk_ccb_dividend_entry_clock": "0ef85220a78ec98831b92a85a33e82fa8674a486783b9430bc46ccbe6d904bef",
+    "us_spy_ex_dividend_avoidance": "236f0dc0c969b43cefe1e7030113e9c0238bf2b00b3922526eadea315d7710f8",
+    "us_vti_bil_forward_exposure": "afa1abd8730b6160772eeb3b7cfc4d6480472339fc6a5968ec73c30f61ac5f07"
   },
   "filing_event": {
     "sources": [
