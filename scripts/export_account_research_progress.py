@@ -6817,6 +6817,9 @@ def main():
         ('hk_chats_turnover_relative', 'hk-distinct-screen-20261205-v2169', '港股 · 人民幣與港元清算額'),
         ('us_fdic_failures_financial_stock', 'us-distinct-screen-20261205-v2170', '美股 · 銀行倒閉與金融股'),
         ('us_itot_bil_investability', 'us-itot-bil-investability-20261205-v2171', '美股 · 全市場整股預算'),
+        ('hk_central_bank_gold', 'hk-distinct-screen-20261205-v2172', '港股 · 央行買金與黃金ETF'),
+        ('us_hurricane_insurer', 'us-distinct-screen-20261205-v2173', '美股 · 颶風季與保險股'),
+        ('us_itot_bil_exposure_attribution', 'us-itot-bil-exposure-attribution-20261205-v2174', '美股 · 全市場整股收益拆解'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
