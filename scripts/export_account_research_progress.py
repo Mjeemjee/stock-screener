@@ -6693,6 +6693,9 @@ def main():
         ('hk_03110_exdate_exit', 'hk-distinct-screen-20261204-v2044', '港股 · 03110除淨退出'),
         ('us_dia_price_weighted', 'us-distinct-screen-20261204-v2045', '美股 · 道指價格加權'),
         ('us_short_credit_annual_pdf', 'us-short-credit-annual-pdf-20261204-v2046', '美股 · 短債分派年度原件'),
+        ('us_dia_cash_repair_replay', 'us-dia-distribution-repair-20261204-v2047', '美股 · DIA分派補證及費後復算'),
+        ('hk_low_correlation_two_etfs', 'hk-distinct-screen-20261204-v2048', '港股 · 低相關ETF配置'),
+        ('us_short_credit_issuer_arrival', 'us-short-credit-issuer-arrival-20261204-v2049', '美股 · 短債發行人資料到達'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
