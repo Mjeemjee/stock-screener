@@ -6663,6 +6663,9 @@ def main():
         ('us_covered_call_vs_small_nasdaq', 'us-distinct-screen-20261204-v2015', '美股 · 備兌基金與低倉納指'),
         ('us_spym_dec04_late_previous_close', 'us-spym-dec04-prev-close-late-20261204-v2016', '美股 · SPYM前收覆核'),
         ('us_short_credit_dec03_after1100', 'us-short-credit-dec03-after1100-20261204-v2013', '紙面 · 短債11時後核對'),
+        ('hk_green_retail_bond_cash_reference', 'hk-distinct-screen-20261204-v2018', '港股 · 綠色零售債券利率比較'),
+        ('us_merger_arbitrage_etf_bil', 'us-distinct-screen-20261204-v2019', '美股 · 併購價差ETF對照'),
+        ('us_spym_bzx_snapshot_coverage_review', 'us-spym-bzx-window-review-20261204-v2017', '美股 · SPYM BZX旁證驗收'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
