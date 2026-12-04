@@ -6850,6 +6850,9 @@ def main():
         ('hk_hshare_full_circulation_qualification', 'hk-hshare-full-circulation-qualification-20261205-v2202', '港股 · H股實際可賣日期'),
         ('us_semiconductor_capacity_acceleration', 'us-distinct-screen-20261205-v2203', '美股 · 半導體產能利用率'),
         ('us_vti_bil_dec04_prior_close', 'us-vti-bil-dec04-prior-close-20261205-v2204', '紙面 · VTI／BIL前收封票'),
+        ('hk_qtech_camera_mix', 'hk-distinct-screen-20261205-v2205', '港股 · 手機攝像模組升級'),
+        ('us_early_close_demand', 'us-distinct-screen-20261205-v2206', '美股 · 半日市後交易需求'),
+        ('us_nasdaq_dec04_query_boundary', 'us-nasdaq-dec04-query-boundary-20261205-v2207', '紙面 · Nasdaq日線日期邊界'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
