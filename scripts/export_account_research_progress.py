@@ -6672,6 +6672,9 @@ def main():
         ('hk_loan_use_growth', 'hk-distinct-screen-20261204-v2023', '港股 · 貸款用途增長差'),
         ('us_emlc_distributions_verified', 'us-distinct-screen-20261204-v2024', '美股 · EMLC分派復核及費後結果'),
         ('hk_03086_q1_reserve_calendar', 'hk-03086-q1-reserve-calendar-20261204-v2025', '港股 · 03086年初備款日曆'),
+        ('hk_credit_card_distress', 'hk-distinct-screen-20261204-v2026', '港股 · 信用卡壞賬訊號'),
+        ('us_beverage_effective_tax', 'us-distinct-screen-20261204-v2027', '美股 · 飲料企業所得稅負'),
+        ('us_sgov_revision_offline', 'us-sgov-revision-reconcile-20261204-v2028', '美股 · SGOV成交量修訂離線復核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
