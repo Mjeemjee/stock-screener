@@ -6798,6 +6798,9 @@ def main():
         ('hk_a50_management_fee_gap', 'hk-distinct-screen-20261205-v2150', '港股 · A50基金管理費差'),
         ('us_pjan_continuous', 'us-pjan-continuous-20261205-v2151', '美股 · 緩衝基金連續持有'),
         ('hk_ipo_stabilizing_intraday_envelope', 'hk-ipo-stabilizing-intraday-envelope-20261205-v2152', '港股 · 穩價盤中估值上界'),
+        ('hk_byd_ev_mix', 'hk-distinct-screen-20261205-v2153', '港股 · 比亞迪車型結構'),
+        ('us_kmlm_diversification', 'us-distinct-screen-20261205-v2154', '美股 · 管理期貨收益對照'),
+        ('hk_03086_december_threshold', 'hk-03086-december-threshold-20261205-v2155', '紙面 · 03086月末條件門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
