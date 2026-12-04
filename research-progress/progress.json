@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:37:15.033365+08:00",
+  "updated_at": "2026-12-04T12:45:32.984911+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086年初備款成本",
+        "status": "snapshot",
+        "task": "03086兩萬檔提前留8,000港元七日。近90日與雙源高騰相比少收中位3.58港元；快贖假設費4.80港元，富途份額實際到賬待證。"
+      },
+      {
+        "name": "美股 · VIX期貨經紀商倉位",
+        "status": "snapshot",
+        "task": "VIX期货经纪商净空份额信号驱动40% XLP/XLI切换。早段毛收益9.99%低于同敞口10.44%，回撤17.31%高于13.49%；晚段去最佳季度后相对收益约−0.81%。两源一致淘汰。"
+      },
+      {
+        "name": "港股 · 03110攢兩手費用",
+        "status": "snapshot",
+        "task": "逐月释放初始现金买03110，凑两手使1万晚段买入减三次、省显性费105.45，但净额较高腾少140.59，去最佳后也输一手法。2万仅小赢高腾，去最佳输同敞口；早1/2达不到资格。"
+      },
       {
         "name": "美股 · 短債發行人資料到達",
         "status": "snapshot",
@@ -21692,7 +21707,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:37:16.828080+08:00",
+    "checked_at": "2026-12-04T12:45:34.680014+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21924,7 +21939,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:37:15.701864+08:00",
+    "checked_at": "2026-12-04T12:45:33.610666+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22020,7 +22035,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "826c2b95ce53070049d39cd932ebc9ab9088d2ebc23d744cfaca9134edca20f6",
+    "mining_team": "0666f63e8d364043546f19a2a51cb90f295a6887e485de652050febd89a43c29",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23490,7 +23505,10 @@
     "us_short_credit_annual_pdf": "771284260627fabb7851bfc0a7cbf77cc9efe21b40e01f0d8f3093681be67d8f",
     "us_dia_cash_repair_replay": "710aae4954eef86e70bf0594907c71ef1b38ffe1d99375cb04e9ced7858995b3",
     "hk_low_correlation_two_etfs": "577f5e15eec07c235766f9c5959276d1944ff944b75c3c40db0cd6742cf723a5",
-    "us_short_credit_issuer_arrival": "c86f41612d92a57acc579d471310eb0ff344f25d3f2b9f5b4bf64c560ffef0da"
+    "us_short_credit_issuer_arrival": "c86f41612d92a57acc579d471310eb0ff344f25d3f2b9f5b4bf64c560ffef0da",
+    "hk_two_lot_accumulation": "53d9bd594dbe3b6a2caf196a674916d1ac7e1073ab71eb4bac9f739107a0d42e",
+    "us_vix_dealer_positioning": "d629c900b9aeee894ecfa7be99efdcff288045eb356fe2c0ca1b70a82f76e157",
+    "hk_03086_reserve_carry": "29504f5bdcbc6ca78b586e0fa268b89c34cc4b41ba2abca464307df572733269"
   },
   "filing_event": {
     "sources": [
