@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:57:04.222187+08:00",
+  "updated_at": "2026-12-04T13:08:37.792723+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "研究 · 看板證據讀取",
+        "status": "snapshot",
+        "task": "隔離導出讀取1.70 GB，重複約54.75 MB（3.21%）。流式雜湊熱快取測試約快8.6%，來源摘要及圖表一致。保留完整校驗，上一版慢速原因未確認。"
+      },
+      {
+        "name": "美股 · 下跌敏感度輪動",
+        "status": "snapshot",
+        "task": "早段领先，晚段三档净利928／2,126／3,324港元均低于同敞口。全期去最强半年后相对−2.62%／−1.55%／−0.61%，双源一致淘汰。"
+      },
+      {
+        "name": "港股 · 冠君租務訊號",
+        "status": "snapshot",
+        "task": "冠君花园道三号出租率×在租租金上升才持股，10份报告和10个开盘锚完备，早0轮晚1轮。唯一触发相对有息现金亏271.69港元，频次不足筛退。"
+      },
       {
         "name": "美股 · SPYM現金年率壓力",
         "status": "snapshot",
@@ -21727,7 +21742,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:57:12.444780+08:00",
+    "checked_at": "2026-12-04T13:08:39.570333+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21959,7 +21974,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:57:06.996898+08:00",
+    "checked_at": "2026-12-04T13:08:38.446122+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22055,7 +22070,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "cd145beb701213b513fea22729201de94a9b3cb4a6b8f3a1320ecdab565996f3",
+    "mining_team": "df69ad8597d7820c8534f1f9ae335dc5ff2ff9eb363aa309ac16b6d4f92ff05b",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23532,7 +23547,10 @@
     "hk_hstech_limit_fallback": "da29087e2a739192eec1fc5d17f42b45cd8ceb0d1e26686210b5806241b321bc",
     "us_industrial_material_equipment": "9bb966d9b34d9d2ec46c543fa0d856600bf8a4733531b5676cfd57b4fa5724b8",
     "us_g17_material_equipment_net": "1907a7a56daba10ae6429ce624df7911f2092586b1f1cb525ed0890cbc93c124",
-    "us_spym_stressed_cash_grid": "d2cb613d1b6b8db08372a52e4efa81b9a5a477225c1651b99a57e5f09be96c7d"
+    "us_spym_stressed_cash_grid": "d2cb613d1b6b8db08372a52e4efa81b9a5a477225c1651b99a57e5f09be96c7d",
+    "hk_champion_leasing_signal": "a8ac62bfd2412a9aca6ccda8f71a8326e0a11ceb8b8c73bce753f05f29b4ced5",
+    "us_sector_downside_beta": "7dc03dd55aee519c64f4acc2f1485c759b28dd45a581ddb8602bc7b03d5a3d8a",
+    "research_export_io_profile": "93a52f7d61f0db9cca7976377953753c6e983a1207a3bc18f1036868c69e31bd"
   },
   "filing_event": {
     "sources": [

@@ -6703,6 +6703,9 @@ def main():
         ('us_industrial_material_equipment', 'us-distinct-screen-20261204-v2054', '美股 · 材料與設備產量'),
         ('us_g17_material_equipment_net', 'us-g17-production-net-20261204-v2056', '美股 · 材料與設備費後復算'),
         ('us_spym_stressed_cash_grid', 'us-spym-stressed-cash-grid-20261204-v2055', '美股 · SPYM現金年率壓力'),
+        ('hk_champion_leasing_signal', 'hk-distinct-screen-20261204-v2057', '港股 · 冠君租務訊號'),
+        ('us_sector_downside_beta', 'us-distinct-screen-20261204-v2058', '美股 · 下跌敏感度輪動'),
+        ('research_export_io_profile', 'research-export-profile-20261204-v2059', '研究 · 看板證據讀取'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
