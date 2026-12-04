@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T10:04:00.390947+08:00",
+  "updated_at": "2026-12-04T10:11:06.817817+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086原入場日多次漏單",
+        "status": "snapshot",
+        "task": "03086兩萬早段15種原買入日漏單都勝高騰，最弱多賺647港元，依賴後續月評能有備款。"
+      },
+      {
+        "name": "美股 · 能源退役義務比率",
+        "status": "snapshot",
+        "task": "油氣退役義務因子早段回撤24.40%越過20%，兩段均落後同敞，篩退。"
+      },
+      {
+        "name": "港股 · 02819分派與貨基收益",
+        "status": "snapshot",
+        "task": "02819 已付分派对高腾过去半年收益的开关。两段各6窗价量符合；早段1/2/3万落后高腾194/684/684港元，后段6次全留货基。经济和频率筛退，零订单。"
+      },
       {
         "name": "港股 · 03086備款漏單重算",
         "status": "snapshot",
@@ -21422,7 +21437,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T10:04:01.811953+08:00",
+    "checked_at": "2026-12-04T10:11:08.181544+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21654,7 +21669,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T10:04:00.930538+08:00",
+    "checked_at": "2026-12-04T10:11:07.326853+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21750,7 +21765,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "24fcec44c6c40bb6189efd85eb3b6db7113130998fd1253bd64dc396761a9378",
+    "mining_team": "b93c0b33d56ea41118fb1d3ddbb1499d6338005919dc8efd5dfd564a530d8035",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23166,7 +23181,10 @@
     "hk_03086_reserve_arrival_stress": "fc48da0e6b6ddf53b5c0805dd0375e45a5ace69e9c51342ff2786a268894fb3c",
     "us_short_credit_issuer_year_boundary": "4de5e150a23531b7ab200a92a672f5825f1c6022b5b28d27e6f3a2dc6d0cc49a",
     "us_implied_realized_variance_gap": "ece9e714fd8913b8499468d849b08469877824c685824e1ad6da8b43b12a8eaa",
-    "hk_03086_redemption_missed_entries": "b96e51243326a81d6aff29f60340f6da0d9b8740daaf64e9536df21e81b7382a"
+    "hk_03086_redemption_missed_entries": "b96e51243326a81d6aff29f60340f6da0d9b8740daaf64e9536df21e81b7382a",
+    "hk_02819_cash_payment_vs_cash_yield": "210b39b22e550beeec45609e8c335138a55aaff203a46a224a7cda6b24950e3c",
+    "us_energy_retirement_liability_share": "7f4e874c15d8590d79ffa17a604c7707751e9bd72085b2b92535964508adaabd",
+    "hk_03086_all_original_entry_miss_sets": "75457bafbcbbe045b66af443e9a5f3bd60b124fc48c654f7077f613601b7fe45"
   },
   "filing_event": {
     "sources": [
