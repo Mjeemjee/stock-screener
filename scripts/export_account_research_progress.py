@@ -6823,6 +6823,9 @@ def main():
         ('hk_tech_connect_inclusion', 'hk-distinct-screen-20261205-v2175', '港股 · 恒生科技ETF納入港股通'),
         ('us_vix_term_treasury_duration', 'us-distinct-screen-20261205-v2176', '美股 · 波動率期限與國債久期'),
         ('hk_03086_january_lot_envelope', 'hk-03086-january-lot-envelope-20261205-v2177', '紙面 · 03086一手預算與趨勢'),
+        ('hk_bank_futures_position_hk_dividend', 'hk-distinct-screen-20261205-v2178', '港股 · 銀行期貨持倉與高息ETF'),
+        ('us_official_repo_currency_hedge', 'us-distinct-screen-20261205-v2179', '美股 · 官方逆回購與匯率對沖'),
+        ('hk_03086_monthly_entry_funnel', 'hk-03086-monthly-entry-funnel-20261205-v2180', '紙面 · 03086歷史入場條件'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

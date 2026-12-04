@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T04:10:21.171479+08:00",
+  "updated_at": "2026-12-05T04:16:42.717469+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 03086歷史入場條件",
+        "status": "snapshot",
+        "task": "03086歷史37次月評，34次轉多。壓力一／二／三萬通過整手與開盤代理價0／8／27次；三萬另3次開盤超限。"
+      },
+      {
+        "name": "美股 · 官方逆回購與匯率對沖",
+        "status": "snapshot",
+        "task": "择时对冲在2022–23亏1,196／1,250／1,263港币，三档都输固定方案。2024–25比固定不对冲多268／595／912港币，去最佳季只剩27／60／78。"
+      },
+      {
+        "name": "港股 · 銀行期貨持倉與高息ETF",
+        "status": "snapshot",
+        "task": "四大行单股期货清算净仓比例→03110：14期原件，早晚各两轮。1/2/3万六格均净赚及胜高腾，晚段三格都输同敞口与静持，早段去最佳也转负。未晋级，零订单。"
+      },
       {
         "name": "紙面 · 03086一手預算與趨勢",
         "status": "snapshot",
@@ -22327,7 +22342,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T04:10:22.649836+08:00",
+    "checked_at": "2026-12-05T04:16:44.070351+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22559,7 +22574,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T04:10:21.689212+08:00",
+    "checked_at": "2026-12-05T04:16:43.215580+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22655,7 +22670,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0a4a8cdc126d7b187ebf83c2ec1c777882012ce2d43f950eb1d72247e0cc2528",
+    "mining_team": "addb1759b6a4eb19411185fe128b297c2e5f71cda648fb7e62eefb32ba94cafb",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24252,7 +24267,10 @@
     "us_itot_bil_exposure_attribution": "bdbcbc2595ba1b256166a188ba950ea62e46e45207b000d48df9b8f49075cd29",
     "hk_tech_connect_inclusion": "3e0d74914be1f7d922a0b173764222dc941efa4554f277c1309c6ed0806bedd8",
     "us_vix_term_treasury_duration": "049fab5c324b72232653b894226d42e15a095c842f37fd847fdde24e63e6fdf7",
-    "hk_03086_january_lot_envelope": "2306e522ef10ad3e588d1024c85ed364bf7ea2e55245b54e4d1dcfdcd3ad1d2a"
+    "hk_03086_january_lot_envelope": "2306e522ef10ad3e588d1024c85ed364bf7ea2e55245b54e4d1dcfdcd3ad1d2a",
+    "hk_bank_futures_position_hk_dividend": "b73bf8cd6ba73fc97f0fcf201f8eccd4999fafe37d0fc375c2df4d89912498f9",
+    "us_official_repo_currency_hedge": "1de4b1e7972659c381585eddae9ec50b739bce0be67f219defa126160fcd4a18",
+    "hk_03086_monthly_entry_funnel": "ae62217e69f9839d2250d194228120bd18937e10f1e1024df579f4902d06d5d1"
   },
   "filing_event": {
     "sources": [
