@@ -6859,6 +6859,9 @@ def main():
         ('hk_pousheng_net_sales', 'hk-distinct-screen-20261205-v2211', '港股 · 寶勝淨銷售加速'),
         ('us_retail_margin_prices', 'us-distinct-screen-20261205-v2212', '美股 · 零售進銷價差'),
         ('us_short_credit_advisor_coverage', 'us-short-credit-advisor-coverage-20261205-v2213', '紙面 · 短債發行人覆核'),
+        ('hk_a50_futures_settlement_identity', 'hk-distinct-screen-20261205-v2214', '港股 · A50期現結算價'),
+        ('us_business_bankruptcy_small_cap', 'us-distinct-screen-20261205-v2215', '美股 · 破產相對增速'),
+        ('us_dec04_issuer_close_marks', 'us-dec04-issuer-closing-marks-20261205-v2216', '紙面 · 交易所及發行人收盤日期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

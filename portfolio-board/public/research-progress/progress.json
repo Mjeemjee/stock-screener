@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T05:58:49.777589+08:00",
+  "updated_at": "2026-12-05T06:06:31.966722+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 交易所及發行人收盤日期",
+        "status": "snapshot",
+        "task": "港時06:01 Nasdaq VTI／BIL仍只有12/03且與05:43正文相同；06:02三發行人收盤都12/03，沒有新票。"
+      },
+      {
+        "name": "美股 · 破產相對增速",
+        "status": "snapshot",
+        "task": "企业破产相对非企业恶化时用标普，晚段仅2025-07-31触发小盘，未达到原定验证次数。"
+      },
+      {
+        "name": "港股 · A50期現結算價",
+        "status": "snapshot",
+        "task": "02823期货结算自2018年按官方现货收盘。两段12份原始结算通知全等双源当日收盘、零触发，因此未跑事件后收益。"
+      },
       {
         "name": "紙面 · 短債發行人覆核",
         "status": "snapshot",
@@ -22507,7 +22522,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T05:58:51.080601+08:00",
+    "checked_at": "2026-12-05T06:06:33.293396+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22739,7 +22754,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T05:58:50.261517+08:00",
+    "checked_at": "2026-12-05T06:06:32.452279+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22835,7 +22850,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8c8eb9393a2fc2a8f680ee48ee2968c78e0f3bcef5971a954650a5226c44ac35",
+    "mining_team": "237ca3465a42f95868fe02089327884aade1d8ce7e88d59d3255b36d145d7e02",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24468,7 +24483,10 @@
     "us_vti_bil_nasdaq_precheck": "3c90fdd82658f41a7898b60a979eb4d521557f605578bbea5250e62d4cfb7246",
     "hk_pousheng_net_sales": "c1dfaa2809f5290f52a0f178f5ffad6cd9d0bb5b90d0b8f8847664852eddd96a",
     "us_retail_margin_prices": "b0bafbecac2c39921248c6314c7256182f29bac7980cff7ae3a0217d6fa9773a",
-    "us_short_credit_advisor_coverage": "9b82b683caa532aa726f2fe05d453a176a97e2e57ebd7c5aeabcae7785f8a847"
+    "us_short_credit_advisor_coverage": "9b82b683caa532aa726f2fe05d453a176a97e2e57ebd7c5aeabcae7785f8a847",
+    "hk_a50_futures_settlement_identity": "fc56afb05847826588580975337e8914a54135357ab6ef852358a44d7696bbbe",
+    "us_business_bankruptcy_small_cap": "697adac637e7e8929e04ac2538e6fc6b2a2751d1d41be6f131d45a4a50743432",
+    "us_dec04_issuer_close_marks": "37504a6d39f090e67d30b4aa7ac2fd484acdc5a50e61e178f5f8a3239e792d9b"
   },
   "filing_event": {
     "sources": [
