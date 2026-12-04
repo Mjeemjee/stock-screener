@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:04:09.078018+08:00",
+  "updated_at": "2026-12-05T01:11:55.969224+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債現金平價",
+        "status": "snapshot",
+        "task": "VCSH／VGSH九場共68個持倉收盤比較均低於同幣零息現金，尚無完整月度。最早滿月標記12/18，依賴原列分派及逐場取證。"
+      },
+      {
+        "name": "紙面 · DGRO日曆先行取證",
+        "status": "snapshot",
+        "task": "DGRO兩個Nasdaq日曆可收市後獨立保全。三個真實批次重驗一過兩拒，12/02原缺口仍在，未續帳。"
+      },
+      {
+        "name": "美股 · 隔夜下跌季切換",
+        "status": "snapshot",
+        "task": "上一季隔夜下行平方和高于日内才改持SGOV。2022四季全持SPYM且亏；2023–25只两季持SGOV，三档少赚于全SPYM约451／909／1,368港币。"
+      },
+      {
+        "name": "港股 · 印花稅變動",
+        "status": "snapshot",
+        "task": "港股股票印花税上下调相对择指数：原法定公告时点欠缺。两场回看净+62.10／−14.83港币，后窗输全高腾+116.72。"
+      },
       {
         "name": "紙面 · 短債第九場正式續記",
         "status": "snapshot",
@@ -21957,7 +21977,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T01:04:14.136559+08:00",
+    "checked_at": "2026-12-05T01:11:57.262760+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22189,7 +22209,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T01:04:10.535969+08:00",
+    "checked_at": "2026-12-05T01:11:56.447923+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22285,7 +22305,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d5f2adb63f8a2105097d85c871c0791d48d3a5815fe98f7ce5133e97884bd06d",
+    "mining_team": "bc53e96ebe18889542a64489049b970997ffe4a8583af30836bf3094729f04f0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23808,7 +23828,11 @@
     "us_schd_qqqm_equity_mix": "366ca50a70b5c5741e17f5d03f4abbc887a48f91180d80c09d6c99772758c95e",
     "us_sgov_quarterly_income_bound": "936c577d59bdc5b2e22c3f603d8eb8a87e9d4e81fc151297fc4fdad16aa4a9b9",
     "hk_retail_durables_first_release": "75a4e77489ba669b4f7bf04b3ae52561cc5c7de4cf278d332ebca436c5e54083",
-    "paper_resume_dec03": "d2d4597cae96e2d991c3cf1536062cd388aa7aaa6a3f6bb9cbfad9b75417d811"
+    "paper_resume_dec03": "d2d4597cae96e2d991c3cf1536062cd388aa7aaa6a3f6bb9cbfad9b75417d811",
+    "hk_stamp_change_rotation": "1a8ebcdee38525750834d7fb9e59cd6d522b8717b6c015a02ffee2f0a069fa30",
+    "us_overnight_downside_quarters": "3922a51abcf8eae1cc7848533460916d4abcd451d95c8340a93d6dce8f68e287",
+    "us_dgro_calendar_first": "2e84b1fa68c0a2368f0f95f28bba138bf4c8c21f03f014d346eebe1fd44dad3a",
+    "us_short_credit_cash_recovery": "75c9b2f975a5cbc20ae4bf673e14543f0592d763f09598a062e338afe2d312a4"
   },
   "filing_event": {
     "sources": [

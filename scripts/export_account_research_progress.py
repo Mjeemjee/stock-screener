@@ -6749,6 +6749,10 @@ def main():
         ('us_sgov_quarterly_income_bound', 'us-sgov-quarterly-income-bound-20261204-v2101', '美股 · SGOV季提上限'),
         ('hk_retail_durables_first_release', 'hk-distinct-screen-20261204-v2102', '港股 · 耐用品零售首發'),
         ('paper_resume_dec03', 'paper-resume-dec03-20261205-v2103', '紙面 · 短債第九場正式續記'),
+        ('hk_stamp_change_rotation', 'hk-distinct-screen-20261205-v2104', '港股 · 印花稅變動'),
+        ('us_overnight_downside_quarters', 'us-distinct-screen-20261205-v2105', '美股 · 隔夜下跌季切換'),
+        ('us_dgro_calendar_first', 'us-dgro-calendar-first-20261205-v2106', '紙面 · DGRO日曆先行取證'),
+        ('us_short_credit_cash_recovery', 'us-short-credit-cash-recovery-20261205-v2107', '紙面 · 短債現金平價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
