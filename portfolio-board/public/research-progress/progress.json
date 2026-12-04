@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:03:48.803360+08:00",
+  "updated_at": "2026-12-04T12:11:04.762371+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · DGRO逐標的公司行動",
+        "status": "snapshot",
+        "task": "DGRO逐標的Yahoo：6筆ETF及普通股拆併全中，但同Nasdaq均漏SVRE存託憑證換比；三基金12/02報價可復核，原紙面仍12/01。"
+      },
+      {
+        "name": "美股 · 行業領漲延續",
+        "status": "snapshot",
+        "task": "行业领涨持续率扣除无条件领涨频率，双源24/24同组。两段毛+3.76%/+20.03%，纯频率+17.70%/+24.60%，策略都比同敞回撤深；经济筛退，零订单。"
+      },
+      {
+        "name": "港股 · 季度支出備款",
+        "status": "snapshot",
+        "task": "季末需要2千港元时，比提前预留，多买一手03110再在结算截止前卖出。三档两段均费后落后，1万早晚分别少1,175.17和1,033.27。晚段4/12单手净卖款不足2千，筛退。"
+      },
       {
         "name": "港股 · 冠君利率差",
         "status": "snapshot",
@@ -21617,7 +21632,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:03:50.589658+08:00",
+    "checked_at": "2026-12-04T12:11:06.619266+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21849,7 +21864,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:03:49.484115+08:00",
+    "checked_at": "2026-12-04T12:11:05.446096+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21945,7 +21960,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9dd595ee656e90f478aee49d90c0847c7de8368010e11645ecb74c197b17853c",
+    "mining_team": "1ae9c411217c391dffa9e5a6f24480990207d5d5821255800713ea8ed3c8d68a",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23400,7 +23415,10 @@
     "us_dgro_split_positive_control": "a56bbf85fcda8d46f356ea5e5d8b674f8b4933359445b64d6d29527128d72ddf",
     "us_jaaa_tax_archive_replay": "d2e725702145f923371753d613fa492ad26c8a61b4f0ec073bfa51a93e6d2f78",
     "us_dgro_split_cross_issuer": "bf89aaa135e79858bfe56c1cf797a416e16ab2ae0200951db14f2d366158da39",
-    "hk_reit_prime_hibor": "1a98e80686d5cd4b26b7d2b645f11ba6e737c885c1b7f38a3141e94f137cf732"
+    "hk_reit_prime_hibor": "1a98e80686d5cd4b26b7d2b645f11ba6e737c885c1b7f38a3141e94f137cf732",
+    "hk_quarterly_spending_reserve": "948b2a61ff2cba2f323fcd700d348fe9ce540dcdcc57fd0f56c6a413a4085e73",
+    "us_sector_leadership_persistence": "8599f3bd997b25eb20d737d906c979dd4fd02cb3ec45ebabdaa95c538b11a70a",
+    "us_dgro_symbol_actions": "4c6d541eaa983da84cc09b7d2bad620442256a8f274c923f1704a1d8374013b1"
   },
   "filing_event": {
     "sources": [

@@ -6681,6 +6681,9 @@ def main():
         ('us_jaaa_tax_archive_replay', 'us-jaaa-2023-distribution-20261204-v2032', '美股 · JAAA分派補證及費後復算'),
         ('us_dgro_split_cross_issuer', 'us-dgro-split-cross-source-20261204-v2034', '美股 · DGRO跨來源拆股核驗'),
         ('hk_reit_prime_hibor', 'hk-distinct-screen-20261204-v2033', '港股 · 冠君利率差'),
+        ('hk_quarterly_spending_reserve', 'hk-distinct-screen-20261204-v2035', '港股 · 季度支出備款'),
+        ('us_sector_leadership_persistence', 'us-distinct-screen-20261204-v2036', '美股 · 行業領漲延續'),
+        ('us_dgro_symbol_actions', 'us-dgro-symbol-actions-20261204-v2037', '美股 · DGRO逐標的公司行動'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
