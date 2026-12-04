@@ -6706,6 +6706,9 @@ def main():
         ('hk_champion_leasing_signal', 'hk-distinct-screen-20261204-v2057', '港股 · 冠君租務訊號'),
         ('us_sector_downside_beta', 'us-distinct-screen-20261204-v2058', '美股 · 下跌敏感度輪動'),
         ('research_export_io_profile', 'research-export-profile-20261204-v2059', '研究 · 看板證據讀取'),
+        ('hk_03086_cash_release_early', 'hk-distinct-screen-20261204-v2060', '港股 · 03086提前備款'),
+        ('us_two_etf_integer_rebalance', 'us-distinct-screen-20261204-v2061', '美股 · 雙ETF整股再平衡'),
+        ('us_spym_disjoint_joint_cost', 'us-spym-disjoint-joint-cost-20261204-v2062', '美股 · SPYM不重疊成本壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
