@@ -6666,6 +6666,9 @@ def main():
         ('hk_green_retail_bond_cash_reference', 'hk-distinct-screen-20261204-v2018', '港股 · 綠色零售債券利率比較'),
         ('us_merger_arbitrage_etf_bil', 'us-distinct-screen-20261204-v2019', '美股 · 併購價差ETF對照'),
         ('us_spym_bzx_snapshot_coverage_review', 'us-spym-bzx-window-review-20261204-v2017', '美股 · SPYM BZX旁證驗收'),
+        ('hk_a50_dividend_fx_batching', 'hk-distinct-screen-20261204-v2021', '港股 · A50人民幣股息換匯'),
+        ('us_em_local_bond_stock_cash', 'us-distinct-screen-20261204-v2022', '美股 · 本幣新興債儲備'),
+        ('hk_03086_temporary_reserve_drawdown', 'hk-03086-stage-cash-daily-risk-20261204-v2020', '港股 · 03086臨時備款日末風險'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

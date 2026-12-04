@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T11:20:05.614176+08:00",
+  "updated_at": "2026-12-04T11:30:50.658529+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086臨時備款日末風險",
+        "status": "snapshot",
+        "task": "03086階段備款兩萬檔日末回撤11.61%／5.51%；晚段相對高騰最大回撤6.14%、期末未回相對峰。"
+      },
+      {
+        "name": "美股 · 本幣新興債儲備",
+        "status": "snapshot",
+        "task": "保持相同SPYM股数，比较30% EMLC与BIL。1255日双价齐，分派60笔仅32笔金额符合冻结门；2021、2022、2023分别12/12/4笔冲突，源门停止，零订单。"
+      },
+      {
+        "name": "港股 · A50人民幣股息換匯",
+        "status": "snapshot",
+        "task": "02823相同股票整手下，把三次人民币分派合并换汇每万早段多4.95、晚段少6.28港元。实际换汇无另收费，经济筛退。零订单。"
+      },
       {
         "name": "美股 · SPYM BZX旁證驗收",
         "status": "snapshot",
@@ -21542,7 +21557,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T11:20:06.973834+08:00",
+    "checked_at": "2026-12-04T11:30:53.623200+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21774,7 +21789,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T11:20:06.125237+08:00",
+    "checked_at": "2026-12-04T11:30:52.004777+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21870,7 +21885,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "263756b990f0520678dff43814cbf9c0b6989c6f77aee8f5056662e67e64a9b8",
+    "mining_team": "2121b19bb0ae354020c4f71b5c6310b4eb6d4cfb51809a5cbf4d1f3ef5626267",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23310,7 +23325,10 @@
     "us_short_credit_dec03_after1100": "e3b79ab3b44b944275da7610db3c3741d06cf88e34146b62424b881ac0c4e012",
     "hk_green_retail_bond_cash_reference": "5bbf8fcc6c00c5dfd7372ba017d29b82b30c216560294e2025b3df4b5aab715a",
     "us_merger_arbitrage_etf_bil": "2a673f3e348bb2179c78eb18764baba6d4762f7194a1975b580499bdbdceed41",
-    "us_spym_bzx_snapshot_coverage_review": "11a9b52eaa8fd8140d85d49be2cfe9a286d56615e82e37b70e9c6ec794944d5b"
+    "us_spym_bzx_snapshot_coverage_review": "11a9b52eaa8fd8140d85d49be2cfe9a286d56615e82e37b70e9c6ec794944d5b",
+    "hk_a50_dividend_fx_batching": "f3cb623b89a8ba288a1db370366bbc253d4096517a4c83f2c221924f436f23eb",
+    "us_em_local_bond_stock_cash": "8e5ecc6c30117b7a901b3410e11924582ce000e118b73f08cb0526fab03fa8e5",
+    "hk_03086_temporary_reserve_drawdown": "7da0e6078ca6f02685c3e81cb786b87e9ca51bf5909a63e5b10ec74d047c901f"
   },
   "filing_event": {
     "sources": [
