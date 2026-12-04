@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T10:19:02.542453+08:00",
+  "updated_at": "2026-12-04T10:31:18.266985+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債第九場核對",
+        "status": "snapshot",
+        "task": "10:30重取短債12/03，Nasdaq及Vanguard仍停12/02、Yahoo僅16:00標籤，原正式紙面維持八場。"
+      },
+      {
+        "name": "美股 · 工業重組支出與寬基",
+        "status": "snapshot",
+        "task": "GM／Caterpillar 重组费用同比配置 RSP／SPYM。24季仅18季获首发标准标签，GM 2022前三季只在次年比较值找到同口径，影响6季。源门停止，零订单。"
+      },
+      {
+        "name": "港股 · A50淨創設與下跌",
+        "status": "snapshot",
+        "task": "02823份额增加且同窗含息跌。两段各24月齐，早段毛亏519，后段毛比高腾多453港元但五次摩擦估514港元，仅后段毛门通过，筛退。零订单。"
+      },
       {
         "name": "美股 · SPYM遲價限價容量",
         "status": "snapshot",
@@ -21457,7 +21472,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T10:19:03.945424+08:00",
+    "checked_at": "2026-12-04T10:31:20.130783+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21689,7 +21704,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T10:19:03.045245+08:00",
+    "checked_at": "2026-12-04T10:31:18.896302+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21785,7 +21800,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "f26bb241ac53284a3f81187fc7130cddf22e360ee05a3b16c68f32c6c96af3fb",
+    "mining_team": "01529cdac8c1805bf16c736851059e3e07e9ef5cd963a6dd098797f0ad1c5504",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23208,7 +23223,10 @@
     "us_gold_commodity_reduced_risk_budget": "c3508db9ee1ea32fa3dab0eaa2d34f3f50f6cb951e89f681091875035adaefb3",
     "hk_sfc_short_reduction_persistence": "ee678878e03677ade22d203e90b5ee5815540a32e01b598d67b21a22027cec7f",
     "us_fda_medical_device_recall": "c21fc7aeea9a10172ee4dad2a895af8c8c86d11eeb404b4195234ff6d08ec533",
-    "us_spym_delay_stressed_limit": "63b79da4585de579bb6ff865840278edbcb4e400115312750fa09494a86ad596"
+    "us_spym_delay_stressed_limit": "63b79da4585de579bb6ff865840278edbcb4e400115312750fa09494a86ad596",
+    "hk_a50_net_creation_price_decline": "8c8f436f35f0e291057c599696b32e115019cd2d49723842e7fc6dfbc702d23f",
+    "us_industrial_restructuring_breadth": "a6ee35f05287511359bed07681c436afffbdfe52e394b1229ecb96ac2318b140",
+    "us_short_credit_dec03_morning": "2f3999ff869533371bff54759423c156c579022951bf40e72abd1322321e96dc"
   },
   "filing_event": {
     "sources": [
