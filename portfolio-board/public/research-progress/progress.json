@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T10:39:15.539182+08:00",
+  "updated_at": "2026-12-04T10:50:31.486383+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM每萬港元收益",
+        "status": "snapshot",
+        "task": "SPYM聯合壓力每萬港元兩年比4%現金多賺中位118／248／301港元，中央80%均有落後。"
+      },
+      {
+        "name": "美股 · 公司財報提交速度",
+        "status": "snapshot",
+        "task": "六家企业正式报送时长同比选择RSP／SPYM。24/24，双行情。两段毛+12.08%／+14.10%，低于同敞口+13.60%／+18.72%，回撤较深，去最佳季后相对−2.13%／−5.10%。毛筛淘汰，零订单。"
+      },
+      {
+        "name": "港股 · 港燈基本費偏差",
+        "status": "snapshot",
+        "task": "港灯基本电费与原发展计划比较，2015–18全部高于、2020–23全部低于。8/8同期原件，但两段都没有组内切换，停在信号门。零订单。"
+      },
+      {
+        "name": "港股 · 03195逐筆月檔報價",
+        "status": "snapshot",
+        "task": "03195港交所CTTFC覆蓋2025/08/29；2025年8月公開報價1500港元，單日價未列。無購買，普通逐筆仍待證。"
+      },
       {
         "name": "美股 · SPYM聯合摩擦逐日核算",
         "status": "snapshot",
@@ -21487,7 +21507,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T10:39:17.104046+08:00",
+    "checked_at": "2026-12-04T10:50:32.936317+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21719,7 +21739,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T10:39:16.131642+08:00",
+    "checked_at": "2026-12-04T10:50:32.030074+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21815,7 +21835,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "06e6fe4bf23b0973a42e36efcec5bbfd87b1aaae25189e8c6992e01cf3d43325",
+    "mining_team": "56a85aa31e9349ca2eeddc644ace4b25d27273c8fb3b2268400db4d3a9fcf4ac",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23244,7 +23264,11 @@
     "us_short_credit_dec03_morning": "2f3999ff869533371bff54759423c156c579022951bf40e72abd1322321e96dc",
     "hk_hstech_expiration_weak_market": "4f67b0bf326c52116480439742d60e9109d6df915b9d9eff7125c3b9bd62a799",
     "us_downside_persistence_sector": "7015ccf7a2ca8c73590660c8be4fd98f1dbf8370f21f0e035dec708a4a9bac6e",
-    "us_spym_daily_joint_friction": "a444019c4b3e17319ada833a2e0b4ce28ea354bca8f43347507c0a54cf8b1921"
+    "us_spym_daily_joint_friction": "a444019c4b3e17319ada833a2e0b4ce28ea354bca8f43347507c0a54cf8b1921",
+    "hk_03195_official_csv_month_quote": "8d5e2d91304f978dfafed7883281d46a932b59aafdac6f870fbb74aa3855ffe1",
+    "hk_electric_tariff_plan_surprise": "94be353118e1364028c6e1cc74aaa63f96161e4f4ea4358cd6ed2115a89e5bca",
+    "us_period_filings_reporting_lag": "406ef07ee3fbbcd282036f497340be1787bd7d725b37d461526abc3f2008f6eb",
+    "us_spym_per_10k_net_value": "1e6c12e3933963ee05ff6edf60c2a894206cc5dd46abbebc55f5bd28b0dde9d8"
   },
   "filing_event": {
     "sources": [

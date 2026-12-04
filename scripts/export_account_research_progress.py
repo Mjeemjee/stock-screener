@@ -6655,6 +6655,10 @@ def main():
         ('hk_hstech_expiration_weak_market', 'hk-distinct-screen-20261204-v2007', '港股 · 恒科期指末日現貨'),
         ('us_downside_persistence_sector', 'us-distinct-screen-20261204-v2008', '美股 · 下跌聚集與防禦週期板塊'),
         ('us_spym_daily_joint_friction', 'us-spym-joint-friction-daily-20261204-v2006', '美股 · SPYM聯合摩擦逐日核算'),
+        ('hk_03195_official_csv_month_quote', 'hk-03195-data-marketplace-20261204-v2012', '港股 · 03195逐筆月檔報價'),
+        ('hk_electric_tariff_plan_surprise', 'hk-distinct-screen-20261204-v2010', '港股 · 港燈基本費偏差'),
+        ('us_period_filings_reporting_lag', 'us-distinct-screen-20261204-v2011', '美股 · 公司財報提交速度'),
+        ('us_spym_per_10k_net_value', 'us-spym-net-value-per-10k-20261204-v2009', '美股 · SPYM每萬港元收益'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
