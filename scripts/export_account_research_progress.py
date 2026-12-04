@@ -6738,6 +6738,9 @@ def main():
         ('hk_03110_daily_return_runs', 'hk-distinct-screen-20261204-v2090', '港股 · 日收益連續方向'),
         ('us_ijr_completion_sleeve', 'us-distinct-screen-20261204-v2091', '美股 · 小盤補充配置'),
         ('us_short_credit_prefund_frozen_limit', 'us-short-credit-prefund-frozen-limit-20261204-v2092', '美股 · 短債限價預換匯'),
+        ('hk_distribution_composition_pit', 'hk-distinct-screen-20261204-v2093', '港股 · 分派組成時點'),
+        ('us_spym_wait_for_dip', 'us-distinct-screen-20261204-v2094', '美股 · SPYM回落後買入'),
+        ('hk_03195_exit_price_capacity', 'hk-03195-exit-capacity-concession-20261204-v2095', '港股 · 03195退出價量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
