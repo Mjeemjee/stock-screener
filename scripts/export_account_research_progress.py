@@ -6881,6 +6881,9 @@ def main():
         ('us_hiring_openings', 'us-distinct-screen-20261205-v2233', '美股 · 招聘與職缺'),
         ('hk_offshore_rmb_auction', 'hk-distinct-screen-20261205-v2234', '港股 · 人民幣國債認購'),
         ('us_vti_bil_strict_book', 'us-vti-bil-strict-book-replay-20261205-v2235', '紙面 · 五秒港時取證覆核'),
+        ('us_nyfed_lending_unfilled', 'us-distinct-screen-20261205-v2236', '美股 · 紐約聯儲借券需求'),
+        ('hk_loaded_port_containers', 'hk-distinct-screen-20261205-v2237', '港股 · 港口重箱佔比'),
+        ('us_vti_bil_disagreement_capacity', 'us-vti-bil-close-disagreement-capacity-20261205-v2238', '紙面 · 股債整股與本金餘量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

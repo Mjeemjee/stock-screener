@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T07:00:33.519385+08:00",
+  "updated_at": "2026-12-05T07:08:40.082873+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 股債整股與本金餘量",
+        "status": "snapshot",
+        "task": "VTI三美分差未改股數；一萬混合1/8股最低9089，全BIL13股最低9826。原雙源不合、兩票仍缺。"
+      },
+      {
+        "name": "港股 · 港口重箱佔比",
+        "status": "snapshot",
+        "task": "港口重箱占比→01199。16份同期原表齐备，早段0/8、晚段6/8触发，早段未达3次。三档费后未评分。"
+      },
+      {
+        "name": "美股 · 紐約聯儲借券需求",
+        "status": "snapshot",
+        "task": "前后40个拍卖日判断抵押券短缺，连续13季选短债，未取得反复切换验证。"
+      },
       {
         "name": "紙面 · 五秒港時取證覆核",
         "status": "snapshot",
@@ -22617,7 +22632,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T07:00:34.967771+08:00",
+    "checked_at": "2026-12-05T07:08:41.396590+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22849,7 +22864,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T07:00:34.059278+08:00",
+    "checked_at": "2026-12-05T07:08:40.557293+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22945,7 +22960,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c5a6752850a8105bf0aa26db72b1ab88a48793308a208e521c0e1879f620a5a2",
+    "mining_team": "57efc824cd62f4acc729251f04ce880e74e58e32ca7ea27a96bee27a204bfd5e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24600,7 +24615,10 @@
     "us_capex_missing_carry": "96b4f9746b6cf4aa7b037343c88f812a3c7fc285d108c0393f077a9208215928",
     "us_hiring_openings": "7380715a25f9db21a7b60a0cd483a86be21215732a63678c3e7d9a56f002fd80",
     "hk_offshore_rmb_auction": "aa48f35abc046ea0d49f0fa523bf03cae7ad5d40738b6001d7e6c25ee64ae09c",
-    "us_vti_bil_strict_book": "9e56b85429555d6d83fdfbba5b94fad4d1c17ef11baa5e01b1a5a48535c4433b"
+    "us_vti_bil_strict_book": "9e56b85429555d6d83fdfbba5b94fad4d1c17ef11baa5e01b1a5a48535c4433b",
+    "us_nyfed_lending_unfilled": "f4f1041daf71cb2e716c5a1df54b178bdba6107ce9cdf4b51867fa31e9d808f1",
+    "hk_loaded_port_containers": "a085d2d7a5c681a8ab1c804667c98acf23cc65d293ec6821ccdd5c4348e0e99f",
+    "us_vti_bil_disagreement_capacity": "3157c1ff7db2485e09b47d64e050a278a08c5e2fbc6d014308298e684164e812"
   },
   "filing_event": {
     "sources": [
