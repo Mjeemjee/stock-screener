@@ -6862,6 +6862,9 @@ def main():
         ('hk_a50_futures_settlement_identity', 'hk-distinct-screen-20261205-v2214', '港股 · A50期現結算價'),
         ('us_business_bankruptcy_small_cap', 'us-distinct-screen-20261205-v2215', '美股 · 破產相對增速'),
         ('us_dec04_issuer_close_marks', 'us-dec04-issuer-closing-marks-20261205-v2216', '紙面 · 交易所及發行人收盤日期'),
+        ('hk_distinct_v2217', 'hk-distinct-screen-20261205-v2217', '港股 · 滬深300期指交割'),
+        ('us_distinct_v2218', 'us-distinct-screen-20261205-v2218', '美股 · 電商份額變化'),
+        ('us_vti_bil_block_resampling', 'us-vti-bil-block-resampling-20261205-v2219', '美股 · 股債持有期限與虧損'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
