@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:14:11.597791+08:00",
+  "updated_at": "2026-12-05T02:21:20.743735+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · SGOV 12月3日公開補件",
+        "status": "snapshot",
+        "task": "SGOV 12/03三路公開收盤100.44美元，四臂條件復算仍現金無分派應收，富途原賬至11/17。"
+      },
+      {
+        "name": "美股 · 發達市場地域與規模",
+        "status": "snapshot",
+        "task": "40% VEA配与EFA相同60% SGOV。2022三档亏770／1,361／1,940港币，低于EFA及全SGOV；删去最好2025，三档相对EFA财富增长均为负。"
+      },
+      {
+        "name": "港股 · 新股穩價成交高位",
+        "status": "snapshot",
+        "task": "香港新股稳价价格带：2024/25年48公告，32宗最高实际稳价买价明确；仅02431有双源入口，完整合格0/0，收益未读。"
+      },
       {
         "name": "美股 · 一萬港元寬基對照",
         "status": "snapshot",
@@ -22112,7 +22127,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T02:14:12.981389+08:00",
+    "checked_at": "2026-12-05T02:21:22.118302+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22344,7 +22359,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T02:14:12.092262+08:00",
+    "checked_at": "2026-12-05T02:21:21.244086+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22440,7 +22455,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1f7d5a824296eb1021065f453c72c71d538775e1c034bafa86b16d8f92edf824",
+    "mining_team": "9dae919012c70cb874b176a393aea758deee405b1e69c270c35e71253bdb3bf5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23994,7 +24009,10 @@
     "recent_candidate_economics": "f4b13e851be36edc2f9e9e6fae90dff3860efb98be43f1e1b73bb24a86b99ee6",
     "hk_wh_depreciation_intensity": "6e9c8eafb9d147c0337fb9b4a2182f6ddb41d668079f66f9d7c69f4db1b03bde",
     "us_floating_credit_pair": "5b4eaf40b239c5ce614cd36cb511f4049f0ffc0955ded7cc6e2739206ae4ae40",
-    "us_small_budget_spym_comparator": "6dcdfa54cd12a3d642c670c30ba82aeb32eef9fe4947f9d776199a9c36b12503"
+    "us_small_budget_spym_comparator": "6dcdfa54cd12a3d642c670c30ba82aeb32eef9fe4947f9d776199a9c36b12503",
+    "hk_ipo_stabilizing_ceiling": "1c00bd026e4abf9ec3cb98581d577f58c6164fab60cf1c0e7f2ac13ab8ff9455",
+    "us_vea_efa_composition": "fb270c45f76ba96d58b66e1255201b433bba8512611aec54ea464697c4801621",
+    "us_sgov_dec03_late_public": "44a7d93c86f2c1e7861038b21dc92c332268255feb36d7c0fd85c21e18f9270b"
   },
   "filing_event": {
     "sources": [
