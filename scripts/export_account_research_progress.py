@@ -6771,6 +6771,9 @@ def main():
         ('hk_short_register_exits', 'hk-distinct-screen-20261205-v2123', '港股 · 淡倉名單退出廣度'),
         ('us_russell_annual_reconstitution', 'us-distinct-screen-20261205-v2124', '美股 · Russell換樣'),
         ('us_dgro_two_day_cash_diagnostic', 'us-dgro-two-day-cash-diagnostic-20261205-v2125', '紙面 · DGRO兩日現金復算'),
+        ('hk_champion_liability_coverage', 'hk-distinct-screen-20261205-v2126', '港股 · 冠君現款覆蓋'),
+        ('us_eps_negative_open_gap', 'us-distinct-screen-20261205-v2127', '美股 · 盈利增長與低開'),
+        ('hk_03086_dec04_cash', 'hk-03086-dec04-cash-20261205-v2128', '紙面 · 03086十二日現金復算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
