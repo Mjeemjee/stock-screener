@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T10:31:18.266985+08:00",
+  "updated_at": "2026-12-04T10:39:15.539182+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM聯合摩擦逐日核算",
+        "status": "snapshot",
+        "task": "SPYM聯合壓力逐日重算，雙勝仍38／41／43，三檔歷史日末最大回撤4.34%／4.52%／4.97%。"
+      },
+      {
+        "name": "美股 · 下跌聚集與防禦週期板塊",
+        "status": "snapshot",
+        "task": "SPYM跌日聚集择时XLV／XLI。两段毛+15.44%／+20.00%，同敞口+14.32%／+17.87%；策略回撤均更深，去掉最佳季后相对−1.86%／−0.78%，后段也落后SPYM买持。毛筛淘汰，零订单。"
+      },
+      {
+        "name": "港股 · 恒科期指末日現貨",
+        "status": "snapshot",
+        "task": "恒科期货最后交易日前五场跌，次场内买03067。4份年表对上48日期，22/21可成对，触发16/11。两段每万压力净亏1492和1193港元，经济筛退。零订单。"
+      },
       {
         "name": "紙面 · 短債第九場核對",
         "status": "snapshot",
@@ -21472,7 +21487,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T10:31:20.130783+08:00",
+    "checked_at": "2026-12-04T10:39:17.104046+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21704,7 +21719,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T10:31:18.896302+08:00",
+    "checked_at": "2026-12-04T10:39:16.131642+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21800,7 +21815,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "01529cdac8c1805bf16c736851059e3e07e9ef5cd963a6dd098797f0ad1c5504",
+    "mining_team": "06e6fe4bf23b0973a42e36efcec5bbfd87b1aaae25189e8c6992e01cf3d43325",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23226,7 +23241,10 @@
     "us_spym_delay_stressed_limit": "63b79da4585de579bb6ff865840278edbcb4e400115312750fa09494a86ad596",
     "hk_a50_net_creation_price_decline": "8c8f436f35f0e291057c599696b32e115019cd2d49723842e7fc6dfbc702d23f",
     "us_industrial_restructuring_breadth": "a6ee35f05287511359bed07681c436afffbdfe52e394b1229ecb96ac2318b140",
-    "us_short_credit_dec03_morning": "2f3999ff869533371bff54759423c156c579022951bf40e72abd1322321e96dc"
+    "us_short_credit_dec03_morning": "2f3999ff869533371bff54759423c156c579022951bf40e72abd1322321e96dc",
+    "hk_hstech_expiration_weak_market": "4f67b0bf326c52116480439742d60e9109d6df915b9d9eff7125c3b9bd62a799",
+    "us_downside_persistence_sector": "7015ccf7a2ca8c73590660c8be4fd98f1dbf8370f21f0e035dec708a4a9bac6e",
+    "us_spym_daily_joint_friction": "a444019c4b3e17319ada833a2e0b4ce28ea354bca8f43347507c0a54cf8b1921"
   },
   "filing_event": {
     "sources": [

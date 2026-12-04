@@ -6652,6 +6652,9 @@ def main():
         ('hk_a50_net_creation_price_decline', 'hk-distinct-screen-20261204-v2004', '港股 · A50淨創設與下跌'),
         ('us_industrial_restructuring_breadth', 'us-distinct-screen-20261204-v2005', '美股 · 工業重組支出與寬基'),
         ('us_short_credit_dec03_morning', 'us-short-credit-dec03-morning-20261204-v2003', '紙面 · 短債第九場核對'),
+        ('hk_hstech_expiration_weak_market', 'hk-distinct-screen-20261204-v2007', '港股 · 恒科期指末日現貨'),
+        ('us_downside_persistence_sector', 'us-distinct-screen-20261204-v2008', '美股 · 下跌聚集與防禦週期板塊'),
+        ('us_spym_daily_joint_friction', 'us-spym-joint-friction-daily-20261204-v2006', '美股 · SPYM聯合摩擦逐日核算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
