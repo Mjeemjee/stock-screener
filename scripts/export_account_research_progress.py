@@ -6715,6 +6715,9 @@ def main():
         ('hk_hti_far_month_open_interest', 'hk-distinct-screen-20261204-v2066', '港股 · 恒科遠月持倉'),
         ('us_schd_sgov_low_equity_weight', 'us-distinct-screen-20261204-v2067', '美股 · SCHD與短債組合'),
         ('us_short_credit_common_entry_path', 'us-short-credit-entry-relative-20261204-v2068', '美股 · 短債入場敏感度'),
+        ('hk_a50_price_quantile_shift', 'hk-distinct-screen-20261204-v2069', '港股 · A50價格分位'),
+        ('us_hyg_spread_tactical', 'us-distinct-screen-20261204-v2070', '美股 · 高收益債利差'),
+        ('hk_03086_same_cash_static_lot', 'hk-03086-carry-matched-lot-20261204-v2071', '港股 · 03086同息靜持對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
