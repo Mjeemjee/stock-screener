@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:27:24.239401+08:00",
+  "updated_at": "2026-12-04T14:35:46.802198+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短債限價預換匯",
+        "status": "snapshot",
+        "task": "短債按原封限價與整股先換約一半本金，兩萬／三萬省約101–103／152–153港元；四臂仍淨虧201–277港元，原前向規則未變。"
+      },
+      {
+        "name": "美股 · 小盤補充配置",
+        "status": "snapshot",
+        "task": "40%股票预算里分15%给小盘股IJR。2022三档分别净亏799／1,528／2,158港币；2024-10至2025-12有正收益，却比40% SPYM同预算组合少赚312／547／701港币。费后筛退。"
+      },
+      {
+        "name": "港股 · 日收益連續方向",
+        "status": "snapshot",
+        "task": "03110日收益同向游程，一万港币4／5次一手模型入场，压力净额−581.75／+111.05港元，两段都跑输高腾和按资金日数匹配的股票敞口。"
+      },
       {
         "name": "美股 · 短債第九場條件估值",
         "status": "snapshot",
@@ -21887,7 +21902,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T14:27:27.177326+08:00",
+    "checked_at": "2026-12-04T14:35:48.888435+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22119,7 +22134,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T14:27:26.106063+08:00",
+    "checked_at": "2026-12-04T14:35:47.629977+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22215,7 +22230,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b09a32f98a7aac75e925629937a4e3f90942a1d98e038f46466d27f74b100db3",
+    "mining_team": "bbdca5171c2fa2785d05312cd949887d55d8ee6d5888992e134a8dc028375de9",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23724,7 +23739,10 @@
     "us_dgro_two_structure_probe": "b44bb7eebe956391d393ef23550767594b31dd7b6236ee362530a26bed786cc4",
     "us_qqqe_distribution_archive": "7667911ac1373e553ffed4a8c3907798b293f5bacd33ca2ba7a7d3ad685cbd1a",
     "hk_exports_diffusion": "8f67538a4760442da5b113419b3a428fa066126a58626fec874059ea932f0df6",
-    "us_short_credit_dec03_cash_bridge": "e8add8a209bcd7a3a8b242dc123c708e2414c892cc1020302457c537f91effe4"
+    "us_short_credit_dec03_cash_bridge": "e8add8a209bcd7a3a8b242dc123c708e2414c892cc1020302457c537f91effe4",
+    "hk_03110_daily_return_runs": "c5b17aeb7ca7c59625ba7fcc15d1d4587da16dcb5f2dc9e500f2841af27dbbc5",
+    "us_ijr_completion_sleeve": "1e1c73aae038b1f0ae4cbe4eb385b52a796857b98f01489fba6718cae4db9623",
+    "us_short_credit_prefund_frozen_limit": "a09df9a2de68bf3b585867d49d08b1b75d210d270daac2d0163f43a673df099d"
   },
   "filing_event": {
     "sources": [
