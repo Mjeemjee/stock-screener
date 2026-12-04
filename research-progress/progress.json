@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:26:57.357578+08:00",
+  "updated_at": "2026-12-05T03:35:59.182775+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 股債只成交一腿",
+        "status": "snapshot",
+        "task": "VTI／BIL只成一腿24格獨核；2022兩類皆虧且輸全BIL，2023–25只成BIL雖盈利仍輸全BIL。"
+      },
+      {
+        "name": "美股 · 季內分兩批建倉",
+        "status": "snapshot",
+        "task": "分两批买SPYM降低了对季初入场的回撤，但三档在前后段均落后中点一次买入，前段少369／469／410港币，后段少462／464／678。"
+      },
+      {
+        "name": "港股 · 人民幣雙櫃台啟動",
+        "status": "snapshot",
+        "task": "港币／人民币双柜台启用后的十场：商汤与小米1/2/3万港币档均可买整手，6格全净亏且输高腾现金。小米胜等投入恒科ETF，商汤落后；同一政策事件，零订单。"
+      },
       {
         "name": "美股 · 分派補倉同股數",
         "status": "snapshot",
@@ -22252,7 +22267,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T03:26:58.713093+08:00",
+    "checked_at": "2026-12-05T03:36:00.523073+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22484,7 +22499,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T03:26:57.844038+08:00",
+    "checked_at": "2026-12-05T03:35:59.667669+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22580,7 +22595,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "343755f7e50807f58f71d911d568ad3b93870682dfb026bd303ed72ab1ec39a6",
+    "mining_team": "d662fbc6855162d50e2df45206c532083b3153d7a6060d00ce327b1ab7f646d9",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24162,7 +24177,10 @@
     "us_sgov_january_condition": "78809cb8af3878d05f47b4479c0f995b3144f7d0a3a64505128002c1c99565c7",
     "hk_reit_stamp_duty_event": "faf5a956c4c637e80cc014a50240bf1d293af7e7484b7d731b64b4d9bcfdcee8",
     "us_commodity_covariance": "d495a0f5edca2edf5463c5b185f7cb1a06eb490ce751ee6d02122880bf2818c4",
-    "us_income_funded_spym_share_match": "d55e8f572a2b6f5e1c0c3adac7723b4c313031eab88ecef350cfdc056c3a5439"
+    "us_income_funded_spym_share_match": "d55e8f572a2b6f5e1c0c3adac7723b4c313031eab88ecef350cfdc056c3a5439",
+    "hk_dual_counter_launch": "2f322bdb54e2e7bc7063fd690cd8d5d3f3830d243db446ca4398cd60dedd765d",
+    "us_spym_two_stage_quarter": "b2925ae3817e07e3e012c0f255387e1929ff539a100b2fc4103d5527d0ae221b",
+    "us_vti_bil_orphan_leg": "8d412c7758989442add43eca66322220342007a59cd5096c08c52b19c0d60695"
   },
   "filing_event": {
     "sources": [
