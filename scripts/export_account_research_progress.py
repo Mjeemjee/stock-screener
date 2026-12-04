@@ -6878,6 +6878,9 @@ def main():
         ('hk_komatsu_china_zoomlion', 'hk-distinct-screen-20261205-v2231', '港股 · 施工機械工時'),
         ('us_capex_signal_fragility', 'us-capex-signal-fragility-20261205-v2232', '美股 · 資本品信號容差'),
         ('us_capex_missing_carry', 'us-core-capex-missing-carry-20261205-v2230', '美股 · 資本品缺數持倉'),
+        ('us_hiring_openings', 'us-distinct-screen-20261205-v2233', '美股 · 招聘與職缺'),
+        ('hk_offshore_rmb_auction', 'hk-distinct-screen-20261205-v2234', '港股 · 人民幣國債認購'),
+        ('us_vti_bil_strict_book', 'us-vti-bil-strict-book-replay-20261205-v2235', '紙面 · 五秒港時取證覆核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

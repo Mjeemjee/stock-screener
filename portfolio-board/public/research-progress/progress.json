@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T06:51:29.006671+08:00",
+  "updated_at": "2026-12-05T07:00:33.519385+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 五秒港時取證覆核",
+        "status": "snapshot",
+        "task": "三批存檔套五秒整表條件：BZX兩批、EDGX零批；06:54 Nasdaq兩票各第四次仍僅12/03。"
+      },
+      {
+        "name": "港股 · 人民幣國債認購",
+        "status": "snapshot",
+        "task": "离岸人民币2年国债认购倍率→02829。港府22日原件，早段2次（门槛3），晚段3次。三档费后未评分。"
+      },
+      {
+        "name": "美股 · 招聘與職缺",
+        "status": "snapshot",
+        "task": "招聘相对空缺转弱时切必需消费。在两段发生九次状态变化，三本金费后都输固定宽基。"
+      },
       {
         "name": "美股 · 資本品缺數持倉",
         "status": "snapshot",
@@ -22602,7 +22617,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T06:51:30.339766+08:00",
+    "checked_at": "2026-12-05T07:00:34.967771+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22834,7 +22849,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T06:51:29.492037+08:00",
+    "checked_at": "2026-12-05T07:00:34.059278+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22930,7 +22945,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d74c0a99683905c49172a2897bc746bffb518078a0b68544390c6971967ac3ab",
+    "mining_team": "c5a6752850a8105bf0aa26db72b1ab88a48793308a208e521c0e1879f620a5a2",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24582,7 +24597,10 @@
     "us_capex_holdout": "6b5707904728e8a3d714d30481d9c9734720a3a46e9c06c7489aeb4b6bfcb2d3",
     "hk_komatsu_china_zoomlion": "a4dcb44e6eae8b741fa29c5348441abf98ffa4c0eea87116f6c7a71f87adb9fe",
     "us_capex_signal_fragility": "b405dcb39af299d6c707e4f6ad463ca955e8d46f5212dbf2fc9b984867521ebf",
-    "us_capex_missing_carry": "96b4f9746b6cf4aa7b037343c88f812a3c7fc285d108c0393f077a9208215928"
+    "us_capex_missing_carry": "96b4f9746b6cf4aa7b037343c88f812a3c7fc285d108c0393f077a9208215928",
+    "us_hiring_openings": "7380715a25f9db21a7b60a0cd483a86be21215732a63678c3e7d9a56f002fd80",
+    "hk_offshore_rmb_auction": "aa48f35abc046ea0d49f0fa523bf03cae7ad5d40738b6001d7e6c25ee64ae09c",
+    "us_vti_bil_strict_book": "9e56b85429555d6d83fdfbba5b94fad4d1c17ef11baa5e01b1a5a48535c4433b"
   },
   "filing_event": {
     "sources": [
