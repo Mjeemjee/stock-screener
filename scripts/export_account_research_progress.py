@@ -6865,6 +6865,9 @@ def main():
         ('hk_distinct_v2217', 'hk-distinct-screen-20261205-v2217', '港股 · 滬深300期指交割'),
         ('us_distinct_v2218', 'us-distinct-screen-20261205-v2218', '美股 · 電商份額變化'),
         ('us_vti_bil_block_resampling', 'us-vti-bil-block-resampling-20261205-v2219', '美股 · 股債持有期限與虧損'),
+        ('hk_great_wall_production_sales', 'hk-distinct-screen-20261205-v2220', '港股 · 長城汽車產銷差'),
+        ('us_spym_cost_recovery_once', 'us-distinct-screen-20261205-v2221', '美股 · 寬基單次回收本金'),
+        ('us_short_credit_second_hour', 'us-short-credit-dec04-second-hour-20261205-v2222', '紙面 · 短債收市後缺件'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

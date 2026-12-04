@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T06:15:59.541527+08:00",
+  "updated_at": "2026-12-05T06:22:19.656713+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債收市後缺件",
+        "status": "snapshot",
+        "task": "收市後約79分鐘短債仍缺Nasdaq目標日及發行人全覆蓋；股債三次Nasdaq正文相同，均未入帳。"
+      },
+      {
+        "name": "美股 · 寬基單次回收本金",
+        "status": "snapshot",
+        "task": "一次回收宽基本金转短债，后段回撤从约8%降至约3.7%，全段回撤没降，跑输固定两腿。同一事件覆盖三档。"
+      },
+      {
+        "name": "港股 · 長城汽車產銷差",
+        "status": "snapshot",
+        "task": "长城汽车产销差改善。24/24首次发行人月报；2023/24触发2/5次，早段上界低于3。留原件，未评持有收益。"
+      },
       {
         "name": "美股 · 股債持有期限與虧損",
         "status": "snapshot",
@@ -22537,7 +22552,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T06:16:00.967578+08:00",
+    "checked_at": "2026-12-05T06:22:21.125546+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22769,7 +22784,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T06:16:00.072884+08:00",
+    "checked_at": "2026-12-05T06:22:20.184288+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22865,7 +22880,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d8c5cb3da11700b1c6927d755c1fee93b8baedcebd572a19e1cc44d7849b4972",
+    "mining_team": "bde64d19fba4a2b9f0f6b5149d219e336993d1704d926cb80aca574a97a3b670",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24504,7 +24519,10 @@
     "us_dec04_issuer_close_marks": "37504a6d39f090e67d30b4aa7ac2fd484acdc5a50e61e178f5f8a3239e792d9b",
     "hk_distinct_v2217": "df4e538fcad34b82b16d34f3e62b94fd1ab87a71daa699af7c6c70c5464b403f",
     "us_distinct_v2218": "1107b398170bdd821e5e48ea220a470888d090156a553cad01b9809393918cc0",
-    "us_vti_bil_block_resampling": "a4555423a251654704cc1700457eb3f1e6a89e4f2eefefd4fe7ebe72d63e7092"
+    "us_vti_bil_block_resampling": "a4555423a251654704cc1700457eb3f1e6a89e4f2eefefd4fe7ebe72d63e7092",
+    "hk_great_wall_production_sales": "bc6d0d51a99e51dccb172d0c3a4cbd49e8b78c6a4ae8f73e4cbd50f241b627d0",
+    "us_spym_cost_recovery_once": "1d9a9ea32bdba6096677607ee2af4bee8cae9fecadba556015a6972e78984da2",
+    "us_short_credit_second_hour": "239305251cb896b3d046e918831c9238b65573c201fe25814b0f3d7919fd6a67"
   },
   "filing_event": {
     "sources": [
