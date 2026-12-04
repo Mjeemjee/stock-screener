@@ -6699,6 +6699,10 @@ def main():
         ('hk_two_lot_accumulation', 'hk-distinct-screen-20261204-v2050', '港股 · 03110攢兩手費用'),
         ('us_vix_dealer_positioning', 'us-distinct-screen-20261204-v2051', '美股 · VIX期貨經紀商倉位'),
         ('hk_03086_reserve_carry', 'hk-03086-reserve-carry-20261204-v2052', '港股 · 03086年初備款成本'),
+        ('hk_hstech_limit_fallback', 'hk-distinct-screen-20261204-v2053', '港股 · 恒生科技ETF替代'),
+        ('us_industrial_material_equipment', 'us-distinct-screen-20261204-v2054', '美股 · 材料與設備產量'),
+        ('us_g17_material_equipment_net', 'us-g17-production-net-20261204-v2056', '美股 · 材料與設備費後復算'),
+        ('us_spym_stressed_cash_grid', 'us-spym-stressed-cash-grid-20261204-v2055', '美股 · SPYM現金年率壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
