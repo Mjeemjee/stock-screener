@@ -6811,6 +6811,9 @@ def main():
         ('hk_dual_counter_launch', 'hk-distinct-screen-20261205-v2163', '港股 · 人民幣雙櫃台啟動'),
         ('us_spym_two_stage_quarter', 'us-distinct-screen-20261205-v2164', '美股 · 季內分兩批建倉'),
         ('us_vti_bil_orphan_leg', 'us-vti-bil-orphan-leg-20261205-v2165', '美股 · 股債只成交一腿'),
+        ('hk_large_turnover_breadth', 'hk-distinct-screen-20261205-v2166', '港股 · 高成交額股票廣度'),
+        ('us_aok_short_bond_comparison', 'us-distinct-screen-20261205-v2167', '美股 · 單基金股債對照'),
+        ('us_vti_bil_orphan_hkd_cash', 'us-vti-bil-orphan-hkd-cash-20261205-v2168', '美股 · 單腿對照港元有息現金'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
