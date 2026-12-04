@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:55:03.394684+08:00",
+  "updated_at": "2026-12-05T02:00:58.212919+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 03086十二日現金復算",
+        "status": "snapshot",
+        "task": "03086補到12/04港交所及騰訊收盤54.98、成交100128份；四臂共12場條件復算均現金。原富途正式帳至11/18。"
+      },
+      {
+        "name": "美股 · 盈利增長與低開",
+        "status": "snapshot",
+        "task": "GAAP EPS增长后若首个开盘相对SPY下跌才买，早7次晚4次。两个时期的三档费后合计均亏，税费归零亦未转正。"
+      },
+      {
+        "name": "港股 · 冠君現款覆蓋",
+        "status": "snapshot",
+        "task": "冠君02778现金相对流动负债，十份公告及行情齐，1万港币2/1次一手；早晚净+47.41/+743.57均低于高腾，晚段仅一笔。"
+      },
       {
         "name": "紙面 · DGRO兩日現金復算",
         "status": "snapshot",
@@ -22067,7 +22082,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T01:55:05.199466+08:00",
+    "checked_at": "2026-12-05T02:00:59.724664+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22299,7 +22314,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T01:55:04.227538+08:00",
+    "checked_at": "2026-12-05T02:00:58.771669+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22395,7 +22410,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4ec37db90b38c9695831b25fbc474c7e38ce21d2b62fd8ca191c672a109d84a4",
+    "mining_team": "63d65f485aee7477bdd06a4b2a52531665225b47370979160106c2e3d0dc4518",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23940,7 +23955,10 @@
     "us_vti_bil_continuous_readiness": "93a1b2cb1786fa66f3848e88f99934167ec8eefb20e3d4a0d01e8bca9393f8b0",
     "hk_short_register_exits": "ed709c615f87f07793e89c8360e5ad6e5c330acdc14945879598ed5920138827",
     "us_russell_annual_reconstitution": "0fa6b2b583a3bf743837a5018f29c42499a56218b30dfd578a762b4db00ddd02",
-    "us_dgro_two_day_cash_diagnostic": "a5e0d1999e002f7d86aec06125169da60d6ea6ccaea364c05b05f99dfa59681f"
+    "us_dgro_two_day_cash_diagnostic": "a5e0d1999e002f7d86aec06125169da60d6ea6ccaea364c05b05f99dfa59681f",
+    "hk_champion_liability_coverage": "a952cc5b33915bb87a2b99b0ac01dac30490bd78c125fa665928c5a8bdd26419",
+    "us_eps_negative_open_gap": "73adc9d92b9003e0e5fb9efe93ef4fba18c67885ffdfebc588d3402ab2486d33",
+    "hk_03086_dec04_cash": "06483636138a8b98c8706ebc988649a12f217347f40b5af77c33a96ee914b2d3"
   },
   "filing_event": {
     "sources": [
