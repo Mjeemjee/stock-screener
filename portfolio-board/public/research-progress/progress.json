@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:17:09.088537+08:00",
+  "updated_at": "2026-12-05T03:26:57.357578+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 分派補倉同股數",
+        "status": "snapshot",
+        "task": "終點同為2／3股SPYM，兩／三萬檔首買多224／335港幣，須減1／2股SGOV；兩路12格獨核。"
+      },
+      {
+        "name": "美股 · 商品與股市共振",
+        "status": "snapshot",
+        "task": "两路四年每次前24个月股商协方差均为正，商品仓零触发，三档费后增量全为0。2022年固定商品仓反而更抗跌。"
+      },
+      {
+        "name": "港股 · 房託印花稅豁免",
+        "status": "snapshot",
+        "task": "港股房托免印花税事件：12/12开盘双源合格，领展与冠君1/2/3万档都能整手。免税每笔往返省8–27港币，但两股6格净额全负并落后现金。领展相对恒指胜，冠君落后；单政策事件，零订单。"
+      },
       {
         "name": "紙面 · SGOV一月分派條件",
         "status": "snapshot",
@@ -22237,7 +22252,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T03:17:10.373140+08:00",
+    "checked_at": "2026-12-05T03:26:58.713093+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22469,7 +22484,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T03:17:09.571878+08:00",
+    "checked_at": "2026-12-05T03:26:57.844038+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22565,7 +22580,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d4bf9b8b2ee7a1a54fceadeb2e910f0186fd6805b709559a4847e70d9dcc674a",
+    "mining_team": "343755f7e50807f58f71d911d568ad3b93870682dfb026bd303ed72ab1ec39a6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24144,7 +24159,10 @@
     "hk_real_payroll_retail_reit": "402c1b6ea896a92ce9c4912d753488775e484d60e73ea6ceca7cbd874811754d",
     "us_income_funded_spym": "357ec68cf4a9e7b674ea6deb4b8c8f8b577a5dc6b21df5f36bd6889e41fa7313",
     "us_income_funded_spym_flexfee": "80153ee22db7db73adff75f0ff0c2c37477da65b4fe9cadf4bee0e9a44959e35",
-    "us_sgov_january_condition": "78809cb8af3878d05f47b4479c0f995b3144f7d0a3a64505128002c1c99565c7"
+    "us_sgov_january_condition": "78809cb8af3878d05f47b4479c0f995b3144f7d0a3a64505128002c1c99565c7",
+    "hk_reit_stamp_duty_event": "faf5a956c4c637e80cc014a50240bf1d293af7e7484b7d731b64b4d9bcfdcee8",
+    "us_commodity_covariance": "d495a0f5edca2edf5463c5b185f7cb1a06eb490ce751ee6d02122880bf2818c4",
+    "us_income_funded_spym_share_match": "d55e8f572a2b6f5e1c0c3adac7723b4c313031eab88ecef350cfdc056c3a5439"
   },
   "filing_event": {
     "sources": [

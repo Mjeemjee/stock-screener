@@ -6805,6 +6805,9 @@ def main():
         ('us_income_funded_spym', 'us-distinct-screen-20261205-v2157', '美股 · 短票分派累積寬基'),
         ('us_income_funded_spym_flexfee', 'us-income-funded-spym-flexfee-20261205-v2159', '美股 · 分派補倉費用敏感性'),
         ('us_sgov_january_condition', 'us-sgov-january-condition-20261205-v2158', '紙面 · SGOV一月分派條件'),
+        ('hk_reit_stamp_duty_event', 'hk-distinct-screen-20261205-v2160', '港股 · 房託印花稅豁免'),
+        ('us_commodity_covariance', 'us-distinct-screen-20261205-v2161', '美股 · 商品與股市共振'),
+        ('us_income_funded_spym_share_match', 'us-income-funded-spym-share-match-20261205-v2162', '美股 · 分派補倉同股數'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
