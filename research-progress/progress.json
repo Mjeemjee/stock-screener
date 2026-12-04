@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T07:42:46.855409+08:00",
+  "updated_at": "2026-12-05T07:57:48.215241+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · SGOV分派付款日覆核",
+        "status": "snapshot",
+        "task": "SGOV 12/04現金路徑於付款日仍無應收或分派。公開行情只有新浪到目標日。富途原賬仍停11/17。"
+      },
+      {
+        "name": "美股 · 行業輪動2026年延伸",
+        "status": "snapshot",
+        "task": "工业与公用事业前低收复率三档延伸净减348／648／1,021港元，两路同结论，均输固定XLI、XLU、全SGOV及原等目标。原2025年末账逐项复现，零正式前向。"
+      },
+      {
+        "name": "美股 · 收復前低的行業輪動",
+        "status": "snapshot",
+        "task": "工业与公用事业按前低跌破后的收复率轮动，历史两路三档扣费有正收益；实际股仓较对照高，正式前向0。"
+      },
+      {
+        "name": "港股 · 議息後恆科相對強勢",
+        "status": "snapshot",
+        "task": "FOMC后恒科相对优势。32窗齐，三档早亏晚正，晚段去2024-09-20最佳窗后三档均输同敞口。"
+      },
       {
         "name": "歷史 · 股債相對回撤與恢復",
         "status": "snapshot",
@@ -22697,7 +22717,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T07:42:48.365337+08:00",
+    "checked_at": "2026-12-05T07:57:49.795486+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22929,7 +22949,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T07:42:47.390646+08:00",
+    "checked_at": "2026-12-05T07:57:48.955848+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23025,7 +23045,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c0671d980d9060ac5bd109f528b522823e73d913f7efc6b509d31d96eaa05184",
+    "mining_team": "363cfd7f7a3f3b0ee5dd369e611d899474134501c2d5d47deac5ebbf4d71d272",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24696,7 +24716,11 @@
     "recent_screen_attrition": "f2b10e92ecf4f2133bbcdaeba0f287e43df8c9062bbd6b585bf16ebd988d3b5e",
     "hk_hstech_trimmed_momentum": "9bbbd5708ad873d87a294d9ac2c1dd4e384727ab730c581b904b7232f338624d",
     "us_sector_down_volume": "263bc730af746249b2329cfc5d135dde5efcfbd5994465a6e774cc5b584099a9",
-    "us_vti_bil_relative_recovery": "32f218327cbd6baacaf9fed98e951b7a766d35348b12e9f5e821978b06c24da4"
+    "us_vti_bil_relative_recovery": "32f218327cbd6baacaf9fed98e951b7a766d35348b12e9f5e821978b06c24da4",
+    "hk_fomc_hstech_relative": "6b328a17eb895882a66c3dbeeaa2dc8afaac90455786f5801bc10ff02b5355ae",
+    "us_sector_prior_low_reclaim": "9a0e39ae2b7bdfbe59cbfe2a19e98c3672f482e366dfa3af0f561857fc39ed65",
+    "us_sector_reclaim_later_review": "635edf8ef4f89d74e30c73897c7791a0013bd870c03f3a845cfd8d79dcffd2c5",
+    "us_sgov_payable_check": "26327ea23f65b6c62ba7ee303300ebba19a45fa08dd8962286b582b27a51dea3"
   },
   "filing_event": {
     "sources": [
