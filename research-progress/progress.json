@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:00:48.366758+08:00",
+  "updated_at": "2026-12-04T14:06:54.113963+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · DGRO原生資料進度",
+        "status": "snapshot",
+        "task": "DGRO港時14:03原取證，iShares NAV及三份Yahoo行動已更新至紐約12/03；Nasdaq同日兩表合格，Vanguard兩份結構仍是12/02。原帳下一場仍12/02。"
+      },
+      {
+        "name": "美股 · 按揭債與中期國債",
+        "status": "snapshot",
+        "task": "40% MBB＋60% SGOV压力账2022净−601／−1,036／−1,536港元，2023–25净+195／+1,066／+1,943港元。两期三档均输全SGOV，回撤比IEI对照更深；费后淘汰。"
+      },
+      {
+        "name": "港股 · 澳門個人遊佔比",
+        "status": "snapshot",
+        "task": "澳门个人游占内地访客比上月高时持02282。早7/7且3轮，晚8/12且2轮，1万费后分别亏1,047.14和445.64，两段输同敞口与现金。"
+      },
       {
         "name": "美股 · DGRO同日取證復用",
         "status": "snapshot",
@@ -21847,7 +21862,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T14:00:50.061689+08:00",
+    "checked_at": "2026-12-04T14:06:55.767314+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22079,7 +22094,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T14:00:48.994701+08:00",
+    "checked_at": "2026-12-04T14:06:54.718929+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22175,7 +22190,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "027eb69dbb559c92824eb45ee4691311fc585613f6675c2c3d88b4a53d4d6715",
+    "mining_team": "38b526a5415d4c3341bd85e8055460decc1a765342aeccf8303907a8a2c92c1f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23676,7 +23691,10 @@
     "us_sgov_known_revision_gap": "3f99e9a2de7abf73df2dec4624c105051312a452e97f82454ba63450002a6272",
     "hk_wh_group_ocf_margin": "9f7611d9fe67a15e8059b71b26151d180e33671373e848ed8681752178e2b229",
     "us_eafe_hedge_stock_cash": "9d22115679a544b45313dadfc810ff444134ad9d672d2e9dd7694a5e0564dcdf",
-    "us_dgro_same_session_early_parts": "7402df80a83a6a75b080aafb2ed9899d5b122a4e92beebe48ed08d29865fa2d2"
+    "us_dgro_same_session_early_parts": "7402df80a83a6a75b080aafb2ed9899d5b122a4e92beebe48ed08d29865fa2d2",
+    "hk_macao_ivs_share_mgm": "1cad8be784a302e0e8ff3aa6f76ebbd7c3aed8a280a5d36126dc3847a2b55edd",
+    "us_mbb_iei_sgov": "8aecf756c18db44ea955816a4f61351194dbbedfd0a9b757750715ff1a99a423",
+    "us_dgro_dec03_original_source": "5d7a29a5a66dea939de94fc928fef55d0c5492377040b8aded87033a042eb790"
   },
   "filing_event": {
     "sources": [
