@@ -6847,6 +6847,9 @@ def main():
         ('hk_hshare_full_circulation_supply', 'hk-distinct-screen-20261205-v2199', '港股 · H股全流通供給'),
         ('us_fda_first_generic_competition', 'us-distinct-screen-20261205-v2200', '美股 · 首仿批准與製藥股'),
         ('us_short_credit_dec04_early_refresh', 'us-short-credit-dec04-early-refresh-20261205-v2201', '紙面 · 短債收盤後11分鐘複查'),
+        ('hk_hshare_full_circulation_qualification', 'hk-hshare-full-circulation-qualification-20261205-v2202', '港股 · H股實際可賣日期'),
+        ('us_semiconductor_capacity_acceleration', 'us-distinct-screen-20261205-v2203', '美股 · 半導體產能利用率'),
+        ('us_vti_bil_dec04_prior_close', 'us-vti-bil-dec04-prior-close-20261205-v2204', '紙面 · VTI／BIL前收封票'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
