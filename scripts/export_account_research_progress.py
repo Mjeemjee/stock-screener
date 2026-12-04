@@ -6765,6 +6765,9 @@ def main():
         ('hk_april_fiscal_boundary', 'hk-distinct-screen-20261205-v2117', '港股 · 四月財年邊界'),
         ('us_heloc_acceleration_rotation', 'us-distinct-screen-20261205-v2118', '美股 · 房屋信用與消費股'),
         ('us_vti_bil_timed_book', 'us-vti-bil-timed-book-20261205-v2119', '紙面 · VTI／BIL固定窗口復驗'),
+        ('hk_hkd_deposit_switch', 'hk-distinct-screen-20261205-v2120', '港股 · 港元存款與高息股'),
+        ('us_cmt_rolldown_rotation', 'us-distinct-screen-20261205-v2121', '美股 · 國債票息與曲線滾降'),
+        ('us_vti_bil_continuous_readiness', 'us-vti-bil-continuous-readiness-20261205-v2122', '紙面 · VTI／BIL新窗口預登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
