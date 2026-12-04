@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:43:23.344445+08:00",
+  "updated_at": "2026-12-04T14:53:14.235592+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短債年末分派門檻",
+        "status": "snapshot",
+        "task": "短債年末原門：12/17若缺預定分派金額已會阻斷，12/18也受影響；12/31另超原年度覆蓋，1/4仍需2027版。歷史2025原件已逐筆對照。"
+      },
+      {
+        "name": "美股 · 短債季度現金目標",
+        "status": "snapshot",
+        "task": "每季只用已到账净分派支付本金0.25%。SGOV压力档2022三档都仅1/4季足额，2023–25均12/12。2022派款后本金仍低于起始，零税费也只2/4季，三档筛退。"
+      },
+      {
+        "name": "港股 · 恒科周末前收益",
+        "status": "snapshot",
+        "task": "恒科03067：按周末前日收益与普通日之差择时，两段各6次一手入场，一万港币压力净−827.69／+456.03，两段均输高腾、同敞口和普通月度方向。"
+      },
       {
         "name": "港股 · 03195退出價量",
         "status": "snapshot",
@@ -21917,7 +21932,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T14:43:25.418517+08:00",
+    "checked_at": "2026-12-04T14:53:15.771437+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22149,7 +22164,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T14:43:24.113571+08:00",
+    "checked_at": "2026-12-04T14:53:14.795082+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22245,7 +22260,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8fee195649736211bc06e27d9f19ee8fae6c4d7ded65105f2ab0023b5c8bfa69",
+    "mining_team": "d3441091827864b2af99b2980f5bec1bf9807d4b20f05ca1686ff768d6442386",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23760,7 +23775,10 @@
     "us_short_credit_prefund_frozen_limit": "a09df9a2de68bf3b585867d49d08b1b75d210d270daac2d0163f43a673df099d",
     "hk_distribution_composition_pit": "6b3b08ad81b0aa4277798072f5ba10dd7cd056125ef1bb395d53c94ae7fffb0c",
     "us_spym_wait_for_dip": "8a3ff30eb7b894725589ee0cd7519c41e04e0eba7ea1b1782ad71ce7a107d01d",
-    "hk_03195_exit_price_capacity": "58b5eea3625255b94dc17f5721ee046e9d90c864aa08f96f70a09f57af50eedc"
+    "hk_03195_exit_price_capacity": "58b5eea3625255b94dc17f5721ee046e9d90c864aa08f96f70a09f57af50eedc",
+    "hk_03067_weekend_return_signal": "2404b09111e497c3bd87119bc2513a3359dee053ffdd310ae9a4d5e5813cc479",
+    "us_sgov_quarterly_cash_income": "c8e9f1cef4bfb7a5e1ddcbd4ea0556de5826d14230356d8f4da8d983396deb48",
+    "us_short_credit_crossyear_readiness": "ad3dab12e0a936033fcc17b525f56358e73f03981284b4bbf744a8fd1a0dda2d"
   },
   "filing_event": {
     "sources": [
