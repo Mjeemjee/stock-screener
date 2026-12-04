@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T16:08:32.071261+00:00",
+  "generated_at": "2026-12-04T21:41:01.509976+00:00",
   "definition_hash": "ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9",
   "policy": {
     "version": "liq-momentum-forward-v2",
@@ -25,8 +25,8 @@
       "market": "HK",
       "quality": {
         "market": "HK",
-        "session": 20261203,
-        "valid": 101,
+        "session": 20261204,
+        "valid": 121,
         "total": 218,
         "status": "insufficient_data"
       },
@@ -970,10 +970,10 @@
       "market": "US",
       "quality": {
         "market": "US",
-        "session": 20261202,
-        "valid": 197,
+        "session": 20261204,
+        "valid": 208,
         "total": 259,
-        "status": "insufficient_data"
+        "status": "ready"
       },
       "metrics": {
         "due": 1,
@@ -1202,7 +1202,7 @@
                 "code": "US.CI",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 284.22
+                "entry_price": 282.575
               },
               {
                 "code": "US.MDLZ",
@@ -1611,7 +1611,7 @@
                 "code": "US.CI",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 284.22
+                "entry_price": 282.575
               },
               {
                 "code": "US.ZS",
@@ -1979,7 +1979,7 @@
               "code": "US.CI",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 284.22
+              "entry_price": 282.575
             },
             {
               "code": "US.MDLZ",
@@ -2148,8 +2148,8 @@
             {
               "code": "US.HL",
               "status": "matured",
-              "return_pct": -23.135745,
-              "entry_price": 15.106,
+              "return_pct": -23.125567,
+              "entry_price": 15.104,
               "exit_price": 11.646
             },
             {
@@ -2923,8 +2923,8 @@
             {
               "code": "US.HL",
               "status": "matured",
-              "return_pct": -23.135745,
-              "entry_price": 15.106,
+              "return_pct": -23.125567,
+              "entry_price": 15.104,
               "exit_price": 11.646
             },
             {
@@ -3071,8 +3071,8 @@
           {
             "code": "US.HL",
             "status": "matured",
-            "return_pct": -23.365994,
-            "entry_price": 15.106,
+            "return_pct": -23.355846,
+            "entry_price": 15.104,
             "exit_price": 11.646
           },
           {
@@ -3436,8 +3436,8 @@
             {
               "code": "HK.00316",
               "status": "matured",
-              "return_pct": 0.302263,
-              "entry_price": 149.1,
+              "return_pct": -1.025365,
+              "entry_price": 151.1,
               "exit_price": 150.0
             },
             {
@@ -4255,8 +4255,8 @@
           {
             "code": "HK.00316",
             "status": "matured",
-            "return_pct": 0.001805,
-            "entry_price": 149.1,
+            "return_pct": -1.321845,
+            "entry_price": 151.1,
             "exit_price": 150.0
           },
           {
@@ -4588,7 +4588,7 @@
               "code": "US.CI",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 284.22
+              "entry_price": 282.575
             },
             {
               "code": "US.MDLZ",
@@ -4997,7 +4997,7 @@
               "code": "US.CI",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 284.22
+              "entry_price": 282.575
             },
             {
               "code": "US.ZS",
@@ -5365,7 +5365,7 @@
             "code": "US.CI",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 284.22
+            "entry_price": 282.575
           },
           {
             "code": "US.MDLZ",
