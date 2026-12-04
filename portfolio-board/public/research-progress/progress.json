@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:47:46.291727+08:00",
+  "updated_at": "2026-12-05T01:55:03.394684+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · DGRO兩日現金復算",
+        "status": "snapshot",
+        "task": "DGRO補得12/03三基金雙源收盤；12/02–03條件復算27個帳戶現金持倉皆不變。原拆股日期缺口仍在，正式帳仍至12/01。"
+      },
+      {
+        "name": "美股 · Russell換樣",
+        "status": "snapshot",
+        "task": "Russell年度换样后持IJR 20场，胜同窗IWM但早段三档都落后标普500；晚段3万档去最佳事件后亦落后IWM。"
+      },
+      {
+        "name": "港股 · 淡倉名單退出廣度",
+        "status": "snapshot",
+        "task": "SFC淡仓名册移出数择时03110：保守时钟下45/45月、各5次一手；压力净−255.96／+551.89港币均跑输高腾及同敞口，首次刊发时钟仍欠。"
+      },
       {
         "name": "紙面 · VTI／BIL新窗口預登記",
         "status": "snapshot",
@@ -22052,7 +22067,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T01:47:47.615495+08:00",
+    "checked_at": "2026-12-05T01:55:05.199466+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22284,7 +22299,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T01:47:46.772937+08:00",
+    "checked_at": "2026-12-05T01:55:04.227538+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22380,7 +22395,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4bd7465149d0b0594e6cf8750f0aeed44d898deb530f7f87d26dc6630731b1fe",
+    "mining_team": "4ec37db90b38c9695831b25fbc474c7e38ce21d2b62fd8ca191c672a109d84a4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23922,7 +23937,10 @@
     "us_vti_bil_timed_book": "6b0ce5a79ec39a68c8f5a7d1cab1bc90ef609940ac629e79d1b561c0110c3723",
     "hk_hkd_deposit_switch": "3e5de7c6f8c22ed9e337c6cca5bfd42ae1217af29ffff38ebd98136239887c61",
     "us_cmt_rolldown_rotation": "9d8a616aaef2b17716168db7bf8b15a673d2a353e2d52efb02a2799b9cb2499a",
-    "us_vti_bil_continuous_readiness": "93a1b2cb1786fa66f3848e88f99934167ec8eefb20e3d4a0d01e8bca9393f8b0"
+    "us_vti_bil_continuous_readiness": "93a1b2cb1786fa66f3848e88f99934167ec8eefb20e3d4a0d01e8bca9393f8b0",
+    "hk_short_register_exits": "ed709c615f87f07793e89c8360e5ad6e5c330acdc14945879598ed5920138827",
+    "us_russell_annual_reconstitution": "0fa6b2b583a3bf743837a5018f29c42499a56218b30dfd578a762b4db00ddd02",
+    "us_dgro_two_day_cash_diagnostic": "a5e0d1999e002f7d86aec06125169da60d6ea6ccaea364c05b05f99dfa59681f"
   },
   "filing_event": {
     "sources": [

@@ -6768,6 +6768,9 @@ def main():
         ('hk_hkd_deposit_switch', 'hk-distinct-screen-20261205-v2120', '港股 · 港元存款與高息股'),
         ('us_cmt_rolldown_rotation', 'us-distinct-screen-20261205-v2121', '美股 · 國債票息與曲線滾降'),
         ('us_vti_bil_continuous_readiness', 'us-vti-bil-continuous-readiness-20261205-v2122', '紙面 · VTI／BIL新窗口預登記'),
+        ('hk_short_register_exits', 'hk-distinct-screen-20261205-v2123', '港股 · 淡倉名單退出廣度'),
+        ('us_russell_annual_reconstitution', 'us-distinct-screen-20261205-v2124', '美股 · Russell換樣'),
+        ('us_dgro_two_day_cash_diagnostic', 'us-dgro-two-day-cash-diagnostic-20261205-v2125', '紙面 · DGRO兩日現金復算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
