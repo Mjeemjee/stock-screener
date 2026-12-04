@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T05:32:17.015858+08:00",
+  "updated_at": "2026-12-05T05:40:49.557115+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · Nasdaq日線日期邊界",
+        "status": "snapshot",
+        "task": "Nasdaq四標的16個日線請求延後至12/05仍只到12/03；報價詳情有12/04常規收盤，VTI與Yahoo差3美分，未封票或續帳。"
+      },
+      {
+        "name": "美股 · 半日市後交易需求",
+        "status": "snapshot",
+        "task": "提前收市后三场持40% SPYM，晚段三档净亏546／717／889港币。去全段最佳事件仍输同股379／773／1,174港币。"
+      },
+      {
+        "name": "港股 · 手機攝像模組升級",
+        "status": "snapshot",
+        "task": "丘钛科技24期同口径月报。早/晚4/10触发，全部窗口双源价量。1万净亏865/净赚1812港元；早段三档均亏且落后现金，不晋级。"
+      },
       {
         "name": "紙面 · VTI／BIL前收封票",
         "status": "snapshot",
@@ -22462,7 +22477,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T05:32:18.409631+08:00",
+    "checked_at": "2026-12-05T05:40:50.861709+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22694,7 +22709,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T05:32:17.532259+08:00",
+    "checked_at": "2026-12-05T05:40:50.040978+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22790,7 +22805,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c38a94ad83ad6838712ca0c84a226d512432519905efe8f76b7a4caaf4ca4517",
+    "mining_team": "297dfcc0ec3803c9f254b4d84c310ef99ab8df63facaede01066117dc22d2fc0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24414,7 +24429,10 @@
     "us_short_credit_dec04_early_refresh": "4457720024b3927036ff882b50d7472331ce28b04f13f4111febd7a68ab82509",
     "hk_hshare_full_circulation_qualification": "2b13e69459a94908a1d5eb58fdba7b6bb6e34a86e3c6d8a6708fc4f1c75d8095",
     "us_semiconductor_capacity_acceleration": "610adecffff415c91572ed76418cda526d7fe5ac3fdd77c7644e147ab52e07e4",
-    "us_vti_bil_dec04_prior_close": "64698b23400841b2af797fe36d3d99ca0999049bfce4f00eafff728979f3f0e2"
+    "us_vti_bil_dec04_prior_close": "64698b23400841b2af797fe36d3d99ca0999049bfce4f00eafff728979f3f0e2",
+    "hk_qtech_camera_mix": "8b581c26c0d2b25ace3f4ef77409bbdecd4b84951b7ae736bff91b2f48298d37",
+    "us_early_close_demand": "76b863b67851e50fc1f46b58005bae99f2f38fbd30c91f2fa67039416c15ef90",
+    "us_nasdaq_dec04_query_boundary": "0f89192572e2eebe337b2ea7c66413e61653e9f663c977189c26987caff58bbc"
   },
   "filing_event": {
     "sources": [
