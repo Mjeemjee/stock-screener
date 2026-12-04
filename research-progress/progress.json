@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T11:44:14.686942+08:00",
+  "updated_at": "2026-12-04T11:52:05.053552+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · DGRO拆股資料正對照",
+        "status": "snapshot",
+        "task": "DGRO備用拆股資料：Nasdaq回查正確重現iShares六筆已知拆股，後移一天正好移除當日9條；12/02同日水位仍缺，正式紙面留在12/01。"
+      },
+      {
+        "name": "美股 · JAAA分派核驗",
+        "status": "snapshot",
+        "task": "JAAA优先CLO浮息与BIL对照。1255双源行情齐，分派核59/60，发行人2023-12-22每股0.276579但Yahoo缺该日现金，冻结源门停止、零订单。"
+      },
+      {
+        "name": "港股 · A50分派率選基",
+        "status": "snapshot",
+        "task": "A50 两上市ETF用去年已公告净分派率一年选一次。1万六窗都有整手。早晚净利 +618.45／-460.24，低于同股本金 +648.09／-401.28。晚段实收分派较高而净利反而更低，否决。"
+      },
       {
         "name": "美股 · SGOV成交量修訂離線復核",
         "status": "snapshot",
@@ -21587,7 +21602,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T11:44:16.637996+08:00",
+    "checked_at": "2026-12-04T11:52:07.003666+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21819,7 +21834,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T11:44:15.407515+08:00",
+    "checked_at": "2026-12-04T11:52:05.769600+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21915,7 +21930,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "fd54577e821b3b9f2cc3140bbd6d299767c8df64af430255ab852727899b7c67",
+    "mining_team": "e53fb2072574c7bdca51691a26eb24a5aeb5eaa140bf35d0b7a4f24d1e5c181b",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23364,7 +23379,10 @@
     "hk_03086_q1_reserve_calendar": "c0a612e8dce40abf2ecf30770c4e6806f6d19c355d6e255330a04bf534963296",
     "hk_credit_card_distress": "f7a5db36f08d165acae7e59abc3d33a2d63198ce85976bb3293942153bc68016",
     "us_beverage_effective_tax": "d0f6c8a58742912c0867044d72637728edf6119ba5bbcf0b1c3631efa40af4b3",
-    "us_sgov_revision_offline": "d0573e1d8e51aba4aba82d01345fd5507a548ee67f4a64cbd2b334cf9d6a691e"
+    "us_sgov_revision_offline": "d0573e1d8e51aba4aba82d01345fd5507a548ee67f4a64cbd2b334cf9d6a691e",
+    "hk_a50_distribution_selection": "f384517197cb642c8f31894f2d50f99a4c925ce98dd904aaedfd45b5783845b9",
+    "us_jaaa_cash_event_source": "3f16312b0df4dcaa872e6eebf0074cad595c0c6d96d219b94901090952413bfc",
+    "us_dgro_split_positive_control": "a56bbf85fcda8d46f356ea5e5d8b674f8b4933359445b64d6d29527128d72ddf"
   },
   "filing_event": {
     "sources": [
