@@ -6669,6 +6669,9 @@ def main():
         ('hk_a50_dividend_fx_batching', 'hk-distinct-screen-20261204-v2021', '港股 · A50人民幣股息換匯'),
         ('us_em_local_bond_stock_cash', 'us-distinct-screen-20261204-v2022', '美股 · 本幣新興債儲備'),
         ('hk_03086_temporary_reserve_drawdown', 'hk-03086-stage-cash-daily-risk-20261204-v2020', '港股 · 03086臨時備款日末風險'),
+        ('hk_loan_use_growth', 'hk-distinct-screen-20261204-v2023', '港股 · 貸款用途增長差'),
+        ('us_emlc_distributions_verified', 'us-distinct-screen-20261204-v2024', '美股 · EMLC分派復核及費後結果'),
+        ('hk_03086_q1_reserve_calendar', 'hk-03086-q1-reserve-calendar-20261204-v2025', '港股 · 03086年初備款日曆'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
