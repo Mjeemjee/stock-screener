@@ -6690,6 +6690,9 @@ def main():
         ('hk_ccb_loan_quality', 'hk-distinct-screen-20261204-v2041', '港股 · 建行貸款質素'),
         ('us_chf_hedge_fxf', 'us-distinct-screen-20261204-v2042', '美股 · 瑞郎信託避險'),
         ('us_spym_extra_ticket_cost', 'us-spym-extra-ticket-cost-20261204-v2043', '美股 · SPYM額外訂單費'),
+        ('hk_03110_exdate_exit', 'hk-distinct-screen-20261204-v2044', '港股 · 03110除淨退出'),
+        ('us_dia_price_weighted', 'us-distinct-screen-20261204-v2045', '美股 · 道指價格加權'),
+        ('us_short_credit_annual_pdf', 'us-short-credit-annual-pdf-20261204-v2046', '美股 · 短債分派年度原件'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

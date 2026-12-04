@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:24:38.330058+08:00",
+  "updated_at": "2026-12-04T12:31:41.547127+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短債分派年度原件",
+        "status": "snapshot",
+        "task": "取得Vanguard投資者版2026分派完整PDF，VCSH與VGSH共26條日期悉數吻合舊抄錄。12/30擬除息、01/04擬支付；2027新表及最新場同日基金資料仍待取。"
+      },
+      {
+        "name": "美股 · 道指價格加權",
+        "status": "snapshot",
+        "task": "DIA对SPYM，2018–25双价2011日，96笔分派日期齐，2021-12-17官网0.663900 vs Yahoo 0.662，原门停止；官方同期PDF可补证。零订单。"
+      },
+      {
+        "name": "港股 · 03110除淨退出",
+        "status": "snapshot",
+        "task": "已持03110，除息收盘加已公告现金仍低前收才等到支付后卖。早5/6、晚4/4；1万档早晚-200.17/-212.16，均输一律早退或一律晚退，筛退。"
+      },
       {
         "name": "美股 · SPYM額外訂單費",
         "status": "snapshot",
@@ -21662,7 +21677,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T12:24:39.963705+08:00",
+    "checked_at": "2026-12-04T12:31:43.326074+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -21894,7 +21909,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T12:24:38.922557+08:00",
+    "checked_at": "2026-12-04T12:31:42.202953+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -21990,7 +22005,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d6dc56e783ada2350ab954662cdf12580038964bc02199e4b278d1ce027c4d1d",
+    "mining_team": "8ce39c87880ecaa67a41d01722ee57bfc8c7b6de2a15dd2118da27b35ba80402",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23454,7 +23469,10 @@
     "us_spym_four_cboe_venues": "7d54aa8b89eee773ec68bdfb53b9a97c87bd082c939db38cc64a7324ee46447f",
     "hk_ccb_loan_quality": "9fcc0214096f3815203c34b1823466f066f18f8376a3833ad76ebbc38124de7e",
     "us_chf_hedge_fxf": "f37d53c944fa6cc82b5c370e072ddb91ea247d92598fbe4d3ff52c25cc0e8efc",
-    "us_spym_extra_ticket_cost": "635f98f8977a69d8d1e3583a06ff913ecc2f791cb533afd28e673b413ebe72eb"
+    "us_spym_extra_ticket_cost": "635f98f8977a69d8d1e3583a06ff913ecc2f791cb533afd28e673b413ebe72eb",
+    "hk_03110_exdate_exit": "26362801bc089fc8a4eb5519791aa56898310cfa25267e59a61fb1e683539cb4",
+    "us_dia_price_weighted": "c75c67f8efeb78a69a2b63f3154201de3e114a8fd6d8df096a62122285b9c93d",
+    "us_short_credit_annual_pdf": "771284260627fabb7851bfc0a7cbf77cc9efe21b40e01f0d8f3093681be67d8f"
   },
   "filing_event": {
     "sources": [
