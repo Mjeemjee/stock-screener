@@ -6856,6 +6856,9 @@ def main():
         ('hk_greentown_attributable_sales', 'hk-distinct-screen-20261205-v2208', '港股 · 綠城權益銷售'),
         ('us_fomc_minutes_attention', 'us-distinct-screen-20261205-v2209', '美股 · 聯儲紀要關注重心'),
         ('us_vti_bil_nasdaq_precheck', 'us-vti-bil-nasdaq-precheck-20261205-v2210', '紙面 · 股債缺件預檢'),
+        ('hk_pousheng_net_sales', 'hk-distinct-screen-20261205-v2211', '港股 · 寶勝淨銷售加速'),
+        ('us_retail_margin_prices', 'us-distinct-screen-20261205-v2212', '美股 · 零售進銷價差'),
+        ('us_short_credit_advisor_coverage', 'us-short-credit-advisor-coverage-20261205-v2213', '紙面 · 短債發行人覆核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

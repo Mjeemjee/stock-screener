@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T05:50:11.476596+08:00",
+  "updated_at": "2026-12-05T05:58:49.777589+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 短債發行人覆核",
+        "status": "snapshot",
+        "task": "短債第十場收盤後53分鐘Vanguard原源六欄仍12/03；顧問頁54分鐘亦無目標日，僅旁證，未入帳。"
+      },
+      {
+        "name": "美股 · 零售進銷價差",
+        "status": "snapshot",
+        "task": "进销价差同比超过CPI时换XRT；前段5/8均连在一起，晚段仅2025年第三季触发，冻结门下暂停。"
+      },
+      {
+        "name": "港股 · 寶勝淨銷售加速",
+        "status": "snapshot",
+        "task": "宝胜零售净销售改善：24份月报、18窗双源开盘，早晚4/3触发。1万压力净亏3,686/2,413港元；三档均输现金，晚段去最佳全输等敞口。不晋级。"
+      },
       {
         "name": "紙面 · 股債缺件預檢",
         "status": "snapshot",
@@ -22492,7 +22507,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T05:50:12.904478+08:00",
+    "checked_at": "2026-12-05T05:58:51.080601+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22724,7 +22739,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T05:50:12.004497+08:00",
+    "checked_at": "2026-12-05T05:58:50.261517+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22820,7 +22835,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a569fccb6baa993f0b8a291051b8784d271e72ce762be824f24a3598f2278751",
+    "mining_team": "8c8eb9393a2fc2a8f680ee48ee2968c78e0f3bcef5971a954650a5226c44ac35",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24450,7 +24465,10 @@
     "us_nasdaq_dec04_query_boundary": "0f89192572e2eebe337b2ea7c66413e61653e9f663c977189c26987caff58bbc",
     "hk_greentown_attributable_sales": "319608b1133390c95d386be3bb3687496bc345707f7619e464b4660514aaebea",
     "us_fomc_minutes_attention": "56ad9b0e253cf7bb74cd760161f88810502cfe4067e0416ef22e3a665073b776",
-    "us_vti_bil_nasdaq_precheck": "3c90fdd82658f41a7898b60a979eb4d521557f605578bbea5250e62d4cfb7246"
+    "us_vti_bil_nasdaq_precheck": "3c90fdd82658f41a7898b60a979eb4d521557f605578bbea5250e62d4cfb7246",
+    "hk_pousheng_net_sales": "c1dfaa2809f5290f52a0f178f5ffad6cd9d0bb5b90d0b8f8847664852eddd96a",
+    "us_retail_margin_prices": "b0bafbecac2c39921248c6314c7256182f29bac7980cff7ae3a0217d6fa9773a",
+    "us_short_credit_advisor_coverage": "9b82b683caa532aa726f2fe05d453a176a97e2e57ebd7c5aeabcae7785f8a847"
   },
   "filing_event": {
     "sources": [
