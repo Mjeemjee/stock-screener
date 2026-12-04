@@ -6645,6 +6645,10 @@ def main():
         ('hk_02819_cash_payment_vs_cash_yield', 'hk-distinct-screen-20261204-v1997', '港股 · 02819分派與貨基收益'),
         ('us_energy_retirement_liability_share', 'us-distinct-screen-20261204-v1998', '美股 · 能源退役義務比率'),
         ('hk_03086_all_original_entry_miss_sets', 'hk-03086-missed-combinations-20261204-v1996', '港股 · 03086原入場日多次漏單'),
+        ('us_gold_commodity_reduced_risk_budget', 'us-gold-commodity-risk-budget-20261204-v1999', '美股 · 商品總風險預算'),
+        ('hk_sfc_short_reduction_persistence', 'hk-distinct-screen-20261204-v2000', '港股 · 淡倉持續減倉'),
+        ('us_fda_medical_device_recall', 'us-distinct-screen-20261204-v2001', '美股 · 醫療器械召回'),
+        ('us_spym_delay_stressed_limit', 'us-spym-delayed-limit-qualification-20261204-v2002', '美股 · SPYM遲價限價容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
