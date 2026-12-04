@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:07:35.015674+08:00",
+  "updated_at": "2026-12-05T02:14:11.597791+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 一萬港元寬基對照",
+        "status": "snapshot",
+        "task": "一萬港元原4事件SPY整股0/4，改用可買SPYM對照4/4。原策略差約−409港元，按個股名義額壓低基準仍差約−284，原信號未改。"
+      },
+      {
+        "name": "美股 · 浮息信用配平",
+        "status": "snapshot",
+        "task": "整股近同浮息预算下，JAAA 2022三档亏217／297／368港币且输各对照；后段胜FLOT，去最佳2023后的相对财富变化三档均为负。"
+      },
+      {
+        "name": "港股 · 萬洲折舊強度",
+        "status": "snapshot",
+        "task": "万洲00288营收与厂房折旧率：8/8报告、一手及现金/静持必要锚合格，折旧占比8次皆升、0次入场，依成本优先顺序在收益前停止。"
+      },
       {
         "name": "研究 · 19個候選費後淘汰線",
         "status": "snapshot",
@@ -22097,7 +22112,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T02:07:36.587129+08:00",
+    "checked_at": "2026-12-05T02:14:12.981389+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22329,7 +22344,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T02:07:35.584167+08:00",
+    "checked_at": "2026-12-05T02:14:12.092262+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22425,7 +22440,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a7235be0e1ac6db4e486c3577203e6eb5db60a0845770c776fda0349c916b311",
+    "mining_team": "1f7d5a824296eb1021065f453c72c71d538775e1c034bafa86b16d8f92edf824",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23976,7 +23991,10 @@
     "hk_03086_dec04_cash": "06483636138a8b98c8706ebc988649a12f217347f40b5af77c33a96ee914b2d3",
     "hk_gold_direction_spread_cot": "2a15f035399b660af00b0841b5452e95c25493d1deb3b94845e72becd218b37c",
     "us_cash_after_capex_payout": "e7b2ecc04c0f5f190061a4388f05e17428ad24582a0187a3263af5da1a575495",
-    "recent_candidate_economics": "f4b13e851be36edc2f9e9e6fae90dff3860efb98be43f1e1b73bb24a86b99ee6"
+    "recent_candidate_economics": "f4b13e851be36edc2f9e9e6fae90dff3860efb98be43f1e1b73bb24a86b99ee6",
+    "hk_wh_depreciation_intensity": "6e9c8eafb9d147c0337fb9b4a2182f6ddb41d668079f66f9d7c69f4db1b03bde",
+    "us_floating_credit_pair": "5b4eaf40b239c5ce614cd36cb511f4049f0ffc0955ded7cc6e2739206ae4ae40",
+    "us_small_budget_spym_comparator": "6dcdfa54cd12a3d642c670c30ba82aeb32eef9fe4947f9d776199a9c36b12503"
   },
   "filing_event": {
     "sources": [
