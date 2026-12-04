@@ -6635,6 +6635,10 @@ def main():
         ('hk_03086_review_cash_reserve', 'hk-distinct-screen-20261204-v1987', '港股 · 03086月評前現金預留'),
         ('us_gold_broad_commodity_cash_blend', 'us-distinct-screen-20261204-v1988', '美股 · 黃金及廣義商品分散'),
         ('us_spym_joint_execution_cash', 'us-spym-joint-friction-20261204-v1986', '美股 · SPYM聯合交易壓力'),
+        ('us_short_credit_dec03_0950', 'us-short-credit-dec03-refresh-20261204-v1992', '紙面 · 短債12/03行情及發行人'),
+        ('hk_03195_historical_trade_cover', 'hk-distinct-screen-20261204-v1990', '港股 · 03195歷史普通成交證據'),
+        ('us_stock_tips_joint_loss_reserve', 'us-distinct-screen-20261204-v1991', '美股 · 股債同跌的儲備切換'),
+        ('hk_03086_reserve_arrival_stress', 'hk-03086-reserve-arrival-20261204-v1989', '港股 · 03086備款時點壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
