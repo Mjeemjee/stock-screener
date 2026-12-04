@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:53:03.613142+08:00",
+  "updated_at": "2026-12-05T04:01:30.491952+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 全市場整股收益拆解",
+        "status": "snapshot",
+        "task": "ITOT與VTI後段等投入毛差−0.0024個百分點；三萬多賺244.61中約232.20來自實際股票投入差，24格獨核。"
+      },
+      {
+        "name": "美股 · 颶風季與保險股",
+        "status": "snapshot",
+        "task": "6个上半年只有两次切到保险股，早段三档亏768／1,351／2,065港币，后段虽净正但只多于SPYM 13／23／61港币。"
+      },
+      {
+        "name": "港股 · 央行買金與黃金ETF",
+        "status": "snapshot",
+        "task": "央行季度净购金加速→港元黄金03081：12/12原报、24/24边界双源。1/2/3万后段均输高腾；2万仅早段通过，去最佳仅余3.78港币。1万后段两次半仓买不到一手。零订单。"
+      },
       {
         "name": "美股 · 全市場整股預算",
         "status": "snapshot",
@@ -22297,7 +22312,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T03:53:04.985901+08:00",
+    "checked_at": "2026-12-05T04:01:31.935225+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22529,7 +22544,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T03:53:04.110925+08:00",
+    "checked_at": "2026-12-05T04:01:31.015814+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22625,7 +22640,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "fe19fa22196dc1b32e9fad1406fcf80bce6035aa87f7e5d3babd46fa614bd4da",
+    "mining_team": "a3107c8c2cf410b7564692563464a33d5788c25e25401dd2a9ef85e0142ebe0b",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24216,7 +24231,10 @@
     "us_vti_bil_orphan_hkd_cash": "87ae97d45a254b3d226f10cfa9b25e9e50430b6544f6f6a2bb95ee7b5c4badac",
     "hk_chats_turnover_relative": "cd7cbd55c21e3ce8dd35e41e0b6462657d660f48c3c59d0b6ca0c9787910d428",
     "us_fdic_failures_financial_stock": "d11936675999b7fcef196117917f82ef12f945b563259479eee9e33d7d3645e8",
-    "us_itot_bil_investability": "130aad0c21f1c7ae4188f56f34893a17e92dd9b98bddeff7888f6655ea4011c2"
+    "us_itot_bil_investability": "130aad0c21f1c7ae4188f56f34893a17e92dd9b98bddeff7888f6655ea4011c2",
+    "hk_central_bank_gold": "68ea0498543cac9c067fb810dbbbb82114de78416fdb6a3813da9a46da9637e3",
+    "us_hurricane_insurer": "97e8f43104a45ecdf3202f3165312e4244bed642789d9c92086aca52c0145c8c",
+    "us_itot_bil_exposure_attribution": "bdbcbc2595ba1b256166a188ba950ea62e46e45207b000d48df9b8f49075cd29"
   },
   "filing_event": {
     "sources": [
