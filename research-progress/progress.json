@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:52:28.945643+08:00",
+  "updated_at": "2026-12-04T14:00:48.366758+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · DGRO同日取證復用",
+        "status": "snapshot",
+        "task": "DGRO對照12/01合格資料：12份同日原件中10份可用早批，最後僅需VGSH/VTI的Vanguard結構。12/02 Nasdaq日期仍不合格，原紙面未增加。"
+      },
+      {
+        "name": "美股 · EAFE匯率對沖",
+        "status": "snapshot",
+        "task": "HEFA版两段都比EFA版净值高，但2022三档净亏566／981／1390港元，2023–25回撤反高。同短债拆账与分派异常敏感性均已核。"
+      },
+      {
+        "name": "港股 · 萬洲現金流率",
+        "status": "snapshot",
+        "task": "万洲经营净现金/收入同比上升才买。八份原报告双源齐，8/8仓位与只看现金流相同。三档早晚各一轮；1万晚段虽赚703.91，仍输高腾12.11，均未过门。"
+      },
       {
         "name": "美股 · SGOV修訂與原生缺口",
         "status": "snapshot",
@@ -21832,7 +21847,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T13:52:30.679841+08:00",
+    "checked_at": "2026-12-04T14:00:50.061689+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22064,7 +22079,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T13:52:29.614497+08:00",
+    "checked_at": "2026-12-04T14:00:48.994701+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22160,7 +22175,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "6195f59f09221577404bdb6302eb115943604ce8ccd89150886ef9b4734516c3",
+    "mining_team": "027eb69dbb559c92824eb45ee4691311fc585613f6675c2c3d88b4a53d4d6715",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23658,7 +23673,10 @@
     "us_spym_cash_income_dependence": "560732c2735d510d830f579a45c78a97b41957017c2636ccb68ad45ea1663456",
     "hk_link_scrip_cash_comparison": "49985bb60603855fcf80851a086d16ef94c22a2852453a5466eab73df0af7ed6",
     "us_small_cap_curve_profitability": "f9023692cbe2f001dd25b3051a98cb1b924e4d8ba09a4e084d8292793109a6c6",
-    "us_sgov_known_revision_gap": "3f99e9a2de7abf73df2dec4624c105051312a452e97f82454ba63450002a6272"
+    "us_sgov_known_revision_gap": "3f99e9a2de7abf73df2dec4624c105051312a452e97f82454ba63450002a6272",
+    "hk_wh_group_ocf_margin": "9f7611d9fe67a15e8059b71b26151d180e33671373e848ed8681752178e2b229",
+    "us_eafe_hedge_stock_cash": "9d22115679a544b45313dadfc810ff444134ad9d672d2e9dd7694a5e0564dcdf",
+    "us_dgro_same_session_early_parts": "7402df80a83a6a75b080aafb2ed9899d5b122a4e92beebe48ed08d29865fa2d2"
   },
   "filing_event": {
     "sources": [
