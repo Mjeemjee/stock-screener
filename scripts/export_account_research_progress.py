@@ -6838,6 +6838,9 @@ def main():
         ('hk_shipping_composite_vs_spot', 'hk-distinct-screen-20261205-v2190', '港股 · 出口運價與即期運價'),
         ('us_home_prices_lumber_input', 'us-distinct-screen-20261205-v2191', '美股 · 新屋與軟木成本'),
         ('us_vti_bil_quarter_equity_crisis_intraday', 'us-vti-bil-quarter-equity-crisis-intraday-20261205-v2192', '美股 · 四分之一股倉危機風險'),
+        ('hk_thermal_hydro_substitution', 'hk-distinct-screen-20261205-v2193', '港股 · 水火發電替代'),
+        ('us_factset_eps_revision_vs_seasonal', 'us-distinct-screen-20261205-v2194', '美股 · 盈利預測修訂'),
+        ('us_dec04_close_intake', 'us-dec04-close-intake-20261205-v2195', '紙面 · 紐約12月4日收盤取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
