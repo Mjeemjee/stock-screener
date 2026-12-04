@@ -6735,6 +6735,9 @@ def main():
         ('us_qqqe_distribution_archive', 'us-qqqe-issuer-cash-20261204-v2087', '美股 · QQQE發行人分派核對'),
         ('hk_exports_diffusion', 'hk-distinct-screen-20261204-v2088', '港股 · 出口地區廣度'),
         ('us_short_credit_dec03_cash_bridge', 'us-short-credit-dec03-cash-bridge-20261204-v2089', '美股 · 短債第九場條件估值'),
+        ('hk_03110_daily_return_runs', 'hk-distinct-screen-20261204-v2090', '港股 · 日收益連續方向'),
+        ('us_ijr_completion_sleeve', 'us-distinct-screen-20261204-v2091', '美股 · 小盤補充配置'),
+        ('us_short_credit_prefund_frozen_limit', 'us-short-credit-prefund-frozen-limit-20261204-v2092', '美股 · 短債限價預換匯'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
