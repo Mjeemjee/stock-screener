@@ -6835,6 +6835,9 @@ def main():
         ('hk_mgm_table_drop_win', 'hk-distinct-screen-20261205-v2187', '港股 · 澳門中場籌碼與贏率'),
         ('us_sector_ohlc_liquidity', 'us-distinct-screen-20261205-v2188', '美股 · 金融股相對價差代理'),
         ('us_vti_bil_annual_edge_concentration', 'us-vti-bil-annual-edge-concentration-20261205-v2189', '美股 · 股債年度收益集中度'),
+        ('hk_shipping_composite_vs_spot', 'hk-distinct-screen-20261205-v2190', '港股 · 出口運價與即期運價'),
+        ('us_home_prices_lumber_input', 'us-distinct-screen-20261205-v2191', '美股 · 新屋與軟木成本'),
+        ('us_vti_bil_quarter_equity_crisis_intraday', 'us-vti-bil-quarter-equity-crisis-intraday-20261205-v2192', '美股 · 四分之一股倉危機風險'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
