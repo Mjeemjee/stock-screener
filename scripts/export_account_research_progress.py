@@ -6639,6 +6639,9 @@ def main():
         ('hk_03195_historical_trade_cover', 'hk-distinct-screen-20261204-v1990', '港股 · 03195歷史普通成交證據'),
         ('us_stock_tips_joint_loss_reserve', 'us-distinct-screen-20261204-v1991', '美股 · 股債同跌的儲備切換'),
         ('hk_03086_reserve_arrival_stress', 'hk-03086-reserve-arrival-20261204-v1989', '港股 · 03086備款時點壓力'),
+        ('us_short_credit_issuer_year_boundary', 'us-short-credit-year-boundary-20261204-v1993', '紙面 · 短債跨年分派驗證'),
+        ('us_implied_realized_variance_gap', 'us-distinct-screen-20261204-v1995', '美股 · 隱含及實現波動差'),
+        ('hk_03086_redemption_missed_entries', 'hk-distinct-screen-20261204-v1994', '港股 · 03086備款漏單重算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
