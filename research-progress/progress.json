@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:28:23.890742+08:00",
+  "updated_at": "2026-12-04T13:36:23.057845+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086同息靜持對照",
+        "status": "snapshot",
+        "task": "兩臂同計已交收現金利息，03086三萬一手靜持後段淨6,567.01、月度3,555.02港元，月度日末回撤5.10%低於靜持6.63%。兩臂利息均約1,975港元。"
+      },
+      {
+        "name": "美股 · 高收益債利差",
+        "status": "snapshot",
+        "task": "七季仅两次信用配置。压力晚段−13／+216／+446港元，低于全SGOV的+79／+315／+551港元；双源同判淘汰。"
+      },
+      {
+        "name": "港股 · A50價格分位",
+        "status": "snapshot",
+        "task": "02823后半月第25及75分位同步上移才持有。48/48月、早6晚4轮整手均合格。1万扣费绝对早−753.33晚+243.01，两段相对有息现金和同敞口均落后。"
+      },
       {
         "name": "美股 · 短債入場敏感度",
         "status": "snapshot",
@@ -21787,7 +21802,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-04T13:28:25.629002+08:00",
+    "checked_at": "2026-12-04T13:36:24.789800+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22019,7 +22034,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-04T13:28:24.552027+08:00",
+    "checked_at": "2026-12-04T13:36:23.730452+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22115,7 +22130,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c6eeab751d5746def3051dae873779379dd01931f4ec8b33c01b89495ad0715c",
+    "mining_team": "2b0ff065d01d87aa026911faf1b95e60ba1f0fc2105587c7a1f8ce42d196ef8d",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -23604,7 +23619,10 @@
     "hk_03086_cash_release_by_capital": "c87466d7e57d7e3cd497094a5c0583ae41f62e9aa506b68e533dcc94e88cf47e",
     "hk_hti_far_month_open_interest": "688795840b1aaa66900dd51034202ddf725347b708a3d9b06e53d1117d1cc8d0",
     "us_schd_sgov_low_equity_weight": "565ddf899fd0d0554c4fc97f066dd7674f9116aa235d5556e80894be89c20622",
-    "us_short_credit_common_entry_path": "f02cc596ae9d87fafb0b39f63eac55974d133d9fc3ed5d1036251d7413a0012f"
+    "us_short_credit_common_entry_path": "f02cc596ae9d87fafb0b39f63eac55974d133d9fc3ed5d1036251d7413a0012f",
+    "hk_a50_price_quantile_shift": "fec840258c54a50df08eb2bcc6d7a88a36022e1511b84b6cd0968c4c574c23cd",
+    "us_hyg_spread_tactical": "129c62ea81c41a9724eaf9f08241b91dc24c40f1bb1024ee90d71fd19f1d0c04",
+    "hk_03086_same_cash_static_lot": "42c0bbd8e461a71fc0e824c8b62f8ea46c4c6c699ad240a1b10ea1dacd2998bf"
   },
   "filing_event": {
     "sources": [
