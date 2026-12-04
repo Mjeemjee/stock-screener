@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T04:30:44.450379+08:00",
+  "updated_at": "2026-12-05T04:39:29.506317+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 股債年度收益集中度",
+        "status": "snapshot",
+        "task": "VTI／BIL 14個完整年11年淨賺且勝全BIL；去最佳兩年三檔仍領先，但不平衡下股票占比漂至約七成，部分歷史盤中超20%回撤。"
+      },
+      {
+        "name": "美股 · 金融股相對價差代理",
+        "status": "snapshot",
+        "task": "XLF相对价差收窄择时在前后段均跑输固定持有。后段1/2/3万各比固定SPYM少418／785／1,205港币，早段回撤超过20%。"
+      },
+      {
+        "name": "港股 · 澳門中場籌碼與贏率",
+        "status": "snapshot",
+        "task": "美高梅中场投入额升、赢率降：8/8原报及SEC时钟。早段2/4触发，1/2/3万实际含费可整手1/2/2次；晚段0/4触发，按门停止，未读退出收益。零订单。"
+      },
       {
         "name": "美股 · 股債整股虧損月",
         "status": "snapshot",
@@ -22372,7 +22387,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T04:30:46.629336+08:00",
+    "checked_at": "2026-12-05T04:39:30.787858+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22604,7 +22619,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T04:30:45.041949+08:00",
+    "checked_at": "2026-12-05T04:39:29.973512+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -22700,7 +22715,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "679582be2f724021426cf2a1464f335e8d4765a55e95852d2e18900fea7ded42",
+    "mining_team": "d46df04ef4229b89fff241ed30637389cc73457348526bae12c8130a61a2aa40",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24306,7 +24321,10 @@
     "hk_03110_bank_signal_attribution": "8b194ea5d857abad7b38b03f8b80e7a5e3eac273a80d41efffcf91afdcc57123",
     "hk_hstech_relative_short_sales": "b5ab6b2ebe48ba74a74e2ad38faefef665c4fabb5090ee4008dc954173b41075",
     "us_temp_employment_small_caps": "811a9b509274bf15dbbf0af1a0a328756b57659613e2e7e5764cc8f91258a6e8",
-    "us_vti_bil_monthly_loss_frequency": "d400ab71262e41e469e77ea281f790371c19ccf9926debce24e20663885d75ec"
+    "us_vti_bil_monthly_loss_frequency": "d400ab71262e41e469e77ea281f790371c19ccf9926debce24e20663885d75ec",
+    "hk_mgm_table_drop_win": "c480a07838ec701da26f948be2ad05789611d60cbf612847befe95524e1235fa",
+    "us_sector_ohlc_liquidity": "9bc48956f1dd16a7783f0dcd99fbe4fc639b421e3669343de84f1639be31fe81",
+    "us_vti_bil_annual_edge_concentration": "c102fea139a4127f7d1ca7188f9c25fbde36c8a252517ccfd07bde8cce0d353b"
   },
   "filing_event": {
     "sources": [

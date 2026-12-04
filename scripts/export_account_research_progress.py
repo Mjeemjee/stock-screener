@@ -6832,6 +6832,9 @@ def main():
         ('hk_hstech_relative_short_sales', 'hk-distinct-screen-20261205-v2184', '港股 · 恒科ETF相對沽空'),
         ('us_temp_employment_small_caps', 'us-distinct-screen-20261205-v2185', '美股 · 派遣用工與小盤配置'),
         ('us_vti_bil_monthly_loss_frequency', 'us-vti-bil-monthly-loss-frequency-20261205-v2186', '美股 · 股債整股虧損月'),
+        ('hk_mgm_table_drop_win', 'hk-distinct-screen-20261205-v2187', '港股 · 澳門中場籌碼與贏率'),
+        ('us_sector_ohlc_liquidity', 'us-distinct-screen-20261205-v2188', '美股 · 金融股相對價差代理'),
+        ('us_vti_bil_annual_edge_concentration', 'us-vti-bil-annual-edge-concentration-20261205-v2189', '美股 · 股債年度收益集中度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
