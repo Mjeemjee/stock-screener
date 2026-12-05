@@ -7079,6 +7079,7 @@ def main():
         ('hk_sfc_filter_candidate_replay', 'hk-sfc-filter-candidate-replay-20261206-v2431', '港股 · 集中公告候選回放'),
         ('hk_ipo_cornerstone_unlock', 'hk-ipo-cornerstone-unlock-20261206-v2432', '港股 · IPO基石解禁'),
         ('hk_ipo_cornerstone_holdout', 'hk-ipo-cornerstone-unlock-holdout-20261206-v2433', '港股 · 基石解禁留出檢驗'),
+        ('hk_ipo_cornerstone_controls', 'hk-ipo-cornerstone-controls-20261206-v2434', '港股 · 基石解禁同股與交收檢驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
