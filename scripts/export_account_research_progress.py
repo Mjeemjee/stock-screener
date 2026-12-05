@@ -6999,6 +6999,9 @@ def main():
         ('hk_svfs_ticket_size_reit', 'hk-distinct-screen-20261205-v2351', '港股 · 儲值支付客單與冠君'),
         ('us_fed_foreign_custody_bond_mix', 'us-distinct-screen-20261205-v2352', '美股 · 聯儲外國官方托管債券'),
         ('us_voo_low_vol_whole_share', 'us-voo-low-vol-whole-share-20261205-v2353', '美股 · 低波股票組合整股覆蓋'),
+        ('hk_reit_peer_turnover_share', 'hk-distinct-screen-20261205-v2354', '港股 · 房託同業成交份額'),
+        ('us_dollar_position_costs', 'us-distinct-screen-20261205-v2355', '美股 · 美元期貨倉位淨額'),
+        ('us_voo_fundable_low_vol', 'us-voo-fundable-low-vol-20261205-v2356', '美股 · 四股低波與整股成本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
