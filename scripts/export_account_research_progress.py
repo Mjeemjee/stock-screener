@@ -7034,6 +7034,7 @@ def main():
         ('us_static_defensive_sector_mix', 'us-distinct-screen-20261205-v2387', '美股 · 必需消費與醫療靜態配置'),
         ('us_sgov_qii_fee_threshold', 'us-sgov-qii-fee-threshold-20261205-v2388', '美股 · SGOV退款及分派費門檻'),
         ('paper_resume_dec04', 'paper-resume-dec04-20261205-v2389', '紙面 · 短債第十場正式續記'),
+        ('hk_hktdc_export_value_confirm', 'hk-distinct-screen-20261205-v2386', '港股 · 出口信心與貿易價值'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
