@@ -7051,6 +7051,7 @@ def main():
         ('us_exus_dividend_yield_stability', 'us-exus-dividend-yield-stability-20261205-v2403', '美股 · 非美高股息跨期與集中度'),
         ('us_exus_quality', 'us-exus-quality-20261205-v2404', '美股 · 非美行業中性質量'),
         ('us_jpst_carry', 'us-jpst-carry-20261205-v2405', '美股 · JPST超短信貸收益'),
+        ('us_avuv_iwn_match', 'us-avuv-iwn-match-20261205-v2406', '美股 · AVUV小盤價值同類對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
