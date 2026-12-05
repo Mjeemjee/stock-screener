@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T09:43:04.727251+08:00",
+  "updated_at": "2026-12-05T09:50:40.167603+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 住宅交付實際股倉對照",
+        "status": "snapshot",
+        "task": "住宅策略對照按實際平均股倉匹配，早晚三檔仍勝，但晚段剔2024Q4即落後4.61/4.12/3.59%；獨核，零前向。"
+      },
+      {
+        "name": "美股 · 金銀條件風險偏好",
+        "status": "snapshot",
+        "task": "用白银相对黄金的条件中位数变化选XLP或SPYM。三档2022亏，早段与去最好后都输配平，均落后固定SPYM。"
+      },
+      {
+        "name": "港股 · 恒科龍頭淡倉廣度",
+        "status": "snapshot",
+        "task": "恒科初始四大权重淡仓相对下降。45窗一万足一手，早2晚11笔。早段三档输现金；晚除2024年9月后三档输现金和等敞口。"
+      },
       {
         "name": "歷史 · 住宅交付次季首報時點",
         "status": "snapshot",
@@ -22912,7 +22927,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T09:43:06.116368+08:00",
+    "checked_at": "2026-12-05T09:50:41.541503+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23144,7 +23159,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T09:43:05.230012+08:00",
+    "checked_at": "2026-12-05T09:50:40.668289+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23240,7 +23255,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "144f227523af2060bf67c2a2ed73d1ce4d06cf7a62b9553beca2c57985a9acd5",
+    "mining_team": "79f3078e62e261ccb1bd15532935c943c223c903e6dce460181798a07585ba7c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24954,7 +24969,10 @@
     "hk_corporate_direct_financing": "8ad341704845e1952deb916c2cde5e75343f9175dc4483432b7a551595812c14",
     "us_new_home_stage_allocation": "dd7d28cd127e1e7f1f34855bb06d0e45c60e26bbf83defaf7a07ec8e30519463",
     "hk_small_cap_friction_sensitivity": "7004b5530ee7ec00186a636298ea8ebe521b4e0dba8990b0f6619609977fcf55",
-    "us_new_home_stage_release_clock": "b0d1ca2b1008c783c7a73269dd8e06ba0d3c779e0534927aa6d7fbf0e812375b"
+    "us_new_home_stage_release_clock": "b0d1ca2b1008c783c7a73269dd8e06ba0d3c779e0534927aa6d7fbf0e812375b",
+    "hk_tech_short_breadth": "608f608569c852a57a33d21d8b2b58691368d3697ba4ff480288bed14a26ee43",
+    "us_silver_gold_risk_participation": "5a5c85a94bd1c06eb5bb7de3940795ccf30d7ab96544428b1e8acbd5d90b1064",
+    "us_new_home_actual_equity_match": "55aab58ae6b7569c8ea590fd7fe8c4dbba01a549a4d744d8b7644a30990c5d16"
   },
   "filing_event": {
     "sources": [
