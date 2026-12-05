@@ -7042,6 +7042,7 @@ def main():
         ('hk_03110_price_volume_batch', 'hk-03110-price-volume-batch-20261205-v2394', '港股 · 03110廣度及成交方向'),
         ('us_term_treasury_liquidation', 'us-term-treasury-liquidation-20261205-v2395', '港美 · 到期型國債ETF清盤回款'),
         ('hk_02819_yearly_cash', 'hk-02819-yearly-cash-20261205-v2396', '港股 · 02819港元債券與現金'),
+        ('hk_cash_scheme_universe', 'hk-cash-scheme-universe-20261205-v2397', '港股 · 現金私有化要約及失敗風險'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
