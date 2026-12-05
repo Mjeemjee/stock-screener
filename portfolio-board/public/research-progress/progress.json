@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T05:28:49.062490+08:00",
+  "updated_at": "2026-12-06T05:35:09.429175+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 同行業研發強度",
+        "status": "snapshot",
+        "task": "2021至2025年每年120個歷史證券，完整研發及營收有52／51／56／54／56家。兩個早段年缺兩個足夠的行業組，五年來源篩選未過，未計收益。"
+      },
       {
         "name": "港股 · 普通股物業出售完成",
         "status": "snapshot",
@@ -23739,7 +23744,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T05:28:50.351609+08:00",
+    "checked_at": "2026-12-06T05:35:10.747676+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23971,7 +23976,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T05:28:49.550252+08:00",
+    "checked_at": "2026-12-06T05:35:09.903789+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -25945,7 +25950,8 @@
     "us_treasury_whole_share_replay": "98b18f7b1dfb70c3a9d3ee63e9023b27259610f2230ac04ed4833c17165fb268",
     "us_treasury_observed_hkd_cash": "26290a317da85404906812f32c941e7cef6f5a6bbc87976ffd16f5373ef3c153",
     "hk_reit_completed_disposal": "f211655e331373761511423d41cf0f4c9f05e795741043767a9df371b212cc1b",
-    "hk_common_property_disposal": "d484b8f91d898a90ff7f9004540bf209b8b0fd3ffb4fcb7ffd6fb4c129edb026"
+    "hk_common_property_disposal": "d484b8f91d898a90ff7f9004540bf209b8b0fd3ffb4fcb7ffd6fb4c129edb026",
+    "us_rd_intensity_cross_section": "b5c88ef45eae2c8906d335af87e9dfdd75fe9bd9b812714b915330e3f479d7ec"
   },
   "filing_event": {
     "sources": [
