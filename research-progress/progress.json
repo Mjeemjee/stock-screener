@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:00:49.756463+08:00",
+  "updated_at": "2026-12-05T13:08:01.378630+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 五秒旁證本機時鐘",
+        "status": "snapshot",
+        "task": "週末本機時鐘檢查：Windows報未同步，香港天文台NTP中位偏差0.500秒。周一22:35五秒窗與兩票照舊，未取得新行情旁證。"
+      },
+      {
+        "name": "美股 · 開業新增及關閉損失職位",
+        "status": "snapshot",
+        "task": "开业相对关闭的新增岗位改善，则季初配置小盘，否则宽基。2022只换两次，但三档费后亏、输全SGOV及按频率匹配。"
+      },
+      {
+        "name": "港股 · 03195非重疊持有驗證",
+        "status": "snapshot",
+        "task": "03195持一年19重叠起点，严格T+2后最多2个独立窗口。最早顺序组原胜短持，但对齐股票资金日三档正常各落后33/266/448港币，晚一场亦落后；不升级。"
+      },
       {
         "name": "美股 · SPYM小倉回撤與修復",
         "status": "snapshot",
@@ -23274,7 +23289,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T13:00:51.218670+08:00",
+    "checked_at": "2026-12-05T13:08:03.005129+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23506,7 +23521,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T13:00:50.254917+08:00",
+    "checked_at": "2026-12-05T13:08:02.023368+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23602,7 +23617,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "2d44149149b43e5fd5498bfb599f065c4ff0afdf50dd62c892c9412da06995ea",
+    "mining_team": "7eb5d06ad7ba022acfe5e59890f7f76430296ef46352c78d214fa6ffa6608926",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25387,7 +25402,10 @@
     "us_spym_historical_reserve_stress": "87fb5664462f114bcff927c5a281f8d7be8d5a8e7960b780c03ebba2505ba640",
     "hk_vix_term_slope_03110": "781a61bb349bf6f2a2494f5c00db6ce0e8f3137f863c3f60b043f28f531d62ae",
     "us_empire_orders_delivery": "2c3f5218cefa7d758cace5786b4a60519d3cc58485c8a146014e3a6983904b3e",
-    "us_spym_historical_reserve_recovery": "cbfd388cf6e994232e2d04e200b0cbd6398811f07f70b2fa14d74c6fe3214f54"
+    "us_spym_historical_reserve_recovery": "cbfd388cf6e994232e2d04e200b0cbd6398811f07f70b2fa14d74c6fe3214f54",
+    "hk_03195_holding_overlap": "78c71cd23b93294c28a067c339f26f3087f936527c4a582298278a3749058368",
+    "us_bls_job_creation_closure": "f356f85c7de3c04fcc3a40e61262d50c3c521dd4836e6222551e084c9436a06b",
+    "us_vti_bil_clock_preflight": "f7add4d196cda0782b9dcd5d5557cdb1be068b06e5017c096cd9fa1eb628a638"
   },
   "filing_event": {
     "sources": [
