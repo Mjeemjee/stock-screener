@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T12:01:09.779119+08:00",
+  "updated_at": "2026-12-05T12:11:18.923840+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPGI歷史缺標補證",
+        "status": "snapshot",
+        "task": "SPGI名義開盤兩路18/18及四原分派核妥，補8個毛標籤至778/836。對單年+3.141pp，對全池−0.437pp、RankIC−0.0142，仍未達原門。"
+      },
+      {
+        "name": "美股 · 現金流因子缺標敏感度",
+        "status": "snapshot",
+        "task": "SPGI八個缺標月用同期分位壓力重算，改善組仍勝單年2.57–3.63點、仍輸全池約0.40–0.47點，未改篩退。"
+      },
+      {
+        "name": "美股 · 居家與外食通脹差",
+        "status": "snapshot",
+        "task": "用外食相对居家食品CPI在可选与必需消费之间选，出现三次换仓。两万档仅全段胜匹配，去最好相对季后各档仍落后。"
+      },
+      {
+        "name": "港股 · 阿里兩地相對價",
+        "status": "snapshot",
+        "task": "阿里巴巴ADS对港股的五日价差择时03067：2022两地双源60组、12窗齐，1万半仓全能备一手；只有一次触发，8.325压力价超过8.145限价，三档0成交，与现金相同，因信号不足停止。"
+      },
       {
         "name": "美股 · 歷史股池現金流效率改善",
         "status": "snapshot",
@@ -23164,7 +23184,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T12:01:11.461038+08:00",
+    "checked_at": "2026-12-05T12:11:21.180159+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23396,7 +23416,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T12:01:10.369846+08:00",
+    "checked_at": "2026-12-05T12:11:19.868582+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23492,7 +23512,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "25981063ace4225bc7556435913496e0a50e1629557fbebe7f871e7a1a97c6fc",
+    "mining_team": "205a3b88a31ed4a798b1765616eab5bd01f9d72d5420a9868a6d574d321c8e99",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25255,7 +25275,11 @@
     "recent_weak_market_economic_triage": "1f319539697dddae31b22f7ca313d36ea737bcba04eab8fec216e4453633c062",
     "hk_us_consumer_relative_strength": "cb72836e19fcb0d5440491c884ca4945e8e2efafdfd532580e9fae575d0784c2",
     "us_warranty_cash_expense_rotation": "5d063b8d114d5fd4a9a29affaafa73aace8d26ede4e2c182622ae6cbbf6e9878",
-    "us_voo_cash_efficiency_improvement": "8259ec2de7734728179900bb8dfa14cb7a016be3bacd212cd2c1e9045a0931be"
+    "us_voo_cash_efficiency_improvement": "8259ec2de7734728179900bb8dfa14cb7a016be3bacd212cd2c1e9045a0931be",
+    "hk_baba_ads_cross_listing": "5ec00e1818c0f96beb7c46a148b63e13af83c1ffb0cb27e9c8bfe7ca0f96f373",
+    "us_home_away_food_inflation": "866484c64f80815cadc573087dec5603fe83773b6dd380721dfe46159d56fdc4",
+    "us_cash_efficiency_spgi_sensitivity": "9a2fe90b9250bd57202e5374009aee57b3ac0e997794888755ca47bb6c360865",
+    "us_spgi_2022_label_sources": "bde142d4a8bdc91a8de735d77b4012d551df29353f89120f9817d433cbf6f4a9"
   },
   "filing_event": {
     "sources": [
