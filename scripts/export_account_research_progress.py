@@ -7111,6 +7111,7 @@ def main():
         ('hk_03034_quarter_budget_capacity', 'hk-03034-quarter-budget-capacity-20261206-v2464', '港股 · 03034小倉成交容量'),
         ('hk_03191_quarter_budget_capacity', 'hk-03191-quarter-budget-capacity-20261206-v2465', '港股 · 03191新整手成交容量'),
         ('hk_03191_quarter_relative', 'hk-03191-a50-quarter-relative-20261206-v2466', '港股 · 半導體相對A50季度'),
+        ('us_eci_wage_short_duration', 'us-eci-wage-short-duration-20261206-v2467', '美股 · 工資增速與短債久期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
