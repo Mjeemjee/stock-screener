@@ -7067,6 +7067,7 @@ def main():
         ('hk_capped_cash_tender_entry', 'hk-capped-cash-tender-entry-20261205-v2419', '港股 · 回購要約成交條件'),
         ('hk_capped_cash_tender_cross_year', 'hk-capped-cash-tender-cross-year-20261205-v2420', '港股 · 回購要約跨年復核'),
         ('hk_director_onmarket_disclosure', 'hk-director-onmarket-disclosure-20261206-v2421', '港股 · 董事增持公開時點'),
+        ('hk_director_cluster_qualification', 'hk-director-cluster-qualification-20261206-v2422', '港股 · 雙董事場內增持'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
