@@ -7064,6 +7064,7 @@ def main():
         ('us_emxc_open_readiness', 'us-emxc-open-readiness-20261205-v2416', '美股 · EMXC首場開盤預檢'),
         ('us_spxt_tech_exclusion', 'us-spxt-tech-exclusion-20261205-v2417', '美股 · SPXT剔除資訊科技'),
         ('hk_capped_cash_tender', 'hk-capped-cash-tender-20261205-v2418', '港股 · 限額現金回購要約'),
+        ('hk_capped_cash_tender_entry', 'hk-capped-cash-tender-entry-20261205-v2419', '港股 · 回購要約成交條件'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
