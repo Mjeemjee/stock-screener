@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:08:41.422738+08:00",
+  "updated_at": "2026-12-05T11:17:09.112073+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 歷史股池每週相對強勢",
+        "status": "snapshot",
+        "task": "VOO歷史股池11月、1273個毛標籤。每週相對強勢兩段RankIC均負，去最佳月後較普通動量落後1.575個百分點。"
+      },
+      {
+        "name": "美股 · 科技企業遞延收入期限",
+        "status": "snapshot",
+        "task": "看两家企业非流动递延收入占比，在纳指100和标普500 ETF间换一次仓。2022三档净亏，去最利一季仍输匹配，按规则不进入后段。"
+      },
+      {
+        "name": "港股 · 百威亞太銷量與收入",
+        "status": "snapshot",
+        "task": "百威亞太有機營收正而銷量負才買。2022年四份首發和開盤資料齊，兩筆模型成交。三檔淨虧663／1,152／1,646港元，且固定同股對照同樣兩筆，未開後段。"
+      },
       {
         "name": "紙面 · 12月4日行情先行復核",
         "status": "snapshot",
@@ -23074,7 +23089,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T11:08:42.728208+08:00",
+    "checked_at": "2026-12-05T11:17:13.200236+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23306,7 +23321,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T11:08:41.928141+08:00",
+    "checked_at": "2026-12-05T11:17:10.272578+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23402,7 +23417,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "824f32ccd90390c0253152cd9fc999a8755115f5b718c40668a2ec395a8c17f5",
+    "mining_team": "1350314e7e73d6af489c41f29557a3663b52881e63886bb2fbcfb0e5113bcc78",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25147,7 +25162,10 @@
     "hk_small_cap_alternating_etf_tickets": "c31468337f5cf3cd825f7ead66edbfae54adef49ffc59c1cfe93726cbf5eff5e",
     "us_consumer_financing_share": "c0a198bcfec31c1d6df91430a50bf161677d6cf569d663775e49a76fce6f09b9",
     "us_historical_cross_section_source": "7199405b2742515c532f4bd5bd5e970884b859188588be2c6fb2565449afa5c5",
-    "us_dec04_price_first": "dae6a3345cc1eb56216a23ec8e07945b4249da0fd71719d493abaaffc5cf3b89"
+    "us_dec04_price_first": "dae6a3345cc1eb56216a23ec8e07945b4249da0fd71719d493abaaffc5cf3b89",
+    "hk_budweiser_volume_revenue": "24b2f8ac6b1d81ecc55db58605ab7de2bf7e474c31f5841bbb30396d51efbacc",
+    "us_deferred_revenue_term_share": "8c74f294a336849f83eced41937901a707a7d22d89deb2120047fc2ba50cfa98",
+    "us_voo_relative_week_consistency": "c106434c2fe85d8b5d172a4aec17e3e540a4bbdbd8b3404bd1757b50321136e3"
   },
   "filing_event": {
     "sources": [
