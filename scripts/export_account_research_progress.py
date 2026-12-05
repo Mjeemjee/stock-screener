@@ -6922,6 +6922,9 @@ def main():
         ('hk_discount_window_reversal', 'hk-distinct-screen-20261205-v2274', '港股 · 貼現窗實際使用回落'),
         ('us_microsoft_dilution_wedge', 'us-distinct-screen-20261205-v2275', '美股 · 微軟會計稀釋'),
         ('hk_us_wrapper_fx_publication', 'hk-us-sp500-h10-release-asof-20261205-v2276', '歷史 · 標普港美下單前匯率'),
+        ('hk_negative_equity_link', 'hk-distinct-screen-20261205-v2277', '港股 · 負資產按揭與領展'),
+        ('us_treasury_downside_covariance', 'us-distinct-screen-20261205-v2278', '美股 · 股跌時美債久期切換'),
+        ('hk_us_wrapper_cash_hurdle', 'hk-us-sp500-cash-hurdle-20261205-v2279', '歷史 · 標普港美跑贏貨基的股價餘量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
