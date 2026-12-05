@@ -7023,6 +7023,9 @@ def main():
         ('hk_sunlight_rent_gap', 'hk-distinct-screen-20261205-v2375', '港股 · 陽光房託續租差'),
         ('us_scoos_hedge_funding', 'us-distinct-screen-20261205-v2376', '美股 · 對沖基金借貸條件'),
         ('us_spym_one_year_deposit_hurdle', 'us-spym-one-year-deposit-hurdle-20261205-v2377', '美股 · SPYM一年定存門檻'),
+        ('hk_pbc_mlf_change', 'hk-distinct-screen-20261205-v2378', '港股 · 人行MLF季度增量'),
+        ('us_spym_variance_ratio', 'us-distinct-screen-20261205-v2379', '美股 · 跌勢持續性與低波輪動'),
+        ('us_voo_receivable_intensity', 'us-voo-receivable-intensity-20261205-v2380', '美股 · 應收賬款佔比下降'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
