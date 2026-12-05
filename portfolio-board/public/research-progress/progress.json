@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:27:27.170522+08:00",
+  "updated_at": "2026-12-05T10:38:58.731669+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 12月4日原收盤憑據",
+        "status": "snapshot",
+        "task": "10:37短債已見Yahoo 12/04兩個收盤，但Nasdaq仍12/03且Vanguard水位未更新；原帳9場。VTI/BIL兩票未封。"
+      },
+      {
+        "name": "美股 · 消費股現金分紅覆蓋",
+        "status": "snapshot",
+        "task": "用可口可乐和宝洁现金分红覆盖同步改善决定是否持必需消费。弱市四季均无同步改善，等同固定短债。"
+      },
+      {
+        "name": "港股 · 周大福金飾與其他首飾",
+        "status": "snapshot",
+        "task": "周大福內地同店黃金品類相對強才買01929。2022三檔費後正但全輸同窗固定買入；剔10月入場的最佳窗，三檔同時輸現金和等曝險，未開後段。"
+      },
       {
         "name": "歷史 · 恒科弱市收益重疊",
         "status": "snapshot",
@@ -23002,7 +23017,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T10:27:28.575121+08:00",
+    "checked_at": "2026-12-05T10:39:00.383170+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23234,7 +23249,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T10:27:27.662526+08:00",
+    "checked_at": "2026-12-05T10:38:59.309600+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23330,7 +23345,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ac5b181b6adb03fdf3303b399d29a609b56e094960add2e7868f7a97fc94f3f7",
+    "mining_team": "547927360d2624c67607e16c142b7b696a9bfba88546b7beac92992633a2c9f3",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25062,7 +25077,10 @@
     "recent_weak_market_screen_trace": "b47943bbc65af158d16bad480813b288c532fac342df993f530735a1d0d0be9e",
     "hk_shibor_spread_timing": "f56bd0a79fe31f81205172e5ca5f984434e9acf412bfe53e6771ab5e98f3c63b",
     "us_airline_travel_recovery": "7d9c4f325db23ba77bd572307dc1b81fc470a66ce4271d43fe620729857d7b16",
-    "hk_shared_weak_market_payoff": "9ad1fc3f2da5e7e1d6324510fe70377d74ff424adf3645dcaa788d6ccf1223fe"
+    "hk_shared_weak_market_payoff": "9ad1fc3f2da5e7e1d6324510fe70377d74ff424adf3645dcaa788d6ccf1223fe",
+    "hk_jewelry_product_divergence": "c71666a7cbe7c3940803e62539e0c7d3070d78851e2d51322a5a70c0792e9845",
+    "us_staples_cash_dividend_coverage": "813c63a278504b8da8be4ffb6aaab639fdffe51a197f8525d8926bf36d823f75",
+    "us_dec04_original_evidence": "e8818b02646a03638a070111abf326d2eccf920ac3bdeb9660058be9bb1b2722"
   },
   "filing_event": {
     "sources": [

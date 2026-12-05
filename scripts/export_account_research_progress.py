@@ -6958,6 +6958,9 @@ def main():
         ('hk_shibor_spread_timing', 'hk-distinct-screen-20261205-v2310', '港股 · 內地貨幣市場利差'),
         ('us_airline_travel_recovery', 'us-distinct-screen-20261205-v2311', '美股 · 航空出行需求'),
         ('hk_shared_weak_market_payoff', 'hk-weak-market-shared-exposure-20261205-v2312', '歷史 · 恒科弱市收益重疊'),
+        ('hk_jewelry_product_divergence', 'hk-distinct-screen-20261205-v2313', '港股 · 周大福金飾與其他首飾'),
+        ('us_staples_cash_dividend_coverage', 'us-distinct-screen-20261205-v2314', '美股 · 消費股現金分紅覆蓋'),
+        ('us_dec04_original_evidence', 'us-dec04-original-evidence-20261205-v2315', '紙面 · 12月4日原收盤憑據'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -6999,6 +7002,12 @@ def main():
                 assert audit['original_observations'] == (9 if result['new_forward'] else 8)
                 if result['new_forward']:
                     assert all(digest(ROOT/file)==expected for file,expected in audit['event_pins']['files'].items())
+            elif key == 'us_dec04_original_evidence':
+                audit = read(gate.parent/'RESULT-v1.json')
+                assert (result['orders'], audit['orders'], audit['date']) == (0, 0, '2026-12-04')
+                assert result['new_forward'] == audit['new_forward'] == bool(audit['observations_added'])
+                assert audit['short_credit']['observations'] == 9 + audit['observations_added']
+                assert all(digest(ROOT/row['path']) == row['sha256'] for row in audit['pins'])
             else:
                 assert (result['orders'],result['new_forward'])==(0,False)
             assert all(digest(gate.parent/file)==expected for file,expected in result['pins'].items())
