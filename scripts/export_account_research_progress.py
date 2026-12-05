@@ -6907,6 +6907,9 @@ def main():
         ('hk_a50_sector_gdp_release', 'hk-distinct-screen-20261205-v2259', '港股 · A50與產業GDP初值'),
         ('us_dividend_core_covariance', 'us-distinct-screen-20261205-v2260', '美股 · 納指核心配息股搭配'),
         ('us_smallcap_fixed_cost', 'us-smallcap-cost-frontier-20261205-v2261', '歷史 · 小型股策略費用拆解'),
+        ('hk_electric_coal_lng', 'hk-distinct-screen-20261205-v2262', '港股 · 港燈燃料價格'),
+        ('us_cash_book_tax_gap', 'us-distinct-screen-20261205-v2263', '美股 · 現金與賬面所得稅'),
+        ('us_smallcap_futu_schedule', 'us-smallcap-futu-schedule-20261205-v2264', '歷史 · 小型股公開費率複算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

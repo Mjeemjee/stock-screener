@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:13:01.731964+08:00",
+  "updated_at": "2026-12-05T08:21:34.119971+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 小型股公開費率複算",
+        "status": "snapshot",
+        "task": "富途香港公開整股費率回放，小型股1萬仍輸SGOV，2／3萬略勝，但三檔早段都輸同目標組合。保留篩退。"
+      },
+      {
+        "name": "美股 · 現金與賬面所得稅",
+        "status": "snapshot",
+        "task": "年度现金税与账面税差规则，早段各选一次MSFT与ADBE，晚段全为ADBE。未过双向覆盖门。"
+      },
+      {
+        "name": "港股 · 港燈燃料價格",
+        "status": "snapshot",
+        "task": "煤和日本LNG共降→港灯。两段各10月、早2晚3笔。六格费后输高腾与等敞口，去最佳仍输。"
+      },
       {
         "name": "歷史 · 小型股策略費用拆解",
         "status": "snapshot",
@@ -22747,7 +22762,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T08:13:03.038035+08:00",
+    "checked_at": "2026-12-05T08:21:35.592826+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22979,7 +22994,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T08:13:02.205473+08:00",
+    "checked_at": "2026-12-05T08:21:34.656512+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23075,7 +23090,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "09ca3d5070419ef3d1e0e762e2dfb328d9e3f52752292966c67f429ed4b4efd6",
+    "mining_team": "283c8b2edbdfc980715fd0c276e3ea89ecf205d560d5ae7d3e5c3ebe23980674",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24756,7 +24771,10 @@
     "hk_buyback_dec04_timed_mark": "e68cf80fb3ffa00740f4c4ec91a5f88a62cb33ea2c0f8fe3ecbb0cd2fb807235",
     "hk_a50_sector_gdp_release": "e309f1aeaf5bd336e277e008b804853d8932a963a7beeafb95b57cb5a6fe2a46",
     "us_dividend_core_covariance": "4f4aa936999033efd191e59e46740a89f71151fda79235f9a1ce9e0fc63de247",
-    "us_smallcap_fixed_cost": "e964f36fe887ec077304fcde02e9f9d744d49576699971ab3b314fb14abdf488"
+    "us_smallcap_fixed_cost": "e964f36fe887ec077304fcde02e9f9d744d49576699971ab3b314fb14abdf488",
+    "hk_electric_coal_lng": "982c35ef54ce4f4b536fc997bb8c7e67371a1fe90bb997c7cde80792b127bb69",
+    "us_cash_book_tax_gap": "7c44f5681b16fe3ea850111e19b93dc998e7fc4dacbbd146af6347716fb196d8",
+    "us_smallcap_futu_schedule": "4974504096419612bfbdbdb5a4e1e52b50fef68f137841fe01aa722ed678cb6f"
   },
   "filing_event": {
     "sources": [
