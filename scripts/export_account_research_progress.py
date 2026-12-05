@@ -7033,6 +7033,7 @@ def main():
         ('us_short_treasury_hkd_cash_paired', 'us-short-treasury-hkd-cash-paired-20261205-v2385', '港美 · 短期美債與港元有息現金'),
         ('us_static_defensive_sector_mix', 'us-distinct-screen-20261205-v2387', '美股 · 必需消費與醫療靜態配置'),
         ('us_sgov_qii_fee_threshold', 'us-sgov-qii-fee-threshold-20261205-v2388', '美股 · SGOV退款及分派費門檻'),
+        ('paper_resume_dec04', 'paper-resume-dec04-20261205-v2389', '紙面 · 短債第十場正式續記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -7047,6 +7048,13 @@ def main():
                 assert (audit['monthly_return_hkd'],audit['actual_cash_hkd'])==(None,None)
                 assert digest(baseline/'ENTRY-v1.json')==audit['entry_sha256']
                 assert digest(baseline/'INTENT-v1.json')==audit['intent_sha256']
+            elif key=='paper_resume_dec04':
+                audit=read(gate.parent/'RESULT-v1.json')
+                assert (result['orders'],result['new_forward'],result['observations'],
+                        result['session'],result['new_fills'])==(0,True,10,'2026-12-04',0)
+                assert all(audit[field]==result[field] for field in
+                           ('orders','new_forward','observations','session','new_fills','official_event_pins'))
+                assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
             elif key=='paper_resume_dec03':
                 assert (result['orders'],result['new_forward'],result['observations'],
                         result['session'],result['new_fills'])==(0,True,9,'2026-12-03',0)
