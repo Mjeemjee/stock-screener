@@ -5,34 +5,34 @@
 @layer base {
   :root {
     /* 浅色机构风：纸白底 + 墨蓝正文 + 单一深蓝强调（参照严肃金融资讯站） */
-    --background: 36 30% 98%;
+    --background: 205 22% 94%;
     --foreground: 222 40% 14%;
     --card: 0 0% 100%;
     --card-foreground: 222 40% 14%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 40% 14%;
-    --primary: 215 78% 36%;
+    --primary: 195 71% 27%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 20% 96%;
     --secondary-foreground: 222 35% 22%;
     --muted: 220 18% 96%;
     --muted-foreground: 220 12% 42%;
     --accent: 215 60% 95%;
-    --accent-foreground: 215 78% 30%;
+    --accent-foreground: 195 71% 24%;
     --destructive: 0 70% 44%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 16% 88%;
     --input: 220 14% 80%;
-    --ring: 215 78% 36%;
+    --ring: 195 71% 27%;
     --radius: 0.625rem;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 222 40% 14%;
-    --sidebar-primary: 215 78% 36%;
+    --sidebar-primary: 195 71% 27%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 215 60% 95%;
-    --sidebar-accent-foreground: 215 78% 30%;
+    --sidebar-accent-foreground: 195 71% 24%;
     --sidebar-border: 220 16% 88%;
-    --sidebar-ring: 215 78% 36%;
+    --sidebar-ring: 195 71% 27%;
   }
 }
 
@@ -59,7 +59,7 @@
   }
   /* 衬线标题：机构出版物质感（品牌、页面标题、章节题） */
   .font-display {
-    font-family: Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif SC', SimSun, serif;
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
     letter-spacing: 0;
   }
   .text-gradient {
@@ -98,4 +98,24 @@ input[type='range'] {
 }
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.desk-mast { position:sticky; top:0; z-index:40; color:#edf4f7; background:#112b3b; border-bottom:2px solid #65bdab; }
+.desk-mast-row,.desk-navigation,.desk-content,.desk-subtitle { max-width:1480px; margin:auto; padding-inline:clamp(16px,3.5vw,60px); }
+.desk-mast-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:9px; }
+.desk-brand { display:flex; align-items:center; gap:10px; }
+.desk-brand h1 { font-size:18px; font-weight:700; }
+.desk-brand i { width:19px; height:17px; background:linear-gradient(to right,#80d2be 23%,transparent 23% 36%,#80d2be 36% 60%,transparent 60% 73%,#80d2be 73%); clip-path:polygon(0 70%,36% 70%,36% 35%,73% 35%,73% 0,100% 0,100% 100%,0 100%); }
+.desk-library-link { padding:5px 12px; border:1px solid #80c3b8; border-radius:4px; color:#dcfff4; font-weight:650; font-size:13px; white-space:nowrap; }
+.desk-navigation { display:flex; flex-wrap:wrap; gap:2px 15px; border-top:1px solid #345260; }
+.desk-navigation a { font-size:13px; font-weight:500; padding:7px 6px; border-bottom:3px solid transparent; color:#dbe8ed; text-align:center; }
+.desk-navigation a[aria-current] { border-color:#86d8c6; color:white; }
+.desk-mast a:hover,.desk-mast a:focus-visible { background:#244757; color:white; }
+.desk-mast a:focus-visible { outline:2px solid #e9ba63; outline-offset:-2px; }
+.desk-subtitle { font-size:12px; color:#526575; padding-top:12px; }
+.desk-content { padding-block:18px 28px; }
+@media(max-width:640px){
+  .desk-navigation { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 2px; }
+  .desk-navigation a { padding:5px 0; }
+  .desk-mast-row { padding-block:6px; }
 }
