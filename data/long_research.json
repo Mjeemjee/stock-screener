@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T21:41:01.509976+00:00",
+  "generated_at": "2026-12-05T21:31:10.180444+00:00",
   "definition_hash": "ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9",
   "policy": {
     "version": "liq-momentum-forward-v2",
@@ -26,9 +26,9 @@
       "quality": {
         "market": "HK",
         "session": 20261204,
-        "valid": 121,
+        "valid": 178,
         "total": 218,
-        "status": "insufficient_data"
+        "status": "ready"
       },
       "metrics": {
         "due": 1,
@@ -971,7 +971,7 @@
       "quality": {
         "market": "US",
         "session": 20261204,
-        "valid": 208,
+        "valid": 216,
         "total": 259,
         "status": "ready"
       },
@@ -1077,7 +1077,7 @@
                 "code": "US.ELV",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 402.23
+                "entry_price": 400.444
               },
               {
                 "code": "US.SLB",
@@ -1335,7 +1335,7 @@
                 "code": "US.WDC",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 306.17
+                "entry_price": 306.008
               },
               {
                 "code": "US.MPC",
@@ -1677,7 +1677,7 @@
                 "code": "US.ELV",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 402.23
+                "entry_price": 400.444
               },
               {
                 "code": "US.AMT",
@@ -1689,7 +1689,7 @@
                 "code": "US.PYPL",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 57.815
+                "entry_price": 57.676
               },
               {
                 "code": "US.WULF",
@@ -1767,7 +1767,7 @@
                 "code": "US.GM",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 82.78
+                "entry_price": 82.597
               }
             ],
             "return_pct": null
@@ -1854,7 +1854,7 @@
               "code": "US.ELV",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 402.23
+              "entry_price": 400.444
             },
             {
               "code": "US.SLB",
@@ -2295,9 +2295,9 @@
             {
               "code": "US.ELV",
               "status": "matured",
-              "return_pct": -9.881996,
-              "entry_price": 445.0,
-              "exit_price": 402.23
+              "return_pct": -9.882181,
+              "entry_price": 443.025,
+              "exit_price": 400.444
             },
             {
               "code": "US.MPC",
@@ -2393,9 +2393,9 @@
             {
               "code": "US.WDC",
               "status": "matured",
-              "return_pct": -19.723112,
-              "entry_price": 380.25,
-              "exit_price": 306.17
+              "return_pct": -19.722943,
+              "entry_price": 380.048,
+              "exit_price": 306.008
             },
             {
               "code": "US.DELL",
@@ -2713,9 +2713,9 @@
             {
               "code": "US.KMB",
               "status": "matured",
-              "return_pct": -1.250222,
-              "entry_price": 108.02,
-              "exit_price": 106.99
+              "return_pct": -1.250253,
+              "entry_price": 106.758,
+              "exit_price": 105.74
             },
             {
               "code": "US.RVMD",
@@ -2853,9 +2853,9 @@
             {
               "code": "US.ELV",
               "status": "matured",
-              "return_pct": -9.881996,
-              "entry_price": 445.0,
-              "exit_price": 402.23
+              "return_pct": -9.882181,
+              "entry_price": 443.025,
+              "exit_price": 400.444
             },
             {
               "code": "US.SHW",
@@ -3218,9 +3218,9 @@
           {
             "code": "US.ELV",
             "status": "matured",
-            "return_pct": -10.151946,
-            "entry_price": 445.0,
-            "exit_price": 402.23
+            "return_pct": -10.152131,
+            "entry_price": 443.025,
+            "exit_price": 400.444
           },
           {
             "code": "US.MPC",
@@ -3436,8 +3436,8 @@
             {
               "code": "HK.00316",
               "status": "matured",
-              "return_pct": -1.025365,
-              "entry_price": 151.1,
+              "return_pct": 0.302263,
+              "entry_price": 149.1,
               "exit_price": 150.0
             },
             {
@@ -4255,8 +4255,8 @@
           {
             "code": "HK.00316",
             "status": "matured",
-            "return_pct": -1.321845,
-            "entry_price": 151.1,
+            "return_pct": 0.001805,
+            "entry_price": 149.1,
             "exit_price": 150.0
           },
           {
@@ -4463,7 +4463,7 @@
               "code": "US.ELV",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 402.23
+              "entry_price": 400.444
             },
             {
               "code": "US.SLB",
@@ -4721,7 +4721,7 @@
               "code": "US.WDC",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 306.17
+              "entry_price": 306.008
             },
             {
               "code": "US.MPC",
@@ -5063,7 +5063,7 @@
               "code": "US.ELV",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 402.23
+              "entry_price": 400.444
             },
             {
               "code": "US.AMT",
@@ -5075,7 +5075,7 @@
               "code": "US.PYPL",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 57.815
+              "entry_price": 57.676
             },
             {
               "code": "US.WULF",
@@ -5153,7 +5153,7 @@
               "code": "US.GM",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 82.78
+              "entry_price": 82.597
             }
           ],
           "return_pct": null
@@ -5240,7 +5240,7 @@
             "code": "US.ELV",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 402.23
+            "entry_price": 400.444
           },
           {
             "code": "US.SLB",

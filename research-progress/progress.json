@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T05:28:49.062490+08:00",
+  "updated_at": "2026-12-06T05:09:53.526947+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,16 +9016,6 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
-      {
-        "name": "港股 · 普通股物業出售完成",
-        "status": "snapshot",
-        "task": "港交所72次月查，44份原件全數歸檔。2024及2025各未確認符合估值與款項用途的事件。莊士交割償還約1.93億港元銀行貸款，物業作價較獨立估值折18.73%；未進行情回放。"
-      },
-      {
-        "name": "港股 · REIT物業出售完成",
-        "status": "snapshot",
-        "task": "11只REIT、44次HKEX查詢、13份公告並另核已撤市案例。兩宗存續REIT完成出售，越秀折3.09%，春泉物業溢價1.67%，未達歷史來源門檻。"
-      },
       {
         "name": "港美 · 短國債歷史港元現金對照",
         "status": "snapshot",
@@ -23739,7 +23729,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T05:28:50.351609+08:00",
+    "checked_at": "2026-12-06T05:09:54.874342+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23971,7 +23961,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T05:28:49.550252+08:00",
+    "checked_at": "2026-12-06T05:09:54.012058+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -24067,7 +24057,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "b5fbfba6b87cedd5c65848078808765381a92cdd61e15980f7f371f6dc224134",
+    "mining_team": "a671649ba652f7ad57f5b46572e4065df8ed5b7bf757f502ec48034213d4fb23",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25943,9 +25933,7 @@
     "us_going_concern_audit_pairs": "04cba95fabc3f890a88507b04357d09918d9c266d5d730e2bb85b3ec869a33cc",
     "us_short_muni_tax_yield": "7f33dcbea3d802eefd97e720091b53e5e5e392e91a798cef0b8a16c2ff2d8aff",
     "us_treasury_whole_share_replay": "98b18f7b1dfb70c3a9d3ee63e9023b27259610f2230ac04ed4833c17165fb268",
-    "us_treasury_observed_hkd_cash": "26290a317da85404906812f32c941e7cef6f5a6bbc87976ffd16f5373ef3c153",
-    "hk_reit_completed_disposal": "f211655e331373761511423d41cf0f4c9f05e795741043767a9df371b212cc1b",
-    "hk_common_property_disposal": "d484b8f91d898a90ff7f9004540bf209b8b0fd3ffb4fcb7ffd6fb4c129edb026"
+    "us_treasury_observed_hkd_cash": "f21d40881706bfbe54afe2e5cd59737db2bbdfd3da1b4d1a99a43c663d13cf5f"
   },
   "filing_event": {
     "sources": [
