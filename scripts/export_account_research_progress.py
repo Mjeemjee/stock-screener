@@ -6993,6 +6993,9 @@ def main():
         ('us_home_away_food_inflation', 'us-distinct-screen-20261205-v2345', '美股 · 居家與外食通脹差'),
         ('us_cash_efficiency_spgi_sensitivity', 'us-cash-efficiency-spgi-missing-sensitivity-20261205-v2346', '美股 · 現金流因子缺標敏感度'),
         ('us_spgi_2022_label_sources', 'us-spgi-2022-label-sources-20261205-v2347', '美股 · SPGI歷史缺標補證'),
+        ('hk_wh_group_hog_carcass_weight', 'hk-distinct-screen-20261205-v2348', '港股 · 萬洲國際與生豬胴體重量'),
+        ('us_spr_sale_notice_rotation', 'us-distinct-screen-20261205-v2349', '美股 · 戰略石油儲備招標'),
+        ('us_voo_opening_gap_resilience', 'us-voo-opening-gap-resilience-20261205-v2350', '美股 · 歷史股池開盤跳空'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
