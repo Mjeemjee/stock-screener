@@ -6910,6 +6910,9 @@ def main():
         ('hk_electric_coal_lng', 'hk-distinct-screen-20261205-v2262', '港股 · 港燈燃料價格'),
         ('us_cash_book_tax_gap', 'us-distinct-screen-20261205-v2263', '美股 · 現金與賬面所得稅'),
         ('us_smallcap_futu_schedule', 'us-smallcap-futu-schedule-20261205-v2264', '歷史 · 小型股公開費率複算'),
+        ('hk_wh_liquidity_coverage', 'hk-distinct-screen-20261205-v2265', '港股 · 萬洲短期償債覆蓋'),
+        ('us_qqqm_vig_inverse_volatility', 'us-distinct-screen-20261205-v2266', '美股 · 波動率定權後持有'),
+        ('us_vti_bil_documented_fee_check', 'us-vti-bil-futu-fee-check-20261205-v2267', '歷史 · 股債公開費率複算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
