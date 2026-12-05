@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T02:38:14.722341+08:00",
+  "updated_at": "2026-12-06T02:43:45.728126+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 社區銀行轉板歷史復核",
+        "status": "snapshot",
+        "task": "早期兩銀行雙源，合計四宗晚場三檔平均勝現金24／114／203港元。去兩強小兩檔轉負，三萬僅餘每邊3.93bp滑點空間。留研究。"
+      },
       {
         "name": "美股 · OTC 轉 Nasdaq",
         "status": "snapshot",
@@ -23634,7 +23639,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T02:38:16.042319+08:00",
+    "checked_at": "2026-12-06T02:43:47.027266+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23866,7 +23871,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T02:38:15.214665+08:00",
+    "checked_at": "2026-12-06T02:43:46.211834+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23962,7 +23967,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d3b660ca0acdba71487a6337701438a27e5f504986213e96d3fd7b752f978aca",
+    "mining_team": "640634bcdda66859db06fc0667412fb267a64fadeb28e415e9c775bb5806a18a",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25819,7 +25824,8 @@
     "hk_ipo_cornerstone_controls": "30ec831a6bf285f3cc01c349d816d23ac58814e325257961da54c6b17d1031b1",
     "us_holder_secondary_pricing": "96624c0b2abd2ddc98f7c5d2655afcb6a36bc40da6eb68cb31816f3ca6f6cc21",
     "us_dual_class_calendar_sunset": "6af4efa9aefdb8430b4e7d0cdeed0c11e0744bf3a8e465e4d51ad36c90df0c0b",
-    "us_otc_nasdaq_uplisting": "0f19a27a2230cf8295c9be4c8edbfeef7eb7bfc32fe4b4be1ac5b462ea72906b"
+    "us_otc_nasdaq_uplisting": "0f19a27a2230cf8295c9be4c8edbfeef7eb7bfc32fe4b4be1ac5b462ea72906b",
+    "us_bank_uplisting_earlier": "cced65c0b161a32b52d9872d73a00b69c8abb63a8a99443137dde7e932f88022"
   },
   "filing_event": {
     "sources": [
