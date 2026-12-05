@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T07:44:21.751404+08:00",
+  "updated_at": "2026-12-06T07:52:50.212529+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 社區銀行轉板擴樣",
+        "status": "snapshot",
+        "task": "2021–24年SEC 20查、849文件命中，核實7宗轉板。僅JMSB一宗通過原件篩選，其他有同期事項；低於2宗門檻，未讀收益。"
+      },
       {
         "name": "美股 · VXF與短債固定配置",
         "status": "snapshot",
@@ -23824,7 +23829,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T07:44:23.091955+08:00",
+    "checked_at": "2026-12-06T07:52:51.492220+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24056,7 +24061,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T07:44:22.251597+08:00",
+    "checked_at": "2026-12-06T07:52:50.688776+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26047,7 +26052,8 @@
     "us_form4_early_exercise": "70982ad2acaee3b8a50909a94f3141aa6859c0ef84a273cb1c1034afb94f7668",
     "us_cboe_tape_concentration": "8e84bc654686cde4f563d9ce4387ed22fe5bcb3f5a2d1ed0ce673c827b2983e7",
     "hk_cbbc_turnover_composition": "3558ade37950f4fdd10919e393b43112f217fdb90eb0dbe39fb0b7ab4dfd4dbb",
-    "us_vxf_sgov_fixed": "f5ad8469a76a11b2792aef4b91b242476858a88c7abce48dd3d4d6b2c5167277"
+    "us_vxf_sgov_fixed": "f5ad8469a76a11b2792aef4b91b242476858a88c7abce48dd3d4d6b2c5167277",
+    "us_bank_uplisting_2021_24": "8ee92b6857157c193ef0a8356caf47bf8dcf03efee9b33ef41f2abc95779c86c"
   },
   "filing_event": {
     "sources": [
