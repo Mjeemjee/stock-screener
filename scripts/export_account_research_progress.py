@@ -7005,6 +7005,9 @@ def main():
         ('hk_us_semis_down_session', 'hk-distinct-screen-20261205-v2357', '港股 · 美國半導體下跌日相對表現'),
         ('us_cboe_tape_lot_mix', 'us-distinct-screen-20261205-v2358', '美股 · 場外平均每筆交易構成'),
         ('hk_gaoteng_real_holding', 'hk-gaoteng-real-holding-20261205-v2359', '港股 · 港元貨基購買力'),
+        ('hk_03086_funded_exposure', 'hk-distinct-screen-20261205-v2360', '港股 · 03086實際資金日敞口'),
+        ('us_sec_ftd_concentration', 'us-distinct-screen-20261205-v2361', '美股 · 市場未交付金額集中度'),
+        ('us_spym_historical_reserve_stress', 'us-spym-historical-reserve-stress-20261205-v2362', '美股 · SPYM小倉與歷史有息現金'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
