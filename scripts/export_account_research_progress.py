@@ -7065,6 +7065,7 @@ def main():
         ('us_spxt_tech_exclusion', 'us-spxt-tech-exclusion-20261205-v2417', '美股 · SPXT剔除資訊科技'),
         ('hk_capped_cash_tender', 'hk-capped-cash-tender-20261205-v2418', '港股 · 限額現金回購要約'),
         ('hk_capped_cash_tender_entry', 'hk-capped-cash-tender-entry-20261205-v2419', '港股 · 回購要約成交條件'),
+        ('hk_capped_cash_tender_cross_year', 'hk-capped-cash-tender-cross-year-20261205-v2420', '港股 · 回購要約跨年復核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
