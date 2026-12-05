@@ -6952,6 +6952,9 @@ def main():
         ('hk_vix_skew_joint_decline', 'hk-distinct-screen-20261205-v2304', '港股 · 美股波動及尾部定價回落'),
         ('us_broad_volume_time_concentration', 'us-distinct-screen-20261205-v2305', '美股 · 寬基成交量時間集中度'),
         ('us_dec04_issuer_close_followup', 'us-dec04-closing-marks-followup-20261205-v2306', '紙面 · 股債收盤憑據續查'),
+        ('hk_tsmc_chip_annual_sales', 'hk-distinct-screen-20261205-v2307', '港股 · 台積電營收與中國半導體'),
+        ('us_quarterly_sign_runs', 'us-distinct-screen-20261205-v2308', '美股 · 股市漲跌交替頻率'),
+        ('recent_weak_market_screen_trace', 'weak-market-screen-survival-20261205-v2309', '流程 · 弱市及後續實證分流'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
