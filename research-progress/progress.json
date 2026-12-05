@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T12:29:14.772192+08:00",
+  "updated_at": "2026-12-05T12:37:34.917624+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 四股低波與整股成本",
+        "status": "snapshot",
+        "task": "四股低波先按整股限價備資；九窗皆能買四股，三個互不重疊窗三檔平均費後−492／−868／−1262港幣，均輸配平USMV及全SGOV。"
+      },
+      {
+        "name": "美股 · 美元期貨倉位淨額",
+        "status": "snapshot",
+        "task": "原毛筛留下的材料股与宽基轮动补上整股、资金及费用。三档能实际买入，但早段的净收益输固定XLB，弱市输全BIL，按门停止。"
+      },
+      {
+        "name": "港股 · 房託同業成交份額",
+        "status": "snapshot",
+        "task": "房托同业成交份额择时冠君：27份日档8/8月可评，四次独立触发，1万半仓每窗够备整手；五档压力买价均超限，三档均0成交，同现金及固定差0，未开晚段。"
+      },
       {
         "name": "美股 · 低波股票組合整股覆蓋",
         "status": "snapshot",
@@ -23214,7 +23229,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T12:29:16.181133+08:00",
+    "checked_at": "2026-12-05T12:37:36.206356+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23446,7 +23461,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T12:29:15.290277+08:00",
+    "checked_at": "2026-12-05T12:37:35.380712+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23542,7 +23557,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a6292515d04fb77dd99739fbf039cffb9c8f0040531f1bd849c0a6e51deab625",
+    "mining_team": "55e19a14c9d5368329098078661193664c7ec6f4c07a06cb5304028f4b5dd070",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25315,7 +25330,10 @@
     "us_voo_opening_gap_resilience": "129a6ec309f9a83f0af6e03b09a02730415f50a184e81b6754e33350c74400ed",
     "hk_svfs_ticket_size_reit": "74b39781634f86407ae4391fdb6c8ee20596201fd6152b1bb88845a6734cf6d8",
     "us_fed_foreign_custody_bond_mix": "a5c067d9846767c71027bf6e6c5043f6aecfe3ae58d0f9de23c4199dc79b9b6b",
-    "us_voo_low_vol_whole_share": "313bd1ff45b916f942583343fb33a39d2d643eabfc57601880439008945e4cf5"
+    "us_voo_low_vol_whole_share": "313bd1ff45b916f942583343fb33a39d2d643eabfc57601880439008945e4cf5",
+    "hk_reit_peer_turnover_share": "54431479322b7c7bc4b14887f9004056d7781a5dcd6948e7afdade62957e7fdc",
+    "us_dollar_position_costs": "58c3e0f9d7c6307b85f0782adbc7a735bdbbd0831bbd715714f15eb93a742869",
+    "us_voo_fundable_low_vol": "4bd2edee1859df8184800262a2484c6c027b418b239ebcc9d28183428820791f"
   },
   "filing_event": {
     "sources": [
