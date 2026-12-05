@@ -7031,6 +7031,8 @@ def main():
         ('hk_cas_discount_reversal', 'hk-distinct-screen-20261205-v2383', '港股 · 恒科收市競價折價'),
         ('us_month_low_midpoint_reclaim', 'us-distinct-screen-20261205-v2384', '美股 · 寬基月度下破收回'),
         ('us_short_treasury_hkd_cash_paired', 'us-short-treasury-hkd-cash-paired-20261205-v2385', '港美 · 短期美債與港元有息現金'),
+        ('us_static_defensive_sector_mix', 'us-distinct-screen-20261205-v2387', '美股 · 必需消費與醫療靜態配置'),
+        ('us_sgov_qii_fee_threshold', 'us-sgov-qii-fee-threshold-20261205-v2388', '美股 · SGOV退款及分派費門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

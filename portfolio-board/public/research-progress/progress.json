@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:59:42.332842+08:00",
+  "updated_at": "2026-12-05T19:26:30.040491+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SGOV退款及分派費門檻",
+        "status": "snapshot",
+        "task": "SGOV分派分類與退款時點360格。2022零費亦輸高騰；2023–25每邊10bp，假設次年首季退，1／2／3萬單筆費上限US$0.09／0.40／0.71。"
+      },
+      {
+        "name": "美股 · 必需消費與醫療靜態配置",
+        "status": "snapshot",
+        "task": "20%必需消费、20%医疗、60%短票据在2022弱市比同预算宽基少亏，仍输短票据及两个单行业；两段费后门未过。"
+      },
       {
         "name": "港美 · 短期美債與港元有息現金",
         "status": "snapshot",
@@ -23374,7 +23384,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T13:59:43.654882+08:00",
+    "checked_at": "2026-12-05T19:26:38.323803+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23606,7 +23616,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T13:59:42.819261+08:00",
+    "checked_at": "2026-12-05T19:26:32.656841+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23702,7 +23712,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ac38b6f53fa71531d4de0f086cb51f036ff6617562cae26a318b378eb261ea02",
+    "mining_team": "b0e577cdab3e2cb3473c1e25f2d390657ba1dd72a98d7d91ff599b33107b0417",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25507,7 +25517,9 @@
     "us_voo_receivable_label_review": "b7f5b0487b9816f71ed47dc09a02323df2c6499ed45590e6493a184331f3bc75",
     "hk_cas_discount_reversal": "1915bdbf409582d3da05c32c2bb3af36142f2092ea571c6754e7f854b769ca88",
     "us_month_low_midpoint_reclaim": "d7cd52cd0b5101348b21dfb2fffab2093638143f40841e07464c23ad3b59e9d2",
-    "us_short_treasury_hkd_cash_paired": "98f325682fef4162b3d0ee0859745751b34ddcf1d3b2222dbb96389b1dee4a2a"
+    "us_short_treasury_hkd_cash_paired": "98f325682fef4162b3d0ee0859745751b34ddcf1d3b2222dbb96389b1dee4a2a",
+    "us_static_defensive_sector_mix": "42e3da4b2ce9736fa7717bbf549dca367c6b186e1accc1d16bf03adef977c06a",
+    "us_sgov_qii_fee_threshold": "29e90d0c214da069e5a9b35131c52982a1e72c8462bec3a707ce10df2460c68f"
   },
   "filing_event": {
     "sources": [
