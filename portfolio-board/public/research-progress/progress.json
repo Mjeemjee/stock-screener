@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T01:07:44.175474+08:00",
+  "updated_at": "2026-12-06T01:17:45.140412+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 基金獲批清算與尾款",
+        "status": "snapshot",
+        "task": "六案四組，尾款按各日期折現並更正三筆普通收入。首場三檔僅KSM勝假設現金，一萬只多4.22港元且漏一場即轉負；缺入場時淨值，暫不作紙面。"
+      },
       {
         "name": "美股 · 封閉式基金到期清算",
         "status": "snapshot",
@@ -23584,7 +23589,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T01:07:45.619209+08:00",
+    "checked_at": "2026-12-06T01:17:46.633499+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23816,7 +23821,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T01:07:44.697022+08:00",
+    "checked_at": "2026-12-06T01:17:45.724657+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23912,7 +23917,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4c92a596b776105c1e050c7626a0dc48fe4c4e7f01855e4b516ba841f9dc2f90",
+    "mining_team": "ac9a23a602faa020a098b1fc014fd4818004e8d5758f7c93cba5994d0c53471f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25759,7 +25764,8 @@
     "us_revenue_guidance_revision": "5dcbc38776435670f6ac990b340a9cd3b0f89a0fd0f413bafd385312e9cf831b",
     "us_revenue_guidance_five_session": "9adb455669f2abc6a9dca7ceded42f19248c8901b33ab2a330d9e3d35e9d8c99",
     "us_spac_mandatory_liquidation": "dd40b9637d23db749ca98abb8aa60ddc39d620cc242eaf458c493b2be623d716",
-    "us_cef_term_liquidation": "4e441309a9d0f0a155087c3bfdacd6176033dbd6822b89ccdb47c29de156c05c"
+    "us_cef_term_liquidation": "4e441309a9d0f0a155087c3bfdacd6176033dbd6822b89ccdb47c29de156c05c",
+    "us_cef_approved_liquidation": "58a124669532e294ed45fb28d4b961840051df839356f191fe0a06aa29e4c54c"
   },
   "filing_event": {
     "sources": [
