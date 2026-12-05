@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T03:34:56.893618+08:00",
+  "updated_at": "2026-12-06T03:42:15.987885+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 併購終止現金實收",
+        "status": "snapshot",
+        "task": "55份終止標籤文件／42個申報號。無同期重大消息干擾且實收的主樣本為2024年兩家、2025年零家，兩年均未達3家，下階段暫緩。"
+      },
       {
         "name": "美股 · 已簽加速回購雙窗回放",
         "status": "snapshot",
@@ -23674,7 +23679,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T03:34:58.210850+08:00",
+    "checked_at": "2026-12-06T03:42:17.268897+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23906,7 +23911,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T03:34:57.366223+08:00",
+    "checked_at": "2026-12-06T03:42:16.451217+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -24002,7 +24007,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "8c07b06a0df2fbcc1a56dc4f4f4d69e24531a4d247891acccbe3faa5d0e53546",
+    "mining_team": "eeb26a5d433efde4dd9de4aef7116242ce6a5422073b4b8a93c99295e7665bea",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25867,7 +25872,8 @@
     "hk_topup_placing_source": "ef3175c143e7ce848355bd7133eb96eadd35a641ea65082b6e39436676317154",
     "hk_topup_placing_price_replay": "e5af8eccbf812e837312b4f3dc50cafda2d61817a6aa4898168b38464d7e2c8c",
     "us_asr_first_disclosure": "c90a029aa2c2828a7bcae753a0fb973d8f5a18363e70d44a46a1c9977bf0834d",
-    "us_asr_account_replay": "2dcaee263164df0b4006cd7e4f38ffaa8ac9dbd80705ffe3a50d0e01b9b5fdd0"
+    "us_asr_account_replay": "2dcaee263164df0b4006cd7e4f38ffaa8ac9dbd80705ffe3a50d0e01b9b5fdd0",
+    "us_merger_termination_cash": "91f38bdafd5b13f6c39bd2ee12d05047b7b8ceb4a41ab89e2231794d964711d4"
   },
   "filing_event": {
     "sources": [
