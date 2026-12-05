@@ -6940,6 +6940,9 @@ def main():
         ('us_new_home_stage_allocation', 'us-distinct-screen-20261205-v2292', '美股 · 住宅交付階段'),
         ('hk_small_cap_friction_sensitivity', 'hk-low-ticket-friction-counterfactual-20261205-v2293', '歷史 · 小額港股費用與滑點'),
         ('us_new_home_stage_release_clock', 'us-housing-stage-release-clock-20261205-v2294', '歷史 · 住宅交付次季首報時點'),
+        ('hk_tech_short_breadth', 'hk-distinct-screen-20261205-v2295', '港股 · 恒科龍頭淡倉廣度'),
+        ('us_silver_gold_risk_participation', 'us-distinct-screen-20261205-v2296', '美股 · 金銀條件風險偏好'),
+        ('us_new_home_actual_equity_match', 'us-housing-stage-realized-exposure-20261205-v2297', '歷史 · 住宅交付實際股倉對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
