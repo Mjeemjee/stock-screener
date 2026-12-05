@@ -7002,6 +7002,9 @@ def main():
         ('hk_reit_peer_turnover_share', 'hk-distinct-screen-20261205-v2354', '港股 · 房託同業成交份額'),
         ('us_dollar_position_costs', 'us-distinct-screen-20261205-v2355', '美股 · 美元期貨倉位淨額'),
         ('us_voo_fundable_low_vol', 'us-voo-fundable-low-vol-20261205-v2356', '美股 · 四股低波與整股成本'),
+        ('hk_us_semis_down_session', 'hk-distinct-screen-20261205-v2357', '港股 · 美國半導體下跌日相對表現'),
+        ('us_cboe_tape_lot_mix', 'us-distinct-screen-20261205-v2358', '美股 · 場外平均每筆交易構成'),
+        ('hk_gaoteng_real_holding', 'hk-gaoteng-real-holding-20261205-v2359', '港股 · 港元貨基購買力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

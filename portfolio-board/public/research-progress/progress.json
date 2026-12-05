@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T12:37:34.917624+08:00",
+  "updated_at": "2026-12-05T12:44:53.666195+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 港元貨基購買力",
+        "status": "snapshot",
+        "task": "港元P類現金對照：一年78窗、兩年66窗皆名義正；6bp場保住購買力51／78、42／66。非重疊1年3／7、2年1／3，原12月前向未出期末收益。"
+      },
+      {
+        "name": "美股 · 場外平均每筆交易構成",
+        "status": "snapshot",
+        "task": "比较纳斯达克和纽交所上市股票场外与场内成交规模，按月选QQQM或SPYM。2022三档均亏，去最利季仍落后。"
+      },
+      {
+        "name": "港股 · 美國半導體下跌日相對表現",
+        "status": "snapshot",
+        "task": "美国科技下跌日SOXX相对抗跌择时03067：2022双源12窗，三次独立触发各档均成交，1万半仓全部够整手；费后-504/-923/-1349港币，均输现金和匹配敞口，晚段未评分。"
+      },
       {
         "name": "美股 · 四股低波與整股成本",
         "status": "snapshot",
@@ -23229,7 +23244,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T12:37:36.206356+08:00",
+    "checked_at": "2026-12-05T12:44:55.129476+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23461,7 +23476,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T12:37:35.380712+08:00",
+    "checked_at": "2026-12-05T12:44:54.222060+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23557,7 +23572,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "55e19a14c9d5368329098078661193664c7ec6f4c07a06cb5304028f4b5dd070",
+    "mining_team": "3ec0c39d74e13142c156aaf21ab4db1f35cc0dfeb0bde2654a18bf76a026cf5c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25333,7 +25348,10 @@
     "us_voo_low_vol_whole_share": "313bd1ff45b916f942583343fb33a39d2d643eabfc57601880439008945e4cf5",
     "hk_reit_peer_turnover_share": "54431479322b7c7bc4b14887f9004056d7781a5dcd6948e7afdade62957e7fdc",
     "us_dollar_position_costs": "58c3e0f9d7c6307b85f0782adbc7a735bdbbd0831bbd715714f15eb93a742869",
-    "us_voo_fundable_low_vol": "4bd2edee1859df8184800262a2484c6c027b418b239ebcc9d28183428820791f"
+    "us_voo_fundable_low_vol": "4bd2edee1859df8184800262a2484c6c027b418b239ebcc9d28183428820791f",
+    "hk_us_semis_down_session": "f256dfe9257023e585e30cd17f18d02e3ba2c4b6ba12b78c86891f29d8ce2ff9",
+    "us_cboe_tape_lot_mix": "ce6312ab9c9beb7c811cb60b71337ff2a9a5f8f574c3317e7f19fbe102bd1c44",
+    "hk_gaoteng_real_holding": "9fd6be326e1cfe6b0307989d56787164ba3086de4cf7f98e26505eb9b23b21f4"
   },
   "filing_event": {
     "sources": [
