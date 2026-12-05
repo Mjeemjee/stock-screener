@@ -7094,6 +7094,7 @@ def main():
         ('us_merger_termination_cash', 'us-merger-termination-cash-20261206-v2446', '美股 · 併購終止現金實收'),
         ('us_nasdaq_filing_cure', 'us-nasdaq-filing-cure-20261206-v2447', '美股 · Nasdaq補報恢復合規'),
         ('us_nasdaq_filing_cure_replay', 'us-nasdaq-filing-cure-replay-20261206-v2448', '美股 · Nasdaq補報帳戶回放'),
+        ('us_nasdaq_filing_deficiency_cohort', 'us-nasdaq-filing-deficiency-cohort-20261206-v2449', '美股 · Nasdaq逾期與除牌時鐘'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
