@@ -6913,6 +6913,9 @@ def main():
         ('hk_wh_liquidity_coverage', 'hk-distinct-screen-20261205-v2265', '港股 · 萬洲短期償債覆蓋'),
         ('us_qqqm_vig_inverse_volatility', 'us-distinct-screen-20261205-v2266', '美股 · 波動率定權後持有'),
         ('us_vti_bil_documented_fee_check', 'us-vti-bil-futu-fee-check-20261205-v2267', '歷史 · 股債公開費率複算'),
+        ('hk_boc_provision_coverage', 'hk-distinct-screen-20261205-v2268', '港股 · 中行撥備覆蓋率'),
+        ('us_spym_round_price_level', 'us-distinct-screen-20261205-v2269', '美股 · 標普ETF整數關口'),
+        ('hk_us_wrapper_public_fee', 'hk-us-sp500-us-fee-sensitivity-20261205-v2270', '歷史 · 標普港美交易費比較'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

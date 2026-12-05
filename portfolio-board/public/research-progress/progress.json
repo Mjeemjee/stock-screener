@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:31:16.486607+08:00",
+  "updated_at": "2026-12-05T08:40:59.208468+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 標普港美交易費比較",
+        "status": "snapshot",
+        "task": "只改美股側公開費率，港股標普組合壓力領先由17/18降至14/18。2026晚入場萬檔SPYM由4股增至5股。"
+      },
+      {
+        "name": "美股 · 標普ETF整數關口",
+        "status": "snapshot",
+        "task": "SPYM收复五美元整数关口后持30场。两段相对同窗短债为−0.75%与+0.17%，均低于错开2.50美元的价位。"
+      },
+      {
+        "name": "港股 · 中行撥備覆蓋率",
+        "status": "snapshot",
+        "task": "中行拨备覆盖率同比。三档各早3笔晚4笔，早段均输有息现金，晚段去最佳后相对现金−179／−239／−26港元，等敞口也全负。"
+      },
       {
         "name": "歷史 · 股債公開費率複算",
         "status": "snapshot",
@@ -22777,7 +22792,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T08:31:18.046949+08:00",
+    "checked_at": "2026-12-05T08:41:00.547530+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23009,7 +23024,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T08:31:17.086727+08:00",
+    "checked_at": "2026-12-05T08:40:59.707967+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23105,7 +23120,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5aa990afc036545d6629547e1cfefa911f8b1a48f605de1a53b1142fbafe31ef",
+    "mining_team": "807a3416caf19967d9fa07f0e38d5ecf7f76773b20bb7893d05cf93d70b0985e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24792,7 +24807,10 @@
     "us_smallcap_futu_schedule": "4974504096419612bfbdbdb5a4e1e52b50fef68f137841fe01aa722ed678cb6f",
     "hk_wh_liquidity_coverage": "a9dd8d4b30b59e1ab47b0f601dad838b426a5369de77ab63b6da57f290886ec5",
     "us_qqqm_vig_inverse_volatility": "55bb91b38b4af5dad65c31a4a69f3077f2413d40037f4bfa7364fabd12d1492e",
-    "us_vti_bil_documented_fee_check": "ee8f43befdbfdda895de44fd9c1fc25fdb18be584bca58f95af6ff68bf183fd1"
+    "us_vti_bil_documented_fee_check": "ee8f43befdbfdda895de44fd9c1fc25fdb18be584bca58f95af6ff68bf183fd1",
+    "hk_boc_provision_coverage": "874e6b118a6153de7035913b860e58f877537be06ac8a03acba11ac58db749b0",
+    "us_spym_round_price_level": "0005e8b5ce3977fabb9f80b10a74675e8ba6ae36ef400f0530899eab9dc8df5c",
+    "hk_us_wrapper_public_fee": "1633eb2ae0319d8447c73456ed096e84c7cd869617bb6605afeb9d6bfdc1a231"
   },
   "filing_event": {
     "sources": [
