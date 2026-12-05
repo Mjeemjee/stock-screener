@@ -6946,6 +6946,9 @@ def main():
         ('hk_tech_leverage_volume_cooling', 'hk-distinct-screen-20261205-v2299', '港股 · 恒科槓桿產品成交降溫'),
         ('us_smallcap_profitability_admission', 'us-distinct-screen-20261205-v2300', '美股 · 小盤盈利准入'),
         ('us_new_home_two_timely_quarters', 'us-housing-stage-2026-timely-quarter-20261205-v2298', '歷史 · 住宅交付第二及第三季'),
+        ('hk_reit_office_retail_divergence', 'hk-distinct-screen-20261205-v2301', '港股 · 商場與辦公房託分化'),
+        ('us_commodity_gold_monthly_breadth', 'us-distinct-screen-20261205-v2302', '美股 · 商品與黃金的相對勝率'),
+        ('hk_gaoteng_accumulation_mirrored_cash', 'hk-gaoteng-mirrored-cash-20261205-v2303', '歷史 · 高騰累積與派息提款時點'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
