@@ -6989,6 +6989,10 @@ def main():
         ('hk_us_consumer_relative_strength', 'hk-distinct-screen-20261205-v2341', '港股 · 美國消費股相對強勢'),
         ('us_warranty_cash_expense_rotation', 'us-distinct-screen-20261205-v2342', '美股 · 工業企業質保支出'),
         ('us_voo_cash_efficiency_improvement', 'us-voo-cash-efficiency-improvement-20261205-v2343', '美股 · 歷史股池現金流效率改善'),
+        ('hk_baba_ads_cross_listing', 'hk-distinct-screen-20261205-v2344', '港股 · 阿里兩地相對價'),
+        ('us_home_away_food_inflation', 'us-distinct-screen-20261205-v2345', '美股 · 居家與外食通脹差'),
+        ('us_cash_efficiency_spgi_sensitivity', 'us-cash-efficiency-spgi-missing-sensitivity-20261205-v2346', '美股 · 現金流因子缺標敏感度'),
+        ('us_spgi_2022_label_sources', 'us-spgi-2022-label-sources-20261205-v2347', '美股 · SPGI歷史缺標補證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
