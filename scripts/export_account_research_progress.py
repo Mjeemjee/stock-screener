@@ -6904,6 +6904,9 @@ def main():
         ('hk_long_holiday_exit', 'hk-distinct-screen-20261205-v2256', '港股 · 長假前離場'),
         ('us_smallcap_downside_recovery', 'us-distinct-screen-20261205-v2257', '美股 · 小型股下行反應'),
         ('hk_buyback_dec04_timed_mark', 'hk-buyback-dec04-timed-mark-20261205-v2258', '紙面 · 港股回購12月4日收盤'),
+        ('hk_a50_sector_gdp_release', 'hk-distinct-screen-20261205-v2259', '港股 · A50與產業GDP初值'),
+        ('us_dividend_core_covariance', 'us-distinct-screen-20261205-v2260', '美股 · 納指核心配息股搭配'),
+        ('us_smallcap_fixed_cost', 'us-smallcap-cost-frontier-20261205-v2261', '歷史 · 小型股策略費用拆解'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
