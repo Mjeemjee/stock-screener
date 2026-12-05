@@ -7062,6 +7062,7 @@ def main():
         ('us_emxc_fixed_exclusion', 'us-emxc-fixed-exclusion-20261205-v2414', '美股 · EMXC新興市場配置'),
         ('us_emxc_risk_attribution', 'us-emxc-risk-attribution-20261205-v2415', '美股 · EMXC雙源風險與前向規則'),
         ('us_emxc_open_readiness', 'us-emxc-open-readiness-20261205-v2416', '美股 · EMXC首場開盤預檢'),
+        ('us_spxt_tech_exclusion', 'us-spxt-tech-exclusion-20261205-v2417', '美股 · SPXT剔除資訊科技'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

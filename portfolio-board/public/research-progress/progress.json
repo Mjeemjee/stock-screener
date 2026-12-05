@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T23:25:42.770084+08:00",
+  "updated_at": "2026-12-05T23:33:26.555499+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPXT剔除資訊科技",
+        "status": "snapshot",
+        "task": "SPXT四成加短債在2022三檔扣費仍虧，2023–25淨正但低於兩種風險配平標普500。三萬檔2022期末需賣19股，當天僅16股成交，僅列估值。獨立復算一致，篩退。"
+      },
       {
         "name": "美股 · EMXC首場開盤預檢",
         "status": "snapshot",
@@ -23529,7 +23534,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T23:25:44.083649+08:00",
+    "checked_at": "2026-12-05T23:33:27.908476+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23761,7 +23766,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T23:25:43.255100+08:00",
+    "checked_at": "2026-12-05T23:33:27.041932+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23857,7 +23862,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "d213aa5ac00435965855e09ff2d4308f72a71654111d1c82d3647047ef5e017f",
+    "mining_team": "c873160ebe8fc98f1ee7b41bc71644a9bc36cd52b4dbd1d7b506f301333b834c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25693,7 +25698,8 @@
     "us_rwl_revenue_weight": "fdbfc5e7500afa907779f01f0f1ad3365c89dd003ca2f6da40bdbebe5d1f9fa5",
     "us_emxc_fixed_exclusion": "255ff9c19ab046a600cc6e27601c6305427b59db2befbfa2a7b252e97e785f69",
     "us_emxc_risk_attribution": "48c5ea8f534bc4c942e34bd1dd8234855f1b5fc3a545640ea5cfd5a2ea79f853",
-    "us_emxc_open_readiness": "355302d02eb84ee130e8a021693ed2abda766f0244eca014150709b1a919f356"
+    "us_emxc_open_readiness": "94eaaec6e3b9f354afa6706813a7e48b1cbf3391fd5fad4d5b842278d52e4879",
+    "us_spxt_tech_exclusion": "f6d525e0f63ddcd6eeffbd84f4629ada6a3546e230db490d98c32734e9c7bc28"
   },
   "filing_event": {
     "sources": [
