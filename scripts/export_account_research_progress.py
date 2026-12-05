@@ -6949,6 +6949,9 @@ def main():
         ('hk_reit_office_retail_divergence', 'hk-distinct-screen-20261205-v2301', '港股 · 商場與辦公房託分化'),
         ('us_commodity_gold_monthly_breadth', 'us-distinct-screen-20261205-v2302', '美股 · 商品與黃金的相對勝率'),
         ('hk_gaoteng_accumulation_mirrored_cash', 'hk-gaoteng-mirrored-cash-20261205-v2303', '歷史 · 高騰累積與派息提款時點'),
+        ('hk_vix_skew_joint_decline', 'hk-distinct-screen-20261205-v2304', '港股 · 美股波動及尾部定價回落'),
+        ('us_broad_volume_time_concentration', 'us-distinct-screen-20261205-v2305', '美股 · 寬基成交量時間集中度'),
+        ('us_dec04_issuer_close_followup', 'us-dec04-closing-marks-followup-20261205-v2306', '紙面 · 股債收盤憑據續查'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
