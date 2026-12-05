@@ -7028,6 +7028,9 @@ def main():
         ('us_voo_receivable_intensity', 'us-voo-receivable-intensity-20261205-v2380', '美股 · 應收賬款佔比下降'),
         ('us_dhr_2022_label_sources', 'us-dhr-2022-label-sources-20261205-v2381', '美股 · DHR歷史毛收益補證'),
         ('us_voo_receivable_label_review', 'us-voo-receivable-label-review-20261205-v2382', '美股 · 應收賬款因子補標結論'),
+        ('hk_cas_discount_reversal', 'hk-distinct-screen-20261205-v2383', '港股 · 恒科收市競價折價'),
+        ('us_month_low_midpoint_reclaim', 'us-distinct-screen-20261205-v2384', '美股 · 寬基月度下破收回'),
+        ('us_short_treasury_hkd_cash_paired', 'us-short-treasury-hkd-cash-paired-20261205-v2385', '港美 · 短期美債與港元有息現金'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
