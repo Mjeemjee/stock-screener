@@ -7106,6 +7106,7 @@ def main():
         ('hk_common_property_disposal', 'hk-property-disposal-completion-common-share-20261206-v2459', '港股 · 普通股物業出售完成'),
         ('us_rd_intensity_cross_section', 'us-rd-intensity-cross-section-20261206-v2460', '美股 · 同行業研發強度'),
         ('us_xsd_soxx_weighting', 'us-xsd-soxx-weighting-20261206-v2461', '美股 · 半導體ETF權重比較'),
+        ('us_xsd_soxx_account_replay', 'us-xsd-soxx-account-replay-20261206-v2462', '美股 · 半導體ETF整股帳戶'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
