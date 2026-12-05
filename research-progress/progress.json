@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T06:20:11.879054+08:00",
+  "updated_at": "2026-12-06T06:26:25.968396+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 資訊設備產出與科技股",
+        "status": "snapshot",
+        "task": "27份G.17原表、110筆雙源開盤。晚段相對同倉+1.89pp，但去2023年6月窗口後為−1.45pp，且落後固定25%科技倉，不進費後帳。"
+      },
       {
         "name": "美股 · 工資增速與短債久期",
         "status": "snapshot",
@@ -23779,7 +23784,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T06:20:13.140214+08:00",
+    "checked_at": "2026-12-06T06:26:27.245804+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24011,7 +24016,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T06:20:12.336069+08:00",
+    "checked_at": "2026-12-06T06:26:26.426959+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -25993,7 +25998,8 @@
     "hk_03034_quarter_budget_capacity": "90f1c26d9086d9a36d677d00f56e89220770d0038c3df857f9e4920db918f4d5",
     "hk_03191_quarter_budget_capacity": "12e4296af95f5d3b9db20fe1705caefce2c29fc4f1db7e72c98dbb9c4067bb66",
     "hk_03191_quarter_relative": "18a418b1b9b7c3facc7a9eefc475d857527c060fd556b13c12b5244ea5d146c3",
-    "us_eci_wage_short_duration": "d48d74ac399a16d4a886b0b0b6d4261d85d158bcc78df66343f886047a20069f"
+    "us_eci_wage_short_duration": "d48d74ac399a16d4a886b0b0b6d4261d85d158bcc78df66343f886047a20069f",
+    "us_g17_information_xlk": "18d6bdbb52943225338c9c59ec6e71f89c0b8f1b4d277e5d9063bd5cc0b283ee"
   },
   "filing_event": {
     "sources": [
