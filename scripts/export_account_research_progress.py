@@ -7074,6 +7074,7 @@ def main():
         ('us_spac_mandatory_liquidation', 'us-spac-mandatory-liquidation-20261206-v2426', '美股 · SPAC普通股自動清算'),
         ('us_cef_term_liquidation', 'us-cef-term-liquidation-20261206-v2427', '美股 · 封閉式基金到期清算'),
         ('us_cef_approved_liquidation', 'us-cef-approved-liquidation-20261206-v2428', '美股 · 基金獲批清算與尾款'),
+        ('us_spinoff_first_regular', 'us-spinoff-first-regular-20261206-v2429', '美股 · 分拆新股首場'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
