@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T09:01:22.567188+08:00",
+  "updated_at": "2026-12-05T09:08:50.283728+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,21 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "紙面 · 高騰三份額首次估值",
+        "status": "snapshot",
+        "task": "高騰F派息、F累積、P累積的12/04淨值已到齊，三本金檔已建初始紙面；零月度收益紀錄、實際收款未證。"
+      },
+      {
+        "name": "美股 · 週末跳空與股指輪換",
+        "status": "snapshot",
+        "task": "用常规周末回报比普通隔夜选股，早段领先，晚段三档均输同目标固定持有。"
+      },
+      {
+        "name": "港股 · 銀行資金成本與冠君",
+        "status": "snapshot",
+        "task": "香港银行综合资金成本回落→冠君。早段各5笔净亏，晚段3次信号全超限价；2022弱市0信号，两组均只留现金。"
+      },
+      {
         "name": "歷史 · 標普港美跑贏貨基的股價餘量",
         "status": "snapshot",
         "task": "標普股腿期末下調10%，壓力檔仍贏全港元貨基為03195 11/18、SPYM 8/18；下調20%兩邊全輸。為終值情境，非盤中回撤。"
@@ -11237,7 +11252,7 @@
         "task": "WTI期限斜率兩段不勝簡單趨勢，後段去最佳仍落後221.93港元，篩退。"
       },
       {
-        "name": "港股 · 高騰現金對照前向意向",
+        "name": "登記 · 高騰現金對照原始意向",
         "status": "snapshot",
         "task": "12/04 01:58已封三檔虛擬意向；待同日三類NAV，零持倉，排除舊12/08付款。"
       },
@@ -22837,7 +22852,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T09:01:23.938373+08:00",
+    "checked_at": "2026-12-05T09:08:51.700410+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23069,7 +23084,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T09:01:23.078576+08:00",
+    "checked_at": "2026-12-05T09:08:50.803475+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23165,7 +23180,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "718c49c82686c7e0f4621ac98705f76a6e15903af25b7668067c3e5274b55660",
+    "mining_team": "f8e33c7f1fdf7e5414471cf3d9ab7ce7448a75d8bb8ad09077107f8a15bb10d6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24864,7 +24879,10 @@
     "hk_us_wrapper_fx_publication": "6bd50c922fae944da789b9270122739b4a3c286901d7dc83c0c47b4a6b402ba0",
     "hk_negative_equity_link": "3e5a7056074a31d976678a5e918977ef9925956c44c0264f55724c9b1946d1db",
     "us_treasury_downside_covariance": "554151cffa2c6015943db203764e01516881194b633f18081a5f6d9dfc5e2791",
-    "hk_us_wrapper_cash_hurdle": "2cf2699dd836cc60a4010fd3eb3857c7945b1c5e366a9dfde2d6edc9c77d92b5"
+    "hk_us_wrapper_cash_hurdle": "2cf2699dd836cc60a4010fd3eb3857c7945b1c5e366a9dfde2d6edc9c77d92b5",
+    "hk_bank_funding_cost_champion": "c6f8afa141498e86a11cbce261ef9c478434c38c68e6ddcc7b622fbfdd771718",
+    "us_weekend_gap_rotation": "6eee66bf240f45a540201183ada0baeccbcf1f5b0fe63b427165f1359d6a252b",
+    "hk_gaoteng_paper_baseline": "5e74688dc16b36a643d9cdb830ae58f72d585a7509a609f5b8e5c506141409f3"
   },
   "filing_event": {
     "sources": [

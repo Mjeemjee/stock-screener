@@ -6480,7 +6480,7 @@ def main():
         ('hk_gaoteng_distribution_class', 'hk-gaoteng-distribution-class-20261204-v1829', '港股 · 高騰派息類現金流'),
         ('hk_hstech_quarter_first_week', 'hk-distinct-screen-20261204-v1833', '港股 · 恒科季首五日'),
         ('us_vig_schd_distribution_smoothness', 'us-distinct-screen-20261204-v1834', '美股 · 兩類股息基金平滑度'),
-        ('hk_gaoteng_paper_cash_benchmark', 'hk-gaoteng-paper-cash-benchmark-20261204-v1832', '港股 · 高騰現金對照前向意向'),
+        ('hk_gaoteng_paper_cash_benchmark', 'hk-gaoteng-paper-cash-benchmark-20261204-v1832', '登記 · 高騰現金對照原始意向'),
         ('hk_wti_term_hk_dividend', 'hk-distinct-screen-20261204-v1836', '港股 · WTI近遠月與高息股'),
         ('us_vea_clock_gap', 'us-distinct-screen-20261204-v1837', '美股 · 兩地換鐘時間差'),
         ('us_schb_spym_one_sixth', 'us-schb-spym-one-sixth-20261204-v1835', '美股 · SCHB與SPYM整股比較'),
@@ -6925,12 +6925,24 @@ def main():
         ('hk_negative_equity_link', 'hk-distinct-screen-20261205-v2277', '港股 · 負資產按揭與領展'),
         ('us_treasury_downside_covariance', 'us-distinct-screen-20261205-v2278', '美股 · 股跌時美債久期切換'),
         ('hk_us_wrapper_cash_hurdle', 'hk-us-sp500-cash-hurdle-20261205-v2279', '歷史 · 標普港美跑贏貨基的股價餘量'),
+        ('hk_bank_funding_cost_champion', 'hk-distinct-screen-20261205-v2280', '港股 · 銀行資金成本與冠君'),
+        ('us_weekend_gap_rotation', 'us-distinct-screen-20261205-v2281', '美股 · 週末跳空與股指輪換'),
+        ('hk_gaoteng_paper_baseline', 'hk-gaoteng-paper-baseline-20261205-v2282', '紙面 · 高騰三份額首次估值'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
         if gate.exists():
             result=read(gate)
-            if key=='paper_resume_dec03':
+            if key=='hk_gaoteng_paper_baseline':
+                baseline=MINING/'hk-gaoteng-paper-cash-benchmark-20261204-v1832'
+                audit=read(gate.parent/'RESULT-v1.json')
+                assert (result['orders'],result['new_forward'],result['paper_baselines'],result['income_observations'])==(0,True,1,0)
+                assert result['entry_date']==audit['entry_date']=='2026-12-04'
+                assert (audit['orders'],audit['new_forward'],audit['paper_baselines'],audit['income_observations'])==(0,True,1,0)
+                assert (audit['monthly_return_hkd'],audit['actual_cash_hkd'])==(None,None)
+                assert digest(baseline/'ENTRY-v1.json')==audit['entry_sha256']
+                assert digest(baseline/'INTENT-v1.json')==audit['intent_sha256']
+            elif key=='paper_resume_dec03':
                 assert (result['orders'],result['new_forward'],result['observations'],
                         result['session'],result['new_fills'])==(0,True,9,'2026-12-03',0)
                 assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
