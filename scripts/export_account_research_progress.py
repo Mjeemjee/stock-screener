@@ -6996,6 +6996,9 @@ def main():
         ('hk_wh_group_hog_carcass_weight', 'hk-distinct-screen-20261205-v2348', '港股 · 萬洲國際與生豬胴體重量'),
         ('us_spr_sale_notice_rotation', 'us-distinct-screen-20261205-v2349', '美股 · 戰略石油儲備招標'),
         ('us_voo_opening_gap_resilience', 'us-voo-opening-gap-resilience-20261205-v2350', '美股 · 歷史股池開盤跳空'),
+        ('hk_svfs_ticket_size_reit', 'hk-distinct-screen-20261205-v2351', '港股 · 儲值支付客單與冠君'),
+        ('us_fed_foreign_custody_bond_mix', 'us-distinct-screen-20261205-v2352', '美股 · 聯儲外國官方托管債券'),
+        ('us_voo_low_vol_whole_share', 'us-voo-low-vol-whole-share-20261205-v2353', '美股 · 低波股票組合整股覆蓋'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
