@@ -7017,6 +7017,9 @@ def main():
         ('hk_labour_quantities_03110', 'hk-distinct-screen-20261205-v2369', '港股 · 就業與失業人數變化'),
         ('us_company_personal_tax_receipts', 'us-distinct-screen-20261205-v2370', '美股 · 企業與個人實收所得稅'),
         ('hk_gaoteng_deposit_benchmark', 'hk-gaoteng-deposit-benchmark-20261205-v2371', '港股 · 港元貨基與定存報價基準'),
+        ('hk_distinct_market_v2372', 'hk-distinct-screen-20261205-v2372', '港股 · 公用事業燃料回收現金'),
+        ('us_dot_cancellation_rotation', 'us-distinct-screen-20261205-v2373', '美股 · 航空取消率與股債組合'),
+        ('hk_bank_fixed_quote_conditions', 'hk-bank-deposit-quote-conditions-20261205-v2374', '港股 · 萬元定存實際公開報價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
