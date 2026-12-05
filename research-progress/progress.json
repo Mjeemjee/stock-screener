@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:08:01.378630+08:00",
+  "updated_at": "2026-12-05T13:18:57.938732+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 港元貨基與定存報價基準",
+        "status": "snapshot",
+        "task": "高騰對金管局歷史12月定存報價代理：6bp假設下一年78／78、兩年66／66名義領先。萬檔等終值實際可用年率的歷史中位門槛約2.09%／2.47%，不等於已核產品。"
+      },
+      {
+        "name": "美股 · 企業與個人實收所得稅",
+        "status": "snapshot",
+        "task": "企业与个人财政年同口径累计所得税同比决定工业或宽基。2022全年仅一次工业股选择，按预设止于状态门。"
+      },
+      {
+        "name": "港股 · 就業與失業人數變化",
+        "status": "snapshot",
+        "task": "香港就业增加且失业减少择时03110：2022 12首发和双源窗，7次触发分2段，三档各6成交，费后-760/-1044/-1198港币，去最佳完整状态段仍分别输高腾861/1337/1682。晚段未读。"
+      },
       {
         "name": "美股 · 五秒旁證本機時鐘",
         "status": "snapshot",
@@ -23289,7 +23304,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T13:08:03.005129+08:00",
+    "checked_at": "2026-12-05T13:18:59.319761+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23521,7 +23536,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T13:08:02.023368+08:00",
+    "checked_at": "2026-12-05T13:18:58.452238+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23617,7 +23632,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "7eb5d06ad7ba022acfe5e59890f7f76430296ef46352c78d214fa6ffa6608926",
+    "mining_team": "2bbe92f251cb36b7c75ceb6d29526c47081099690a272176f5eadb15c99a8e4c",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25405,7 +25420,10 @@
     "us_spym_historical_reserve_recovery": "cbfd388cf6e994232e2d04e200b0cbd6398811f07f70b2fa14d74c6fe3214f54",
     "hk_03195_holding_overlap": "78c71cd23b93294c28a067c339f26f3087f936527c4a582298278a3749058368",
     "us_bls_job_creation_closure": "f356f85c7de3c04fcc3a40e61262d50c3c521dd4836e6222551e084c9436a06b",
-    "us_vti_bil_clock_preflight": "f7add4d196cda0782b9dcd5d5557cdb1be068b06e5017c096cd9fa1eb628a638"
+    "us_vti_bil_clock_preflight": "f7add4d196cda0782b9dcd5d5557cdb1be068b06e5017c096cd9fa1eb628a638",
+    "hk_labour_quantities_03110": "f7c5fe6027c836c91b7efe2ff504c9c65e561cad2748b9067a5418f72e16d93e",
+    "us_company_personal_tax_receipts": "6227d813cbd71c5f626a81a6ccaa09cfd160f60ea915aa9f9f177851cb349453",
+    "hk_gaoteng_deposit_benchmark": "de8168eb66c7a77405e8dd2e2975bb03b5c463943e574063946bcecdb3f2fdce"
   },
   "filing_event": {
     "sources": [
