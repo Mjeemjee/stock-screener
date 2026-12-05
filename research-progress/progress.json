@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T01:46:31.292238+08:00",
+  "updated_at": "2026-12-06T01:57:22.080626+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · IPO基石解禁",
+        "status": "snapshot",
+        "task": "10宗原配發日期，首場五場均值+7.83%，首場收益85%集中兩宗；移除後一萬全窗相對現金平均僅+4.85港元。保留開發，待按固定規則查獨立隊列。"
+      },
       {
         "name": "港股 · 集中公告候選回放",
         "status": "snapshot",
@@ -23604,7 +23609,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T01:46:32.594864+08:00",
+    "checked_at": "2026-12-06T01:57:23.397306+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23836,7 +23841,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T01:46:31.754394+08:00",
+    "checked_at": "2026-12-06T01:57:22.559347+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23932,7 +23937,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1fffff68ecfa340a0a0b714861a80616c62ac1cadac7ba9935fd7b4690723e9f",
+    "mining_team": "dadbdac05c60b2727469e53a2b002faa874eb14960373b776ea59e8f881b0eb4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25783,7 +25788,8 @@
     "us_cef_approved_liquidation": "58a124669532e294ed45fb28d4b961840051df839356f191fe0a06aa29e4c54c",
     "us_spinoff_first_regular": "91372509e5a80916d139e56e891fb61750864a61ffbc18d2f4fdffa595a9efda",
     "hk_sfc_concentration_filter": "3b6b587592042a3d833d78f9a13e18bd65f003b868cd9e976810f9b751c91ca2",
-    "hk_sfc_filter_candidate_replay": "99beedca381f18deab04b6368a7a83963d2bf35996ec760bb08bcf3bf2821bcf"
+    "hk_sfc_filter_candidate_replay": "99beedca381f18deab04b6368a7a83963d2bf35996ec760bb08bcf3bf2821bcf",
+    "hk_ipo_cornerstone_unlock": "974fd2873dfdfe79ac75761faebba8cfd9376bd9a89c9a00a58d552d189c8e17"
   },
   "filing_event": {
     "sources": [
