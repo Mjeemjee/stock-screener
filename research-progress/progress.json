@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T23:33:26.555499+08:00",
+  "updated_at": "2026-12-05T23:47:10.908978+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 限額現金回購要約",
+        "status": "snapshot",
+        "task": "港交所384個月度分類頁去重454份公告，配對14宗首發和結案。2020四家、2024三家達來源門檻；整體接納10.33%–100%，券商截止及餘股待結算，未評盈利。"
+      },
       {
         "name": "美股 · SPXT剔除資訊科技",
         "status": "snapshot",
@@ -23534,7 +23539,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T23:33:27.908476+08:00",
+    "checked_at": "2026-12-05T23:47:12.351876+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23766,7 +23771,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T23:33:27.041932+08:00",
+    "checked_at": "2026-12-05T23:47:11.424854+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23862,7 +23867,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c873160ebe8fc98f1ee7b41bc71644a9bc36cd52b4dbd1d7b506f301333b834c",
+    "mining_team": "a6792a8efe54d55a35797e832ef73842e86299a1a33635557be33fe3a6465f97",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25699,7 +25704,8 @@
     "us_emxc_fixed_exclusion": "255ff9c19ab046a600cc6e27601c6305427b59db2befbfa2a7b252e97e785f69",
     "us_emxc_risk_attribution": "48c5ea8f534bc4c942e34bd1dd8234855f1b5fc3a545640ea5cfd5a2ea79f853",
     "us_emxc_open_readiness": "94eaaec6e3b9f354afa6706813a7e48b1cbf3391fd5fad4d5b842278d52e4879",
-    "us_spxt_tech_exclusion": "f6d525e0f63ddcd6eeffbd84f4629ada6a3546e230db490d98c32734e9c7bc28"
+    "us_spxt_tech_exclusion": "f6d525e0f63ddcd6eeffbd84f4629ada6a3546e230db490d98c32734e9c7bc28",
+    "hk_capped_cash_tender": "e5207aca6b64e1451505748ca44b581895232a30906e66e8b1f36afce29c3fae"
   },
   "filing_event": {
     "sources": [
