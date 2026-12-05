@@ -7014,6 +7014,9 @@ def main():
         ('hk_03195_holding_overlap', 'hk-distinct-screen-20261205-v2366', '港股 · 03195非重疊持有驗證'),
         ('us_bls_job_creation_closure', 'us-distinct-screen-20261205-v2367', '美股 · 開業新增及關閉損失職位'),
         ('us_vti_bil_clock_preflight', 'us-vti-bil-clock-preflight-20261205-v2368', '美股 · 五秒旁證本機時鐘'),
+        ('hk_labour_quantities_03110', 'hk-distinct-screen-20261205-v2369', '港股 · 就業與失業人數變化'),
+        ('us_company_personal_tax_receipts', 'us-distinct-screen-20261205-v2370', '美股 · 企業與個人實收所得稅'),
+        ('hk_gaoteng_deposit_benchmark', 'hk-gaoteng-deposit-benchmark-20261205-v2371', '港股 · 港元貨基與定存報價基準'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
