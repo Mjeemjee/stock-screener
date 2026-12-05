@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T23:55:18.996517+08:00",
+  "updated_at": "2026-12-06T00:01:58.176977+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 回購要約跨年復核",
+        "status": "snapshot",
+        "task": "首鋼福山三檔扣費淨正但均輸普通持有。創維一萬半額買不起整手，三萬日末代理回撤21.40%；兩萬延遲估值扣費低於現金情境。獨立復算一致，暫不進入前向。"
+      },
       {
         "name": "港股 · 回購要約成交條件",
         "status": "snapshot",
@@ -23544,7 +23549,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T23:55:20.335128+08:00",
+    "checked_at": "2026-12-06T00:01:59.544826+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23776,7 +23781,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T23:55:19.514649+08:00",
+    "checked_at": "2026-12-06T00:01:58.689226+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23872,7 +23877,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "34e22a7757b2181409280de3de66e28f8d9163f1c1b0e867ea8206ad515db4ea",
+    "mining_team": "663c636021cc988a12f2193c59b4bf33fe23a659942f2bea5acf098fd26de4b6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25711,7 +25716,8 @@
     "us_emxc_open_readiness": "94eaaec6e3b9f354afa6706813a7e48b1cbf3391fd5fad4d5b842278d52e4879",
     "us_spxt_tech_exclusion": "f6d525e0f63ddcd6eeffbd84f4629ada6a3546e230db490d98c32734e9c7bc28",
     "hk_capped_cash_tender": "e5207aca6b64e1451505748ca44b581895232a30906e66e8b1f36afce29c3fae",
-    "hk_capped_cash_tender_entry": "de264776254fbd17de7edc10b4ff4286467b0bb6b857cb1257e23bf7de82e668"
+    "hk_capped_cash_tender_entry": "de264776254fbd17de7edc10b4ff4286467b0bb6b857cb1257e23bf7de82e668",
+    "hk_capped_cash_tender_cross_year": "f7606deabbb03bd34b08e3af3413fd428dda1124d35098e6bd9c80e40e2fe2dd"
   },
   "filing_event": {
     "sources": [
