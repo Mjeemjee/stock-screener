@@ -6964,6 +6964,9 @@ def main():
         ('hk_excavator_export_offset', 'hk-distinct-screen-20261205-v2316', '港股 · 挖掘機出口抵銷內需下滑'),
         ('us_aud_cad_asset_manager_positioning', 'us-distinct-screen-20261205-v2317', '美股 · 澳元與加元資管機構持倉'),
         ('hk_weak_market_calendar_boundary', 'hk-weak-calendar-boundary-20261205-v2318', '流程 · 港股弱市跨年窗口核對'),
+        ('hk_cosmetics_relative_retail', 'hk-distinct-screen-20261205-v2319', '港股 · 化妝品零售與莎莎'),
+        ('us_finished_primary_capacity_gap', 'us-distinct-screen-20261205-v2320', '美股 · 製成品與原材料產能差'),
+        ('us_idiosyncratic_recovery_panel', 'us-idiosyncratic-recovery-panel-20261205-v2321', '美股 · 40股跌後恢復'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

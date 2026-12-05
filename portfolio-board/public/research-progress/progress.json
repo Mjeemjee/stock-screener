@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:47:05.328753+08:00",
+  "updated_at": "2026-12-05T10:54:40.362171+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 40股跌後恢復",
+        "status": "snapshot",
+        "task": "富途40股兩段各35月。跌後恢復RankIC約0.026／0.031，前組較普通動量早段−0.517、晚段+0.282百分點，毛篩未過。"
+      },
+      {
+        "name": "美股 · 製成品與原材料產能差",
+        "status": "snapshot",
+        "task": "比较成品和初级原材料利用率差的月度变化，两种状态各六个月、仅换仓三次。三档费后仍亏、输现金和同目标，去最佳季相对仍负，冻结后段。"
+      },
+      {
+        "name": "港股 · 化妝品零售與莎莎",
+        "status": "snapshot",
+        "task": "藥物化妝品相對抗跌時買莎莎00178。2022年11/12窗合格，一萬均足一手，3觸發月均超原限價，三檔0模型成交且只剩有息現金。"
+      },
       {
         "name": "流程 · 港股弱市跨年窗口核對",
         "status": "snapshot",
@@ -23032,7 +23047,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T10:47:06.607344+08:00",
+    "checked_at": "2026-12-05T10:54:41.627567+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23264,7 +23279,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T10:47:05.789181+08:00",
+    "checked_at": "2026-12-05T10:54:40.826511+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23360,7 +23375,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "86610fe5123a5ad0ed45d44ceeefb39322a8a6cdb73f77e8b411c4c1ed4efd1a",
+    "mining_team": "70736e5e399302a75bbb95832d1548503cc2507ee53bdfb34f88799d22e0847e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25098,7 +25113,10 @@
     "us_dec04_original_evidence": "e8818b02646a03638a070111abf326d2eccf920ac3bdeb9660058be9bb1b2722",
     "hk_excavator_export_offset": "1fe8c925ca300324ec77fcacff41863f33e0275a8e72b2176e8bf4f2800bf75a",
     "us_aud_cad_asset_manager_positioning": "b6ec5476bfa2ac361c4adc560309c6e681f3c7b7e8e8af6c413a63d118267c38",
-    "hk_weak_market_calendar_boundary": "7d77584986f261047bb53addd5fba2eb0d35751a4ee18aba0b2dc9f4e75cd554"
+    "hk_weak_market_calendar_boundary": "7d77584986f261047bb53addd5fba2eb0d35751a4ee18aba0b2dc9f4e75cd554",
+    "hk_cosmetics_relative_retail": "ab12eef99be44b3b277e4e111210fb0956e02eb3ba7c9e5b052fb706c8497b25",
+    "us_finished_primary_capacity_gap": "2916d6d343f4b55781ba5e83970f4cf271bcb52be5b335c5cdce311db9bf2104",
+    "us_idiosyncratic_recovery_panel": "a38b749e64cf379f0dd089d57fd5f530054e513383c20de58afa0ecec448bab6"
   },
   "filing_event": {
     "sources": [
