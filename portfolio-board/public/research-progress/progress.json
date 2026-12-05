@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:40:59.208468+08:00",
+  "updated_at": "2026-12-05T08:48:03.694142+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 標普港美公開費率",
+        "status": "snapshot",
+        "task": "港美各用公開費表，港股壓力領先由只改美股時14/18回到17/18；原持股量及三段樣本限制照舊。"
+      },
+      {
+        "name": "美股 · 振幅降溫與同貝塔替換",
+        "status": "snapshot",
+        "task": "振幅降温时用QQQM替换同贝塔SPYM，后段毛筛转弱，三档扣费均输两种固定股袖。"
+      },
+      {
+        "name": "港股 · 滬深300上下影差",
+        "status": "snapshot",
+        "task": "02846上下影线不对称。两段成交7／9次，三档两段费后均亏且输现金和等敞口。万档净−633／−425港元，去最佳仍落后。"
+      },
       {
         "name": "歷史 · 標普港美交易費比較",
         "status": "snapshot",
@@ -22792,7 +22807,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T08:41:00.547530+08:00",
+    "checked_at": "2026-12-05T08:48:04.966227+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23024,7 +23039,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T08:40:59.707967+08:00",
+    "checked_at": "2026-12-05T08:48:04.160258+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23120,7 +23135,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "807a3416caf19967d9fa07f0e38d5ecf7f76773b20bb7893d05cf93d70b0985e",
+    "mining_team": "7b6c4797c871af4931015239e662dc6171a16717f5188062612db222a732ef19",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24810,7 +24825,10 @@
     "us_vti_bil_documented_fee_check": "ee8f43befdbfdda895de44fd9c1fc25fdb18be584bca58f95af6ff68bf183fd1",
     "hk_boc_provision_coverage": "874e6b118a6153de7035913b860e58f877537be06ac8a03acba11ac58db749b0",
     "us_spym_round_price_level": "0005e8b5ce3977fabb9f80b10a74675e8ba6ae36ef400f0530899eab9dc8df5c",
-    "hk_us_wrapper_public_fee": "1633eb2ae0319d8447c73456ed096e84c7cd869617bb6605afeb9d6bfdc1a231"
+    "hk_us_wrapper_public_fee": "1633eb2ae0319d8447c73456ed096e84c7cd869617bb6605afeb9d6bfdc1a231",
+    "hk_csi300_candle_asymmetry": "e949f0f73344d1b765c53c5eaef9a5bb3f61e9366ff61f58a55e5c662f311fbe",
+    "us_range_cooling_beta_match": "9905b2359f4262504affcf6e64142331e6864d4b9dd86d77ca54a062b4c5614e",
+    "hk_us_wrapper_both_public_fees": "bb5840d63f2f1c983aea4772b0d8482b862b5f2feea538d18232c5a4bc25f28a"
   },
   "filing_event": {
     "sources": [
