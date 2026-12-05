@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T04:23:03.355233+08:00",
+  "updated_at": "2026-12-06T04:32:09.160136+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · Nasdaq恢復合規配對回放",
+        "status": "snapshot",
+        "task": "補回TSP後首場10/14、漏首9/14組雙源。持有5場三檔均輸欠報對照；20場跑贏對照但三檔均輸現金，壓力連續帳戶回撤30.89%–38.80%，暫緩前向。"
+      },
       {
         "name": "美股 · Nasdaq逾期配對核驗",
         "status": "snapshot",
@@ -23699,7 +23704,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T04:23:04.674669+08:00",
+    "checked_at": "2026-12-06T04:32:10.562212+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23931,7 +23936,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T04:23:03.840846+08:00",
+    "checked_at": "2026-12-06T04:32:09.679161+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -24027,7 +24032,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4e338ba06697198e27d655f4dae5e4976ce6b701eb9d338cb705f8cd3817ddea",
+    "mining_team": "c0d9e4fa5f81ed0d36026e190d1096f469191e963148e5a0e6d97b5b1e3c1829",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25897,7 +25902,8 @@
     "us_nasdaq_filing_cure": "0cf5954505e6976cb04f4b3bdb08bbb17255e7739cd46627a3dedfde45dd8b2b",
     "us_nasdaq_filing_cure_replay": "fd7e3804c52abc7dde111598c5253bde55879f1951985d03dec7ff3ff747ad07",
     "us_nasdaq_filing_deficiency_cohort": "80c7f31c51bac101454f5719171498a2643c70150ba1445d4f95fb4ea5edb64e",
-    "us_nasdaq_filing_control_pairs": "a26b76f52c94ea9d331e44f05a79f69063b5f7b505feb11ad045dbd24370a086"
+    "us_nasdaq_filing_control_pairs": "a26b76f52c94ea9d331e44f05a79f69063b5f7b505feb11ad045dbd24370a086",
+    "us_nasdaq_filing_paired_replay": "0ff53de8b04ce0fb38bec17f63b2b5015fde96faeb282ed4a101bfa1d5efa6aa"
   },
   "filing_event": {
     "sources": [

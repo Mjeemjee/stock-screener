@@ -7096,6 +7096,7 @@ def main():
         ('us_nasdaq_filing_cure_replay', 'us-nasdaq-filing-cure-replay-20261206-v2448', '美股 · Nasdaq補報帳戶回放'),
         ('us_nasdaq_filing_deficiency_cohort', 'us-nasdaq-filing-deficiency-cohort-20261206-v2449', '美股 · Nasdaq逾期與除牌時鐘'),
         ('us_nasdaq_filing_control_pairs', 'us-nasdaq-filing-deficiency-clock-comparison-20261206-v2450', '美股 · Nasdaq逾期配對核驗'),
+        ('us_nasdaq_filing_paired_replay', 'us-nasdaq-filing-paired-replay-20261206-v2451', '美股 · Nasdaq恢復合規配對回放'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
