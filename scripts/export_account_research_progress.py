@@ -7101,6 +7101,7 @@ def main():
         ('us_going_concern_audit_pairs', 'us-going-concern-prior-audit-pairs-20261206-v2454', '美股 · 持續經營審計配對'),
         ('us_short_muni_tax_yield', 'us-muni-short-yield-tax-bound-20261206-v2455', '美股 · 短期市政債稅差門檻'),
         ('us_treasury_whole_share_replay', 'us-treasury-vbil-vgus-sgov-replay-20261206-v2456', '美股 · 短國債ETF整股稅費回放'),
+        ('us_treasury_observed_hkd_cash', 'us-treasury-comparator-hkd-observed-20261206-v2457', '港美 · 短國債歷史港元現金對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

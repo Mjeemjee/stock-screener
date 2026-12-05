@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T05:04:02.950146+08:00",
+  "updated_at": "2026-12-06T05:09:53.526947+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 短國債歷史港元現金對照",
+        "status": "snapshot",
+        "task": "42窗歷史H.10與港元基金雙源淨值。12月50bp壓力，SGOV/VBIL三檔3/9、5/9、7/9勝歷史現金，9窗只有1個不重疊，3–6月中位全輸；不新增紙面。"
+      },
       {
         "name": "美股 · 短國債ETF整股稅費回放",
         "status": "snapshot",
@@ -23724,7 +23729,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T05:04:04.293094+08:00",
+    "checked_at": "2026-12-06T05:09:54.874342+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23956,7 +23961,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T05:04:03.440666+08:00",
+    "checked_at": "2026-12-06T05:09:54.012058+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -24052,7 +24057,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "9bd171ac695d8278c874ade1729502737067a75a5b124f3ef62cf03f15ba851b",
+    "mining_team": "a671649ba652f7ad57f5b46572e4065df8ed5b7bf757f502ec48034213d4fb23",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25927,7 +25932,8 @@
     "us_covenant_waiver": "5f37a0fd3d036303671b86c3316d9f79d560a5c20c21186cb7265a82dc33e7e3",
     "us_going_concern_audit_pairs": "04cba95fabc3f890a88507b04357d09918d9c266d5d730e2bb85b3ec869a33cc",
     "us_short_muni_tax_yield": "7f33dcbea3d802eefd97e720091b53e5e5e392e91a798cef0b8a16c2ff2d8aff",
-    "us_treasury_whole_share_replay": "98b18f7b1dfb70c3a9d3ee63e9023b27259610f2230ac04ed4833c17165fb268"
+    "us_treasury_whole_share_replay": "98b18f7b1dfb70c3a9d3ee63e9023b27259610f2230ac04ed4833c17165fb268",
+    "us_treasury_observed_hkd_cash": "f21d40881706bfbe54afe2e5cd59737db2bbdfd3da1b4d1a99a43c663d13cf5f"
   },
   "filing_event": {
     "sources": [
