@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T09:58:07.661441+08:00",
+  "updated_at": "2026-12-05T10:04:59.959938+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 高騰累積與派息提款時點",
+        "status": "snapshot",
+        "task": "高騰累積份額按派息額贖回：兩估值日可用28/28準時；七日全遲，一萬檔需48.94港元周轉。渠道實到未核、零前向收益。"
+      },
+      {
+        "name": "美股 · 商品與黃金的相對勝率",
+        "status": "snapshot",
+        "task": "半年胜率决定在商品ETF和实物黄金ETF间切换。晚段四次均选黄金，未通过双状态门。"
+      },
+      {
+        "name": "港股 · 商場與辦公房託分化",
+        "status": "snapshot",
+        "task": "領展升、冠君跌後買冠君。30/35月可評，1萬半倉均夠一手。兩段三檔都輸有息現金；晚段僅一筆模型成交，也輸同持有日數。"
+      },
       {
         "name": "歷史 · 住宅交付第二及第三季",
         "status": "snapshot",
@@ -22942,7 +22957,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T09:58:08.967850+08:00",
+    "checked_at": "2026-12-05T10:05:01.212805+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23174,7 +23189,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T09:58:08.146505+08:00",
+    "checked_at": "2026-12-05T10:05:00.425537+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23270,7 +23285,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c047d54d2086be0b711c962154aefda41ca8d2e63b1cc7e350199a47f8c2f943",
+    "mining_team": "917ebe1c6130a4ec004daf8a3808bfc211db2bd49e3865e4816466528d410655",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24990,7 +25005,10 @@
     "us_new_home_actual_equity_match": "55aab58ae6b7569c8ea590fd7fe8c4dbba01a549a4d744d8b7644a30990c5d16",
     "hk_tech_leverage_volume_cooling": "612e335aa777df1f62d0ba029789ed3ace56b6efbc4f39da638ab314bcc52853",
     "us_smallcap_profitability_admission": "c3be2e5c2e9b7511eba3d9251cf041c87a9339d0d6d33884c82a92274acb4c0c",
-    "us_new_home_two_timely_quarters": "2c722e46d14d72af102d6cd8459afe383ebb6bca8c3f8c5d076f61bd67058e1d"
+    "us_new_home_two_timely_quarters": "2c722e46d14d72af102d6cd8459afe383ebb6bca8c3f8c5d076f61bd67058e1d",
+    "hk_reit_office_retail_divergence": "9912ef25bed517c141ae9e51f0bc4156243dbf4787ccc86c78b1e56c35305920",
+    "us_commodity_gold_monthly_breadth": "cb421bb1b7a61e8354337d29a8eeb569249697ed50f229792b5736423570c733",
+    "hk_gaoteng_accumulation_mirrored_cash": "e02dff65b81c3c73204a87fce95d9bcc2fa40a94dad009a1078d7795e8b53d2f"
   },
   "filing_event": {
     "sources": [
