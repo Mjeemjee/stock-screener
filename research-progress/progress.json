@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:25:49.870879+08:00",
+  "updated_at": "2026-12-05T11:32:41.592042+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · VTI／BIL已封票價量邊界",
+        "status": "snapshot",
+        "task": "VTI/BIL已封票按三檔復算，股債旁證至少1/8、2/17、3/26股。壓力顯示賣價上限377.51/95.90美元，等12/07原窗。"
+      },
+      {
+        "name": "美股 · 回購融資成交結構",
+        "status": "snapshot",
+        "task": "美国国债一般抵押融资相对SOFR总量变动驱动股债配置。2022两个半年均有两态但换仓六次，三档实算净亏，去最佳季仍落后，未进入后段。"
+      },
+      {
+        "name": "港股 · 小米服務與手機毛利結構",
+        "status": "snapshot",
+        "task": "小米服務毛利比重同比升才買。2022四窗全觸發，與固定完全相同。兩筆成交後三檔費後虧347／549／535港元，均輸有息現金，未開後段。"
+      },
       {
         "name": "美股 · 歷史股池兩年經營現金流",
         "status": "snapshot",
@@ -23104,7 +23119,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T11:25:51.207359+08:00",
+    "checked_at": "2026-12-05T11:32:42.872331+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23336,7 +23351,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T11:25:50.359715+08:00",
+    "checked_at": "2026-12-05T11:32:42.051012+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23432,7 +23447,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "32d7a91cc5e303245ede184f2f70700fd1fbe3ae3a69cad7872e43b1e6ef6af3",
+    "mining_team": "24f25d0d2bacdf8f3c0939116f116dd39931c9e95378344961e0bedc55481807",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25183,7 +25198,10 @@
     "us_voo_relative_week_consistency": "c106434c2fe85d8b5d172a4aec17e3e540a4bbdbd8b3404bd1757b50321136e3",
     "hk_manufacturing_order_backlog": "1901ac5c5129175cf16bc011d8ec54f8685d3fe553030fa1d856533c309ca9d1",
     "us_health_benefit_ratio_shift": "948096eedf38c645dae1dcf95f434c1f416e5e78de1be534cf61347f6708fb70",
-    "us_voo_operating_cash_floor": "7eea9f48d4a858f5c9fddcd852a7e0635b2668bd20ea325e2659fbaa17843bc8"
+    "us_voo_operating_cash_floor": "7eea9f48d4a858f5c9fddcd852a7e0635b2668bd20ea325e2659fbaa17843bc8",
+    "hk_xiaomi_services_gross_profit_mix": "474c65b2b60c404500be1985f1f7b7114b0391cc3e8c01ff3c5e8f5e4a2556d8",
+    "us_repo_volume_mix": "98dace959fe16101101e0e78ed642dfe8aac0368b21e7c52efd763a9cc0f739a",
+    "us_vti_bil_ticket_capacity": "7ca1d06bf29020f485802406b3fca60d8cbc796672aef8947241d11aab26c258"
   },
   "filing_event": {
     "sources": [
