@@ -7102,6 +7102,7 @@ def main():
         ('us_short_muni_tax_yield', 'us-muni-short-yield-tax-bound-20261206-v2455', '美股 · 短期市政債稅差門檻'),
         ('us_treasury_whole_share_replay', 'us-treasury-vbil-vgus-sgov-replay-20261206-v2456', '美股 · 短國債ETF整股稅費回放'),
         ('us_treasury_observed_hkd_cash', 'us-treasury-comparator-hkd-observed-20261206-v2457', '港美 · 短國債歷史港元現金對照'),
+        ('hk_reit_completed_disposal', 'hk-reit-completed-disposal-20261206-v2458', '港股 · REIT物業出售完成'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
