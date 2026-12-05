@@ -6980,6 +6980,9 @@ def main():
         ('hk_xiaomi_services_gross_profit_mix', 'hk-distinct-screen-20261205-v2332', '港股 · 小米服務與手機毛利結構'),
         ('us_repo_volume_mix', 'us-distinct-screen-20261205-v2333', '美股 · 回購融資成交結構'),
         ('us_vti_bil_ticket_capacity', 'us-vti-bil-ticket-capacity-20261205-v2334', '紙面 · VTI／BIL已封票價量邊界'),
+        ('hk_nonmanufacturing_jobs_sales_prices', 'hk-distinct-screen-20261205-v2335', '港股 · 非製造業用工與售價'),
+        ('us_japan_intervention_hedged_equities', 'us-distinct-screen-20261205-v2336', '美股 · 日本匯市干預與股市對沖'),
+        ('us_recent_ticket_cost_counterfactual', 'us-recent-ticket-cost-counterfactual-20261205-v2337', '美股 · 固定交易費反事實'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

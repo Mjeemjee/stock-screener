@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:32:41.592042+08:00",
+  "updated_at": "2026-12-05T11:43:37.939786+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 固定交易費反事實",
+        "status": "snapshot",
+        "task": "科技收入期限及國債回購成交兩規則，固定票費3.98降至0美元後三檔仍全虧，且輸全SGOV與同等目標固定。"
+      },
+      {
+        "name": "美股 · 日本匯市干預與股市對沖",
+        "status": "snapshot",
+        "task": "因官方外汇干预在日本同市场ETF间切换对冲。2022连续两个月只有一段干预簇，三档费后净亏、去最佳季仍落后匹配。"
+      },
+      {
+        "name": "港股 · 非製造業用工與售價",
+        "status": "snapshot",
+        "task": "非製造業用工、售價指數同升才買03110。2022年12窗可評，2筆模型成交。三檔扣費淨虧676／1,345／2,016港元，輸現金及等敞口。"
+      },
       {
         "name": "紙面 · VTI／BIL已封票價量邊界",
         "status": "snapshot",
@@ -23119,7 +23134,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T11:32:42.872331+08:00",
+    "checked_at": "2026-12-05T11:43:39.856298+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23351,7 +23366,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T11:32:42.051012+08:00",
+    "checked_at": "2026-12-05T11:43:38.668244+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23447,7 +23462,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "24f25d0d2bacdf8f3c0939116f116dd39931c9e95378344961e0bedc55481807",
+    "mining_team": "2356dbfac8be68effaecdc6d9afd8e042fcd6d759f2690200df5f13dc4dce9f5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25201,7 +25216,10 @@
     "us_voo_operating_cash_floor": "7eea9f48d4a858f5c9fddcd852a7e0635b2668bd20ea325e2659fbaa17843bc8",
     "hk_xiaomi_services_gross_profit_mix": "474c65b2b60c404500be1985f1f7b7114b0391cc3e8c01ff3c5e8f5e4a2556d8",
     "us_repo_volume_mix": "98dace959fe16101101e0e78ed642dfe8aac0368b21e7c52efd763a9cc0f739a",
-    "us_vti_bil_ticket_capacity": "7ca1d06bf29020f485802406b3fca60d8cbc796672aef8947241d11aab26c258"
+    "us_vti_bil_ticket_capacity": "7ca1d06bf29020f485802406b3fca60d8cbc796672aef8947241d11aab26c258",
+    "hk_nonmanufacturing_jobs_sales_prices": "705fce0bcf1dbd5729157e70d4cd6cfe1d5d559e207aa7fd2875d9438a932014",
+    "us_japan_intervention_hedged_equities": "ffb522e598c594055045759c6f6f0ec7c9477799a6de98b044320d9f67ee12b8",
+    "us_recent_ticket_cost_counterfactual": "7c6decce470039c79e98cabf79435648c340d1ac12456ea61cfd241c785119e5"
   },
   "filing_event": {
     "sources": [
