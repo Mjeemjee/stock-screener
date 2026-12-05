@@ -7077,6 +7077,7 @@ def main():
         ('us_spinoff_first_regular', 'us-spinoff-first-regular-20261206-v2429', '美股 · 分拆新股首場'),
         ('hk_sfc_concentration_filter', 'hk-sfc-concentration-filter-20261206-v2430', '港股 · 股權集中風險過濾'),
         ('hk_sfc_filter_candidate_replay', 'hk-sfc-filter-candidate-replay-20261206-v2431', '港股 · 集中公告候選回放'),
+        ('hk_ipo_cornerstone_unlock', 'hk-ipo-cornerstone-unlock-20261206-v2432', '港股 · IPO基石解禁'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
