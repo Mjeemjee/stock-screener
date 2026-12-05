@@ -7081,6 +7081,7 @@ def main():
         ('hk_ipo_cornerstone_holdout', 'hk-ipo-cornerstone-unlock-holdout-20261206-v2433', '港股 · 基石解禁留出檢驗'),
         ('hk_ipo_cornerstone_controls', 'hk-ipo-cornerstone-controls-20261206-v2434', '港股 · 基石解禁同股與交收檢驗'),
         ('us_holder_secondary_pricing', 'us-holder-secondary-pricing-20261206-v2435', '美股 · 大股東舊股承銷出售'),
+        ('us_dual_class_calendar_sunset', 'us-dual-class-calendar-sunset-20261206-v2436', '美股 · 雙層投票權到期'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
