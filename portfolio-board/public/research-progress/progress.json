@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T12:53:54.899931+08:00",
+  "updated_at": "2026-12-05T13:00:49.756463+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM小倉回撤與修復",
+        "status": "snapshot",
+        "task": "SPYM小倉聯合壓力，三檔日末最大回撤4.65%／4.83%／5.21%；最長低本金547／515／500天，一萬最長落後全高騰735天至結清仍未追上。"
+      },
+      {
+        "name": "美股 · 紐約製造新訂單及交貨",
+        "status": "snapshot",
+        "task": "用纽约州制造业新订单指数减交付延迟决定工业／宽基，2022两半年有双态，三档扣费后亏，剔最佳季仍输。"
+      },
+      {
+        "name": "港股 · 波動率期限差與03110",
+        "status": "snapshot",
+        "task": "美国VIX期限差月变宽择时03110：2022行情12/12，6成交分5段，2/3万原胜高腾548/1117港币；去11至12月整段后三档输现金540/918/1295、同敞口均负，未读晚段。"
+      },
       {
         "name": "美股 · SPYM小倉與歷史有息現金",
         "status": "snapshot",
@@ -23259,7 +23274,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T12:53:56.222386+08:00",
+    "checked_at": "2026-12-05T13:00:51.218670+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23491,7 +23506,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T12:53:55.377790+08:00",
+    "checked_at": "2026-12-05T13:00:50.254917+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23587,7 +23602,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "a0c36571503498d843e52cdd19e94393f5040ff40536e3818e24197ff62cfda1",
+    "mining_team": "2d44149149b43e5fd5498bfb599f065c4ff0afdf50dd62c892c9412da06995ea",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25369,7 +25384,10 @@
     "hk_gaoteng_real_holding": "9fd6be326e1cfe6b0307989d56787164ba3086de4cf7f98e26505eb9b23b21f4",
     "hk_03086_funded_exposure": "dd804d340856e201cf2b9b7e80ea6547dc4eceee98b8e06673629b9fbd56e408",
     "us_sec_ftd_concentration": "6a0ee8b8b1d03e9f39d99c474f610222829e01578aeb31d28e597d5fef396eac",
-    "us_spym_historical_reserve_stress": "87fb5664462f114bcff927c5a281f8d7be8d5a8e7960b780c03ebba2505ba640"
+    "us_spym_historical_reserve_stress": "87fb5664462f114bcff927c5a281f8d7be8d5a8e7960b780c03ebba2505ba640",
+    "hk_vix_term_slope_03110": "781a61bb349bf6f2a2494f5c00db6ce0e8f3137f863c3f60b043f28f531d62ae",
+    "us_empire_orders_delivery": "2c3f5218cefa7d758cace5786b4a60519d3cc58485c8a146014e3a6983904b3e",
+    "us_spym_historical_reserve_recovery": "cbfd388cf6e994232e2d04e200b0cbd6398811f07f70b2fa14d74c6fe3214f54"
   },
   "filing_event": {
     "sources": [

@@ -7008,6 +7008,9 @@ def main():
         ('hk_03086_funded_exposure', 'hk-distinct-screen-20261205-v2360', '港股 · 03086實際資金日敞口'),
         ('us_sec_ftd_concentration', 'us-distinct-screen-20261205-v2361', '美股 · 市場未交付金額集中度'),
         ('us_spym_historical_reserve_stress', 'us-spym-historical-reserve-stress-20261205-v2362', '美股 · SPYM小倉與歷史有息現金'),
+        ('hk_vix_term_slope_03110', 'hk-distinct-screen-20261205-v2363', '港股 · 波動率期限差與03110'),
+        ('us_empire_orders_delivery', 'us-distinct-screen-20261205-v2364', '美股 · 紐約製造新訂單及交貨'),
+        ('us_spym_historical_reserve_recovery', 'us-spym-historical-reserve-recovery-20261205-v2365', '美股 · SPYM小倉回撤與修復'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
