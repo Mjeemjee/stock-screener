@@ -7058,6 +7058,7 @@ def main():
         ('hk_hsi_inclusion', 'hk-hsi-inclusion-20261205-v2410', '港股 · 恒指納入與整手門檻'),
         ('us_treasury_barbell', 'us-treasury-barbell-20261205-v2411', '美股 · 長短端國債靜態配置'),
         ('us_wti_wrapper', 'us-wti-wrapper-20261205-v2412', '美股 · WTI期限配置與開倉資格'),
+        ('us_rwl_revenue_weight', 'us-rwl-revenue-weight-20261205-v2413', '美股 · 標普營收加權與集中度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
