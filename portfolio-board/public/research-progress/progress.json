@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T09:31:47.464882+08:00",
+  "updated_at": "2026-12-05T09:43:04.727251+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,26 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 住宅交付次季首報時點",
+        "status": "snapshot",
+        "task": "住宅交付規則2026Q1指定月首報遲到1/13，原1/2開盤不可用，Q2/Q3時點合格；未算收益。"
+      },
+      {
+        "name": "歷史 · 小額港股費用與滑點",
+        "status": "snapshot",
+        "task": "恒科與訂單分化兩規則去買賣費、去五跳，晚段三檔仍輸現金；成交場次不變。"
+      },
+      {
+        "name": "美股 · 住宅交付階段",
+        "status": "snapshot",
+        "task": "用新房预售未开工占比选XHB或SPYM。全期15/25匹配和按段20/20、10/30匹配均历史过门；弱期全亏，晚段毛去最好转负，实际风险差仍在。"
+      },
+      {
+        "name": "港股 · 企業直接融資相對政府融資",
+        "status": "snapshot",
+        "task": "企业直接融资相对政府债→03110。16窗、三档早3晚2笔；早段均输现金，晚段去最佳后输245／421／596港元，2022零信号。"
+      },
       {
         "name": "歷史 · 煉廠候選延伸至2026前三季",
         "status": "snapshot",
@@ -22892,7 +22912,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T09:31:48.965439+08:00",
+    "checked_at": "2026-12-05T09:43:06.116368+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23124,7 +23144,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T09:31:48.018574+08:00",
+    "checked_at": "2026-12-05T09:43:05.230012+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23220,7 +23240,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "65338481bbbb8ec15b27257d78736ce86983e7e2d0c70cd39e6051991b9a330b",
+    "mining_team": "144f227523af2060bf67c2a2ed73d1ce4d06cf7a62b9553beca2c57985a9acd5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24930,7 +24950,11 @@
     "us_gulf_refinery_inputs": "f7a0a36a1ff49e569de66854d47d49a3ca7f6458fd5f7ec599b0c9a305bdbfb3",
     "hk_vhsi_historical_low_price": "fbfcba13ce0d437fbd3202eb357c204d6df368aadf43e4b7a24e9ff6884a2528",
     "hk_order_export_divergence": "478d3761ca468a04d877189fdeabd59b1bb63e2318beeb68d1d881e8215167cf",
-    "us_refinery_2026_holdout": "73a2022025f97e9caf491ee13145bd5231b35d49439fbf5b8e41c6e3cf1336cc"
+    "us_refinery_2026_holdout": "73a2022025f97e9caf491ee13145bd5231b35d49439fbf5b8e41c6e3cf1336cc",
+    "hk_corporate_direct_financing": "8ad341704845e1952deb916c2cde5e75343f9175dc4483432b7a551595812c14",
+    "us_new_home_stage_allocation": "dd7d28cd127e1e7f1f34855bb06d0e45c60e26bbf83defaf7a07ec8e30519463",
+    "hk_small_cap_friction_sensitivity": "7004b5530ee7ec00186a636298ea8ebe521b4e0dba8990b0f6619609977fcf55",
+    "us_new_home_stage_release_clock": "b0d1ca2b1008c783c7a73269dd8e06ba0d3c779e0534927aa6d7fbf0e812375b"
   },
   "filing_event": {
     "sources": [

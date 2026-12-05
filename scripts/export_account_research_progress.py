@@ -6936,6 +6936,10 @@ def main():
         ('hk_vhsi_historical_low_price', 'hk-vhsi-small-lot-carrier-20261205-v2288', '歷史 · 恒指小額整手對照'),
         ('hk_order_export_divergence', 'hk-distinct-screen-20261205-v2290', '港股 · 製造訂單與出口分化'),
         ('us_refinery_2026_holdout', 'us-gulf-refinery-holdout-20261205-v2289', '歷史 · 煉廠候選延伸至2026前三季'),
+        ('hk_corporate_direct_financing', 'hk-distinct-screen-20261205-v2291', '港股 · 企業直接融資相對政府融資'),
+        ('us_new_home_stage_allocation', 'us-distinct-screen-20261205-v2292', '美股 · 住宅交付階段'),
+        ('hk_small_cap_friction_sensitivity', 'hk-low-ticket-friction-counterfactual-20261205-v2293', '歷史 · 小額港股費用與滑點'),
+        ('us_new_home_stage_release_clock', 'us-housing-stage-release-clock-20261205-v2294', '歷史 · 住宅交付次季首報時點'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
