@@ -7099,6 +7099,7 @@ def main():
         ('us_nasdaq_filing_paired_replay', 'us-nasdaq-filing-paired-replay-20261206-v2451', '美股 · Nasdaq恢復合規配對回放'),
         ('us_covenant_waiver', 'us-covenant-waiver-first-disclosure-20261206-v2452', '美股 · 財務契約違約豁免'),
         ('us_going_concern_audit_pairs', 'us-going-concern-prior-audit-pairs-20261206-v2454', '美股 · 持續經營審計配對'),
+        ('us_short_muni_tax_yield', 'us-muni-short-yield-tax-bound-20261206-v2455', '美股 · 短期市政債稅差門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
