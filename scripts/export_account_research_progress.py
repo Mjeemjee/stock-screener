@@ -7054,6 +7054,7 @@ def main():
         ('us_avuv_iwn_match', 'us-avuv-iwn-match-20261205-v2406', '美股 · AVUV小盤價值同類對照'),
         ('us_avuv_unified', 'us-avuv-unified-20261205-v2407', '美股 · AVUV三隻基金同帳復算'),
         ('us_xyld_buywrite', 'us-xyld-buywrite-20261205-v2408', '美股 · XYLD備兌期權收益'),
+        ('us_nasdaq_rebalance', 'us-nasdaq-rebalance-20261205-v2409', '美股 · 納指ETF日重置賣壓'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
