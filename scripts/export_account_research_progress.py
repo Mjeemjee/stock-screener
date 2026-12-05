@@ -6934,6 +6934,8 @@ def main():
         ('hk_sox_down_day_support', 'hk-distinct-screen-20261205-v2286', '港股 · 半導體抗跌與恒科'),
         ('us_gulf_refinery_inputs', 'us-distinct-screen-20261205-v2287', '美股 · 灣岸原油加工量'),
         ('hk_vhsi_historical_low_price', 'hk-vhsi-small-lot-carrier-20261205-v2288', '歷史 · 恒指小額整手對照'),
+        ('hk_order_export_divergence', 'hk-distinct-screen-20261205-v2290', '港股 · 製造訂單與出口分化'),
+        ('us_refinery_2026_holdout', 'us-gulf-refinery-holdout-20261205-v2289', '歷史 · 煉廠候選延伸至2026前三季'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
