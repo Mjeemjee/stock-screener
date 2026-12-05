@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:53:22.461259+08:00",
+  "updated_at": "2026-12-05T12:01:09.779119+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 歷史股池現金流效率改善",
+        "status": "snapshot",
+        "task": "歷史VOO池現金流效率改善：九個2022窗口勝單年對照3.251個百分點，但輸同池0.458、RankIC為負，未過。"
+      },
+      {
+        "name": "美股 · 工業企業質保支出",
+        "status": "snapshot",
+        "task": "用两家设备厂的实际保修支付占比配置工业股。2022两半年信号皆XLI，按预设止于单态。"
+      },
+      {
+        "name": "港股 · 美國消費股相對強勢",
+        "status": "snapshot",
+        "task": "美国可选/必需消费相对收益择时03115：2022双源12窗，两次触发；1万半仓整手均买不起，2/3万各成交2次、费后-213/-59港币，比有息现金各少521港币，均输匹配敞口，晚段未开。"
+      },
       {
         "name": "流程 · 最近十八條經濟性篩選",
         "status": "snapshot",
@@ -23149,7 +23164,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T11:53:24.145672+08:00",
+    "checked_at": "2026-12-05T12:01:11.461038+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23381,7 +23396,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T11:53:23.064940+08:00",
+    "checked_at": "2026-12-05T12:01:10.369846+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23477,7 +23492,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ac5c034d646797bf5dc2190b7236d0e3addfef858bb3fb6d64c4007a0cacb86b",
+    "mining_team": "25981063ace4225bc7556435913496e0a50e1629557fbebe7f871e7a1a97c6fc",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25237,7 +25252,10 @@
     "us_recent_ticket_cost_counterfactual": "7c6decce470039c79e98cabf79435648c340d1ac12456ea61cfd241c785119e5",
     "hk_sino_biopharma_regulatory_event": "927720267ef693f7308f97b2df3c6cf0ee7b5726666f600d8b9115dd0bc528a4",
     "us_nonfinancial_cp_maturity_mix": "4026da249cf9fd2a483f9929e6ec95a784801288238363ba336d25dd02607bf1",
-    "recent_weak_market_economic_triage": "1f319539697dddae31b22f7ca313d36ea737bcba04eab8fec216e4453633c062"
+    "recent_weak_market_economic_triage": "1f319539697dddae31b22f7ca313d36ea737bcba04eab8fec216e4453633c062",
+    "hk_us_consumer_relative_strength": "cb72836e19fcb0d5440491c884ca4945e8e2efafdfd532580e9fae575d0784c2",
+    "us_warranty_cash_expense_rotation": "5d063b8d114d5fd4a9a29affaafa73aace8d26ede4e2c182622ae6cbbf6e9878",
+    "us_voo_cash_efficiency_improvement": "8259ec2de7734728179900bb8dfa14cb7a016be3bacd212cd2c1e9045a0931be"
   },
   "filing_event": {
     "sources": [

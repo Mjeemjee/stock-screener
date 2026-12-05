@@ -6986,6 +6986,9 @@ def main():
         ('hk_sino_biopharma_regulatory_event', 'hk-distinct-screen-20261205-v2338', '港股 · 中生製藥批准與臨床公告'),
         ('us_nonfinancial_cp_maturity_mix', 'us-distinct-screen-20261205-v2339', '美股 · 非金融票據期限結構'),
         ('recent_weak_market_economic_triage', 'recent-economic-screen-diagnostics-20261205-v2340', '流程 · 最近十八條經濟性篩選'),
+        ('hk_us_consumer_relative_strength', 'hk-distinct-screen-20261205-v2341', '港股 · 美國消費股相對強勢'),
+        ('us_warranty_cash_expense_rotation', 'us-distinct-screen-20261205-v2342', '美股 · 工業企業質保支出'),
+        ('us_voo_cash_efficiency_improvement', 'us-voo-cash-efficiency-improvement-20261205-v2343', '美股 · 歷史股池現金流效率改善'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
