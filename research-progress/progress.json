@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T20:20:13.884437+08:00",
+  "updated_at": "2026-12-05T20:26:27.184719+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 02819港元債券與現金",
+        "status": "snapshot",
+        "task": "02819港元債券ETF五年淨值累計4.59%，港元貨基12.43%。近期整手報價套入歷年淨值後，1／2萬各3／15勝、3萬6／15，固定持有篩退。"
+      },
       {
         "name": "港美 · 到期型國債ETF清盤回款",
         "status": "snapshot",
@@ -23424,7 +23429,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T20:20:15.699729+08:00",
+    "checked_at": "2026-12-05T20:26:29.196289+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23656,7 +23661,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T20:20:14.586718+08:00",
+    "checked_at": "2026-12-05T20:26:27.922444+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23752,7 +23757,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1cf063698c2018427a82ad7397360c5b1d1bde55cf7991db965e0b07a2e5a698",
+    "mining_team": "f60230ddfe998e0ec54b95ddb3a754a6c2319207ef353ee71e6055d917de2da8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25567,7 +25572,8 @@
     "hk_a50_tech_relative_gap": "3eb5d3db535c0b11ffd5e140ff3f0bc930d6467ca86ddd3d86f79cfd5f7f7b68",
     "us_relative_activity_income_batch": "7145f315b0e394b1a27eb74948fdf4b5cad4159d18552cbce751149f7c3208af",
     "hk_03110_price_volume_batch": "1f6a72d3aaf383806217b66a5e05cc3403121b1d2fd6298d3e278a7c0c1be46b",
-    "us_term_treasury_liquidation": "cc3eadac7a3503e4233194524b3a99fac552b6b89551837770af85669933f950"
+    "us_term_treasury_liquidation": "cc3eadac7a3503e4233194524b3a99fac552b6b89551837770af85669933f950",
+    "hk_02819_yearly_cash": "58eaa0317efce473de65ad976eae35ff270c3701d5cbc5173c85f3cd24a16d20"
   },
   "filing_event": {
     "sources": [
