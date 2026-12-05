@@ -7020,6 +7020,9 @@ def main():
         ('hk_distinct_market_v2372', 'hk-distinct-screen-20261205-v2372', '港股 · 公用事業燃料回收現金'),
         ('us_dot_cancellation_rotation', 'us-distinct-screen-20261205-v2373', '美股 · 航空取消率與股債組合'),
         ('hk_bank_fixed_quote_conditions', 'hk-bank-deposit-quote-conditions-20261205-v2374', '港股 · 萬元定存實際公開報價'),
+        ('hk_sunlight_rent_gap', 'hk-distinct-screen-20261205-v2375', '港股 · 陽光房託續租差'),
+        ('us_scoos_hedge_funding', 'us-distinct-screen-20261205-v2376', '美股 · 對沖基金借貸條件'),
+        ('us_spym_one_year_deposit_hurdle', 'us-spym-one-year-deposit-hurdle-20261205-v2377', '美股 · SPYM一年定存門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
