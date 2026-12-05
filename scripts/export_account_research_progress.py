@@ -7043,6 +7043,7 @@ def main():
         ('us_term_treasury_liquidation', 'us-term-treasury-liquidation-20261205-v2395', '港美 · 到期型國債ETF清盤回款'),
         ('hk_02819_yearly_cash', 'hk-02819-yearly-cash-20261205-v2396', '港股 · 02819港元債券與現金'),
         ('hk_cash_scheme_universe', 'hk-cash-scheme-universe-20261205-v2397', '港股 · 現金私有化要約及失敗風險'),
+        ('hk_cash_scheme_headlines', 'hk-cash-scheme-headlines-20261205-v2398', '港股 · 私有化公告覆蓋及失敗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
