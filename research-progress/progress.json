@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T04:01:36.708540+08:00",
+  "updated_at": "2026-12-06T04:12:02.488054+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · Nasdaq逾期與除牌時鐘",
+        "status": "snapshot",
+        "task": "2022–23年340份SEC原件；人工核20宗，14家書面恢復、5家除牌、1家暫停後決定被撤銷。已核公告較確認信最長晚16天；14場均有成交存在證據。尚未讀收益。"
+      },
       {
         "name": "美股 · Nasdaq補報帳戶回放",
         "status": "snapshot",
@@ -23689,7 +23694,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T04:01:38.033537+08:00",
+    "checked_at": "2026-12-06T04:12:03.777242+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23921,7 +23926,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T04:01:37.207854+08:00",
+    "checked_at": "2026-12-06T04:12:02.960850+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -24017,7 +24022,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "5698d47de2ef04270e84e4324cd1e13a8787d7cfafccfc6b793b6945efdc1423",
+    "mining_team": "375190cdf9b9114c649ed74ab1fb48212f1fd92b87e9c5e300eea75e141e3d4e",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25885,7 +25890,8 @@
     "us_asr_account_replay": "2dcaee263164df0b4006cd7e4f38ffaa8ac9dbd80705ffe3a50d0e01b9b5fdd0",
     "us_merger_termination_cash": "91f38bdafd5b13f6c39bd2ee12d05047b7b8ceb4a41ab89e2231794d964711d4",
     "us_nasdaq_filing_cure": "0cf5954505e6976cb04f4b3bdb08bbb17255e7739cd46627a3dedfde45dd8b2b",
-    "us_nasdaq_filing_cure_replay": "fd7e3804c52abc7dde111598c5253bde55879f1951985d03dec7ff3ff747ad07"
+    "us_nasdaq_filing_cure_replay": "fd7e3804c52abc7dde111598c5253bde55879f1951985d03dec7ff3ff747ad07",
+    "us_nasdaq_filing_deficiency_cohort": "80c7f31c51bac101454f5719171498a2643c70150ba1445d4f95fb4ea5edb64e"
   },
   "filing_event": {
     "sources": [
