@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:28:39.150749+08:00",
+  "updated_at": "2026-12-05T13:38:40.907522+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM一年定存門檻",
+        "status": "snapshot",
+        "task": "以渣打合資格一年3.10%為門檻。SPYM＋高騰三檔各僅勝2／5個非重疊年窗。儲備改定存，2／3萬各勝4／5，1萬不足起存額。"
+      },
+      {
+        "name": "美股 · 對沖基金借貸條件",
+        "status": "snapshot",
+        "task": "净收紧时选宽基，只有首季选小盘。六档费后全部失败，去最强季仍落后固定匹配，未开后段。"
+      },
+      {
+        "name": "港股 · 陽光房託續租差",
+        "status": "snapshot",
+        "task": "陽光房託00435零售續租相對寫字樓：2021–22八窗雙欄位及雙源開盤齊；正訊號2窗但只連續成1段，未達2段。三檔按現行整手的正窗預檢各1/2；未讀收益。"
+      },
       {
         "name": "港股 · 萬元定存實際公開報價",
         "status": "snapshot",
@@ -23319,7 +23334,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T13:28:43.479564+08:00",
+    "checked_at": "2026-12-05T13:38:42.457858+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23551,7 +23566,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T13:28:40.480334+08:00",
+    "checked_at": "2026-12-05T13:38:41.527839+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23647,7 +23662,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "59766724646ac277fb6244a17b39d5bb31a4e4e91ba355ecfbc8f332975f4250",
+    "mining_team": "09e47dbbaeb6b90dcfe17232926b2dd7ba2c75335a900cd324043d3561c5cfae",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25441,7 +25456,10 @@
     "hk_gaoteng_deposit_benchmark": "de8168eb66c7a77405e8dd2e2975bb03b5c463943e574063946bcecdb3f2fdce",
     "hk_distinct_market_v2372": "7af3ac6d47b890a9d605e7c11599242d30e9ded54f2190682ab9c0ce95f8ef94",
     "us_dot_cancellation_rotation": "ef35e7648d3abbde43a5c42e4ffc042345adb05d5dc21ac0936c047fa541711b",
-    "hk_bank_fixed_quote_conditions": "9247a7b8da0f00d72dbd209d6e322dbecf73025319196eeb976f5623fded70b3"
+    "hk_bank_fixed_quote_conditions": "9247a7b8da0f00d72dbd209d6e322dbecf73025319196eeb976f5623fded70b3",
+    "hk_sunlight_rent_gap": "bdb4cd7084127cd788206808eb8c4b6b9c40d6157a2563098e7b703ebeb5eef0",
+    "us_scoos_hedge_funding": "b8a69fb83629c26d17ad9f155ee7b9105aed64c18cd87d684c899d37dea242bc",
+    "us_spym_one_year_deposit_hurdle": "96f390a10046bda8c2f55e09d0ccccf97d3edffa34b89e60eb290ccb427ac5a1"
   },
   "filing_event": {
     "sources": [
