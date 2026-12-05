@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:11:33.472310+08:00",
+  "updated_at": "2026-12-05T10:19:38.802717+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "流程 · 弱市及後續實證分流",
+        "status": "snapshot",
+        "task": "21條首版回查。各本金2022有模擬成交且費後超現金：港股2/6、美股1/7；兩條歷史初過的美股規則後續均未晉級。"
+      },
+      {
+        "name": "美股 · 股市漲跌交替頻率",
+        "status": "snapshot",
+        "task": "宽基涨跌交替率过高时换短债，两个状态均有足够样本。五年三档费后均输固定SPYM，未通过弱市。"
+      },
+      {
+        "name": "港股 · 台積電營收與中國半導體",
+        "status": "snapshot",
+        "task": "台積電季末月營收同比正才買03191。2022弱市4/4皆正，三檔與無條件同窗持股完全相同，費後增量確定為0；一萬檔4/4窗均可備一手。"
+      },
       {
         "name": "紙面 · 股債收盤憑據續查",
         "status": "snapshot",
@@ -22972,7 +22987,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T10:11:34.754048+08:00",
+    "checked_at": "2026-12-05T10:19:40.066196+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23204,7 +23219,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T10:11:33.937533+08:00",
+    "checked_at": "2026-12-05T10:19:39.252517+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23300,7 +23315,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4292cc61a5b685bda728c026b52841488be8099c508585f93bc638a22b7262d8",
+    "mining_team": "1c1407764c27c715c057fd4aa679b97a05da2537c4020f9c3fbe77be6370ef35",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25026,7 +25041,10 @@
     "hk_gaoteng_accumulation_mirrored_cash": "e02dff65b81c3c73204a87fce95d9bcc2fa40a94dad009a1078d7795e8b53d2f",
     "hk_vix_skew_joint_decline": "853001b82020b0b96ed2951733749cc3aabf17b94f7b75068ae5b9980cb4c441",
     "us_broad_volume_time_concentration": "fdce8a3f98aa2ff0e0214dd1b29ee5b47d966e2e6e79055c2879e6c1151595a2",
-    "us_dec04_issuer_close_followup": "e29657a38c3fbf877f35f13ea5705be9e6a76e8af84455c80f3d814934e766ee"
+    "us_dec04_issuer_close_followup": "e29657a38c3fbf877f35f13ea5705be9e6a76e8af84455c80f3d814934e766ee",
+    "hk_tsmc_chip_annual_sales": "3d84ae73cf71198eb8318648848a4e751cbd686530454cbee6301196a191f70e",
+    "us_quarterly_sign_runs": "11565ef6e84f3d78a0c1f5768626ee79e51d5f6434e804514596d178dc52991a",
+    "recent_weak_market_screen_trace": "b47943bbc65af158d16bad480813b288c532fac342df993f530735a1d0d0be9e"
   },
   "filing_event": {
     "sources": [
