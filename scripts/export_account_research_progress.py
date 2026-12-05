@@ -7108,6 +7108,7 @@ def main():
         ('us_xsd_soxx_weighting', 'us-xsd-soxx-weighting-20261206-v2461', '美股 · 半導體ETF權重比較'),
         ('us_xsd_soxx_account_replay', 'us-xsd-soxx-account-replay-20261206-v2462', '美股 · 半導體ETF整股帳戶'),
         ('us_implied_correlation_term_pair', 'us-implied-correlation-term-spym-rsp-20261206-v2463', '美股 · 隱含相關期限差'),
+        ('hk_03034_quarter_budget_capacity', 'hk-03034-quarter-budget-capacity-20261206-v2464', '港股 · 03034小倉成交容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
