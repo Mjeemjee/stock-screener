@@ -7061,6 +7061,7 @@ def main():
         ('us_rwl_revenue_weight', 'us-rwl-revenue-weight-20261205-v2413', '美股 · 標普營收加權與集中度'),
         ('us_emxc_fixed_exclusion', 'us-emxc-fixed-exclusion-20261205-v2414', '美股 · EMXC新興市場配置'),
         ('us_emxc_risk_attribution', 'us-emxc-risk-attribution-20261205-v2415', '美股 · EMXC雙源風險與前向規則'),
+        ('us_emxc_open_readiness', 'us-emxc-open-readiness-20261205-v2416', '美股 · EMXC首場開盤預檢'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
