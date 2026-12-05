@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:04:59.959938+08:00",
+  "updated_at": "2026-12-05T10:11:33.472310+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "紙面 · 股債收盤憑據續查",
+        "status": "snapshot",
+        "task": "10:08 VTI/BIL兩張12/04正式收盤票仍缺；三發行人的相關頁面日期仍12/03，已獨核。"
+      },
+      {
+        "name": "美股 · 寬基成交量時間集中度",
+        "status": "snapshot",
+        "task": "用宽基成交量集中度切换股票和短债，早段胜配平、晚段和去最佳后都输，三档未晋级。"
+      },
+      {
+        "name": "港股 · 美股波動及尾部定價回落",
+        "status": "snapshot",
+        "task": "美股VIX和SKEW同降後買03067，35個月窗均可評且1萬足一手。2022有2筆較現金好，2023–24有6筆但1/2/3萬淨虧549/609/588港元且輸同敞口。"
+      },
       {
         "name": "歷史 · 高騰累積與派息提款時點",
         "status": "snapshot",
@@ -22957,7 +22972,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T10:05:01.212805+08:00",
+    "checked_at": "2026-12-05T10:11:34.754048+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23189,7 +23204,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T10:05:00.425537+08:00",
+    "checked_at": "2026-12-05T10:11:33.937533+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23285,7 +23300,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "917ebe1c6130a4ec004daf8a3808bfc211db2bd49e3865e4816466528d410655",
+    "mining_team": "4292cc61a5b685bda728c026b52841488be8099c508585f93bc638a22b7262d8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25008,7 +25023,10 @@
     "us_new_home_two_timely_quarters": "2c722e46d14d72af102d6cd8459afe383ebb6bca8c3f8c5d076f61bd67058e1d",
     "hk_reit_office_retail_divergence": "9912ef25bed517c141ae9e51f0bc4156243dbf4787ccc86c78b1e56c35305920",
     "us_commodity_gold_monthly_breadth": "cb421bb1b7a61e8354337d29a8eeb569249697ed50f229792b5736423570c733",
-    "hk_gaoteng_accumulation_mirrored_cash": "e02dff65b81c3c73204a87fce95d9bcc2fa40a94dad009a1078d7795e8b53d2f"
+    "hk_gaoteng_accumulation_mirrored_cash": "e02dff65b81c3c73204a87fce95d9bcc2fa40a94dad009a1078d7795e8b53d2f",
+    "hk_vix_skew_joint_decline": "853001b82020b0b96ed2951733749cc3aabf17b94f7b75068ae5b9980cb4c441",
+    "us_broad_volume_time_concentration": "fdce8a3f98aa2ff0e0214dd1b29ee5b47d966e2e6e79055c2879e6c1151595a2",
+    "us_dec04_issuer_close_followup": "e29657a38c3fbf877f35f13ea5705be9e6a76e8af84455c80f3d814934e766ee"
   },
   "filing_event": {
     "sources": [
