@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T08:05:30.282862+08:00",
+  "updated_at": "2026-12-05T08:13:01.731964+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 小型股策略費用拆解",
+        "status": "snapshot",
+        "task": "小型股修復：同時替兩臂移除固定每票費，三檔相對全SGOV由負轉正。整股台階亦影響差額，保留原費後篩退。"
+      },
+      {
+        "name": "美股 · 納指核心配息股搭配",
+        "status": "snapshot",
+        "task": "固定QQQM和短债，按半年协方差选择VIG或DGRO。首段三次都选DGRO，未通过双向门。"
+      },
+      {
+        "name": "港股 · A50與產業GDP初值",
+        "status": "snapshot",
+        "task": "中国GDP第三产业相对第二产业→A50。16窗齐，三档早3晚5笔。六格均输现金，去最佳两段均输同敞口。"
+      },
       {
         "name": "紙面 · 港股回購12月4日收盤",
         "status": "snapshot",
@@ -22732,7 +22747,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T08:05:31.697225+08:00",
+    "checked_at": "2026-12-05T08:13:03.038035+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -22964,7 +22979,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T08:05:30.777337+08:00",
+    "checked_at": "2026-12-05T08:13:02.205473+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23060,7 +23075,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "749c553e0006e17fcfdd86f87f364bb719f44dc6c527bcbecbe5e2e9f13274e2",
+    "mining_team": "09ca3d5070419ef3d1e0e762e2dfb328d9e3f52752292966c67f429ed4b4efd6",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24738,7 +24753,10 @@
     "us_sgov_payable_check": "26327ea23f65b6c62ba7ee303300ebba19a45fa08dd8962286b582b27a51dea3",
     "hk_long_holiday_exit": "67399097996ebe61cfb0a9adea37010ae587a4582480e77ceabcb7ffdf577f87",
     "us_smallcap_downside_recovery": "be9954ae4d97ccd45efc6b9fcdb247cf2fa1a21c0d48bbefd6060a63e17adce6",
-    "hk_buyback_dec04_timed_mark": "e68cf80fb3ffa00740f4c4ec91a5f88a62cb33ea2c0f8fe3ecbb0cd2fb807235"
+    "hk_buyback_dec04_timed_mark": "e68cf80fb3ffa00740f4c4ec91a5f88a62cb33ea2c0f8fe3ecbb0cd2fb807235",
+    "hk_a50_sector_gdp_release": "e309f1aeaf5bd336e277e008b804853d8932a963a7beeafb95b57cb5a6fe2a46",
+    "us_dividend_core_covariance": "4f4aa936999033efd191e59e46740a89f71151fda79235f9a1ce9e0fc63de247",
+    "us_smallcap_fixed_cost": "e964f36fe887ec077304fcde02e9f9d744d49576699971ab3b314fb14abdf488"
   },
   "filing_event": {
     "sources": [
