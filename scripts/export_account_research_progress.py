@@ -7070,6 +7070,7 @@ def main():
         ('hk_director_cluster_qualification', 'hk-director-cluster-qualification-20261206-v2422', '港股 · 雙董事場內增持'),
         ('hk_director_within_stock', 'hk-director-within-stock-20261206-v2423', '港股 · 雙董事同股對照'),
         ('us_revenue_guidance_revision', 'us-revenue-guidance-revision-20261206-v2424', '美股 · 年度營收指引修訂'),
+        ('us_revenue_guidance_five_session', 'us-revenue-guidance-five-session-20261206-v2425', '美股 · 營收指引五場檢驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
