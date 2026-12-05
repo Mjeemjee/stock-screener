@@ -7087,6 +7087,7 @@ def main():
         ('hk_hshare_sale_clocks', 'hk-hshare-circulation-sale-clocks-20261206-v2439', '港股 · H股全流通首個可賣日'),
         ('us_etf_index_switch', 'us-etf-index-switch-20261206-v2440', '美股 · 普通ETF更換跟蹤指數'),
         ('us_mutual_etf_first_nav', 'us-mutual-etf-first-nav-20261206-v2441', '美股 · 共同基金轉ETF首場折溢價'),
+        ('hk_topup_placing_source', 'hk-topup-placing-source-20261206-v2442', '港股 · 先舊後新配售完成'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
