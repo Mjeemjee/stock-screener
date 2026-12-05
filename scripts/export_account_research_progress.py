@@ -7059,6 +7059,7 @@ def main():
         ('us_treasury_barbell', 'us-treasury-barbell-20261205-v2411', '美股 · 長短端國債靜態配置'),
         ('us_wti_wrapper', 'us-wti-wrapper-20261205-v2412', '美股 · WTI期限配置與開倉資格'),
         ('us_rwl_revenue_weight', 'us-rwl-revenue-weight-20261205-v2413', '美股 · 標普營收加權與集中度'),
+        ('us_emxc_fixed_exclusion', 'us-emxc-fixed-exclusion-20261205-v2414', '美股 · EMXC新興市場配置'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

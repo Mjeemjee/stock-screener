@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T23:01:07.371987+08:00",
+  "updated_at": "2026-12-05T23:09:45.479849+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EMXC新興市場配置",
+        "status": "snapshot",
+        "task": "EMXC四成倉雙源主窗48/48、2026單源12/12；去2021股票腿累計73.36%輸IEMG 74.95%，保留歷史候選待國家集中與執行復核。"
+      },
       {
         "name": "美股 · 標普營收加權與集中度",
         "status": "snapshot",
@@ -23514,7 +23519,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T23:01:08.757575+08:00",
+    "checked_at": "2026-12-05T23:09:46.927701+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23746,7 +23751,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T23:01:07.878160+08:00",
+    "checked_at": "2026-12-05T23:09:46.029706+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23842,7 +23847,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "281180d91f5ce6f2e0c3f9557f201e9b0e024b48f8cdfe3a1546d74df6fcb06c",
+    "mining_team": "ac5d8176f915bec8ceabe01c5b569d3818ec9bdc335583021931c66d1172e3e0",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25675,7 +25680,8 @@
     "hk_hsi_inclusion": "f652138c0406045410be63ed07295c5afaf5224725ce8a556fa8096a32840c00",
     "us_treasury_barbell": "ed0eb0b0017645dc9ab14c190f5b186d0f020a402d71433de28d0643779cf92a",
     "us_wti_wrapper": "9bfb0ddcd2051e54551bd88e0628f58ac6c82a187e5e155a8a61864d6550463f",
-    "us_rwl_revenue_weight": "fdbfc5e7500afa907779f01f0f1ad3365c89dd003ca2f6da40bdbebe5d1f9fa5"
+    "us_rwl_revenue_weight": "fdbfc5e7500afa907779f01f0f1ad3365c89dd003ca2f6da40bdbebe5d1f9fa5",
+    "us_emxc_fixed_exclusion": "255ff9c19ab046a600cc6e27601c6305427b59db2befbfa2a7b252e97e785f69"
   },
   "filing_event": {
     "sources": [
