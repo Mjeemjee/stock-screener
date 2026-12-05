@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:47:38.187064+08:00",
+  "updated_at": "2026-12-05T13:51:31.817964+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 應收賬款因子補標結論",
+        "status": "snapshot",
+        "task": "SPGI及DHR補15格，應收占營收下降因子7／9月可評：RankIC +0.022，較低比例對照毛收益少0.60百分點，去最佳少1.90，停止晉級。"
+      },
+      {
+        "name": "美股 · DHR歷史毛收益補證",
+        "status": "snapshot",
+        "task": "DHR七个60场缺失标签完成原价与每股0.25美元分派复核，保留原冻结资格及原有两个标签。"
+      },
       {
         "name": "美股 · 應收賬款佔比下降",
         "status": "snapshot",
@@ -23349,7 +23359,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T13:47:39.719421+08:00",
+    "checked_at": "2026-12-05T13:51:33.092706+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23581,7 +23591,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T13:47:38.733909+08:00",
+    "checked_at": "2026-12-05T13:51:32.286796+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23677,7 +23687,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "4f842ef8fff33584e394475abf0c1893fad8a5b099acbaf59bbacba74900bcf5",
+    "mining_team": "05042a8a6734e0a3447013b1b7ac3a5032102dbc0b0fe725b25860ca94bd20f8",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25477,7 +25487,9 @@
     "us_spym_one_year_deposit_hurdle": "96f390a10046bda8c2f55e09d0ccccf97d3edffa34b89e60eb290ccb427ac5a1",
     "hk_pbc_mlf_change": "4b5c06a9fa0f6af170b80aed0d02f98a9b20efd91d5f524dd0f8a1ae15791334",
     "us_spym_variance_ratio": "4fb6be7d019b2ba43781550b2ba5759d71121802a28a97d0fc82a9e62595ecf8",
-    "us_voo_receivable_intensity": "1d6bf9a96e89fddd4ffdcbc4da5623e5f7bef51d4af8e1fa6b2ce65ea7fbbe1e"
+    "us_voo_receivable_intensity": "1d6bf9a96e89fddd4ffdcbc4da5623e5f7bef51d4af8e1fa6b2ce65ea7fbbe1e",
+    "us_dhr_2022_label_sources": "eb001ddb019c40970744e95e5c97a6881d591f9f3840eb866b7843b3e3a08e98",
+    "us_voo_receivable_label_review": "b7f5b0487b9816f71ed47dc09a02323df2c6499ed45590e6493a184331f3bc75"
   },
   "filing_event": {
     "sources": [
