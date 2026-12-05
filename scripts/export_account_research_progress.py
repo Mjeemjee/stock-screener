@@ -7091,6 +7091,7 @@ def main():
         ('hk_topup_placing_price_replay', 'hk-topup-placing-price-replay-20261206-v2443', '港股 · 配售價下方五場回放'),
         ('us_asr_first_disclosure', 'us-asr-first-disclosure-20261206-v2444', '美股 · 已簽加速回購首披露'),
         ('us_asr_account_replay', 'us-asr-account-replay-20261206-v2445', '美股 · 已簽加速回購雙窗回放'),
+        ('us_merger_termination_cash', 'us-merger-termination-cash-20261206-v2446', '美股 · 併購終止現金實收'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
