@@ -7011,6 +7011,9 @@ def main():
         ('hk_vix_term_slope_03110', 'hk-distinct-screen-20261205-v2363', '港股 · 波動率期限差與03110'),
         ('us_empire_orders_delivery', 'us-distinct-screen-20261205-v2364', '美股 · 紐約製造新訂單及交貨'),
         ('us_spym_historical_reserve_recovery', 'us-spym-historical-reserve-recovery-20261205-v2365', '美股 · SPYM小倉回撤與修復'),
+        ('hk_03195_holding_overlap', 'hk-distinct-screen-20261205-v2366', '港股 · 03195非重疊持有驗證'),
+        ('us_bls_job_creation_closure', 'us-distinct-screen-20261205-v2367', '美股 · 開業新增及關閉損失職位'),
+        ('us_vti_bil_clock_preflight', 'us-vti-bil-clock-preflight-20261205-v2368', '美股 · 五秒旁證本機時鐘'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
