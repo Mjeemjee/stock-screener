@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:51:31.817964+08:00",
+  "updated_at": "2026-12-05T13:59:42.332842+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · 短期美債與港元有息現金",
+        "status": "snapshot",
+        "task": "SGOV與SPTS整股重算96格。SGOV 2022各檔全輸港元貨基，2023–25壓力稅費全輸，零分派稅費才全勝；雙源及獨核一致。"
+      },
+      {
+        "name": "美股 · 寬基月度下破收回",
+        "status": "snapshot",
+        "task": "宽基跌破前月低点后收复前月中点时切至SPYM。2022–23固定现金胜三档，2024–25虽均净正但落后固定股袖，去最佳月仍输匹配。"
+      },
+      {
+        "name": "港股 · 恒科收市競價折價",
+        "status": "snapshot",
+        "task": "恒科03067月末競價折價：2024年早段27日有22合格、8/9窗、三段無重疊。1/2/3萬費後−988／−1774／−2548港元，均輸高騰和同敞口；晚段未評。"
+      },
       {
         "name": "美股 · 應收賬款因子補標結論",
         "status": "snapshot",
@@ -23359,7 +23374,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T13:51:33.092706+08:00",
+    "checked_at": "2026-12-05T13:59:43.654882+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23591,7 +23606,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T13:51:32.286796+08:00",
+    "checked_at": "2026-12-05T13:59:42.819261+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23687,7 +23702,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "05042a8a6734e0a3447013b1b7ac3a5032102dbc0b0fe725b25860ca94bd20f8",
+    "mining_team": "ac38b6f53fa71531d4de0f086cb51f036ff6617562cae26a318b378eb261ea02",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25489,7 +25504,10 @@
     "us_spym_variance_ratio": "4fb6be7d019b2ba43781550b2ba5759d71121802a28a97d0fc82a9e62595ecf8",
     "us_voo_receivable_intensity": "1d6bf9a96e89fddd4ffdcbc4da5623e5f7bef51d4af8e1fa6b2ce65ea7fbbe1e",
     "us_dhr_2022_label_sources": "eb001ddb019c40970744e95e5c97a6881d591f9f3840eb866b7843b3e3a08e98",
-    "us_voo_receivable_label_review": "b7f5b0487b9816f71ed47dc09a02323df2c6499ed45590e6493a184331f3bc75"
+    "us_voo_receivable_label_review": "b7f5b0487b9816f71ed47dc09a02323df2c6499ed45590e6493a184331f3bc75",
+    "hk_cas_discount_reversal": "1915bdbf409582d3da05c32c2bb3af36142f2092ea571c6754e7f854b769ca88",
+    "us_month_low_midpoint_reclaim": "d7cd52cd0b5101348b21dfb2fffab2093638143f40841e07464c23ad3b59e9d2",
+    "us_short_treasury_hkd_cash_paired": "98f325682fef4162b3d0ee0859745751b34ddcf1d3b2222dbb96389b1dee4a2a"
   },
   "filing_event": {
     "sources": [
