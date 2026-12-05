@@ -6983,6 +6983,9 @@ def main():
         ('hk_nonmanufacturing_jobs_sales_prices', 'hk-distinct-screen-20261205-v2335', '港股 · 非製造業用工與售價'),
         ('us_japan_intervention_hedged_equities', 'us-distinct-screen-20261205-v2336', '美股 · 日本匯市干預與股市對沖'),
         ('us_recent_ticket_cost_counterfactual', 'us-recent-ticket-cost-counterfactual-20261205-v2337', '美股 · 固定交易費反事實'),
+        ('hk_sino_biopharma_regulatory_event', 'hk-distinct-screen-20261205-v2338', '港股 · 中生製藥批准與臨床公告'),
+        ('us_nonfinancial_cp_maturity_mix', 'us-distinct-screen-20261205-v2339', '美股 · 非金融票據期限結構'),
+        ('recent_weak_market_economic_triage', 'recent-economic-screen-diagnostics-20261205-v2340', '流程 · 最近十八條經濟性篩選'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
