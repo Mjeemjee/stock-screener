@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T21:54:28.960173+08:00",
+  "updated_at": "2026-12-05T22:05:36.506329+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · AVUV三隻基金同帳復算",
+        "status": "snapshot",
+        "task": "AVUV晚窗同帳雙源，壓力1萬及3萬各0/12，2萬12/12，但2萬按實際投入歸一後24/24輸IWM，暫緩前向。"
+      },
       {
         "name": "美股 · AVUV小盤價值同類對照",
         "status": "snapshot",
@@ -23479,7 +23484,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T21:54:32.424977+08:00",
+    "checked_at": "2026-12-05T22:05:45.135311+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23711,7 +23716,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T21:54:30.276973+08:00",
+    "checked_at": "2026-12-05T22:05:39.204887+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23807,7 +23812,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ea213905e1548ea474a3a7e51a7658b3d60fe80cb094782a97827e0e460ba7bb",
+    "mining_team": "2327aa28914b2e3c726a1ae21f74520b449188f9dee3c8ec4d379feb6a522f42",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25633,7 +25638,8 @@
     "us_exus_dividend_yield_stability": "493f0f186e66065cbe48a9a84a7ab30a77ed3a3bb4fd4fbd75c5d5120025f7ab",
     "us_exus_quality": "6bd7cf71ccdfb672698076e08a24382a3b42dc21b938f3dbacce73e1cc75cf3e",
     "us_jpst_carry": "8006e5418f509bec697b3c21bfb7cd3e03dcfe981c52e5afe65b75fe824e5dc0",
-    "us_avuv_iwn_match": "56a4a59af12b59ed467c9542dddd355d2ba0e0deb6f54aaed485cbc8afcbd1fb"
+    "us_avuv_iwn_match": "56a4a59af12b59ed467c9542dddd355d2ba0e0deb6f54aaed485cbc8afcbd1fb",
+    "us_avuv_unified": "87dda47b85d687e858394ce1b5f124f47b2ecd12349d86c5b50383024dbfbf90"
   },
   "filing_event": {
     "sources": [
