@@ -6961,6 +6961,9 @@ def main():
         ('hk_jewelry_product_divergence', 'hk-distinct-screen-20261205-v2313', '港股 · 周大福金飾與其他首飾'),
         ('us_staples_cash_dividend_coverage', 'us-distinct-screen-20261205-v2314', '美股 · 消費股現金分紅覆蓋'),
         ('us_dec04_original_evidence', 'us-dec04-original-evidence-20261205-v2315', '紙面 · 12月4日原收盤憑據'),
+        ('hk_excavator_export_offset', 'hk-distinct-screen-20261205-v2316', '港股 · 挖掘機出口抵銷內需下滑'),
+        ('us_aud_cad_asset_manager_positioning', 'us-distinct-screen-20261205-v2317', '美股 · 澳元與加元資管機構持倉'),
+        ('hk_weak_market_calendar_boundary', 'hk-weak-calendar-boundary-20261205-v2318', '流程 · 港股弱市跨年窗口核對'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
