@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T19:56:30.521604+08:00",
+  "updated_at": "2026-12-05T20:02:19.286466+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 恒科領先後A50追趕",
+        "status": "snapshot",
+        "task": "港股科技較A50上季領先後半倉A50，八窗雙源、兩觸發，三檔費後−451／−998／−1602港元，均輸現金及同敞口，篩退。"
+      },
       {
         "name": "美股 · 週期行業強弱雙確認",
         "status": "snapshot",
@@ -23404,7 +23409,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T19:56:32.711058+08:00",
+    "checked_at": "2026-12-05T20:02:21.131246+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23636,7 +23641,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T19:56:31.321280+08:00",
+    "checked_at": "2026-12-05T20:02:19.958480+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23732,7 +23737,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "0878e97d0cf2c574051c56434440c4f60c6e5e4fffe28a2e54fea1f5bdfc2ad5",
+    "mining_team": "618543f7c3bf40c4f2ae4379e9db7c23131ad945b7eb2a4d3ab0ee2651606ae5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25543,7 +25548,8 @@
     "paper_resume_dec04": "f15a7b8c71ce6c6f0c82e345aebac1db6028f50d64c8e16bac1307725e3eae53",
     "hk_hktdc_export_value_confirm": "602b962ec92d490f7a4fa22f5d8043d28faf1cd59b671272dad581149e6f9c44",
     "us_sgov_quarter_hkd": "98271eb6afad1db39f54fe0c66d62c10c9bb371aeb46a8803a5913162733b498",
-    "us_cycle_defensive_concordance": "3c5fef638bbdd22cffc454c3586abca334a177826f82fe79ebc1cebd5530a3cb"
+    "us_cycle_defensive_concordance": "3c5fef638bbdd22cffc454c3586abca334a177826f82fe79ebc1cebd5530a3cb",
+    "hk_a50_tech_relative_gap": "3eb5d3db535c0b11ffd5e140ff3f0bc930d6467ca86ddd3d86f79cfd5f7f7b68"
   },
   "filing_event": {
     "sources": [

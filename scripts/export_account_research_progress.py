@@ -7037,6 +7037,7 @@ def main():
         ('hk_hktdc_export_value_confirm', 'hk-distinct-screen-20261205-v2386', '港股 · 出口信心與貿易價值'),
         ('us_sgov_quarter_hkd', 'us-sgov-quarter-hkd-20261205-v2390', '港美 · SGOV三個月換匯與現金'),
         ('us_cycle_defensive_concordance', 'us-cycle-defensive-concordance-20261205-v2391', '美股 · 週期行業強弱雙確認'),
+        ('hk_a50_tech_relative_gap', 'hk-a50-tech-relative-gap-20261205-v2392', '港股 · 恒科領先後A50追趕'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
