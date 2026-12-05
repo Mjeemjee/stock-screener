@@ -7118,6 +7118,7 @@ def main():
         ('hk_buyback_cost_anchor_history', 'hk-buyback-cost-anchor-extension-20261206-v2471', '港股 · 回購成本費後診斷'),
         ('hk_buyback_september_inputs', 'hk-buyback-september-inputs-20261206-v2472', '港股 · 回購成本第三月驗證'),
         ('us_form4_early_exercise', 'us-form4-early-exercise-20261206-v2473', '美股 · 提前現金行權留股'),
+        ('us_cboe_tape_concentration', 'us-cboe-tape-concentration-20261206-v2474', '美股 · 場內成交集中度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
