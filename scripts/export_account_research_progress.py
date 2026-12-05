@@ -7084,6 +7084,7 @@ def main():
         ('us_dual_class_calendar_sunset', 'us-dual-class-calendar-sunset-20261206-v2436', '美股 · 雙層投票權到期'),
         ('us_otc_nasdaq_uplisting', 'us-otc-nasdaq-uplisting-20261206-v2437', '美股 · OTC 轉 Nasdaq'),
         ('us_bank_uplisting_earlier', 'us-bank-uplisting-earlier-20261206-v2438', '美股 · 社區銀行轉板歷史復核'),
+        ('hk_hshare_sale_clocks', 'hk-hshare-circulation-sale-clocks-20261206-v2439', '港股 · H股全流通首個可賣日'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
