@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:17:09.112073+08:00",
+  "updated_at": "2026-12-05T11:25:49.870879+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 歷史股池兩年經營現金流",
+        "status": "snapshot",
+        "task": "歷史VOO池2022九個60場窗口。兩年經營現金流底線RankIC −0.1185，較單年對照毛差−0.731個百分點，未過。"
+      },
+      {
+        "name": "美股 · 醫保實際賠付與保費",
+        "status": "snapshot",
+        "task": "用两家医保公司的赔付／保费变化，2022年前三季选宽基、末季选医疗。三档均亏，删最强季度仍输匹配，按预设门不进入后段。"
+      },
+      {
+        "name": "港股 · 製造業在手與新訂單",
+        "status": "snapshot",
+        "task": "製造業在手單升、新單降才買02823。2022年12窗全可評，三次模型成交來自兩份原報；三檔扣費淨虧587／1,094／1,609港元，輸現金及同敞口。"
+      },
       {
         "name": "美股 · 歷史股池每週相對強勢",
         "status": "snapshot",
@@ -23089,7 +23104,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T11:17:13.200236+08:00",
+    "checked_at": "2026-12-05T11:25:51.207359+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23321,7 +23336,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T11:17:10.272578+08:00",
+    "checked_at": "2026-12-05T11:25:50.359715+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23417,7 +23432,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1350314e7e73d6af489c41f29557a3663b52881e63886bb2fbcfb0e5113bcc78",
+    "mining_team": "32d7a91cc5e303245ede184f2f70700fd1fbe3ae3a69cad7872e43b1e6ef6af3",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25165,7 +25180,10 @@
     "us_dec04_price_first": "dae6a3345cc1eb56216a23ec8e07945b4249da0fd71719d493abaaffc5cf3b89",
     "hk_budweiser_volume_revenue": "24b2f8ac6b1d81ecc55db58605ab7de2bf7e474c31f5841bbb30396d51efbacc",
     "us_deferred_revenue_term_share": "8c74f294a336849f83eced41937901a707a7d22d89deb2120047fc2ba50cfa98",
-    "us_voo_relative_week_consistency": "c106434c2fe85d8b5d172a4aec17e3e540a4bbdbd8b3404bd1757b50321136e3"
+    "us_voo_relative_week_consistency": "c106434c2fe85d8b5d172a4aec17e3e540a4bbdbd8b3404bd1757b50321136e3",
+    "hk_manufacturing_order_backlog": "1901ac5c5129175cf16bc011d8ec54f8685d3fe553030fa1d856533c309ca9d1",
+    "us_health_benefit_ratio_shift": "948096eedf38c645dae1dcf95f434c1f416e5e78de1be534cf61347f6708fb70",
+    "us_voo_operating_cash_floor": "7eea9f48d4a858f5c9fddcd852a7e0635b2668bd20ea325e2659fbaa17843bc8"
   },
   "filing_event": {
     "sources": [

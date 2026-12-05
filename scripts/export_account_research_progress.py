@@ -6974,6 +6974,9 @@ def main():
         ('hk_budweiser_volume_revenue', 'hk-distinct-screen-20261205-v2326', '港股 · 百威亞太銷量與收入'),
         ('us_deferred_revenue_term_share', 'us-distinct-screen-20261205-v2327', '美股 · 科技企業遞延收入期限'),
         ('us_voo_relative_week_consistency', 'us-voo-relative-week-consistency-20261205-v2328', '美股 · 歷史股池每週相對強勢'),
+        ('hk_manufacturing_order_backlog', 'hk-distinct-screen-20261205-v2329', '港股 · 製造業在手與新訂單'),
+        ('us_health_benefit_ratio_shift', 'us-distinct-screen-20261205-v2330', '美股 · 醫保實際賠付與保費'),
+        ('us_voo_operating_cash_floor', 'us-voo-operating-cash-floor-20261205-v2331', '美股 · 歷史股池兩年經營現金流'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
