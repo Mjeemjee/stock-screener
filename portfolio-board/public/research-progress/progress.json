@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T07:28:30.959094+08:00",
+  "updated_at": "2026-12-06T07:35:19.947129+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 牛熊證成交構成",
+        "status": "snapshot",
+        "task": "95月訊號，主場93窗；同倉早段−5.75、晚段−0.45個百分點。03115改手後一萬檔25%倉不夠一手，未進紙面。"
+      },
       {
         "name": "美股 · 場內成交集中度",
         "status": "snapshot",
@@ -23814,7 +23819,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T07:28:32.256175+08:00",
+    "checked_at": "2026-12-06T07:35:21.294349+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24046,7 +24051,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T07:28:31.447789+08:00",
+    "checked_at": "2026-12-06T07:35:20.435649+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26035,7 +26040,8 @@
     "hk_buyback_cost_anchor_history": "9bc19cf398e4ae9e6b751a1ebd6ca510c1cd23920d521be6bf721471b1d3c60b",
     "hk_buyback_september_inputs": "f2538b39e843ce9c24835db5dfd9bad4caecb4d7719309df3be39ab281d98e27",
     "us_form4_early_exercise": "70982ad2acaee3b8a50909a94f3141aa6859c0ef84a273cb1c1034afb94f7668",
-    "us_cboe_tape_concentration": "8e84bc654686cde4f563d9ce4387ed22fe5bcb3f5a2d1ed0ce673c827b2983e7"
+    "us_cboe_tape_concentration": "8e84bc654686cde4f563d9ce4387ed22fe5bcb3f5a2d1ed0ce673c827b2983e7",
+    "hk_cbbc_turnover_composition": "3558ade37950f4fdd10919e393b43112f217fdb90eb0dbe39fb0b7ab4dfd4dbb"
   },
   "filing_event": {
     "sources": [
