@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:54:40.362171+08:00",
+  "updated_at": "2026-12-05T11:08:41.422738+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9017,6 +9017,26 @@
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
       {
+        "name": "紙面 · 12月4日行情先行復核",
+        "status": "snapshot",
+        "task": "11:06短債雙源收盤齊、尚待發行人，原帳9場。VTI/BIL兩票均已封，12/07 22:35:00–05公開旁證。"
+      },
+      {
+        "name": "美股 · 2022年橫截面來源覆蓋",
+        "status": "snapshot",
+        "task": "2022年11个月120股原名单×月1320格，1316格有127根连续价量及两端开盘。旧行动/股息边界及特征完整性守门后1226格仅可单源历史诊断，未计算收益。"
+      },
+      {
+        "name": "美股 · 消費融資渠道份額",
+        "status": "snapshot",
+        "task": "用金融公司相对信用合作社的非循环贷款余额决定XLY或SPYM。2022十二次均为SPYM，等同固定宽基与短票；停止后段。"
+      },
+      {
+        "name": "港股 · 兩隻ETF輪流單票",
+        "status": "snapshot",
+        "task": "A50與港股高息按月輪流單票對比每月雙票。早段12/12合格，三檔平均可省顯性費352–849港元，但六個相位及本金組合均淨虧且輸高騰。"
+      },
+      {
         "name": "美股 · 40股跌後恢復",
         "status": "snapshot",
         "task": "富途40股兩段各35月。跌後恢復RankIC約0.026／0.031，前組較普通動量早段−0.517、晚段+0.282百分點，毛篩未過。"
@@ -17917,6 +17937,13 @@
         "from": "2026-12-03T16:30:00+08:00",
         "until": "2026-12-04T09:00:00+08:00",
         "detail": "盘前纸面条件已封存。盘后比对港交所日报和腾讯行情，再核当日普通竞价价格和数量。"
+      },
+      {
+        "id": "us-vti-bil-dec07-book",
+        "title": "VTI／BIL · 连续盘盘口旁证",
+        "from": "2026-12-07T22:35:00+08:00",
+        "until": "2026-12-07T22:35:05+08:00",
+        "detail": "两张双源前收票已封。按 BZX、EDGX 的冻结顺序核验公开买卖盘，盘口旁证不计策略收益。"
       }
     ]
   },
@@ -23047,7 +23074,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T10:54:41.627567+08:00",
+    "checked_at": "2026-12-05T11:08:42.728208+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23279,7 +23306,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T10:54:40.826511+08:00",
+    "checked_at": "2026-12-05T11:08:41.928141+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23375,7 +23402,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "70736e5e399302a75bbb95832d1548503cc2507ee53bdfb34f88799d22e0847e",
+    "mining_team": "824f32ccd90390c0253152cd9fc999a8755115f5b718c40668a2ec395a8c17f5",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25116,7 +25143,11 @@
     "hk_weak_market_calendar_boundary": "7d77584986f261047bb53addd5fba2eb0d35751a4ee18aba0b2dc9f4e75cd554",
     "hk_cosmetics_relative_retail": "ab12eef99be44b3b277e4e111210fb0956e02eb3ba7c9e5b052fb706c8497b25",
     "us_finished_primary_capacity_gap": "2916d6d343f4b55781ba5e83970f4cf271bcb52be5b335c5cdce311db9bf2104",
-    "us_idiosyncratic_recovery_panel": "a38b749e64cf379f0dd089d57fd5f530054e513383c20de58afa0ecec448bab6"
+    "us_idiosyncratic_recovery_panel": "a38b749e64cf379f0dd089d57fd5f530054e513383c20de58afa0ecec448bab6",
+    "hk_small_cap_alternating_etf_tickets": "c31468337f5cf3cd825f7ead66edbfae54adef49ffc59c1cfe93726cbf5eff5e",
+    "us_consumer_financing_share": "c0a198bcfec31c1d6df91430a50bf161677d6cf569d663775e49a76fce6f09b9",
+    "us_historical_cross_section_source": "7199405b2742515c532f4bd5bd5e970884b859188588be2c6fb2565449afa5c5",
+    "us_dec04_price_first": "dae6a3345cc1eb56216a23ec8e07945b4249da0fd71719d493abaaffc5cf3b89"
   },
   "filing_event": {
     "sources": [

@@ -6967,6 +6967,10 @@ def main():
         ('hk_cosmetics_relative_retail', 'hk-distinct-screen-20261205-v2319', '港股 · 化妝品零售與莎莎'),
         ('us_finished_primary_capacity_gap', 'us-distinct-screen-20261205-v2320', '美股 · 製成品與原材料產能差'),
         ('us_idiosyncratic_recovery_panel', 'us-idiosyncratic-recovery-panel-20261205-v2321', '美股 · 40股跌後恢復'),
+        ('hk_small_cap_alternating_etf_tickets', 'hk-distinct-screen-20261205-v2322', '港股 · 兩隻ETF輪流單票'),
+        ('us_consumer_financing_share', 'us-distinct-screen-20261205-v2323', '美股 · 消費融資渠道份額'),
+        ('us_historical_cross_section_source', 'us-historical-cross-section-source-20261205-v2325', '美股 · 2022年橫截面來源覆蓋'),
+        ('us_dec04_price_first', 'us-dec04-price-first-20261205-v2324', '紙面 · 12月4日行情先行復核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
@@ -7008,7 +7012,7 @@ def main():
                 assert audit['original_observations'] == (9 if result['new_forward'] else 8)
                 if result['new_forward']:
                     assert all(digest(ROOT/file)==expected for file,expected in audit['event_pins']['files'].items())
-            elif key == 'us_dec04_original_evidence':
+            elif key in {'us_dec04_original_evidence', 'us_dec04_price_first'}:
                 audit = read(gate.parent/'RESULT-v1.json')
                 assert (result['orders'], audit['orders'], audit['date']) == (0, 0, '2026-12-04')
                 assert result['new_forward'] == audit['new_forward'] == bool(audit['observations_added'])
@@ -7031,6 +7035,15 @@ def main():
                 current_work['capture_windows'] = sorted([*current_work.get('capture_windows', []), window],
                                                          key=lambda row: row['from'])
                 extra_sources['hk_03195_dec03_ticket'] = ticket
+            elif key == 'us_dec04_price_first' and set(audit['pair']['after'].values()) == {'SEALED'}:
+                registration = MINING/'us-vti-bil-continuous-readiness-20261205-v2122/REGISTRATION-v1.json'
+                hkt = timezone(timedelta(hours=8))
+                opened = datetime.fromisoformat(read(registration)['capture_et']).astimezone(hkt)
+                window = dict(id='us-vti-bil-dec07-book', title='VTI／BIL · 连续盘盘口旁证',
+                              **{'from': opened.isoformat(), 'until': (opened+timedelta(seconds=5)).isoformat()},
+                              detail='两张双源前收票已封。按 BZX、EDGX 的冻结顺序核验公开买卖盘，盘口旁证不计策略收益。')
+                current_work['capture_windows'] = sorted([*current_work.get('capture_windows', []), window],
+                                                         key=lambda row: row['from'])
     payload=dict(schema_version=1,updated_at=now,market_data_through=paper['verified_data_through'],
       activity=dict(status=args.activity,active_at_snapshot=activity_active,focus={'small-nasdaq':'03034 · 1万港币账户','sp500':'03195 · 1万港币账户','hsi-hold':'02800 · 3万港币账户','gold':'黄金 ETF · 来源与小资金预检','ipo':'IPO · 09941前向资料核对','validation':'已有正额候选 · 收益稳定性','cash':'03152 · 现金管理的扣费底线','us-vti':'VTI · 美股普通ETF价格诊断','paper':'03086 · 固定候选纸面跟踪','mining':'港美持续研究 · 总目标运行中'}[args.focus],
                     text=activity_text,
