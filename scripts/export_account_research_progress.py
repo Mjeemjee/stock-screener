@@ -7089,6 +7089,7 @@ def main():
         ('us_mutual_etf_first_nav', 'us-mutual-etf-first-nav-20261206-v2441', '美股 · 共同基金轉ETF首場折溢價'),
         ('hk_topup_placing_source', 'hk-topup-placing-source-20261206-v2442', '港股 · 先舊後新配售完成'),
         ('hk_topup_placing_price_replay', 'hk-topup-placing-price-replay-20261206-v2443', '港股 · 配售價下方五場回放'),
+        ('us_asr_first_disclosure', 'us-asr-first-disclosure-20261206-v2444', '美股 · 已簽加速回購首披露'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
