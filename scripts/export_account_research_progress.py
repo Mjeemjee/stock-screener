@@ -6928,6 +6928,9 @@ def main():
         ('hk_bank_funding_cost_champion', 'hk-distinct-screen-20261205-v2280', '港股 · 銀行資金成本與冠君'),
         ('us_weekend_gap_rotation', 'us-distinct-screen-20261205-v2281', '美股 · 週末跳空與股指輪換'),
         ('hk_gaoteng_paper_baseline', 'hk-gaoteng-paper-baseline-20261205-v2282', '紙面 · 高騰三份額首次估值'),
+        ('hk_hsi_volatility_risk_premium', 'hk-distinct-screen-20261205-v2283', '港股 · 恒指波動溢價'),
+        ('us_credit_cash_gap', 'us-distinct-screen-20261205-v2284', '美股 · 信用息差與回撤'),
+        ('us_short_credit_dec04_morning_followup', 'us-short-credit-dec04-followup-20261205-v2285', '紙面 · 短債12月4日取證進度'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
