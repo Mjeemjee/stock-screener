@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T11:43:37.939786+08:00",
+  "updated_at": "2026-12-05T11:53:22.461259+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "流程 · 最近十八條經濟性篩選",
+        "status": "snapshot",
+        "task": "近18條首版，14條有模型成交，各本金13條費後虧且輸現金；唯一暫正的周大福輸固定，去跨年窗也全虧。"
+      },
+      {
+        "name": "美股 · 非金融票據期限結構",
+        "status": "snapshot",
+        "task": "查看非金融企业1–4天相对21–40天票据发行金额。2022年两半年都有股债选择，实际换仓9次，三档亏、去最佳季仍输匹配。"
+      },
+      {
+        "name": "港股 · 中生製藥批准與臨床公告",
+        "status": "snapshot",
+        "task": "01177监管商业批准对照临床公告：2022七窗完整，三次商业触发，1/2/3万模拟成交1/3/3次，费后-265/-1942/-4373港币，三档都输现金与匹配敞口，晚段未开。"
+      },
       {
         "name": "美股 · 固定交易費反事實",
         "status": "snapshot",
@@ -23134,7 +23149,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T11:43:39.856298+08:00",
+    "checked_at": "2026-12-05T11:53:24.145672+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23366,7 +23381,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T11:43:38.668244+08:00",
+    "checked_at": "2026-12-05T11:53:23.064940+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23462,7 +23477,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "2356dbfac8be68effaecdc6d9afd8e042fcd6d759f2690200df5f13dc4dce9f5",
+    "mining_team": "ac5c034d646797bf5dc2190b7236d0e3addfef858bb3fb6d64c4007a0cacb86b",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25219,7 +25234,10 @@
     "us_vti_bil_ticket_capacity": "7ca1d06bf29020f485802406b3fca60d8cbc796672aef8947241d11aab26c258",
     "hk_nonmanufacturing_jobs_sales_prices": "705fce0bcf1dbd5729157e70d4cd6cfe1d5d559e207aa7fd2875d9438a932014",
     "us_japan_intervention_hedged_equities": "ffb522e598c594055045759c6f6f0ec7c9477799a6de98b044320d9f67ee12b8",
-    "us_recent_ticket_cost_counterfactual": "7c6decce470039c79e98cabf79435648c340d1ac12456ea61cfd241c785119e5"
+    "us_recent_ticket_cost_counterfactual": "7c6decce470039c79e98cabf79435648c340d1ac12456ea61cfd241c785119e5",
+    "hk_sino_biopharma_regulatory_event": "927720267ef693f7308f97b2df3c6cf0ee7b5726666f600d8b9115dd0bc528a4",
+    "us_nonfinancial_cp_maturity_mix": "4026da249cf9fd2a483f9929e6ec95a784801288238363ba336d25dd02607bf1",
+    "recent_weak_market_economic_triage": "1f319539697dddae31b22f7ca313d36ea737bcba04eab8fec216e4453633c062"
   },
   "filing_event": {
     "sources": [
