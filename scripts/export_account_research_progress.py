@@ -6931,6 +6931,9 @@ def main():
         ('hk_hsi_volatility_risk_premium', 'hk-distinct-screen-20261205-v2283', '港股 · 恒指波動溢價'),
         ('us_credit_cash_gap', 'us-distinct-screen-20261205-v2284', '美股 · 信用息差與回撤'),
         ('us_short_credit_dec04_morning_followup', 'us-short-credit-dec04-followup-20261205-v2285', '紙面 · 短債12月4日取證進度'),
+        ('hk_sox_down_day_support', 'hk-distinct-screen-20261205-v2286', '港股 · 半導體抗跌與恒科'),
+        ('us_gulf_refinery_inputs', 'us-distinct-screen-20261205-v2287', '美股 · 灣岸原油加工量'),
+        ('hk_vhsi_historical_low_price', 'hk-vhsi-small-lot-carrier-20261205-v2288', '歷史 · 恒指小額整手對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
