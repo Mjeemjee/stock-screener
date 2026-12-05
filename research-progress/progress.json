@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T21:21:12.335566+08:00",
+  "updated_at": "2026-12-05T21:35:00.440613+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 非美行業中性質量",
+        "status": "snapshot",
+        "task": "IQLT對IDEV早四年勝12.40%，後四年輸7.36%；MSCI行業中性質量對母指數同向反轉。去最優相對年只餘近零，固定持有篩退。"
+      },
+      {
+        "name": "美股 · 非美高股息跨期與集中度",
+        "status": "snapshot",
+        "task": "VYMI後四年勝全非美大中盤17.70%，早五年輸9.66%。九年去2025仍勝2.00%，去最佳相對2022變輸3.44%，季度末回撤28.26%。"
+      },
       {
         "name": "美股 · 非美股息增長ETF",
         "status": "snapshot",
@@ -23459,7 +23469,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T21:21:23.609245+08:00",
+    "checked_at": "2026-12-05T21:35:11.289059+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23691,7 +23701,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T21:21:16.224739+08:00",
+    "checked_at": "2026-12-05T21:35:03.391389+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23787,7 +23797,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "ee7a1c1b607cd9ea47a5cfb8b11129901752b3456cf1464cd3bc1d5cdcc86616",
+    "mining_team": "26c2ec305be7024c3718ca831eca243e92d9add2935a86d51b31bb7a440f23d4",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25609,7 +25619,9 @@
     "hk_cash_scheme_documents": "e951ead112f8f4f3ab4a43a6eb3aa85fc354b306785273b9e1e1acc681ca2953",
     "hk_cash_scheme_account_stress": "b9c06616cd48817309e50faa274b293ee73cc05db122f91780f56dd0cc57d39d",
     "hk_cash_scheme_concurrency": "cfc8e803d957752fc356018a96301811a1c4549b5cdb7aba27043a5df564d6ad",
-    "us_exus_dividend_growers": "cf8e4b196e89e6ebc67b51d1e8a9ddde35c0be4b03b945dae0275b23b0f917b0"
+    "us_exus_dividend_growers": "cf8e4b196e89e6ebc67b51d1e8a9ddde35c0be4b03b945dae0275b23b0f917b0",
+    "us_exus_dividend_yield_stability": "493f0f186e66065cbe48a9a84a7ab30a77ed3a3bb4fd4fbd75c5d5120025f7ab",
+    "us_exus_quality": "6bd7cf71ccdfb672698076e08a24382a3b42dc21b938f3dbacce73e1cc75cf3e"
   },
   "filing_event": {
     "sources": [
