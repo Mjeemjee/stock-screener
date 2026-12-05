@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T10:19:38.802717+08:00",
+  "updated_at": "2026-12-05T10:27:27.170522+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 恒科弱市收益重疊",
+        "status": "snapshot",
+        "task": "兩條港股弱市勝出規則都靠同一筆2022年11月恒科收益；貢獻各檔弱段超現金的165%–178%及84%–86%。"
+      },
+      {
+        "name": "美股 · 航空出行需求",
+        "status": "snapshot",
+        "task": "用航煤对汽油的物量代理切换，2022三档均亏并输所有固定对照，不开后段。"
+      },
+      {
+        "name": "港股 · 內地貨幣市場利差",
+        "status": "snapshot",
+        "task": "內地一周Shibor回落且期限差擴大後買02823。2022弱市12窗全可評，4模型成交，三檔淨虧290/216/198港元且全輸有息現金，未開後段。"
+      },
       {
         "name": "流程 · 弱市及後續實證分流",
         "status": "snapshot",
@@ -22987,7 +23002,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T10:19:40.066196+08:00",
+    "checked_at": "2026-12-05T10:27:28.575121+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23219,7 +23234,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T10:19:39.252517+08:00",
+    "checked_at": "2026-12-05T10:27:27.662526+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23315,7 +23330,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "1c1407764c27c715c057fd4aa679b97a05da2537c4020f9c3fbe77be6370ef35",
+    "mining_team": "ac5b181b6adb03fdf3303b399d29a609b56e094960add2e7868f7a97fc94f3f7",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25044,7 +25059,10 @@
     "us_dec04_issuer_close_followup": "e29657a38c3fbf877f35f13ea5705be9e6a76e8af84455c80f3d814934e766ee",
     "hk_tsmc_chip_annual_sales": "3d84ae73cf71198eb8318648848a4e751cbd686530454cbee6301196a191f70e",
     "us_quarterly_sign_runs": "11565ef6e84f3d78a0c1f5768626ee79e51d5f6434e804514596d178dc52991a",
-    "recent_weak_market_screen_trace": "b47943bbc65af158d16bad480813b288c532fac342df993f530735a1d0d0be9e"
+    "recent_weak_market_screen_trace": "b47943bbc65af158d16bad480813b288c532fac342df993f530735a1d0d0be9e",
+    "hk_shibor_spread_timing": "f56bd0a79fe31f81205172e5ca5f984434e9acf412bfe53e6771ab5e98f3c63b",
+    "us_airline_travel_recovery": "7d9c4f325db23ba77bd572307dc1b81fc470a66ce4271d43fe620729857d7b16",
+    "hk_shared_weak_market_payoff": "9ad1fc3f2da5e7e1d6324510fe70377d74ff424adf3645dcaa788d6ccf1223fe"
   },
   "filing_event": {
     "sources": [
