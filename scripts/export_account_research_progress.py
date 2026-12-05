@@ -7056,6 +7056,7 @@ def main():
         ('us_xyld_buywrite', 'us-xyld-buywrite-20261205-v2408', '美股 · XYLD備兌期權收益'),
         ('us_nasdaq_rebalance', 'us-nasdaq-rebalance-20261205-v2409', '美股 · 納指ETF日重置賣壓'),
         ('hk_hsi_inclusion', 'hk-hsi-inclusion-20261205-v2410', '港股 · 恒指納入與整手門檻'),
+        ('us_treasury_barbell', 'us-treasury-barbell-20261205-v2411', '美股 · 長短端國債靜態配置'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T22:41:15.025444+08:00",
+  "updated_at": "2026-12-05T22:47:48.523705+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 長短端國債靜態配置",
+        "status": "snapshot",
+        "task": "長短端美債41.56%/58.44%靜持，早段三檔輸IEF、晚段三檔輸BIL；兩費制24格無通過，後段壓力淨虧1362/2249/3011港元。"
+      },
       {
         "name": "港股 · 恒指納入與整手門檻",
         "status": "snapshot",
@@ -23499,7 +23504,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T22:41:16.660147+08:00",
+    "checked_at": "2026-12-05T22:47:50.020405+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23731,7 +23736,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T22:41:15.628948+08:00",
+    "checked_at": "2026-12-05T22:47:49.088529+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23827,7 +23832,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "7c904f40af8d8d51483bbd03084f4bc558815898bd54ffa1bc2d7d27da68c776",
+    "mining_team": "c4f64831e3f50d51db1803b3bd50c3bdab9125ab10c5707acbe418d0ef870c5f",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25657,7 +25662,8 @@
     "us_avuv_unified": "87dda47b85d687e858394ce1b5f124f47b2ecd12349d86c5b50383024dbfbf90",
     "us_xyld_buywrite": "6c15386f12d6a1066162032c3c2e9060131629110ba592bfd18562d92a88b215",
     "us_nasdaq_rebalance": "13f60fc7773c97314b574140dd1e420488c2d6237cf46a30f88980431250c914",
-    "hk_hsi_inclusion": "f652138c0406045410be63ed07295c5afaf5224725ce8a556fa8096a32840c00"
+    "hk_hsi_inclusion": "f652138c0406045410be63ed07295c5afaf5224725ce8a556fa8096a32840c00",
+    "us_treasury_barbell": "ed0eb0b0017645dc9ab14c190f5b186d0f020a402d71433de28d0643779cf92a"
   },
   "filing_event": {
     "sources": [
