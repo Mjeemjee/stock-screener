@@ -6901,6 +6901,9 @@ def main():
         ('us_sector_prior_low_reclaim', 'us-distinct-screen-20261205-v2253', '美股 · 收復前低的行業輪動'),
         ('us_sector_reclaim_later_review', 'us-sector-reclaim-later-review-20261205-v2255', '美股 · 行業輪動2026年延伸'),
         ('us_sgov_payable_check', 'us-sgov-dec04-payable-check-20261205-v2254', '紙面 · SGOV分派付款日覆核'),
+        ('hk_long_holiday_exit', 'hk-distinct-screen-20261205-v2256', '港股 · 長假前離場'),
+        ('us_smallcap_downside_recovery', 'us-distinct-screen-20261205-v2257', '美股 · 小型股下行反應'),
+        ('hk_buyback_dec04_timed_mark', 'hk-buyback-dec04-timed-mark-20261205-v2258', '紙面 · 港股回購12月4日收盤'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
