@@ -6971,6 +6971,9 @@ def main():
         ('us_consumer_financing_share', 'us-distinct-screen-20261205-v2323', '美股 · 消費融資渠道份額'),
         ('us_historical_cross_section_source', 'us-historical-cross-section-source-20261205-v2325', '美股 · 2022年橫截面來源覆蓋'),
         ('us_dec04_price_first', 'us-dec04-price-first-20261205-v2324', '紙面 · 12月4日行情先行復核'),
+        ('hk_budweiser_volume_revenue', 'hk-distinct-screen-20261205-v2326', '港股 · 百威亞太銷量與收入'),
+        ('us_deferred_revenue_term_share', 'us-distinct-screen-20261205-v2327', '美股 · 科技企業遞延收入期限'),
+        ('us_voo_relative_week_consistency', 'us-voo-relative-week-consistency-20261205-v2328', '美股 · 歷史股池每週相對強勢'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
