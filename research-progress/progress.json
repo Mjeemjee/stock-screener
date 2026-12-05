@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T22:14:51.159365+08:00",
+  "updated_at": "2026-12-05T22:24:45.362514+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 納指ETF日重置賣壓",
+        "status": "snapshot",
+        "task": "兩路QQQM、17對同年近似跌幅/VXN配對，高壓組次場開收盤少2.99bp，去最佳對少14.10bp；全部高壓三檔壓力淨虧5216/5901/6290港元。"
+      },
       {
         "name": "美股 · XYLD備兌期權收益",
         "status": "snapshot",
@@ -23489,7 +23494,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T22:14:56.324587+08:00",
+    "checked_at": "2026-12-05T22:24:54.538566+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23721,7 +23726,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T22:14:52.690671+08:00",
+    "checked_at": "2026-12-05T22:24:48.449169+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23817,7 +23822,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "c180d6d1adf0bdcfaa1d7ea0be434b81995c7397d288b589e2b50645f8bc9bc5",
+    "mining_team": "90791534a7e08a581e4bd31875cfb1673c1b490eb84f0dff5d3bb5291cd24d17",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -25645,7 +25650,8 @@
     "us_jpst_carry": "8006e5418f509bec697b3c21bfb7cd3e03dcfe981c52e5afe65b75fe824e5dc0",
     "us_avuv_iwn_match": "56a4a59af12b59ed467c9542dddd355d2ba0e0deb6f54aaed485cbc8afcbd1fb",
     "us_avuv_unified": "87dda47b85d687e858394ce1b5f124f47b2ecd12349d86c5b50383024dbfbf90",
-    "us_xyld_buywrite": "6c15386f12d6a1066162032c3c2e9060131629110ba592bfd18562d92a88b215"
+    "us_xyld_buywrite": "6c15386f12d6a1066162032c3c2e9060131629110ba592bfd18562d92a88b215",
+    "us_nasdaq_rebalance": "3536e026fe07a475bc2bbb9df9c16dd95ed3126d0fd0c4c82293e377054dd894"
   },
   "filing_event": {
     "sources": [
