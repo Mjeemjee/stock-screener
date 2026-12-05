@@ -7047,6 +7047,7 @@ def main():
         ('hk_cash_scheme_documents', 'hk-cash-scheme-documents-20261205-v2399', '港股 · 現金私有化條款與終局'),
         ('hk_cash_scheme_account_stress', 'hk-cash-scheme-account-stress-20261205-v2400', '港股 · 現金私有化三檔帳戶'),
         ('hk_cash_scheme_concurrency', 'hk-cash-scheme-concurrency-20261205-v2401', '港股 · 私有化重疊回撤與結算'),
+        ('us_exus_dividend_growers', 'us-exus-dividend-growers-20261205-v2402', '美股 · 非美股息增長ETF'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
