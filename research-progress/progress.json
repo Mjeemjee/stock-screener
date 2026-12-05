@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T09:50:40.167603+08:00",
+  "updated_at": "2026-12-05T09:58:07.661441+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,21 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "歷史 · 住宅交付第二及第三季",
+        "status": "snapshot",
+        "task": "住宅交付兩個可評季度均選XHB，等同固定XHB＋SGOV；第二季三檔正、第三季全虧並輸寬基及SGOV，暫不晉級。"
+      },
+      {
+        "name": "美股 · 小盤盈利准入",
+        "status": "snapshot",
+        "task": "用小盘盈利准入指数相对周表现切换必需消费或宽基。三档费后两段均输匹配和全SGOV，未晋级。"
+      },
+      {
+        "name": "港股 · 恒科槓桿產品成交降溫",
+        "status": "snapshot",
+        "task": "07226相对普通03033成交降温后买03067。35月通过、13次模型成交。晚段1万与2万输有息现金，3万仅多0.59港币；两段去最佳后三档输现金及同敞口。"
+      },
       {
         "name": "歷史 · 住宅交付實際股倉對照",
         "status": "snapshot",
@@ -22927,7 +22942,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-05T09:50:41.541503+08:00",
+    "checked_at": "2026-12-05T09:58:08.967850+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -23159,7 +23174,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-05T09:50:40.668289+08:00",
+    "checked_at": "2026-12-05T09:58:08.146505+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -23255,7 +23270,7 @@
     "user_paper_transition": "4c2792b7a5cc3710bcbebe0242d7b76a060c0ee0999a5e27eafddb26d6a400c3",
     "mining_goal": "bb8d8e501881f8e93a3b9de4cc178e372b627f029bdfeaa477cb8d8299f4fef0",
     "mining_scope": "3e78da9950d1a3833756d01c0fdabfa9e500e5742fad8d12e7e23e4c86f273d0",
-    "mining_team": "79f3078e62e261ccb1bd15532935c943c223c903e6dce460181798a07585ba7c",
+    "mining_team": "c047d54d2086be0b711c962154aefda41ca8d2e63b1cc7e350199a47f8c2f943",
     "fip_protocol": "30b8769d6903186528a1f6793fbbc0f04a229f05b1d2f44313e80d3765adbb57",
     "fip_original": "9c598341d1b0e59753bc0134509908b4698209cfff0b95c22f973f655b868296",
     "fip_calendar_correction": "33d2d80372b6c433688dbbcabcc49f2a458989a633ed783c0c2fa42d6f824695",
@@ -24972,7 +24987,10 @@
     "us_new_home_stage_release_clock": "b0d1ca2b1008c783c7a73269dd8e06ba0d3c779e0534927aa6d7fbf0e812375b",
     "hk_tech_short_breadth": "608f608569c852a57a33d21d8b2b58691368d3697ba4ff480288bed14a26ee43",
     "us_silver_gold_risk_participation": "5a5c85a94bd1c06eb5bb7de3940795ccf30d7ab96544428b1e8acbd5d90b1064",
-    "us_new_home_actual_equity_match": "55aab58ae6b7569c8ea590fd7fe8c4dbba01a549a4d744d8b7644a30990c5d16"
+    "us_new_home_actual_equity_match": "55aab58ae6b7569c8ea590fd7fe8c4dbba01a549a4d744d8b7644a30990c5d16",
+    "hk_tech_leverage_volume_cooling": "612e335aa777df1f62d0ba029789ed3ace56b6efbc4f39da638ab314bcc52853",
+    "us_smallcap_profitability_admission": "c3be2e5c2e9b7511eba3d9251cf041c87a9339d0d6d33884c82a92274acb4c0c",
+    "us_new_home_two_timely_quarters": "2c722e46d14d72af102d6cd8459afe383ebb6bca8c3f8c5d076f61bd67058e1d"
   },
   "filing_event": {
     "sources": [
