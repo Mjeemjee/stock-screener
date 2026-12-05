@@ -7113,6 +7113,7 @@ def main():
         ('hk_03191_quarter_relative', 'hk-03191-a50-quarter-relative-20261206-v2466', '港股 · 半導體相對A50季度'),
         ('us_eci_wage_short_duration', 'us-eci-wage-short-duration-20261206-v2467', '美股 · 工資增速與短債久期'),
         ('us_g17_information_xlk', 'us-g17-information-xlk-20261206-v2468', '美股 · 資訊設備產出與科技股'),
+        ('us_form4_sale_cluster_source', 'us-form4-sale-cluster-20261206-v2469', '美股 · 董事高管賣出簇'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
