@@ -7093,6 +7093,7 @@ def main():
         ('us_asr_account_replay', 'us-asr-account-replay-20261206-v2445', '美股 · 已簽加速回購雙窗回放'),
         ('us_merger_termination_cash', 'us-merger-termination-cash-20261206-v2446', '美股 · 併購終止現金實收'),
         ('us_nasdaq_filing_cure', 'us-nasdaq-filing-cure-20261206-v2447', '美股 · Nasdaq補報恢復合規'),
+        ('us_nasdaq_filing_cure_replay', 'us-nasdaq-filing-cure-replay-20261206-v2448', '美股 · Nasdaq補報帳戶回放'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
