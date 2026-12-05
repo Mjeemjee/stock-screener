@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T07:08:38.008983+08:00",
+  "updated_at": "2026-12-06T07:14:55.442011+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 回購成本第三月驗證",
+        "status": "snapshot",
+        "task": "九月21日缺口雙源證實零成交，1萬檔+198港元含應收；三月合計三檔勝1/6、4/10、5/12，對照流動性差，暫不進紙面。"
+      },
       {
         "name": "港股 · 回購成本費後診斷",
         "status": "snapshot",
@@ -23799,7 +23804,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T07:08:39.309760+08:00",
+    "checked_at": "2026-12-06T07:14:56.769607+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24031,7 +24036,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T07:08:38.495856+08:00",
+    "checked_at": "2026-12-06T07:14:55.918985+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26017,7 +26022,8 @@
     "us_g17_information_xlk": "18d6bdbb52943225338c9c59ec6e71f89c0b8f1b4d277e5d9063bd5cc0b283ee",
     "us_form4_sale_cluster_source": "fe702ff86ccf1f34f54bab2cf6944cf2df7c0fa634d694a16980f223996bc233",
     "hk_buyback_cost_anchor": "819b0d9718de18a15d2b2bef561e75588dd75feb515fbcfcf3657814ccdf4631",
-    "hk_buyback_cost_anchor_history": "9bc19cf398e4ae9e6b751a1ebd6ca510c1cd23920d521be6bf721471b1d3c60b"
+    "hk_buyback_cost_anchor_history": "9bc19cf398e4ae9e6b751a1ebd6ca510c1cd23920d521be6bf721471b1d3c60b",
+    "hk_buyback_september_inputs": "f2538b39e843ce9c24835db5dfd9bad4caecb4d7719309df3be39ab281d98e27"
   },
   "filing_event": {
     "sources": [
