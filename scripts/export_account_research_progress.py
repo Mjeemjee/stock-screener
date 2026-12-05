@@ -7026,6 +7026,8 @@ def main():
         ('hk_pbc_mlf_change', 'hk-distinct-screen-20261205-v2378', '港股 · 人行MLF季度增量'),
         ('us_spym_variance_ratio', 'us-distinct-screen-20261205-v2379', '美股 · 跌勢持續性與低波輪動'),
         ('us_voo_receivable_intensity', 'us-voo-receivable-intensity-20261205-v2380', '美股 · 應收賬款佔比下降'),
+        ('us_dhr_2022_label_sources', 'us-dhr-2022-label-sources-20261205-v2381', '美股 · DHR歷史毛收益補證'),
+        ('us_voo_receivable_label_review', 'us-voo-receivable-label-review-20261205-v2382', '美股 · 應收賬款因子補標結論'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
