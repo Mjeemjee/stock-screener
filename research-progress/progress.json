@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T09:49:43.004156+08:00",
+  "updated_at": "2026-12-06T09:51:51.565339+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 小整手債券成交量",
+        "status": "snapshot",
+        "task": "03041／03059均50份一手，四個固定進出場都無有效成交量證據。03059有一筆0.86港元分派全出本金；兩檔不評收益。"
+      },
       {
         "name": "港股 · 小整手 REIT",
         "status": "snapshot",
@@ -23914,7 +23919,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T09:49:44.330761+08:00",
+    "checked_at": "2026-12-06T09:51:52.914399+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24146,7 +24151,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T09:49:43.506758+08:00",
+    "checked_at": "2026-12-06T09:51:52.066935+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26155,7 +26160,8 @@
     "us_shm_short_municipal": "71967e0b78318111865b398947b3e11f8c944d9015d23f94db87580d002c3fa5",
     "us_wip_international_inflation": "e09c21888f8c910e6012185f9edd7794917555872e0ef3b55d93a17beb3e010d",
     "us_physical_silver_small_wallet": "ba00d52797a294e44aaf0192d64c7c37812eadb5134b61e0d60a802d19c5ad99",
-    "hk_small_lot_reit_static": "0d6624885024e5e20a16788b24e395240cf4ce3af6c80a16ba617c52222183e1"
+    "hk_small_lot_reit_static": "0d6624885024e5e20a16788b24e395240cf4ce3af6c80a16ba617c52222183e1",
+    "hk_small_lot_bond_source": "97c0cad578fdb3862fec8a0bf6991e219611b6385c9f32ced3041c28809def58"
   },
   "filing_event": {
     "sources": [
