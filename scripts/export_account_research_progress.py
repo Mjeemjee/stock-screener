@@ -7217,6 +7217,7 @@ def main():
         ('hk_gem_main_transfer_source', 'hk-gem-main-transfer-source-20261207-v2571', '港股 · GEM 轉主板扣費檢驗'),
         ('hk_phase1_minimum_spread', 'hk-phase1-minimum-spread-source-20261207-v2572', '港股 · 縮窄最小價差'),
         ('us_ism_services_margin_rotation', 'us-ism-services-margin-rotation-20261207-v2573', '美股 · 服務業價格與訂單'),
+        ('us_xlp_bil_static_account', 'us-xlp-bil-static-account-20261207-v2574', '美股 · 必需消費與短票固定帳戶'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
