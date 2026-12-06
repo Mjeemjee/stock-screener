@@ -7231,7 +7231,8 @@ def main():
         ('hk_director_market_buy', 'hk-director-market-buy-20261207-v2585', '港股 · 董事場內增持'),
     )
     for key, folder, title in avuv_evidence_updates:
-        gate=MINING/folder/'WEBSITE-GATE-v1.json'
+        gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
+        gate=MINING/folder/gate_name
         if gate.exists():
             result=read(gate)
             if key=='hk_gaoteng_paper_baseline':
