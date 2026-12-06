@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:59:47.573074+08:00",
+  "updated_at": "2026-12-06T13:09:22.042299+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 恒指結算費後回放",
+        "status": "snapshot",
+        "task": "恒指結算差擴至27／35月、15信號；03115首場一萬半倉0筆，兩／三萬費後虧986／1045港元，平均落後相似弱勢日18／23港元。02800及慢一場仍淨負，退研。"
+      },
       {
         "name": "港股 · 恒指期貨結算差",
         "status": "snapshot",
@@ -24054,7 +24059,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T12:59:48.951099+08:00",
+    "checked_at": "2026-12-06T13:09:23.378238+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24286,7 +24291,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T12:59:48.069232+08:00",
+    "checked_at": "2026-12-06T13:09:22.520492+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26323,7 +26328,8 @@
     "us_etf_capital_gains_spread": "a15a1afe9cf45a4291a0b8ad68e103b1b3c6192d8e91a9124a02a444518edd25",
     "us_etf_capital_gains_cross_date": "13727c5a12d06a4618e1cb222a6de09ee513d3e65429757c85aa4d393cf9a692",
     "us_etf_capital_gains_occ_dates": "40e1e59122c19a258ed25d5abd70b56f62f3b83438e01fe40d2b4484ffcb51c5",
-    "hk_hsi_final_settlement": "59b75cc6860f4f6a9eb74a34fc5745faf61a990bde43059def7cbac5f72d6359"
+    "hk_hsi_final_settlement": "59b75cc6860f4f6a9eb74a34fc5745faf61a990bde43059def7cbac5f72d6359",
+    "hk_hsi_final_settlement_replay": "c143d21357d550e126bb1fe9d88526d9b076e735a6d35e7d0765fbb8aa68696c"
   },
   "filing_event": {
     "sources": [
