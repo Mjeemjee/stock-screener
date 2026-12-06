@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T06:03:13.770163+08:00",
+  "updated_at": "2026-12-07T06:17:45.726372+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 董事增持連續清查",
+        "status": "snapshot",
+        "task": "26/26日、1,860份日報原件序號；551逐份核，294份配當日港幣正股，59檔236股票日。再早17日可取；整手與費後待測。"
+      },
       {
         "name": "港股 · 董事場內增持",
         "status": "snapshot",
@@ -24364,7 +24369,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T06:03:15.250063+08:00",
+    "checked_at": "2026-12-07T06:17:47.203279+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24596,7 +24601,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T06:03:14.318230+08:00",
+    "checked_at": "2026-12-07T06:17:46.229644+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26694,7 +26699,8 @@
     "us_cp_financial_spread": "5b800c3adac0c4ba16d4f4b8f8a5abccf88ce68fccd29ef742bbb33dd83d5726",
     "us_cp_maturity_mix": "2c603f74e756f9e1d58194baa75899fbaf489c6effd89c574b68e6ac55eab8cc",
     "us_treasury_strips_duration": "ff62e07c796ccbe611e87bd208bb84a01d38989a8bbfef019653d347d4f36857",
-    "hk_director_market_buy": "249835c27094bb0920fe5b37c26a82c7d12fcc69a76b642c026c02b76e6addaa"
+    "hk_director_market_buy": "249835c27094bb0920fe5b37c26a82c7d12fcc69a76b642c026c02b76e6addaa",
+    "hk_director_daily_census": "bb29fff719c8f4d5cb5302fefb4a6c4eee22e160818fb4eff3e74808e7cf1742"
   },
   "filing_event": {
     "sources": [
