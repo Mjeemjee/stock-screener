@@ -7131,6 +7131,7 @@ def main():
         ('hk_etf_prior20_liquidity', 'hk-etf-prior20-liquidity-20261206-v2484', '港股 · ETF事前流動性'),
         ('us_sec_earnings_overnight_gap', 'us-sec-earnings-overnight-gap-20261206-v2485', '美股 · 財報隔夜跳空'),
         ('us_finra_short_volume_rebound', 'us-finra-short-volume-rebound-20261206-v2486', '美股 · 場外短售量異常'),
+        ('us_vti_finra_quarter_veto', 'us-vti-finra-quarter-veto-20261206-v2487', '美股 · VTI季度入場篩選'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
