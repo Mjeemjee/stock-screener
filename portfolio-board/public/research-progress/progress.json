@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:59:05.262773+08:00",
+  "updated_at": "2026-12-07T01:03:18.078107+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · IWM 休市後兩場",
+        "status": "snapshot",
+        "task": "IWM休市後兩場36對，毛+0.059%，普通日+0.702%，少0.642個百分點，13／36勝；未達0.35%毛門檻，開發段篩退。"
+      },
       {
         "name": "港股 · 12/07 基石解禁資格",
         "status": "snapshot",
@@ -24144,7 +24149,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T00:59:06.638886+08:00",
+    "checked_at": "2026-12-07T01:03:19.591363+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24376,7 +24381,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T00:59:05.748515+08:00",
+    "checked_at": "2026-12-07T01:03:18.661401+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26430,7 +26435,8 @@
     "hk_participant_share": "94a2b9b5715bd94c19b590fa7b1b36d0a054758be4045485171fac9e6caa923a",
     "hk_03191_cash_hurdle": "7700990b8df2aaa1eada3e0076d12409636ba69b826959be286927e51c883e9d",
     "hk_03191_post_lot_three_month": "e282fa2da5b3f64f4ef8a504d5c846e2e3d33d442e0c046be7126eb88fc98a94",
-    "hk_ipo_dec07_preopen_source": "322e980e37af77d8f9e6b24edf8ad9b83c2a72a92d1db97fe7e7f290697e296e"
+    "hk_ipo_dec07_preopen_source": "322e980e37af77d8f9e6b24edf8ad9b83c2a72a92d1db97fe7e7f290697e296e",
+    "us_iwm_postholiday_drift": "787a3e3af4dad2753f2896b0c66dbde66fc0427975e4812317b5d1d7cb3531b2"
   },
   "filing_event": {
     "sources": [

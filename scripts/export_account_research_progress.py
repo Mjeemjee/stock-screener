@@ -7185,6 +7185,7 @@ def main():
         ('hk_03191_cash_hurdle', 'hk-03191-cash-hurdle-20261207-v2539', '港股 · 03191 費後門檻'),
         ('hk_03191_post_lot_three_month', 'hk-03191-post-lot-three-month-20261207-v2540', '港股 · 03191 新整手三個月'),
         ('hk_ipo_dec07_preopen_source', 'hk-ipo-dec07-preopen-source-20261207-v2541', '港股 · 12/07 基石解禁資格'),
+        ('us_iwm_postholiday_drift', 'us-iwm-postholiday-drift-20261207-v2542', '美股 · IWM 休市後兩場'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
