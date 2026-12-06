@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:22:51.275432+08:00",
+  "updated_at": "2026-12-07T05:30:44.782810+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 融資收縮",
+        "status": "snapshot",
+        "task": "FINRA融資收縮144月，VTI/BIL前段毛輸同曝險26.15點、後段勝38.63點；多延一月後段輸37.79點，獨核篩退。"
+      },
+      {
+        "name": "港股 · 中標工期核對",
+        "status": "snapshot",
+        "task": "工程中標最後批：安保每手4000股、東涌兩期仍缺整份工期；興勝同編號預報33.5月估18.91%；未達四公司，暫停擴表。"
+      },
       {
         "name": "港股 · 房委會批標月報",
         "status": "snapshot",
@@ -24334,7 +24344,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T05:22:52.904737+08:00",
+    "checked_at": "2026-12-07T05:30:46.087222+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24566,7 +24576,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T05:22:51.892043+08:00",
+    "checked_at": "2026-12-07T05:30:45.267928+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26658,7 +26668,9 @@
     "hk_long_suspension_accounts": "d976d5c46e74e83bbaaad70f7c00385904edf165ab2320cba54e4b45e6495574",
     "hk_public_works_award_source": "eaf93d315a384937fa897c04a00298fbe59fc0899c72224b7b0c02bb72a85c08",
     "hk_public_works_contractor_crosswalk": "9faf254fc0d5c5b1246d2d789bef6bcabb38f6a8224fbf218e76e983bf7acff8",
-    "hk_housing_awards_clock": "3c747e6cac12e7ba79042623f2f03d8d1b066925864a1cce1c3d813f0776553e"
+    "hk_housing_awards_clock": "3c747e6cac12e7ba79042623f2f03d8d1b066925864a1cce1c3d813f0776553e",
+    "hk_public_works_source_closeout": "f57fdcf220f61ea1ff680b6fcf6d7c5392398188ed83d95e7586390a221806b5",
+    "us_finra_margin_deleveraging": "2fa7d45e9bb888c7bb5c61277b67c1694f9f264cb81d88f01c96ec34e79dc9fa"
   },
   "filing_event": {
     "sources": [
