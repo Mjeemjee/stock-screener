@@ -7234,6 +7234,7 @@ def main():
         ('hk_director_prior_return_match', 'hk-director-prior-return-match-20261207-v2588', '港股 · 董事增持前勢與公告'),
         ('us_ici_fund_flow_vintage', 'us-ici-fund-flow-vintage-20261207-v2589', '美股 · ICI週度基金流量'),
         ('us_fed_etf_relative_flow', 'us-fed-etf-relative-flow-20261207-v2590', '美股 · 聯儲ETF相對流量'),
+        ('us_nyfed_treasury_fails', 'us-nyfed-treasury-fails-20261207-v2591', '美股 · 國債交收失敗原稿'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
