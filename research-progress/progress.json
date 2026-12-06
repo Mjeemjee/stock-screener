@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T09:22:51.840441+08:00",
+  "updated_at": "2026-12-06T09:29:15.371283+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 短期市政債",
+        "status": "snapshot",
+        "task": "SHM市政債40%＋BIL60%篩退。2022–24三檔在所有稅費情境均輸全BIL；壓力3萬淨329、差−1,302港元，雙源及發行人分派已核。"
+      },
       {
         "name": "美股 · VTI回撤後退出",
         "status": "snapshot",
@@ -23894,7 +23899,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T09:22:53.176981+08:00",
+    "checked_at": "2026-12-06T09:29:16.717072+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24126,7 +24131,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T09:22:52.335920+08:00",
+    "checked_at": "2026-12-06T09:29:15.871968+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26131,7 +26136,8 @@
     "us_vti_finra_quarter_veto": "41493862855f6c4ccd53e39b3edd200479aad2f35666fc98044e3a0fac5d3443",
     "us_emxc_monthly_concentration": "d93a5be50cc77ad615cfd95d5525bde70afee1b99530dc98eddb53b70332fb57",
     "us_low_turnover_quarter_screen": "eb6ee1819922a4edf6651f60609d300bdf47607dd7c63caa6370cb66e2866884",
-    "us_vti_bil_breach_exit_delay": "77cf331f81185a6bbd369353b03e856bda3bd73c2c20dbaafadd7c34a9898263"
+    "us_vti_bil_breach_exit_delay": "77cf331f81185a6bbd369353b03e856bda3bd73c2c20dbaafadd7c34a9898263",
+    "us_shm_short_municipal": "71967e0b78318111865b398947b3e11f8c944d9015d23f94db87580d002c3fa5"
   },
   "filing_event": {
     "sources": [
