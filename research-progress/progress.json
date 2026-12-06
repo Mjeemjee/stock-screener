@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:11:27.049934+08:00",
+  "updated_at": "2026-12-06T12:17:30.134520+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 現金要約報價補核",
+        "status": "snapshot",
+        "task": "修复18场港股要约报价，84场有79可计，10场毛差正／6宗仍未过成本。金科服务原6.67要约晚一场三档扣最低假设费后输34／21／9港元；后续条件补款不倒填。"
+      },
       {
         "name": "港股 · 現金要約淨價差",
         "status": "snapshot",
@@ -24024,7 +24029,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T12:11:28.337094+08:00",
+    "checked_at": "2026-12-06T12:17:31.547821+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24256,7 +24261,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T12:11:27.501511+08:00",
+    "checked_at": "2026-12-06T12:17:30.659540+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26287,7 +26292,8 @@
     "hk_specie_cash_originals": "d9ae8e97fa5d7c441c272c9c12d4ac762ed65b6112f8f0d5c6f86522a23aa34e",
     "hk_specie_cash_earlier": "c4771fd0b706efb5ca15ff1b2ec3182360d67ceb5188bc217dec6b4ae2c75337",
     "hk_rule26_cash_offer": "62be81b045cc4def71ea30d2146c4dfde288132c169bd2da0e2212e625bc751c",
-    "hk_rule26_cash_spreads": "36df4e887352afd417c563b27031f9f5d32ce0641fb115558d7fc12e8059b353"
+    "hk_rule26_cash_spreads": "36df4e887352afd417c563b27031f9f5d32ce0641fb115558d7fc12e8059b353",
+    "hk_rule26_source_repair": "34ecaf0fdad72f8d5a4ee83870ec4eecbece5b147d54ebe1348634a5298d2657"
   },
   "filing_event": {
     "sources": [
