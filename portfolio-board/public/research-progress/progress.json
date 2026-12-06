@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:21:56.713979+08:00",
+  "updated_at": "2026-12-07T00:30:04.937703+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03010 跨年費後回放",
+        "status": "snapshot",
+        "task": "03010固定年持：2022二／三萬各輸貨基1,393港元，2024各勝246，2025各勝1,509；一萬三年始終無股票。暫不進前向。"
+      },
       {
         "name": "港股 · 地域 ETF 費後回放",
         "status": "snapshot",
@@ -24119,7 +24124,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T00:21:58.125143+08:00",
+    "checked_at": "2026-12-07T00:30:06.329137+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24351,7 +24356,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T00:21:57.233066+08:00",
+    "checked_at": "2026-12-07T00:30:05.450264+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26400,7 +26405,8 @@
     "us_baby_bond_cross_issuer": "26f79a9e0f281f1eaad13e22a3e6939bbfe2e9104457e799f1e3e953ae633db2",
     "us_tsa_passenger_jets": "92e3982fba4ea5998d6715daec9dc2de810b39e7216a9b0097997a0594753d4c",
     "us_beef_packer_spread": "d8a7f3fa68f3e2aeeb637af56f6c01904928bcc8ce8de7a0274c605a140a2af3",
-    "hk_regional_etf_funded": "95143547dd08ec21b56a54119853be1452690fa58844c5439787801dc135f4b4"
+    "hk_regional_etf_funded": "95143547dd08ec21b56a54119853be1452690fa58844c5439787801dc135f4b4",
+    "hk_03010_multiyear_funded": "62cd69a104dd284c35ba0a4f42c9dff0286b3f7f53987fb1be8b28af621ecede"
   },
   "filing_event": {
     "sources": [
