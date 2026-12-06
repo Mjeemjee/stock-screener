@@ -7127,6 +7127,7 @@ def main():
         ('hk_03195_september_capacity', 'hk-03195-september-capacity-20261206-v2480', '港股 · 03195九月窗退出容量'),
         ('hk_hscei_tracker_static_mix', 'hk-hscei-tracker-static-mix-20261206-v2481', '港股 · 國企指數與盈富整手'),
         ('hk_hsi_esg_small_lot_static', 'hk-hsi-esg-small-lot-static-20261206-v2482', '港股 · 03136小整手固定配置'),
+        ('hk_chinaamc_esg_small_lot_static', 'hk-chinaamc-esg-small-lot-static-20261206-v2483', '港股 · 03403年末退出'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
