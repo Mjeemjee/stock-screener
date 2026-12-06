@@ -7200,6 +7200,7 @@ def main():
         ('us_spyd_cash_yield_switch', 'us-spyd-cash-yield-switch-20261207-v2554', '美股 · 股息與短債收益門檻'),
         ('us_vti_completion_replica', 'us-vti-completion-replica-20261207-v2555', '美股 · 兩檔整股近似全市場'),
         ('us_vtip_bil_2026_fresh', 'us-vtip-vs-bil-2026-fresh-20261207-v2556', '美股 · VTIP 與 BIL 新本金比較'),
+        ('hk_odd_lot_normalization', 'hk-odd-lot-normalization-20261207-v2557', '港股 · 碎股轉整手價差'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
