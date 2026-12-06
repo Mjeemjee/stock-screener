@@ -7135,6 +7135,7 @@ def main():
         ('us_emxc_monthly_concentration', 'us-emxc-monthly-concentration-20261206-v2488', '美股 · EMXC收益集中度'),
         ('us_low_turnover_quarter_screen', 'us-low-turnover-quarter-screen-20261206-v2489', '美股 · 低換手季度穩健性'),
         ('us_vti_bil_breach_exit_delay', 'us-vti-bil-breach-exit-delay-20261206-v2490', '美股 · VTI回撤後退出'),
+        ('us_shm_short_municipal', 'us-shm-short-municipal-20261206-v2491', '美股 · 短期市政債'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
