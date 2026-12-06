@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T08:49:24.669123+08:00",
+  "updated_at": "2026-12-06T08:58:08.318261+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 場外短售量異常",
+        "status": "snapshot",
+        "task": "FINRA場外短售1,025日全覆蓋。6,535個可評配對，異常多頭組兩段扣費前均落後，整體差−0.124百分點。獨核，未轉紙面。"
+      },
       {
         "name": "美股 · 財報隔夜跳空",
         "status": "snapshot",
@@ -23869,7 +23874,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T08:49:26.738119+08:00",
+    "checked_at": "2026-12-06T08:58:09.596508+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24101,7 +24106,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T08:49:25.738632+08:00",
+    "checked_at": "2026-12-06T08:58:08.784349+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26101,7 +26106,8 @@
     "hk_hsi_esg_small_lot_static": "fccd76914d53b6a4ea929ea272e269622007fdfeecdfc8cf4e682dbc055e862d",
     "hk_chinaamc_esg_small_lot_static": "a805095c7dc2bb5eb352f4f1c1c7b9dd43d55171b4a1c59ada54fa02f7cab259",
     "hk_etf_prior20_liquidity": "407245c874b9bde87ecd9d6ca3bb15610d4e60a404cae08465ed6bf0b18e36b8",
-    "us_sec_earnings_overnight_gap": "196de8816acf4804a492627befc38594d8d8925718390ceaa0e100063e6b6291"
+    "us_sec_earnings_overnight_gap": "196de8816acf4804a492627befc38594d8d8925718390ceaa0e100063e6b6291",
+    "us_finra_short_volume_rebound": "fde4c792e12c8766b8ddc9febbb7bbc47e2c77c876e84dca12449a76e890ebc0"
   },
   "filing_event": {
     "sources": [
