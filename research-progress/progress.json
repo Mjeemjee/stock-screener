@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:54:23.478652+08:00",
+  "updated_at": "2026-12-07T02:58:54.250154+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI／BIL 持有期公開費率",
+        "status": "snapshot",
+        "task": "VTI/BIL公開費396格重算，307→316格淨正且勝BIL；不重疊三年4/5過，危機三檔仍虧864/1926/2807港元，零前向。"
+      },
       {
         "name": "美股 · 碎股回購代辦覆蓋",
         "status": "snapshot",
@@ -24254,7 +24259,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T02:54:24.827282+08:00",
+    "checked_at": "2026-12-07T02:58:55.753512+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24486,7 +24491,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T02:54:23.970539+08:00",
+    "checked_at": "2026-12-07T02:58:54.816354+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26562,7 +26567,8 @@
     "us_gold_silver_execution_sensitivity": "5e0710622b36612c7b4d217d23c88e0e9a5c71d3db37a529d62f76f528a9d0dd",
     "us_spym_exdiv_tax_friction": "8f151dab9e71968eb480fd64f9a51b394da7dce7ebb846599201495429a5a361",
     "us_small_holder_tender_pilot": "6175c49846dcfc7ee009a959708e09940e609629927e514c283257b3b9e98c94",
-    "us_odd_lot_broker_coverage": "25a4b09b4ccb43aeacda7ac44591600224cdf044aafc4b054019044e1b356b94"
+    "us_odd_lot_broker_coverage": "25a4b09b4ccb43aeacda7ac44591600224cdf044aafc4b054019044e1b356b94",
+    "us_vti_bil_horizon_fee": "e67b39770b52d5b38c1a2131c2af4e359d27fef6c6932b15f181e85ff652d036"
   },
   "filing_event": {
     "sources": [
