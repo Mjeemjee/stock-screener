@@ -7151,6 +7151,7 @@ def main():
         ('us_etf_settlement_stress_source', 'us-etf-settlement-stress-source-20261206-v2505', '美股 · 交收壓力來源'),
         ('us_sptm_downside_share', 'us-sptm-downside-share-20261206-v2504', '美股 · 下行波動季度開關'),
         ('us_etf_settlement_stress_panel', 'us-etf-settlement-stress-panel-20261206-v2506', '美股 · 交收壓力完整來源'),
+        ('us_ism_services_orders', 'us-ism-services-orders-20261206-v2507', '美股 · ISM服務業新訂單'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
