@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T10:12:41.378398+08:00",
+  "updated_at": "2026-12-06T10:22:34.383673+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 活期儲蓄與高息股",
+        "status": "snapshot",
+        "task": "03070季度存款結構開關只一次年內切換。2024三檔輸靜持647／1365／2861港元，2025與靜持相等；2022去最佳相對季轉負，獨核後篩退。"
+      },
       {
         "name": "港股 · 亞洲高息分派復算",
         "status": "snapshot",
@@ -23944,7 +23949,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T10:12:42.677869+08:00",
+    "checked_at": "2026-12-06T10:22:35.685366+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24176,7 +24181,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T10:12:41.844196+08:00",
+    "checked_at": "2026-12-06T10:22:34.867872+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26191,7 +26196,8 @@
     "hk_us_treasury_duration_source": "a4f00fa72872a68c0c0af6ae18a84e9c2f0f5403e3fd382eb53e5fa1c9ac7a7c",
     "hk_asia_dividend_index_change": "978e7b0cbf8054def39cceb9c85ffd3e47c6fa745564eaa27e87e2b9def59690",
     "hk_03141_ig_source": "da728cbd4ff18a7f0368f4729729a442d64ea5613247bb9244d474b4a28e1bfc",
-    "hk_03145_dividend_reconcile": "b21b56ec35f2065e3eed52cda9da366dc802e3a41a772efa843bea3ee2f94d87"
+    "hk_03145_dividend_reconcile": "b21b56ec35f2065e3eed52cda9da366dc802e3a41a772efa843bea3ee2f94d87",
+    "hk_03070_casa_quarterly": "8e1cb53878e64a56ea812cc360ba1d4641f4209b02cbf1dcdd8c3fc7a943d31f"
   },
   "filing_event": {
     "sources": [
