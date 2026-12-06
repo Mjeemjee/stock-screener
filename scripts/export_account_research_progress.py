@@ -7190,6 +7190,7 @@ def main():
         ('us_muni_supply_vintage', 'us-muni-supply-vintage-20261207-v2544', '美股 · 市政債發行資料'),
         ('us_vti_bil_2026_fresh_account', 'us-vti-bil-2026-fresh-account-20261207-v2545', '美股 · VTI／BIL 2026 新帳'),
         ('us_vti_bil_2026_futu_fee', 'us-vti-bil-2026-futu-fee-20261207-v2546', '美股 · 2026 新帳公開費率'),
+        ('us_vti_bil_2026_hkma_fx', 'us-vti-bil-2026-hkma-fx-20261207-v2547', '美股 · 2026 新帳歷史匯率'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
