@@ -7122,6 +7122,7 @@ def main():
         ('hk_cbbc_turnover_composition', 'hk-cbbc-turnover-composition-20261206-v2475', '港股 · 牛熊證成交構成'),
         ('us_vxf_sgov_fixed', 'us-vxf-sgov-fixed-20261206-v2476', '美股 · VXF與短債固定配置'),
         ('us_bank_uplisting_2021_24', 'us-bank-uplisting-2021-24-20261206-v2477', '美股 · 社區銀行轉板擴樣'),
+        ('us_thrift_second_step', 'us-thrift-second-step-20261206-v2478', '美股 · 儲蓄銀行改制後五場'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
