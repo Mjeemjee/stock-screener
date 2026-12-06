@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T09:35:29.601258+08:00",
+  "updated_at": "2026-12-06T09:41:04.784620+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 實物白銀整份",
+        "status": "snapshot",
+        "task": "SIVR/SLV三檔均能買整份，2021全檔跑輸BIL。2023–25兩銀扣最佳相對季度，24格全輸同預算GLDM。雙源獨核，未轉紙面。"
+      },
       {
         "name": "美股 · 海外抗通脹國債",
         "status": "snapshot",
@@ -23904,7 +23909,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T09:35:30.904389+08:00",
+    "checked_at": "2026-12-06T09:41:06.079909+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24136,7 +24141,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T09:35:30.093982+08:00",
+    "checked_at": "2026-12-06T09:41:05.261391+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26143,7 +26148,8 @@
     "us_low_turnover_quarter_screen": "eb6ee1819922a4edf6651f60609d300bdf47607dd7c63caa6370cb66e2866884",
     "us_vti_bil_breach_exit_delay": "77cf331f81185a6bbd369353b03e856bda3bd73c2c20dbaafadd7c34a9898263",
     "us_shm_short_municipal": "71967e0b78318111865b398947b3e11f8c944d9015d23f94db87580d002c3fa5",
-    "us_wip_international_inflation": "e09c21888f8c910e6012185f9edd7794917555872e0ef3b55d93a17beb3e010d"
+    "us_wip_international_inflation": "e09c21888f8c910e6012185f9edd7794917555872e0ef3b55d93a17beb3e010d",
+    "us_physical_silver_small_wallet": "ba00d52797a294e44aaf0192d64c7c37812eadb5134b61e0d60a802d19c5ad99"
   },
   "filing_event": {
     "sources": [
