@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T13:09:22.042299+08:00",
+  "updated_at": "2026-12-06T13:19:05.475592+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · IWM 空頭持倉",
+        "status": "snapshot",
+        "task": "FINRA核得214條IWM空頭持倉；兩段月初合計48場一萬港元25%預算兩檔均可買，三月修訂排除；逐月發布日期與費後收益待核。"
+      },
+      {
+        "name": "美股 · 聯儲表決異議",
+        "status": "snapshot",
+        "task": "聯儲34份正式聲明已核；兩段各8季僅各觸發1次IEF，達不到獨立樣本要求，收益未評。"
+      },
       {
         "name": "港股 · 恒指結算費後回放",
         "status": "snapshot",
@@ -24059,7 +24069,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T13:09:23.378238+08:00",
+    "checked_at": "2026-12-06T13:19:06.821654+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24291,7 +24301,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T13:09:22.520492+08:00",
+    "checked_at": "2026-12-06T13:19:05.985615+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -25708,7 +25718,7 @@
     "us_treasury_quarter_end_duration": "9d11713734261e5a01244f7fac44bff1a1610bfbe70be5fbf7c57217ca1da9ea",
     "hk_03195_exit_hourly_proxy": "08e04cc679cafdeea3b8d971cb85c2a1ff29883ec4d71d49c80925a5c8dcf572",
     "hk_03110_overnight_intraday": "a0249dcc389ba8c2e7bd1f089979f5a18b9f62fead6c2c22bfc762cfe0064f9e",
-    "us_fomc_dissent_duration": "f5a42d2dd6d0acdf1e2653a0c7999de1d713282862d55d6a6a5415a783d3ab70",
+    "us_fomc_dissent_duration": "b9f84b52f4392b1cbbc2906de2c8321b9eb848d2842f16340f28ade12a41a68c",
     "hk_03195_hourly_provider_calibration": "864ffe45ae2f8c276e019d6343801182cc52379254bffbce51f7096146321b0e",
     "hk_03110_friction_discount": "34e90466bbce8f7e2eaf759e7da32447c3ae9168bc527fd961ca8f8cc5591e86",
     "us_z1_company_equity_valuation": "faa8c38fe16a1cb895d36552ae45419cec8e58e39fcf72a29cc5b76c741ac5c7",
@@ -26329,7 +26339,8 @@
     "us_etf_capital_gains_cross_date": "13727c5a12d06a4618e1cb222a6de09ee513d3e65429757c85aa4d393cf9a692",
     "us_etf_capital_gains_occ_dates": "40e1e59122c19a258ed25d5abd70b56f62f3b83438e01fe40d2b4484ffcb51c5",
     "hk_hsi_final_settlement": "59b75cc6860f4f6a9eb74a34fc5745faf61a990bde43059def7cbac5f72d6359",
-    "hk_hsi_final_settlement_replay": "c143d21357d550e126bb1fe9d88526d9b076e735a6d35e7d0765fbb8aa68696c"
+    "hk_hsi_final_settlement_replay": "c143d21357d550e126bb1fe9d88526d9b076e735a6d35e7d0765fbb8aa68696c",
+    "us_iwm_short_interest": "9a641c8a2f81a6902eaa6b4b044735c04b49717b90d6444ca3fed28a43c68d80"
   },
   "filing_event": {
     "sources": [
