@@ -7189,6 +7189,7 @@ def main():
         ('us_rsp_downside_defense', 'us-rsp-downside-defense-20261207-v2543', '美股 · RSP 下跌日防守'),
         ('us_muni_supply_vintage', 'us-muni-supply-vintage-20261207-v2544', '美股 · 市政債發行資料'),
         ('us_vti_bil_2026_fresh_account', 'us-vti-bil-2026-fresh-account-20261207-v2545', '美股 · VTI／BIL 2026 新帳'),
+        ('us_vti_bil_2026_futu_fee', 'us-vti-bil-2026-futu-fee-20261207-v2546', '美股 · 2026 新帳公開費率'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
