@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:06:20.953861+08:00",
+  "updated_at": "2026-12-07T02:10:49.417754+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 兩檔整股近似全市場",
+        "status": "snapshot",
+        "task": "85%SPYM＋15%VXF萬檔18/22可建，少留現金但2020–22三檔皆輸VTI且回撤超20%；後段兩萬仍輸。"
+      },
       {
         "name": "美股 · 股息與短債收益門檻",
         "status": "snapshot",
@@ -24209,7 +24214,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T02:06:22.396145+08:00",
+    "checked_at": "2026-12-07T02:10:50.702304+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24441,7 +24446,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T02:06:21.504175+08:00",
+    "checked_at": "2026-12-07T02:10:49.888359+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26508,7 +26513,8 @@
     "us_pdbc_curve_carry": "967a53090232bb90cdb145806eca436a75f3cffceb1925e7b18d623ac0c142d1",
     "us_dia_transport_confirmation": "8b50ea7f592514328fdd8eb89615bd235e0e341adc8cc9ba0d4e76d816a529cd",
     "us_sloos_short_bonds": "4e5e0abbe35b1694de700fdfdfe625cc0fb7d9fa6db35d1674bbed0588119036",
-    "us_spyd_cash_yield_switch": "71507d015ab09f71f50b7dfbbad8ffde713af21b368d53fdd39eab8d13a35c18"
+    "us_spyd_cash_yield_switch": "71507d015ab09f71f50b7dfbbad8ffde713af21b368d53fdd39eab8d13a35c18",
+    "us_vti_completion_replica": "0fc18aabcb1176268adf5d67cd33a183359ee8570db16a851fab67de61fcdfc4"
   },
   "filing_event": {
     "sources": [
