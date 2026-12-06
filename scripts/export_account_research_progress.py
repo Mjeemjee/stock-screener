@@ -7170,6 +7170,7 @@ def main():
         ('hk_hsi_final_settlement_replay', 'hk-hsi-final-settlement-replay-20261206-v2524', '港股 · 恒指結算費後回放'),
         ('us_fomc_dissent_duration', 'us-fomc-dissent-duration-20261206-v2525', '美股 · 聯儲表決異議'),
         ('us_iwm_short_interest', 'us-iwm-short-interest-20261206-v2526', '美股 · IWM 空頭持倉'),
+        ('us_iwm_short_interest_clock', 'us-iwm-short-interest-clock-20261206-v2527', '美股 · IWM 空頭輪動回放'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

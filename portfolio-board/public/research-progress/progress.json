@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T13:19:05.475592+08:00",
+  "updated_at": "2026-12-06T23:25:58.487511+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · IWM 空頭輪動回放",
+        "status": "snapshot",
+        "task": "IWM核對99期公布日期、45月可計；費前前段虧4.29%，落後同曝險1.20pp；後段領先1.77pp。兩段方向不穩，已淘汰。"
+      },
       {
         "name": "美股 · IWM 空頭持倉",
         "status": "snapshot",
@@ -24069,7 +24074,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T13:19:06.821654+08:00",
+    "checked_at": "2026-12-06T23:26:03.634475+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24301,7 +24306,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T13:19:05.985615+08:00",
+    "checked_at": "2026-12-06T23:25:59.973484+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26340,7 +26345,8 @@
     "us_etf_capital_gains_occ_dates": "40e1e59122c19a258ed25d5abd70b56f62f3b83438e01fe40d2b4484ffcb51c5",
     "hk_hsi_final_settlement": "59b75cc6860f4f6a9eb74a34fc5745faf61a990bde43059def7cbac5f72d6359",
     "hk_hsi_final_settlement_replay": "c143d21357d550e126bb1fe9d88526d9b076e735a6d35e7d0765fbb8aa68696c",
-    "us_iwm_short_interest": "9a641c8a2f81a6902eaa6b4b044735c04b49717b90d6444ca3fed28a43c68d80"
+    "us_iwm_short_interest": "9a641c8a2f81a6902eaa6b4b044735c04b49717b90d6444ca3fed28a43c68d80",
+    "us_iwm_short_interest_clock": "2bccdf6450e7cd0c28087081423ed6aad90438e71b2f699138000b7686d173a0"
   },
   "filing_event": {
     "sources": [
