@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T06:34:24.059295+08:00",
+  "updated_at": "2026-12-07T06:44:24.044895+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · ICI週度基金流量",
+        "status": "snapshot",
+        "task": "86個歸檔捕獲，當月窗口上限3/48與13/60，已核4原稿及4週修訂；來源門停。聯儲季頻另核3原稿。"
+      },
       {
         "name": "港股 · 董事增持前勢與公告",
         "status": "snapshot",
@@ -24379,7 +24384,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T06:34:25.453014+08:00",
+    "checked_at": "2026-12-07T06:44:25.579112+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24611,7 +24616,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T06:34:24.566316+08:00",
+    "checked_at": "2026-12-07T06:44:24.626667+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26712,7 +26717,8 @@
     "hk_director_market_buy": "249835c27094bb0920fe5b37c26a82c7d12fcc69a76b642c026c02b76e6addaa",
     "hk_director_daily_census": "bb29fff719c8f4d5cb5302fefb4a6c4eee22e160818fb4eff3e74808e7cf1742",
     "hk_director_matched_indication": "c69a289b70b6d42ac732b9d588474858fa331bbf75b0a9b913f6fe087317a26e",
-    "hk_director_prior_return_match": "795f8fc4f9f866bea277b54d9f605454631d00f7be54d22589db33ed0e388a9f"
+    "hk_director_prior_return_match": "795f8fc4f9f866bea277b54d9f605454631d00f7be54d22589db33ed0e388a9f",
+    "us_ici_fund_flow_vintage": "0b243cd926b97b9cf51350ce9b43d754f3eb1efafe67fd92901c48574121e499"
   },
   "filing_event": {
     "sources": [
