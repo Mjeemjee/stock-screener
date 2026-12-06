@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T10:37:47.770085+08:00",
+  "updated_at": "2026-12-06T10:45:33.956329+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 下行波動季度開關",
+        "status": "snapshot",
+        "task": "SPTM下行波動開關兩主窗回撤下降、費前較固定25%股票倉少1.23／1.83個百分點。2022只持首季，仍輸現金；獨核後篩退。"
+      },
+      {
+        "name": "美股 · 交收壓力來源",
+        "status": "snapshot",
+        "task": "SEC首月兩ZIP覆蓋19個交收日，核對SPY/VTI識別碼。2020-11-11無交收，逐檔歷史可見性待驗，未跑收益。"
+      },
       {
         "name": "美股 · 同發行人規模對照",
         "status": "snapshot",
@@ -23959,7 +23969,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T10:37:49.125416+08:00",
+    "checked_at": "2026-12-06T10:45:35.249592+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24191,7 +24201,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T10:37:48.273888+08:00",
+    "checked_at": "2026-12-06T10:45:34.441090+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26209,7 +26219,9 @@
     "hk_03145_dividend_reconcile": "b21b56ec35f2065e3eed52cda9da366dc802e3a41a772efa843bea3ee2f94d87",
     "hk_03070_casa_quarterly": "8e1cb53878e64a56ea812cc360ba1d4641f4209b02cbf1dcdd8c3fc7a943d31f",
     "us_midcap_quality_sleeve": "65040bba33e76c147206717d425e13ccb1337fb8e323b9d2633528535151f798",
-    "us_spdr_size_sleeves": "422742a10617b5857efa98aeff36c9cc34bf0f7830c4b61852ea5c68a28f7283"
+    "us_spdr_size_sleeves": "422742a10617b5857efa98aeff36c9cc34bf0f7830c4b61852ea5c68a28f7283",
+    "us_etf_settlement_stress_source": "2549e37dbe544172bbe20f2894bb9252a0dfc88d03d63f1bd4766533cd36e08b",
+    "us_sptm_downside_share": "7ad4bbc8fe941059dc351a1c2dd2d21e93652e291677a32e97d7d52e63dac8fd"
   },
   "filing_event": {
     "sources": [

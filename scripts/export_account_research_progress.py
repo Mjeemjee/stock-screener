@@ -7148,6 +7148,8 @@ def main():
         ('hk_03070_casa_quarterly', 'hk-03070-casa-quarterly-20261206-v2501', '港股 · 活期儲蓄與高息股'),
         ('us_midcap_quality_sleeve', 'us-midcap-quality-sleeve-20261206-v2502', '美股 · 同中盤母體品質'),
         ('us_spdr_size_sleeves', 'us-spdr-size-sleeves-20261206-v2503', '美股 · 同發行人規模對照'),
+        ('us_etf_settlement_stress_source', 'us-etf-settlement-stress-source-20261206-v2505', '美股 · 交收壓力來源'),
+        ('us_sptm_downside_share', 'us-sptm-downside-share-20261206-v2504', '美股 · 下行波動季度開關'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
