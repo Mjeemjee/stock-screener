@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T11:02:20.249370+08:00",
+  "updated_at": "2026-12-06T11:08:44.274730+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EIA運輸燃料需求",
+        "status": "snapshot",
+        "task": "EIA月末原表60/60，兩類燃料同時轉弱共4月。早段只有1段雙低與1段非雙低，官方PDF獨核後篩退，未計收益。"
+      },
       {
         "name": "美股 · ISM服務業新訂單",
         "status": "snapshot",
@@ -23979,7 +23984,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T11:02:24.546402+08:00",
+    "checked_at": "2026-12-06T11:08:45.613716+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24211,7 +24216,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T11:02:21.411690+08:00",
+    "checked_at": "2026-12-06T11:08:44.776364+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26233,7 +26238,8 @@
     "us_etf_settlement_stress_source": "2549e37dbe544172bbe20f2894bb9252a0dfc88d03d63f1bd4766533cd36e08b",
     "us_sptm_downside_share": "7ad4bbc8fe941059dc351a1c2dd2d21e93652e291677a32e97d7d52e63dac8fd",
     "us_etf_settlement_stress_panel": "54bc247057e4cc7a9492d6954cdb4a3e38a857c23b00d905a978d167744437bc",
-    "us_ism_services_orders": "04b49ae15099bf4766c917298efae365ea35597e1ffd02ab656f203338876fc2"
+    "us_ism_services_orders": "04b49ae15099bf4766c917298efae365ea35597e1ffd02ab656f203338876fc2",
+    "us_eia_transport_fuel_demand": "7ecb29b2ba07bc38d5a571c04d668691b0456afa5d3f0aaf4425df5dd4cd9c82"
   },
   "filing_event": {
     "sources": [
