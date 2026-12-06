@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T03:58:37.001062+08:00",
+  "updated_at": "2026-12-07T04:07:56.217390+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 縮窄最小價差",
+        "status": "snapshot",
+        "task": "港股最小價差首階段，10元附近24對27隻，收市價差較對照多縮8.86基點；1／2／3萬往返約省8.86／17.71／26.57港元，無成交證據，獨核。"
+      },
       {
         "name": "港股 · GEM 轉主板扣費檢驗",
         "status": "snapshot",
@@ -24294,7 +24299,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T03:58:38.690458+08:00",
+    "checked_at": "2026-12-07T04:07:57.495712+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24526,7 +24531,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T03:58:37.672040+08:00",
+    "checked_at": "2026-12-07T04:07:56.686202+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26610,7 +26615,8 @@
     "hk_short_eligibility_execution_pilot": "c1841824765c8279045b60b88aba96f4970566cf984fe4734b13d8c523a6fd6e",
     "hk_short_eligibility_share_capital": "1dd70377606d57d0b69a6799a292ca7d83ae89b5f95a3d4a43db98b9b9313560",
     "hk_short_eligibility_first_matched_pilot": "30fc01abd8e3a6bed34501d1a83f93c731c97f57c22d84dcfacf0c064f5e3d3e",
-    "hk_gem_main_transfer_source": "7df34cf78e17c236df0f42035a61101ad90128e9b56ec5f74b0112f15840a3a3"
+    "hk_gem_main_transfer_source": "7df34cf78e17c236df0f42035a61101ad90128e9b56ec5f74b0112f15840a3a3",
+    "hk_phase1_minimum_spread": "a85bdd191d27b82074f035991863f167286f2bde35f216ae95f5db4c5f78078f"
   },
   "filing_event": {
     "sources": [
