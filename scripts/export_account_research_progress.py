@@ -7153,6 +7153,7 @@ def main():
         ('us_etf_settlement_stress_panel', 'us-etf-settlement-stress-panel-20261206-v2506', '美股 · 交收壓力完整來源'),
         ('us_ism_services_orders', 'us-ism-services-orders-20261206-v2507', '美股 · ISM服務業新訂單'),
         ('us_eia_transport_fuel_demand', 'us-eia-transport-fuel-demand-20261206-v2508', '美股 · EIA運輸燃料需求'),
+        ('us_spx_forward_variance_shape', 'us-spx-forward-variance-shape-20261206-v2509', '美股 · SPX遠期隱含方差'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
