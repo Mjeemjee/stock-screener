@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:26:56.974150+08:00",
+  "updated_at": "2026-12-06T12:34:34.584734+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 除息折溢價回放",
+        "status": "snapshot",
+        "task": "7檔次／3除息日僅EWT 2023觸發。首場三檔勝現金102／245／379港元；同時點費後相對NAV −19／−7／+5港元。保留待跨日重現，未開紙面。"
+      },
       {
         "name": "美股 · ETF年終資本利得分派",
         "status": "snapshot",
@@ -24034,7 +24039,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T12:26:58.361210+08:00",
+    "checked_at": "2026-12-06T12:34:35.901757+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24266,7 +24271,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T12:26:57.497461+08:00",
+    "checked_at": "2026-12-06T12:34:35.073325+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26299,7 +26304,8 @@
     "hk_rule26_cash_offer": "62be81b045cc4def71ea30d2146c4dfde288132c169bd2da0e2212e625bc751c",
     "hk_rule26_cash_spreads": "36df4e887352afd417c563b27031f9f5d32ce0641fb115558d7fc12e8059b353",
     "hk_rule26_source_repair": "34ecaf0fdad72f8d5a4ee83870ec4eecbece5b147d54ebe1348634a5298d2657",
-    "us_etf_capital_gains_ex_date": "7b4f37a06973bf40f4fec02ff18b4704eb54d11dd729b179837026bd2d72679a"
+    "us_etf_capital_gains_ex_date": "7b4f37a06973bf40f4fec02ff18b4704eb54d11dd729b179837026bd2d72679a",
+    "us_etf_capital_gains_spread": "a15a1afe9cf45a4291a0b8ad68e103b1b3c6192d8e91a9124a02a444518edd25"
   },
   "filing_event": {
     "sources": [

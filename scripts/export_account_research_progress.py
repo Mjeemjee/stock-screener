@@ -7163,6 +7163,7 @@ def main():
         ('hk_rule26_cash_spreads', 'hk-rule26-cash-spreads-20261206-v2517', '港股 · 現金要約淨價差'),
         ('hk_rule26_source_repair', 'hk-rule26-cash-source-repair-20261206-v2518', '港股 · 現金要約報價補核'),
         ('us_etf_capital_gains_ex_date', 'us-etf-capital-gains-ex-date-20261206-v2519', '美股 · ETF年終資本利得分派'),
+        ('us_etf_capital_gains_spread', 'us-etf-capital-gains-spread-20261206-v2520', '美股 · 除息折溢價回放'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
