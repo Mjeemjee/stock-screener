@@ -7187,6 +7187,7 @@ def main():
         ('hk_ipo_dec07_preopen_source', 'hk-ipo-dec07-preopen-source-20261207-v2541', '港股 · 12/07 基石解禁資格'),
         ('us_iwm_postholiday_drift', 'us-iwm-postholiday-drift-20261207-v2542', '美股 · IWM 休市後兩場'),
         ('us_rsp_downside_defense', 'us-rsp-downside-defense-20261207-v2543', '美股 · RSP 下跌日防守'),
+        ('us_muni_supply_vintage', 'us-muni-supply-vintage-20261207-v2544', '美股 · 市政債發行資料'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
