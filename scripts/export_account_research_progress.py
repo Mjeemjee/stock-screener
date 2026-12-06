@@ -7128,6 +7128,7 @@ def main():
         ('hk_hscei_tracker_static_mix', 'hk-hscei-tracker-static-mix-20261206-v2481', '港股 · 國企指數與盈富整手'),
         ('hk_hsi_esg_small_lot_static', 'hk-hsi-esg-small-lot-static-20261206-v2482', '港股 · 03136小整手固定配置'),
         ('hk_chinaamc_esg_small_lot_static', 'hk-chinaamc-esg-small-lot-static-20261206-v2483', '港股 · 03403年末退出'),
+        ('hk_etf_prior20_liquidity', 'hk-etf-prior20-liquidity-20261206-v2484', '港股 · ETF事前流動性'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
