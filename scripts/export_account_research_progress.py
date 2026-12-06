@@ -7139,6 +7139,7 @@ def main():
         ('us_wip_international_inflation', 'us-wip-international-inflation-20261206-v2492', '美股 · 海外抗通脹國債'),
         ('us_physical_silver_small_wallet', 'us-physical-silver-small-wallet-20261206-v2493', '美股 · 實物白銀整份'),
         ('hk_small_lot_reit_static', 'hk-small-lot-reit-static-20261206-v2494', '港股 · 小整手 REIT'),
+        ('hk_small_lot_bond_source', 'hk-small-lot-bond-source-20261206-v2495', '港股 · 小整手債券成交量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
