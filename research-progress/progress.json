@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:04:59.801595+08:00",
+  "updated_at": "2026-12-07T05:12:54.058191+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 工程承建商反查",
+        "status": "snapshot",
+        "task": "公營工程52宗反查，13宗連7港股代號，15宗在立法會季表同編號。安保一宗約23.65–25.68%跨過門檻但缺日級工期，另一宗憲報金額有分歧。未達四發行人，未計收益。"
+      },
       {
         "name": "港股 · 公營工程中標",
         "status": "snapshot",
@@ -24324,7 +24329,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T05:05:01.320281+08:00",
+    "checked_at": "2026-12-07T05:12:55.315542+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24556,7 +24561,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T05:05:00.328109+08:00",
+    "checked_at": "2026-12-07T05:12:54.534474+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26646,7 +26651,8 @@
     "us_xlp_bil_static_account": "8d1ac1947a0eb6f69c96402361b6996c34b7d99e2997f751c3774d9cf2a12ffe",
     "hk_long_suspension_resumption": "754734ca2e52d421189defd9ad59ca44070d995beb9abbddbebfe6f75a36047b",
     "hk_long_suspension_accounts": "d976d5c46e74e83bbaaad70f7c00385904edf165ab2320cba54e4b45e6495574",
-    "hk_public_works_award_source": "eaf93d315a384937fa897c04a00298fbe59fc0899c72224b7b0c02bb72a85c08"
+    "hk_public_works_award_source": "eaf93d315a384937fa897c04a00298fbe59fc0899c72224b7b0c02bb72a85c08",
+    "hk_public_works_contractor_crosswalk": "9faf254fc0d5c5b1246d2d789bef6bcabb38f6a8224fbf218e76e983bf7acff8"
   },
   "filing_event": {
     "sources": [
