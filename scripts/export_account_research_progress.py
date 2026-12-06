@@ -7230,6 +7230,7 @@ def main():
         ('us_treasury_strips_duration', 'us-treasury-strips-duration-20261207-v2584', '美股 · 長債拆息持倉'),
         ('hk_director_market_buy', 'hk-director-market-buy-20261207-v2585', '港股 · 董事場內增持'),
         ('hk_director_daily_census', 'hk-director-daily-census-20261207-v2586', '港股 · 董事增持連續清查'),
+        ('hk_director_matched_indication', 'hk-director-matched-indication-20261207-v2587', '港股 · 董事增持五日配對'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
