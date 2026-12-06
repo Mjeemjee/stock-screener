@@ -7168,6 +7168,8 @@ def main():
         ('us_etf_capital_gains_occ_dates', 'us-etf-capital-gains-occ-dates-20261206-v2522', '美股 · 除息公告與公平價值'),
         ('hk_hsi_final_settlement', 'hk-hsi-final-settlement-etf-20261206-v2523', '港股 · 恒指期貨結算差'),
         ('hk_hsi_final_settlement_replay', 'hk-hsi-final-settlement-replay-20261206-v2524', '港股 · 恒指結算費後回放'),
+        ('us_fomc_dissent_duration', 'us-fomc-dissent-duration-20261206-v2525', '美股 · 聯儲表決異議'),
+        ('us_iwm_short_interest', 'us-iwm-short-interest-20261206-v2526', '美股 · IWM 空頭持倉'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
