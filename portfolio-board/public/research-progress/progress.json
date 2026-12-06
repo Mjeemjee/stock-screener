@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:12:54.058191+08:00",
+  "updated_at": "2026-12-07T05:22:51.275432+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 房委會批標月報",
+        "status": "snapshot",
+        "task": "房委會24月得14份署日原件、369行、43直接工程；批出至落款中位42天。皇后山按落款時新收入須945日內，泰昇同名招標約15月估6.39%；保留東涌及興勝待核，未計收益。"
+      },
       {
         "name": "港股 · 工程承建商反查",
         "status": "snapshot",
@@ -24329,7 +24334,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T05:12:55.315542+08:00",
+    "checked_at": "2026-12-07T05:22:52.904737+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24561,7 +24566,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T05:12:54.534474+08:00",
+    "checked_at": "2026-12-07T05:22:51.892043+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26652,7 +26657,8 @@
     "hk_long_suspension_resumption": "754734ca2e52d421189defd9ad59ca44070d995beb9abbddbebfe6f75a36047b",
     "hk_long_suspension_accounts": "d976d5c46e74e83bbaaad70f7c00385904edf165ab2320cba54e4b45e6495574",
     "hk_public_works_award_source": "eaf93d315a384937fa897c04a00298fbe59fc0899c72224b7b0c02bb72a85c08",
-    "hk_public_works_contractor_crosswalk": "9faf254fc0d5c5b1246d2d789bef6bcabb38f6a8224fbf218e76e983bf7acff8"
+    "hk_public_works_contractor_crosswalk": "9faf254fc0d5c5b1246d2d789bef6bcabb38f6a8224fbf218e76e983bf7acff8",
+    "hk_housing_awards_clock": "3c747e6cac12e7ba79042623f2f03d8d1b066925864a1cce1c3d813f0776553e"
   },
   "filing_event": {
     "sources": [

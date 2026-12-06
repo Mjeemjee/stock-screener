@@ -7222,6 +7222,7 @@ def main():
         ('hk_long_suspension_accounts', 'hk-long-suspension-accounts-20261207-v2576', '港股 · 長停復牌扣費回放'),
         ('hk_public_works_award_source', 'hk-public-works-award-source-20261207-v2577', '港股 · 公營工程中標'),
         ('hk_public_works_contractor_crosswalk', 'hk-public-works-contractor-crosswalk-20261207-v2578', '港股 · 工程承建商反查'),
+        ('hk_housing_awards_clock', 'hk-housing-awards-clock-20261207-v2579', '港股 · 房委會批標月報'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
