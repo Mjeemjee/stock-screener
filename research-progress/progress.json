@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T09:03:51.856044+08:00",
+  "updated_at": "2026-12-06T09:08:48.715153+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EMXC收益集中度",
+        "status": "snapshot",
+        "task": "EMXC 2026歷史優勢集中Q2。24格扣最佳相對季度後，僅8格勝同倉IEMG、0格勝全BIL。台韓分數代理解釋Q2毛差5.159中3.360百分點。逐筆12/04仍欠證。"
+      },
       {
         "name": "美股 · VTI季度入場篩選",
         "status": "snapshot",
@@ -23879,7 +23884,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T09:03:53.188945+08:00",
+    "checked_at": "2026-12-06T09:08:50.051268+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24111,7 +24116,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T09:03:52.352443+08:00",
+    "checked_at": "2026-12-06T09:08:49.208253+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26113,7 +26118,8 @@
     "hk_etf_prior20_liquidity": "407245c874b9bde87ecd9d6ca3bb15610d4e60a404cae08465ed6bf0b18e36b8",
     "us_sec_earnings_overnight_gap": "196de8816acf4804a492627befc38594d8d8925718390ceaa0e100063e6b6291",
     "us_finra_short_volume_rebound": "fde4c792e12c8766b8ddc9febbb7bbc47e2c77c876e84dca12449a76e890ebc0",
-    "us_vti_finra_quarter_veto": "41493862855f6c4ccd53e39b3edd200479aad2f35666fc98044e3a0fac5d3443"
+    "us_vti_finra_quarter_veto": "41493862855f6c4ccd53e39b3edd200479aad2f35666fc98044e3a0fac5d3443",
+    "us_emxc_monthly_concentration": "d93a5be50cc77ad615cfd95d5525bde70afee1b99530dc98eddb53b70332fb57"
   },
   "filing_event": {
     "sources": [
