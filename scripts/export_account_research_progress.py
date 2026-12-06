@@ -7179,6 +7179,7 @@ def main():
         ('us_baby_bond_cross_issuer', 'us-baby-bond-cross-issuer-20261206-v2533', '美股 · 小額債跨發行人'),
         ('us_tsa_passenger_jets', 'us-tsa-passenger-jets-20261207-v2534', '美股 · TSA 安檢客流'),
         ('us_beef_packer_spread', 'us-beef-packer-spread-tsn-20261207-v2535', '美股 · 牛肉加工價差'),
+        ('hk_regional_etf_funded', 'hk-regional-etf-funded-20261207-v2536', '港股 · 地域 ETF 費後回放'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
