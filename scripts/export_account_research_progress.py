@@ -7125,6 +7125,7 @@ def main():
         ('us_thrift_second_step', 'us-thrift-second-step-20261206-v2478', '美股 · 儲蓄銀行改制後五場'),
         ('hk_ipo_cornerstone_january', 'hk-ipo-cornerstone-january-20261206-v2479', '港股 · 一月IPO基石解禁'),
         ('hk_03195_september_capacity', 'hk-03195-september-capacity-20261206-v2480', '港股 · 03195九月窗退出容量'),
+        ('hk_hscei_tracker_static_mix', 'hk-hscei-tracker-static-mix-20261206-v2481', '港股 · 國企指數與盈富整手'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

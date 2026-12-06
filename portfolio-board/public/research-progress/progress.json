@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T08:17:48.585284+08:00",
+  "updated_at": "2026-12-06T08:26:14.269039+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 國企指數與盈富整手",
+        "status": "snapshot",
+        "task": "02828雙源1,228個開盤隔三檔均不夠一手，最平仍10,156港元。02800僅晚窗三萬能買，含分派費敏感度多高騰4,120港元；僅一次歷史。"
+      },
       {
         "name": "港股 · 03195九月窗退出容量",
         "status": "snapshot",
@@ -23844,7 +23849,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T08:17:49.908986+08:00",
+    "checked_at": "2026-12-06T08:26:15.587921+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24076,7 +24081,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T08:17:49.077185+08:00",
+    "checked_at": "2026-12-06T08:26:14.762807+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26071,7 +26076,8 @@
     "us_bank_uplisting_2021_24": "8ee92b6857157c193ef0a8356caf47bf8dcf03efee9b33ef41f2abc95779c86c",
     "us_thrift_second_step": "8434db5957034535bf0b11e2b3002171edc4e6ddb99b30d27c75b26d25168e64",
     "hk_ipo_cornerstone_january": "8fa36c6af7a0b6e941339bb7ce6bf3d2957674b3286dc61f0b4f43cfa483e567",
-    "hk_03195_september_capacity": "5dde714d58184fdbbb49969fcaa259afd0e37a8c9272b976a32b41c0d77cee1a"
+    "hk_03195_september_capacity": "5dde714d58184fdbbb49969fcaa259afd0e37a8c9272b976a32b41c0d77cee1a",
+    "hk_hscei_tracker_static_mix": "d3ed103b2a0a166be5ab5a5a96361627d288d9c47c2b19fce9bb6571b2014e85"
   },
   "filing_event": {
     "sources": [
