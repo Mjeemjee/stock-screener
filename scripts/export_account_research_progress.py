@@ -7172,6 +7172,8 @@ def main():
         ('us_iwm_short_interest', 'us-iwm-short-interest-20261206-v2526', '美股 · IWM 空頭持倉'),
         ('us_iwm_short_interest_clock', 'us-iwm-short-interest-clock-20261206-v2527', '美股 · IWM 空頭輪動回放'),
         ('hk_03070_2023_matched', 'hk-03070-2023-matched-20261206-v2528', '港股 · 03070 早期壓力補核'),
+        ('us_steo_lng_forecast_revision', 'us-steo-lng-forecast-revision-20261206-v2529', '美股 · LNG 出口預測修訂'),
+        ('us_fed_securities_lending_duration', 'us-fed-securities-lending-duration-20261206-v2530', '美股 · 美債借券久期輪動'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
