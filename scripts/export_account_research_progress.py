@@ -7210,6 +7210,7 @@ def main():
         ('us_vti_bil_horizon_fee', 'us-vti-bil-horizon-fee-20261207-v2564', '美股 · VTI／BIL 持有期公開費率'),
         ('us_dspx_vix_relative_dispersion', 'us-dspx-vix-relative-dispersion-20261207-v2565', '美股 · 預期離散度等權輪動'),
         ('hk_short_eligibility_event_source', 'hk-short-eligibility-event-source-20261207-v2566', '港股 · 可沽空資格變動事件'),
+        ('hk_short_eligibility_tradable_inputs', 'hk-short-eligibility-tradable-inputs-20261207-v2567', '港股 · 資格事件的事前流動性'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
