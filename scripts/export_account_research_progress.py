@@ -7207,6 +7207,7 @@ def main():
         ('us_spym_exdiv_tax_friction', 'us-spym-exdiv-tax-friction-20261207-v2561', '美股 · 除息切換成本上界'),
         ('us_small_holder_tender_pilot', 'us-small-holder-tender-pilot-20261207-v2562', '美股 · 不足百股回購優先'),
         ('us_odd_lot_broker_coverage', 'us-odd-lot-broker-coverage-20261207-v2563', '美股 · 碎股回購代辦覆蓋'),
+        ('us_vti_bil_horizon_fee', 'us-vti-bil-horizon-fee-20261207-v2564', '美股 · VTI／BIL 持有期公開費率'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
