@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T07:11:24.016182+08:00",
+  "updated_at": "2026-12-07T07:20:57.407877+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 到期美債末段清算",
+        "status": "snapshot",
+        "task": "四年兩窗，末場標準費只餘一格 +HK$0.28；加5bp後8窗三檔雙源全輸既有美元現金。IBTG清算額仍未知。"
+      },
       {
         "name": "美股 · 交易商利率分歧",
         "status": "snapshot",
@@ -24399,7 +24404,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T07:11:25.692155+08:00",
+    "checked_at": "2026-12-07T07:20:59.095847+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24631,7 +24636,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T07:11:24.637403+08:00",
+    "checked_at": "2026-12-07T07:20:58.044600+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26736,7 +26741,8 @@
     "us_ici_fund_flow_vintage": "0b243cd926b97b9cf51350ce9b43d754f3eb1efafe67fd92901c48574121e499",
     "us_fed_etf_relative_flow": "1ad129aa357c5a840cf7c8b1decb73a0cc6d6bd0579e4739eb2c78dcdf698bfa",
     "us_nyfed_treasury_fails": "4752bfbe04bb587a367942b6178a6827961e89e2d3e4c346218986c87b8c009c",
-    "us_nyfed_dealer_rate_dispersion": "a01bcd1f1dcee780cf539068665d21ad92671b61dbbbfd3fa9c554bf73fa56d6"
+    "us_nyfed_dealer_rate_dispersion": "a01bcd1f1dcee780cf539068665d21ad92671b61dbbbfd3fa9c554bf73fa56d6",
+    "us_term_treasury_last_window": "ae16a2e7ab15de6e87fee687dd77366c6b6dec1bb9cbf535b88b9563b914e6e9"
   },
   "filing_event": {
     "sources": [
