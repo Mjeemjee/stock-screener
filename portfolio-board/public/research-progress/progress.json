@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:21:49.716147+08:00",
+  "updated_at": "2026-12-07T02:26:58.841040+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 縮手碎股觀察準備",
+        "status": "snapshot",
+        "task": "02432與09893縮手只讀取證入口就緒，22項離線核驗；公告參考價下平台和印花費約2.36%/1.27%，未抓事件日盤。"
+      },
       {
         "name": "港股 · 碎股轉整手價差",
         "status": "snapshot",
@@ -24224,7 +24229,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T02:21:51.083505+08:00",
+    "checked_at": "2026-12-07T02:27:00.219305+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24456,7 +24461,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T02:21:50.186468+08:00",
+    "checked_at": "2026-12-07T02:26:59.328064+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26526,7 +26531,8 @@
     "us_spyd_cash_yield_switch": "71507d015ab09f71f50b7dfbbad8ffde713af21b368d53fdd39eab8d13a35c18",
     "us_vti_completion_replica": "0fc18aabcb1176268adf5d67cd33a183359ee8570db16a851fab67de61fcdfc4",
     "us_vtip_bil_2026_fresh": "006a931623b140cbf971936571196b340f086d2a15b40a3ab8e5899629a3bab5",
-    "hk_odd_lot_normalization": "d74ed545df9dd31d4e86cb021b2dd1469cf18c66b8e9784921f5c8e461594e48"
+    "hk_odd_lot_normalization": "d74ed545df9dd31d4e86cb021b2dd1469cf18c66b8e9784921f5c8e461594e48",
+    "hk_odd_lot_event_watch": "fdde374ce55f56455b68ec55ac4cf5bb08379e182a4a4ce02c7e214ef78eb883"
   },
   "filing_event": {
     "sources": [
