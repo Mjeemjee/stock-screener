@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:32:42.157794+08:00",
+  "updated_at": "2026-12-07T02:39:16.505240+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 金銀輪換費率與漏單壓力",
+        "status": "snapshot",
+        "task": "金銀輪換公開費下原路24/24格過，萬檔最窄+7.21港元；開發若漏首次換腿三檔皆輸固定金約205/355/472港元。"
+      },
       {
         "name": "美股 · 金銀比低頻輪換",
         "status": "snapshot",
@@ -24234,7 +24239,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T02:32:47.225806+08:00",
+    "checked_at": "2026-12-07T02:39:18.415845+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24466,7 +24471,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T02:32:43.613799+08:00",
+    "checked_at": "2026-12-07T02:39:17.213175+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26538,7 +26543,8 @@
     "us_vtip_bil_2026_fresh": "006a931623b140cbf971936571196b340f086d2a15b40a3ab8e5899629a3bab5",
     "hk_odd_lot_normalization": "d74ed545df9dd31d4e86cb021b2dd1469cf18c66b8e9784921f5c8e461594e48",
     "hk_odd_lot_event_watch": "fdde374ce55f56455b68ec55ac4cf5bb08379e182a4a4ce02c7e214ef78eb883",
-    "us_gold_silver_ratio_reversion": "3a30174be7c0a2ccdce9fe8544381a8c56eb4697adf8769b698682449e487db7"
+    "us_gold_silver_ratio_reversion": "3a30174be7c0a2ccdce9fe8544381a8c56eb4697adf8769b698682449e487db7",
+    "us_gold_silver_execution_sensitivity": "5e0710622b36612c7b4d217d23c88e0e9a5c71d3db37a529d62f76f528a9d0dd"
   },
   "filing_event": {
     "sources": [
