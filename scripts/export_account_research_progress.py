@@ -7156,6 +7156,7 @@ def main():
         ('us_spx_forward_variance_shape', 'us-spx-forward-variance-shape-20261206-v2509', '美股 · SPX遠期隱含方差'),
         ('hk_fps_debit_03070', 'hk-fps-debit-03070-20261206-v2511', '港股 · 轉數快即時扣賬'),
         ('us_spy_down_day_volume', 'us-spy-down-day-volume-20261206-v2510', '美股 · SPY下跌日成交量'),
+        ('hk_specie_cash_alternative', 'hk-specie-cash-alternative-20261206-v2512', '港股 · 實物分派現金選擇'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
