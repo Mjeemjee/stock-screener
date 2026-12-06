@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T09:51:51.565339+08:00",
+  "updated_at": "2026-12-06T10:00:36.878383+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 美債久期成交覆蓋",
+        "status": "snapshot",
+        "task": "兩債均10份一手。2025各125/246場有一手，2026至11月177/225及208/225，四格不過95%，未計收益。"
+      },
+      {
+        "name": "港股 · 地域 ETF 成交容量",
+        "status": "snapshot",
+        "task": "六檔三檔達覆蓋門檻。日經一年每場有整手，但固定首日僅50份，二、三萬無法全量；亞洲除日萬元不夠一手。未計收益。"
+      },
       {
         "name": "港股 · 小整手債券成交量",
         "status": "snapshot",
@@ -23919,7 +23929,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T09:51:52.914399+08:00",
+    "checked_at": "2026-12-06T10:00:38.195704+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24151,7 +24161,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T09:51:52.066935+08:00",
+    "checked_at": "2026-12-06T10:00:37.359298+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26161,7 +26171,9 @@
     "us_wip_international_inflation": "e09c21888f8c910e6012185f9edd7794917555872e0ef3b55d93a17beb3e010d",
     "us_physical_silver_small_wallet": "ba00d52797a294e44aaf0192d64c7c37812eadb5134b61e0d60a802d19c5ad99",
     "hk_small_lot_reit_static": "0d6624885024e5e20a16788b24e395240cf4ce3af6c80a16ba617c52222183e1",
-    "hk_small_lot_bond_source": "97c0cad578fdb3862fec8a0bf6991e219611b6385c9f32ced3041c28809def58"
+    "hk_small_lot_bond_source": "97c0cad578fdb3862fec8a0bf6991e219611b6385c9f32ced3041c28809def58",
+    "hk_regional_etf_liquidity": "d75a0925d5111f94c0f136eab5c6ddd27d4b509baf83d5e8e2562752dc627fa2",
+    "hk_us_treasury_duration_source": "a4f00fa72872a68c0c0af6ae18a84e9c2f0f5403e3fd382eb53e5fa1c9ac7a7c"
   },
   "filing_event": {
     "sources": [

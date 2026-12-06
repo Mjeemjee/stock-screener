@@ -7140,6 +7140,8 @@ def main():
         ('us_physical_silver_small_wallet', 'us-physical-silver-small-wallet-20261206-v2493', '美股 · 實物白銀整份'),
         ('hk_small_lot_reit_static', 'hk-small-lot-reit-static-20261206-v2494', '港股 · 小整手 REIT'),
         ('hk_small_lot_bond_source', 'hk-small-lot-bond-source-20261206-v2495', '港股 · 小整手債券成交量'),
+        ('hk_regional_etf_liquidity', 'hk-regional-etf-liquidity-20261206-v2496', '港股 · 地域 ETF 成交容量'),
+        ('hk_us_treasury_duration_source', 'hk-us-treasury-duration-source-20261206-v2497', '港股 · 美債久期成交覆蓋'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
