@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:34:26.632596+08:00",
+  "updated_at": "2026-12-06T23:43:04.057740+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 美債借券久期輪動",
+        "status": "snapshot",
+        "task": "美債借券1996個有效日、28季；久期輪動費前較同曝險早段少0.71pp、晚段少4.11–4.12pp，淘汰。"
+      },
+      {
+        "name": "美股 · LNG 出口預測修訂",
+        "status": "snapshot",
+        "task": "EIA 32份同期預測；早段8季只1次天然氣配置，後段4次。未達樣本要求，未計收益。"
+      },
       {
         "name": "港股 · 03070 早期壓力補核",
         "status": "snapshot",
@@ -24079,7 +24089,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T23:34:28.227346+08:00",
+    "checked_at": "2026-12-06T23:43:05.737318+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24311,7 +24321,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T23:34:27.235836+08:00",
+    "checked_at": "2026-12-06T23:43:04.725987+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26352,7 +26362,9 @@
     "hk_hsi_final_settlement_replay": "c143d21357d550e126bb1fe9d88526d9b076e735a6d35e7d0765fbb8aa68696c",
     "us_iwm_short_interest": "9a641c8a2f81a6902eaa6b4b044735c04b49717b90d6444ca3fed28a43c68d80",
     "us_iwm_short_interest_clock": "2bccdf6450e7cd0c28087081423ed6aad90438e71b2f699138000b7686d173a0",
-    "hk_03070_2023_matched": "2a5bb698675fb8bdb65acd003d79017f427953230362c8652223b926fb323108"
+    "hk_03070_2023_matched": "2a5bb698675fb8bdb65acd003d79017f427953230362c8652223b926fb323108",
+    "us_steo_lng_forecast_revision": "ea3ff9d91f69411dece781114b61ae47185ebdff34e3015d65edcd7696e212c6",
+    "us_fed_securities_lending_duration": "f79d32811469d63754e1fc6e3a13ca4af94674cc2b7356bbc4bce907a3dbb922"
   },
   "filing_event": {
     "sources": [
