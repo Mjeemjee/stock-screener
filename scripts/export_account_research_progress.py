@@ -7193,6 +7193,7 @@ def main():
         ('us_vti_bil_2026_hkma_fx', 'us-vti-bil-2026-hkma-fx-20261207-v2547', '美股 · 2026 新帳歷史匯率'),
         ('hk_discounted_scrip_affordability', 'hk-discounted-scrip-affordability-20261207-v2548', '港股 · 折讓以股代息'),
         ('hk_03990_cash_execution_bounds', 'hk-03990-cash-execution-bounds-20261207-v2549', '港股 · 03990 現金替代價界'),
+        ('us_vanguard_fee_reduction_bound', 'us-vanguard-fee-reduction-bound-20261207-v2550', '美股 · ETF 降費換倉成本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
