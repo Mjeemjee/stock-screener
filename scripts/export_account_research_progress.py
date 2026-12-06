@@ -7174,6 +7174,8 @@ def main():
         ('hk_03070_2023_matched', 'hk-03070-2023-matched-20261206-v2528', '港股 · 03070 早期壓力補核'),
         ('us_steo_lng_forecast_revision', 'us-steo-lng-forecast-revision-20261206-v2529', '美股 · LNG 出口預測修訂'),
         ('us_fed_securities_lending_duration', 'us-fed-securities-lending-duration-20261206-v2530', '美股 · 美債借券久期輪動'),
+        ('hk_etf_cross_counter_bounds', 'hk-etf-cross-counter-bounds-20261206-v2531', '港股 · ETF 雙櫃台價差'),
+        ('us_baby_bond_full_call', 'us-baby-bond-full-call-20261206-v2532', '美股 · 小額債券全額贖回'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
