@@ -7238,6 +7238,7 @@ def main():
         ('us_nyfed_dealer_rate_dispersion', 'us-nyfed-dealer-rate-dispersion-20261207-v2592', '美股 · 交易商利率分歧'),
         ('us_term_treasury_last_window', 'us-term-treasury-last-window-20261207-v2593', '美股 · 到期美債末段清算'),
         ('hk_04286_retail_bond', 'hk-retail-infrastructure-bond-20261207-v2594', '港股 · 基建零售債與貨基'),
+        ('hk_public_deposit_comparator', 'hk-public-deposit-comparator-20261207-v2595', '港元 · 小額定存實際門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
