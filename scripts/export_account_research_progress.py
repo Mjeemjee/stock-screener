@@ -7134,6 +7134,7 @@ def main():
         ('us_vti_finra_quarter_veto', 'us-vti-finra-quarter-veto-20261206-v2487', '美股 · VTI季度入場篩選'),
         ('us_emxc_monthly_concentration', 'us-emxc-monthly-concentration-20261206-v2488', '美股 · EMXC收益集中度'),
         ('us_low_turnover_quarter_screen', 'us-low-turnover-quarter-screen-20261206-v2489', '美股 · 低換手季度穩健性'),
+        ('us_vti_bil_breach_exit_delay', 'us-vti-bil-breach-exit-delay-20261206-v2490', '美股 · VTI回撤後退出'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
