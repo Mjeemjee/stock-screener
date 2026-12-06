@@ -7154,6 +7154,8 @@ def main():
         ('us_ism_services_orders', 'us-ism-services-orders-20261206-v2507', '美股 · ISM服務業新訂單'),
         ('us_eia_transport_fuel_demand', 'us-eia-transport-fuel-demand-20261206-v2508', '美股 · EIA運輸燃料需求'),
         ('us_spx_forward_variance_shape', 'us-spx-forward-variance-shape-20261206-v2509', '美股 · SPX遠期隱含方差'),
+        ('hk_fps_debit_03070', 'hk-fps-debit-03070-20261206-v2511', '港股 · 轉數快即時扣賬'),
+        ('us_spy_down_day_volume', 'us-spy-down-day-volume-20261206-v2510', '美股 · SPY下跌日成交量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
