@@ -7214,6 +7214,7 @@ def main():
         ('hk_short_eligibility_execution_pilot', 'hk-short-eligibility-execution-pilot-20261207-v2568', '港股 · 資格事件的整手成本'),
         ('hk_short_eligibility_share_capital', 'hk-short-eligibility-share-capital-source-20261207-v2569', '港股 · 資格事件的歷史股本'),
         ('hk_short_eligibility_first_matched_pilot', 'hk-short-eligibility-first-matched-pilot-20261207-v2570', '港股 · 資格事件同業回測'),
+        ('hk_gem_main_transfer_source', 'hk-gem-main-transfer-source-20261207-v2571', '港股 · GEM 轉主板扣費檢驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

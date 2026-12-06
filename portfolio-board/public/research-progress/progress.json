@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T03:47:51.883985+08:00",
+  "updated_at": "2026-12-07T03:58:37.001062+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · GEM 轉主板扣費檢驗",
+        "status": "snapshot",
+        "task": "港股2024零、2025兩轉板均核實；三檔半倉12格6可買、6皆淨虧兼輸02800，比優最差−3337港元，獨核。"
+      },
       {
         "name": "港股 · 資格事件同業回測",
         "status": "snapshot",
@@ -24289,7 +24294,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T03:47:53.500490+08:00",
+    "checked_at": "2026-12-07T03:58:38.690458+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24521,7 +24526,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T03:47:52.450966+08:00",
+    "checked_at": "2026-12-07T03:58:37.672040+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26604,7 +26609,8 @@
     "hk_short_eligibility_tradable_inputs": "7838372dbf7a1b3f2bc7788a081e239a0e45f927bf2ff5904becf6e832183fdc",
     "hk_short_eligibility_execution_pilot": "c1841824765c8279045b60b88aba96f4970566cf984fe4734b13d8c523a6fd6e",
     "hk_short_eligibility_share_capital": "1dd70377606d57d0b69a6799a292ca7d83ae89b5f95a3d4a43db98b9b9313560",
-    "hk_short_eligibility_first_matched_pilot": "30fc01abd8e3a6bed34501d1a83f93c731c97f57c22d84dcfacf0c064f5e3d3e"
+    "hk_short_eligibility_first_matched_pilot": "30fc01abd8e3a6bed34501d1a83f93c731c97f57c22d84dcfacf0c064f5e3d3e",
+    "hk_gem_main_transfer_source": "7df34cf78e17c236df0f42035a61101ad90128e9b56ec5f74b0112f15840a3a3"
   },
   "filing_event": {
     "sources": [
