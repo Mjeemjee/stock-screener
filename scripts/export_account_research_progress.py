@@ -7143,6 +7143,8 @@ def main():
         ('hk_regional_etf_liquidity', 'hk-regional-etf-liquidity-20261206-v2496', '港股 · 地域 ETF 成交容量'),
         ('hk_us_treasury_duration_source', 'hk-us-treasury-duration-source-20261206-v2497', '港股 · 美債久期成交覆蓋'),
         ('hk_asia_dividend_index_change', 'hk-asia-dividend-index-change-20261206-v2498', '港股 · 亞洲高息換指數'),
+        ('hk_03141_ig_source', 'hk-asia-investment-grade-source-20261206-v2500', '港股 · 亞洲投資級債成交覆蓋'),
+        ('hk_03145_dividend_reconcile', 'hk-asia-dividend-distributions-20261206-v2499', '港股 · 亞洲高息分派復算'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
