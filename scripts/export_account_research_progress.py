@@ -7205,6 +7205,7 @@ def main():
         ('us_gold_silver_ratio_reversion', 'us-gold-silver-ratio-reversion-20261207-v2559', '美股 · 金銀比低頻輪換'),
         ('us_gold_silver_execution_sensitivity', 'us-gold-silver-execution-sensitivity-20261207-v2560', '美股 · 金銀輪換費率與漏單壓力'),
         ('us_spym_exdiv_tax_friction', 'us-spym-exdiv-tax-friction-20261207-v2561', '美股 · 除息切換成本上界'),
+        ('us_small_holder_tender_pilot', 'us-small-holder-tender-pilot-20261207-v2562', '美股 · 不足百股回購優先'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
