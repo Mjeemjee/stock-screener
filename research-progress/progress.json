@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T03:04:00.051174+08:00",
+  "updated_at": "2026-12-07T03:10:55.371320+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 可沽空資格變動事件",
+        "status": "snapshot",
+        "task": "港交所2024–25原通告八批299增217刪、263新增代號，與前後名單差分全合；新事件樣本已核，未計盈利。"
+      },
       {
         "name": "美股 · 預期離散度等權輪動",
         "status": "snapshot",
@@ -24264,7 +24269,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T03:04:01.396781+08:00",
+    "checked_at": "2026-12-07T03:10:56.833801+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24496,7 +24501,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T03:04:00.587653+08:00",
+    "checked_at": "2026-12-07T03:10:55.930068+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26574,7 +26579,8 @@
     "us_small_holder_tender_pilot": "6175c49846dcfc7ee009a959708e09940e609629927e514c283257b3b9e98c94",
     "us_odd_lot_broker_coverage": "25a4b09b4ccb43aeacda7ac44591600224cdf044aafc4b054019044e1b356b94",
     "us_vti_bil_horizon_fee": "e67b39770b52d5b38c1a2131c2af4e359d27fef6c6932b15f181e85ff652d036",
-    "us_dspx_vix_relative_dispersion": "527187997fce3507c2564e521c8747018eea9d65bd62c870847173070ee02184"
+    "us_dspx_vix_relative_dispersion": "527187997fce3507c2564e521c8747018eea9d65bd62c870847173070ee02184",
+    "hk_short_eligibility_event_source": "f2914bf39e9a59831daf7e5517b38a6e5913d3e2549f41e6287029dacf9e8ff5"
   },
   "filing_event": {
     "sources": [
