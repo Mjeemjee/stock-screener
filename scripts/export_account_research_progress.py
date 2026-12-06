@@ -7203,6 +7203,7 @@ def main():
         ('hk_odd_lot_normalization', 'hk-odd-lot-normalization-20261207-v2557', '港股 · 碎股轉整手價差'),
         ('hk_odd_lot_event_watch', 'hk-odd-lot-watch-20261207-v2558', '港股 · 縮手碎股觀察準備'),
         ('us_gold_silver_ratio_reversion', 'us-gold-silver-ratio-reversion-20261207-v2559', '美股 · 金銀比低頻輪換'),
+        ('us_gold_silver_execution_sensitivity', 'us-gold-silver-execution-sensitivity-20261207-v2560', '美股 · 金銀輪換費率與漏單壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
