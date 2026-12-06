@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T08:26:14.269039+08:00",
+  "updated_at": "2026-12-06T08:34:36.321855+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03136小整手固定配置",
+        "status": "snapshot",
+        "task": "03136三檔買得起，弱窗扣費輸現金1,191／2,225／3,242港元；晚窗擬持300／600／1000份，退出日最多報100份。雙核，未進紙面。"
+      },
       {
         "name": "港股 · 國企指數與盈富整手",
         "status": "snapshot",
@@ -23849,7 +23854,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T08:26:15.587921+08:00",
+    "checked_at": "2026-12-06T08:34:37.591586+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24081,7 +24086,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T08:26:14.762807+08:00",
+    "checked_at": "2026-12-06T08:34:36.790129+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26077,7 +26082,8 @@
     "us_thrift_second_step": "8434db5957034535bf0b11e2b3002171edc4e6ddb99b30d27c75b26d25168e64",
     "hk_ipo_cornerstone_january": "8fa36c6af7a0b6e941339bb7ce6bf3d2957674b3286dc61f0b4f43cfa483e567",
     "hk_03195_september_capacity": "5dde714d58184fdbbb49969fcaa259afd0e37a8c9272b976a32b41c0d77cee1a",
-    "hk_hscei_tracker_static_mix": "d3ed103b2a0a166be5ab5a5a96361627d288d9c47c2b19fce9bb6571b2014e85"
+    "hk_hscei_tracker_static_mix": "d3ed103b2a0a166be5ab5a5a96361627d288d9c47c2b19fce9bb6571b2014e85",
+    "hk_hsi_esg_small_lot_static": "fccd76914d53b6a4ea929ea272e269622007fdfeecdfc8cf4e682dbc055e862d"
   },
   "filing_event": {
     "sources": [
