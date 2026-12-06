@@ -7150,6 +7150,7 @@ def main():
         ('us_spdr_size_sleeves', 'us-spdr-size-sleeves-20261206-v2503', '美股 · 同發行人規模對照'),
         ('us_etf_settlement_stress_source', 'us-etf-settlement-stress-source-20261206-v2505', '美股 · 交收壓力來源'),
         ('us_sptm_downside_share', 'us-sptm-downside-share-20261206-v2504', '美股 · 下行波動季度開關'),
+        ('us_etf_settlement_stress_panel', 'us-etf-settlement-stress-panel-20261206-v2506', '美股 · 交收壓力完整來源'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
