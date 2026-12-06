@@ -7176,6 +7176,7 @@ def main():
         ('us_fed_securities_lending_duration', 'us-fed-securities-lending-duration-20261206-v2530', '美股 · 美債借券久期輪動'),
         ('hk_etf_cross_counter_bounds', 'hk-etf-cross-counter-bounds-20261206-v2531', '港股 · ETF 雙櫃台價差'),
         ('us_baby_bond_full_call', 'us-baby-bond-full-call-20261206-v2532', '美股 · 小額債券全額贖回'),
+        ('us_baby_bond_cross_issuer', 'us-baby-bond-cross-issuer-20261206-v2533', '美股 · 小額債跨發行人'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'

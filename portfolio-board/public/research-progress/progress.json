@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:51:37.075207+08:00",
+  "updated_at": "2026-12-06T23:58:32.040389+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 小額債跨發行人",
+        "status": "snapshot",
+        "task": "六個發行人事件七張小額債；有雙源開盤的兩張尚待贖回，三檔壓力匯差、零扣繳仍較現金少64–144港元；五張已贖回單源診斷方向相同。"
+      },
       {
         "name": "美股 · 小額債券全額贖回",
         "status": "snapshot",
@@ -24099,7 +24104,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T23:51:38.691406+08:00",
+    "checked_at": "2026-12-06T23:58:33.431053+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24331,7 +24336,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T23:51:37.724444+08:00",
+    "checked_at": "2026-12-06T23:58:32.576728+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26376,7 +26381,8 @@
     "us_steo_lng_forecast_revision": "ea3ff9d91f69411dece781114b61ae47185ebdff34e3015d65edcd7696e212c6",
     "us_fed_securities_lending_duration": "f79d32811469d63754e1fc6e3a13ca4af94674cc2b7356bbc4bce907a3dbb922",
     "hk_etf_cross_counter_bounds": "64f6a7bb58b8e91c40fc4badf0591695c8157175acc146bb6211959720e186c0",
-    "us_baby_bond_full_call": "c69da7b77bd6ae6587c48a0f3655d1003e13496144416982c57dae22ab077df0"
+    "us_baby_bond_full_call": "c69da7b77bd6ae6587c48a0f3655d1003e13496144416982c57dae22ab077df0",
+    "us_baby_bond_cross_issuer": "26f79a9e0f281f1eaad13e22a3e6939bbfe2e9104457e799f1e3e953ae633db2"
   },
   "filing_event": {
     "sources": [
