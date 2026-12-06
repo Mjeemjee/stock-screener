@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T11:45:33.545138+08:00",
+  "updated_at": "2026-12-06T11:56:16.754229+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 實物分派早期復核",
+        "status": "snapshot",
+        "task": "2019–22 核440份原件，139份非結構產品。金山／金斯瑞有固定現金，一手29,250／40,000港元，漏首27,600／35,760，三檔半倉均不可買；03990未獲第二個勝現金案例。"
+      },
       {
         "name": "港股 · 實物分派原件復核",
         "status": "snapshot",
@@ -24009,7 +24014,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-06T11:45:34.896199+08:00",
+    "checked_at": "2026-12-06T11:56:18.057686+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24241,7 +24246,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-06T11:45:34.051102+08:00",
+    "checked_at": "2026-12-06T11:56:17.220520+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26269,7 +26274,8 @@
     "hk_fps_debit_03070": "fa33d99f9b12006720b889e948458103d3b35cb913d9244d623dba36285abea2",
     "us_spy_down_day_volume": "e915baa6e881fa4efa3f94cdac33c2262ec4c051e30a7f650aabfc3ed06fc366",
     "hk_specie_cash_alternative": "d051a8535df8fc5dac44733a1b751cd725d5c21b117ba16a33d2554d153694ef",
-    "hk_specie_cash_originals": "d9ae8e97fa5d7c441c272c9c12d4ac762ed65b6112f8f0d5c6f86522a23aa34e"
+    "hk_specie_cash_originals": "d9ae8e97fa5d7c441c272c9c12d4ac762ed65b6112f8f0d5c6f86522a23aa34e",
+    "hk_specie_cash_earlier": "c4771fd0b706efb5ca15ff1b2ec3182360d67ceb5188bc217dec6b4ae2c75337"
   },
   "filing_event": {
     "sources": [

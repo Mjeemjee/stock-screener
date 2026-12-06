@@ -7158,6 +7158,7 @@ def main():
         ('us_spy_down_day_volume', 'us-spy-down-day-volume-20261206-v2510', '美股 · SPY下跌日成交量'),
         ('hk_specie_cash_alternative', 'hk-specie-cash-alternative-20261206-v2512', '港股 · 實物分派現金選擇'),
         ('hk_specie_cash_originals', 'hk-specie-cash-originals-20261206-v2514', '港股 · 實物分派原件復核'),
+        ('hk_specie_cash_earlier', 'hk-specie-cash-earlier-20261206-v2515', '港股 · 實物分派早期復核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
