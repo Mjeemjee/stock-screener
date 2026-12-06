@@ -7216,6 +7216,7 @@ def main():
         ('hk_short_eligibility_first_matched_pilot', 'hk-short-eligibility-first-matched-pilot-20261207-v2570', '港股 · 資格事件同業回測'),
         ('hk_gem_main_transfer_source', 'hk-gem-main-transfer-source-20261207-v2571', '港股 · GEM 轉主板扣費檢驗'),
         ('hk_phase1_minimum_spread', 'hk-phase1-minimum-spread-source-20261207-v2572', '港股 · 縮窄最小價差'),
+        ('us_ism_services_margin_rotation', 'us-ism-services-margin-rotation-20261207-v2573', '美股 · 服務業價格與訂單'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
