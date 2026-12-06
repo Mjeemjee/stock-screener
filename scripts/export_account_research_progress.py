@@ -7219,6 +7219,7 @@ def main():
         ('us_ism_services_margin_rotation', 'us-ism-services-margin-rotation-20261207-v2573', '美股 · 服務業價格與訂單'),
         ('us_xlp_bil_static_account', 'us-xlp-bil-static-account-20261207-v2574', '美股 · 必需消費與短票固定帳戶'),
         ('hk_long_suspension_resumption', 'hk-long-suspension-resumption-20261207-v2575', '港股 · 長期停牌後復牌'),
+        ('hk_long_suspension_accounts', 'hk-long-suspension-accounts-20261207-v2576', '港股 · 長停復牌扣費回放'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
