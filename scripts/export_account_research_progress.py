@@ -7183,6 +7183,7 @@ def main():
         ('hk_03010_multiyear_funded', 'hk-03010-multiyear-funded-20261207-v2537', '港股 · 03010 跨年費後回放'),
         ('hk_participant_share', 'hk-participant-share-20261207-v2538', '港股 · 交易所參與者成交份額'),
         ('hk_03191_cash_hurdle', 'hk-03191-cash-hurdle-20261207-v2539', '港股 · 03191 費後門檻'),
+        ('hk_03191_post_lot_three_month', 'hk-03191-post-lot-three-month-20261207-v2540', '港股 · 03191 新整手三個月'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
