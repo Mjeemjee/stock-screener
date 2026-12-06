@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T01:44:15.746246+08:00",
+  "updated_at": "2026-12-07T01:51:01.837194+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 原油曲線與 PDBC",
+        "status": "snapshot",
+        "task": "EIA曲線60月齊，PDBC雙源完整進出45/60（75%），低於預定80%；未算策略收益。EIA原序列已停更。"
+      },
       {
         "name": "美股 · ETF 降費換倉成本",
         "status": "snapshot",
@@ -24189,7 +24194,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T01:44:17.024364+08:00",
+    "checked_at": "2026-12-07T01:51:03.096173+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24421,7 +24426,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T01:44:16.202409+08:00",
+    "checked_at": "2026-12-07T01:51:02.295917+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26484,7 +26489,8 @@
     "us_vti_bil_2026_hkma_fx": "5643b81e560dad6437535393122fa55003cfd9f0af11fe179a916eb6b3235501",
     "hk_discounted_scrip_affordability": "b122e2e716fe23b05d3d4e4ec71831d8bf7030f684d757acb1c701a7683d8d9a",
     "hk_03990_cash_execution_bounds": "83752e2ac33033d21e298272d02c27f8089fda4670025081eba8215341f58d0c",
-    "us_vanguard_fee_reduction_bound": "88aec0a4e7b15ab58179ce0de3abe18b7f6bd49ba9ef1d9f4ebcd3323005dba1"
+    "us_vanguard_fee_reduction_bound": "88aec0a4e7b15ab58179ce0de3abe18b7f6bd49ba9ef1d9f4ebcd3323005dba1",
+    "us_pdbc_curve_carry": "967a53090232bb90cdb145806eca436a75f3cffceb1925e7b18d623ac0c142d1"
   },
   "filing_event": {
     "sources": [
