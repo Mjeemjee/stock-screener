@@ -7227,6 +7227,7 @@ def main():
         ('us_finra_margin_deleveraging', 'us-finra-margin-deleveraging-20261207-v2581', '美股 · 融資收縮'),
         ('us_cp_financial_spread', 'us-cp-financial-spread-20261207-v2582', '美股 · 商票公開利差'),
         ('us_cp_maturity_mix', 'us-cp-maturity-mix-20261207-v2583', '美股 · 商票期限配置'),
+        ('us_treasury_strips_duration', 'us-treasury-strips-duration-20261207-v2584', '美股 · 長債拆息持倉'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
