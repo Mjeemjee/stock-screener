@@ -7197,6 +7197,7 @@ def main():
         ('us_pdbc_curve_carry', 'us-pdbc-curve-carry-20261207-v2551', '美股 · 原油曲線與 PDBC'),
         ('us_dia_transport_confirmation', 'us-dia-transport-confirmation-20261207-v2552', '美股 · 道指與運輸同步突破'),
         ('us_sloos_short_bonds', 'us-short-bond-credit-source-20261207-v2553', '美股 · 貸款標準與短債切換'),
+        ('us_spyd_cash_yield_switch', 'us-spyd-cash-yield-switch-20261207-v2554', '美股 · 股息與短債收益門檻'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
