@@ -7225,6 +7225,8 @@ def main():
         ('hk_housing_awards_clock', 'hk-housing-awards-clock-20261207-v2579', '港股 · 房委會批標月報'),
         ('hk_public_works_source_closeout', 'hk-public-works-source-closeout-20261207-v2580', '港股 · 中標工期核對'),
         ('us_finra_margin_deleveraging', 'us-finra-margin-deleveraging-20261207-v2581', '美股 · 融資收縮'),
+        ('us_cp_financial_spread', 'us-cp-financial-spread-20261207-v2582', '美股 · 商票公開利差'),
+        ('us_cp_maturity_mix', 'us-cp-maturity-mix-20261207-v2583', '美股 · 商票期限配置'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
