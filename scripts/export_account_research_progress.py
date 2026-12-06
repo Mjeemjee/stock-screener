@@ -7146,6 +7146,7 @@ def main():
         ('hk_03141_ig_source', 'hk-asia-investment-grade-source-20261206-v2500', '港股 · 亞洲投資級債成交覆蓋'),
         ('hk_03145_dividend_reconcile', 'hk-asia-dividend-distributions-20261206-v2499', '港股 · 亞洲高息分派復算'),
         ('hk_03070_casa_quarterly', 'hk-03070-casa-quarterly-20261206-v2501', '港股 · 活期儲蓄與高息股'),
+        ('us_midcap_quality_sleeve', 'us-midcap-quality-sleeve-20261206-v2502', '美股 · 同中盤母體品質'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate=MINING/folder/'WEBSITE-GATE-v1.json'
