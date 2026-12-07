@@ -7287,6 +7287,7 @@ def main():
         ('us_fed_lending_fee_duration', 'us-fed-lending-fee-duration-20261208-v2641', '美股 · 中期國債借券費'),
         ('us_spym_bil_2026_cash_hurdle', 'us-spym-bil-2026-cash-hurdle-20261208-v2642', '美股 · SPYM／BIL 港元現金對照'),
         ('us_jpx_foreign_cash_equity', 'us-jpx-foreign-cash-equity-20261208-v2643', '美股 · 日本外資現貨流量'),
+        ('hk_nasdaq_four_counter_capacity', 'hk-nasdaq-four-counter-capacity-20261208-v2644', '港股 · 納指ETF四櫃台容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
