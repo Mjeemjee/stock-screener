@@ -7274,6 +7274,7 @@ def main():
         ('us_corporate_tax_calendar_iwm', 'us-corporate-tax-calendar-iwm-20261208-v2628', '美股 · 企業預繳稅與小盤'),
         ('us_shelter_core_gap_iyr', 'us-shelter-core-gap-iyr-20261208-v2629', '美股 · 住房通脹與地產配置'),
         ('us_spym_bil_missing_leg', 'us-spym-bil-missing-leg-20261208-v2630', '美股 · SPYM／BIL永久漏腿'),
+        ('us_spym_bil_opening_inventory', 'us-spym-bil-opening-inventory-20261208-v2631', '美股 · SPYM／BIL開倉帳本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
