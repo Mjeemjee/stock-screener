@@ -7258,6 +7258,8 @@ def main():
         ('us_cef_nav_conversion', 'us-cef-nav-conversion-20261208-v2612', '美股 · 封閉式基金轉ETF'),
         ('us_cef_europe_comparator', 'us-cef-europe-comparator-20261208-v2613', '美股 · 基金轉型對同期歐股ETF'),
         ('us_rsp_quarter_reset', 'us-rsp-quarter-reset-20261208-v2614', '美股 · RSP等權季度重置'),
+        ('us_rsp_issuer_reset', 'us-rsp-issuer-reset-audit-20261208-v2615', '美股 · RSP原件與換匯敏感度'),
+        ('us_pjan_annual_buffer', 'us-pjan-annual-buffer-20261208-v2616', '美股 · PJAN年度緩衝'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
