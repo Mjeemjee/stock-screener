@@ -7264,6 +7264,7 @@ def main():
         ('us_spym_bil_small_lot', 'us-spym-bil-small-lot-20261208-v2618', '美股 · SPYM/BIL小資金整股'),
         ('us_spym_bil_hkma_cash', 'us-spym-bil-hkma-cash-20261208-v2619', '美股 · SPYM/BIL歷史匯率與現金'),
         ('us_spym_bil_forward_seal', 'us-spym-bil-forward-seal-20261208-v2620', '美股 · SPYM/BIL前向紙面規則'),
+        ('us_spym_bil_monthly_score', 'us-spym-bil-monthly-score-20261208-v2621', '美股 · SPYM/BIL月度穩定性評分'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
