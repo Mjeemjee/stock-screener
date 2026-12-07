@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:14:33.972611+08:00",
+  "updated_at": "2026-12-08T02:22:53.255722+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · PJAN年度緩衝",
+        "status": "snapshot",
+        "task": "PJAN六年五年勝現金，全倉三檔2020回撤超21%；80/20事後診斷回撤約17%，六格全輸60/40，無前向。"
+      },
+      {
+        "name": "美股 · RSP原件與換匯敏感度",
+        "status": "snapshot",
+        "task": "官方分派補全，後段首場即使零增量換匯三檔仍輸3%現金，原篩退維持。"
+      },
       {
         "name": "美股 · RSP等權季度重置",
         "status": "snapshot",
@@ -24509,7 +24519,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T02:14:35.504859+08:00",
+    "checked_at": "2026-12-08T02:22:54.792240+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24741,7 +24751,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T02:14:34.522129+08:00",
+    "checked_at": "2026-12-08T02:22:53.791418+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26868,7 +26878,9 @@
     "us_private_power_construction": "7163c5b11b16897213ef8c707ec0a313de758e384281185c5951ed096464b65e",
     "us_cef_nav_conversion": "b68742fd7e70f1c544d65ad79198267e0b1cb802d101ac1422726d1f0713c9f8",
     "us_cef_europe_comparator": "36fa576954b293250e7331c94f678c939e0f97c62eee7335c4623e278f8d8071",
-    "us_rsp_quarter_reset": "e93c1f6ce302fbeb2b72990d82fc604b4d0c000916e5bcfc5017b0f83c254887"
+    "us_rsp_quarter_reset": "e93c1f6ce302fbeb2b72990d82fc604b4d0c000916e5bcfc5017b0f83c254887",
+    "us_rsp_issuer_reset": "62836b9aec4aad987944c3eae683a408b9ef77385b097de1fdf71d64aed0c5a6",
+    "us_pjan_annual_buffer": "bbae32ecf5d439b35be24242c642366c47495c5e8dd977dbb53aacbdc7ea8290"
   },
   "filing_event": {
     "sources": [
