@@ -7288,6 +7288,7 @@ def main():
         ('us_spym_bil_2026_cash_hurdle', 'us-spym-bil-2026-cash-hurdle-20261208-v2642', '美股 · SPYM／BIL 港元現金對照'),
         ('us_jpx_foreign_cash_equity', 'us-jpx-foreign-cash-equity-20261208-v2643', '美股 · 日本外資現貨流量'),
         ('hk_nasdaq_four_counter_capacity', 'hk-nasdaq-four-counter-capacity-20261208-v2644', '港股 · 納指ETF四櫃台容量'),
+        ('hk_03455_month_timing_bound', 'hk-03455-month-timing-bound-20261208-v2645', '港股 · 03455月度切換上界'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
