@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T05:57:43.054731+08:00",
+  "updated_at": "2026-12-08T06:05:03.732181+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 中期國債借券費",
+        "status": "snapshot",
+        "task": "紐約聯儲700場借券明細與摘要對平，7–10年債高費占比28季無一次上升，零IEF、獨核篩退。"
+      },
       {
         "name": "美股 · SPYM／BIL 2026歷史檢驗",
         "status": "snapshot",
@@ -24639,7 +24644,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T05:57:44.620472+08:00",
+    "checked_at": "2026-12-08T06:05:05.176612+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24871,7 +24876,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T05:57:43.631102+08:00",
+    "checked_at": "2026-12-08T06:05:04.257188+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27024,7 +27029,8 @@
     "us_spym_bil_ecb_fx_source": "98493bd368f6ccf229486c3254e84b332e09fa09bfaa80993f2cd9ff602a3940",
     "us_spym_bil_native_close": "c96cac11f7f6dfeece7085b6c33b70e724eb45f9605c81b688c0f3951215183c",
     "us_ecommerce_retail_rotation": "8521eb847e6111d1b73c6fe3b669fdf8add936d05d4ac1aefb85f265ee4c2eb2",
-    "us_spym_bil_2026_disjoint": "d82ff3585f34edc1e77b5ea8714a6bf4c07c05d0ac599345107b4a5da3569a75"
+    "us_spym_bil_2026_disjoint": "d82ff3585f34edc1e77b5ea8714a6bf4c07c05d0ac599345107b4a5da3569a75",
+    "us_fed_lending_fee_duration": "b1ec8ac3ca8c2fec063d7247233cb33f98f6d3e871c113fdaeee11a49f19b7c3"
   },
   "filing_event": {
     "sources": [
