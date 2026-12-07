@@ -7247,6 +7247,7 @@ def main():
         ('hk_unlock_auction_capacity', 'hk-unlock-auction-capacity-20261207-v2601', '港股 · 九宗解禁競價容量'),
         ('us_h8_deposit_mix', 'us-h8-deposit-mix-20261207-v2602', '美股 · 銀行存款結構輪換'),
         ('hk_halfday_settlement_cash', 'hk-halfday-settlement-cash-20261207-v2603', '港股 · 半日交收資金時點'),
+        ('us_primary_offer_clock', 'us-primary-offer-clock-20261207-v2604', '美股 · 公司增發定價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
