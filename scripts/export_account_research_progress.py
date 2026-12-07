@@ -7250,6 +7250,7 @@ def main():
         ('us_primary_offer_clock', 'us-primary-offer-clock-20261207-v2604', '美股 · 公司增發定價'),
         ('us_ceg_reactor_load', 'us-ceg-reactor-load-20261208-v2605', '美股 · CEG核電機組負荷'),
         ('us_new_home_completed_inventory', 'us-new-home-completed-inventory-20261208-v2606', '美股 · 已完工新屋庫存'),
+        ('hk_bank_receipts_first_release', 'hk-bank-receipts-first-release-20261208-v2607', '港股 · 銀行業務收益初報'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
