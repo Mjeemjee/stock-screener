@@ -7281,6 +7281,7 @@ def main():
         ('us_spym_bil_first_preopen', 'us-spym-bil-first-preopen-intake-20261208-v2635', '美股 · SPYM／BIL首場盤前取證'),
         ('us_vti_bil_dec01_h10_settlement', 'us-vti-bil-dec01-h10-settlement-20261208-v2636', '美股 · 12月1日交收匯率旁證'),
         ('us_spym_bil_ecb_fx_source', 'us-spym-bil-ecb-fx-source-20261208-v2637', '美股 · ECB匯率資料資格'),
+        ('us_spym_bil_native_close', 'us-spym-bil-native-close-20261208-v2638', '美股 · SPYM／BIL正式收盤來源'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
