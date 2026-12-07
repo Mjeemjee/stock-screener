@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:07:52.656037+08:00",
+  "updated_at": "2026-12-08T02:14:33.972611+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · RSP等權季度重置",
+        "status": "snapshot",
+        "task": "十年雙源55窗；首場前後段均輸IVV，後段遲場去最佳亦負，三檔壓力全輸現金，獨核篩退。"
+      },
       {
         "name": "美股 · 基金轉型對同期歐股ETF",
         "status": "snapshot",
@@ -24504,7 +24509,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T02:07:54.096790+08:00",
+    "checked_at": "2026-12-08T02:14:35.504859+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24736,7 +24741,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T02:07:53.177089+08:00",
+    "checked_at": "2026-12-08T02:14:34.522129+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26862,7 +26867,8 @@
     "us_tic_official_private": "efa8f6eedfe71e7dafd9fe619e4b0050766bcb719389031d79a36a2a980ed143",
     "us_private_power_construction": "7163c5b11b16897213ef8c707ec0a313de758e384281185c5951ed096464b65e",
     "us_cef_nav_conversion": "b68742fd7e70f1c544d65ad79198267e0b1cb802d101ac1422726d1f0713c9f8",
-    "us_cef_europe_comparator": "36fa576954b293250e7331c94f678c939e0f97c62eee7335c4623e278f8d8071"
+    "us_cef_europe_comparator": "36fa576954b293250e7331c94f678c939e0f97c62eee7335c4623e278f8d8071",
+    "us_rsp_quarter_reset": "e93c1f6ce302fbeb2b72990d82fc604b4d0c000916e5bcfc5017b0f83c254887"
   },
   "filing_event": {
     "sources": [
