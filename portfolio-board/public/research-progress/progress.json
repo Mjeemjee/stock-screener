@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T07:48:23.742495+08:00",
+  "updated_at": "2026-12-07T22:56:31.857044+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · VTI／BIL分派扣繳差",
+        "status": "snapshot",
+        "task": "近期三檔優勢按分類縮HK$144/289/434，五個不重疊三年窗仍4/5，危機窗三檔輸現金。零前向。"
+      },
+      {
+        "name": "紙面 · 12月7日收盤及缺證",
+        "status": "snapshot",
+        "task": "回購正窗封存，壓力三檔−HK$190/318/447；03086公開13場各現金，原賬未動；美股22:35雙票在但報價缺。"
+      },
       {
         "name": "港股 · 20元最小價差分界",
         "status": "snapshot",
@@ -24424,7 +24434,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T07:48:24.966638+08:00",
+    "checked_at": "2026-12-07T22:56:36.034086+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24656,7 +24666,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T07:48:24.193547+08:00",
+    "checked_at": "2026-12-07T22:56:32.569585+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26766,7 +26776,9 @@
     "hk_04286_retail_bond": "b707e1ed0ed67c5e313ae45d79c8fda1a84159758a07fef33c279ad7b9b5ab5a",
     "hk_public_deposit_comparator": "c3e02f2e552deb9db0b72f2c04d4aaa8250f6dff6b0b85b18836d9b748d666ed",
     "us_gold_silver_switch_omission": "c82073adffc84ad6840e13f8051dc2266b15a31228aea89ae2a5ac374809a77e",
-    "hk_spread_twenty_boundary": "31fad12a44c9cbc6fbbba4ec89ced42adb6895bf8d3d829120882824688db041"
+    "hk_spread_twenty_boundary": "31fad12a44c9cbc6fbbba4ec89ced42adb6895bf8d3d829120882824688db041",
+    "cross_dec07_paper_recovery": "b79719d04a98e64c01844c90ac6faa73bcb4b5d76046166250908db5b2f38bae",
+    "us_vti_bil_qii_edge": "204e95166fb2288ee5eea01092fd7405221b58564c9f038d2f600c865469f0c1"
   },
   "filing_event": {
     "sources": [

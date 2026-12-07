@@ -7241,6 +7241,8 @@ def main():
         ('hk_public_deposit_comparator', 'hk-public-deposit-comparator-20261207-v2595', '港元 · 小額定存實際門檻'),
         ('us_gold_silver_switch_omission', 'us-gold-silver-switch-omission-20261207-v2596', '美股 · 金銀輪換逐次漏單'),
         ('hk_spread_twenty_boundary', 'hk-minimum-spread-twenty-break-20261207-v2597', '港股 · 20元最小價差分界'),
+        ('cross_dec07_paper_recovery', 'dec07-paper-recovery-20261207-v2598', '紙面 · 12月7日收盤及缺證'),
+        ('us_vti_bil_qii_edge', 'us-vti-bil-qii-relative-cash-20261207-v2599', '美股 · VTI／BIL分派扣繳差'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
