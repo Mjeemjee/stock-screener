@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:22:53.255722+08:00",
+  "updated_at": "2026-12-08T02:34:38.956979+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · AOM/AOK配置與短債對照",
+        "status": "snapshot",
+        "task": "AOM/AOK五個三年窗，2020–22三檔扣費皆虧，同初權重IVV/BIL為正；2個近代同法窗，獨核暫停。"
+      },
       {
         "name": "美股 · PJAN年度緩衝",
         "status": "snapshot",
@@ -24519,7 +24524,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T02:22:54.792240+08:00",
+    "checked_at": "2026-12-08T02:34:40.580947+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24751,7 +24756,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T02:22:53.791418+08:00",
+    "checked_at": "2026-12-08T02:34:39.487817+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26880,7 +26885,8 @@
     "us_cef_europe_comparator": "36fa576954b293250e7331c94f678c939e0f97c62eee7335c4623e278f8d8071",
     "us_rsp_quarter_reset": "e93c1f6ce302fbeb2b72990d82fc604b4d0c000916e5bcfc5017b0f83c254887",
     "us_rsp_issuer_reset": "62836b9aec4aad987944c3eae683a408b9ef77385b097de1fdf71d64aed0c5a6",
-    "us_pjan_annual_buffer": "bbae32ecf5d439b35be24242c642366c47495c5e8dd977dbb53aacbdc7ea8290"
+    "us_pjan_annual_buffer": "bbae32ecf5d439b35be24242c642366c47495c5e8dd977dbb53aacbdc7ea8290",
+    "us_aom_aok_duration": "787cd37ee0a2efbe41fa2b2963fec4a608a99756862b715e45818f1ca389b291"
   },
   "filing_event": {
     "sources": [
