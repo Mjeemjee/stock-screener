@@ -7262,6 +7262,7 @@ def main():
         ('us_pjan_annual_buffer', 'us-pjan-annual-buffer-20261208-v2616', '美股 · PJAN年度緩衝'),
         ('us_aom_aok_duration', 'us-aom-aok-duration-20261208-v2617', '美股 · AOM/AOK配置與短債對照'),
         ('us_spym_bil_small_lot', 'us-spym-bil-small-lot-20261208-v2618', '美股 · SPYM/BIL小資金整股'),
+        ('us_spym_bil_hkma_cash', 'us-spym-bil-hkma-cash-20261208-v2619', '美股 · SPYM/BIL歷史匯率與現金'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
