@@ -7278,6 +7278,7 @@ def main():
         ('us_spym_bil_opening_condition', 'us-spym-bil-opening-condition-20261208-v2632', '美股 · SPYM／BIL開盤條件'),
         ('us_spym_bil_rolling_score', 'us-spym-bil-rolling-score-20261208-v2633', '美股 · SPYM／BIL三年窗評分'),
         ('us_spym_bil_qii_rolling', 'us-spym-bil-qii-rolling-20261208-v2634', '美股 · SPYM／BIL分派分類'),
+        ('us_spym_bil_first_preopen', 'us-spym-bil-first-preopen-intake-20261208-v2635', '美股 · SPYM／BIL首場盤前取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
