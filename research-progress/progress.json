@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T06:46:34.776803+08:00",
+  "updated_at": "2026-12-08T06:55:34.403470+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03455 2025不重疊檢驗",
+        "status": "snapshot",
+        "task": "03455 2025兩端日報補齊；全日低仍超原限，三檔零股票。事後一股試算勝現金HK$716–734，獨核。"
+      },
       {
         "name": "港股 · 03455靜持與貨基",
         "status": "snapshot",
@@ -24669,7 +24674,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T06:46:36.294250+08:00",
+    "checked_at": "2026-12-08T06:55:36.051308+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24901,7 +24906,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T06:46:35.343040+08:00",
+    "checked_at": "2026-12-08T06:55:35.104874+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27060,7 +27065,8 @@
     "us_jpx_foreign_cash_equity": "0c65c842f0c710829f997b03d0c69c75535f8e0ed52c07aa32fe2e92942586d7",
     "hk_nasdaq_four_counter_capacity": "616e1736efe0148988fe4d9fb07e1780205dc2255de19bc4f34d2f9010afe945",
     "hk_03455_month_timing_bound": "5a85b1ef3be8758ff69f5aae08c26a943d862fe15addf98694351f4f7d67cd1b",
-    "hk_03455_static_cash_match": "82c621afcaa07392c1dd5da34ff3f06e77b2dd649930e46f871a2ebb4f6c94dd"
+    "hk_03455_static_cash_match": "82c621afcaa07392c1dd5da34ff3f06e77b2dd649930e46f871a2ebb4f6c94dd",
+    "hk_03455_2025_disjoint_static": "40c59b7295a4a5908cfdfcd5386feb26e5a0fbbf4f54298b3e0fc322c53d4da9"
   },
   "filing_event": {
     "sources": [
