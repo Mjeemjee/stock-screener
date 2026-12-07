@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T01:24:04.227751+08:00",
+  "updated_at": "2026-12-08T01:39:22.056803+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 私人電力工程支出",
+        "status": "snapshot",
+        "task": "官方初報46窗，PAVE早0/24、後18/22；後段另態僅4，兩段未過狀態門。SEC兩期持倉及全部訊號獨核，未計收益。"
+      },
       {
         "name": "美股 · TIC外國官私美債交易",
         "status": "snapshot",
@@ -24489,7 +24494,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T01:24:05.730293+08:00",
+    "checked_at": "2026-12-08T01:39:23.559679+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24721,7 +24726,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T01:24:04.793703+08:00",
+    "checked_at": "2026-12-08T01:39:22.613380+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26844,7 +26849,8 @@
     "hk_bank_receipts_first_release": "5b61fbd7a62335f5aa85ea795b7c7ab817f1d4ddc1e873307b1accd8433ca48f",
     "us_vti_bil_2026_qii_overlay": "9c2b0bece93f52927885cdcabf9bea0cda3fd3f6dc8518d3d4ecc4e4a0688a24",
     "us_vti_bil_hkd_cash_2026": "33bacde255388edd5b6260eb4496a66587805225a696a785e1cf83373e846245",
-    "us_tic_official_private": "efa8f6eedfe71e7dafd9fe619e4b0050766bcb719389031d79a36a2a980ed143"
+    "us_tic_official_private": "efa8f6eedfe71e7dafd9fe619e4b0050766bcb719389031d79a36a2a980ed143",
+    "us_private_power_construction": "7163c5b11b16897213ef8c707ec0a313de758e384281185c5951ed096464b65e"
   },
   "filing_event": {
     "sources": [
