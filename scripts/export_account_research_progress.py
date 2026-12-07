@@ -7261,6 +7261,7 @@ def main():
         ('us_rsp_issuer_reset', 'us-rsp-issuer-reset-audit-20261208-v2615', '美股 · RSP原件與換匯敏感度'),
         ('us_pjan_annual_buffer', 'us-pjan-annual-buffer-20261208-v2616', '美股 · PJAN年度緩衝'),
         ('us_aom_aok_duration', 'us-aom-aok-duration-20261208-v2617', '美股 · AOM/AOK配置與短債對照'),
+        ('us_spym_bil_small_lot', 'us-spym-bil-small-lot-20261208-v2618', '美股 · SPYM/BIL小資金整股'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
