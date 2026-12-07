@@ -7252,6 +7252,7 @@ def main():
         ('us_new_home_completed_inventory', 'us-new-home-completed-inventory-20261208-v2606', '美股 · 已完工新屋庫存'),
         ('hk_bank_receipts_first_release', 'hk-bank-receipts-first-release-20261208-v2607', '港股 · 銀行業務收益初報'),
         ('us_vti_bil_2026_qii_overlay', 'us-vti-bil-2026-qii-overlay-20261208-v2608', '美股 · VTI／BIL 2026 分派扣繳'),
+        ('us_vti_bil_hkd_cash_2026', 'us-vti-bil-hkd-cash-2026-20261208-v2609', '港美 · VTI／BIL 對港元貨基'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
