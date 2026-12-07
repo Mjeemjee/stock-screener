@@ -7268,6 +7268,7 @@ def main():
         ('us_spym_bil_settlement_score', 'us-spym-bil-settlement-score-20261208-v2622', '美股 · SPYM/BIL月末與交收分離'),
         ('hk_small_lot_equity_cash', 'hk-small-lot-equity-cash-20261208-v2623', '港股 · 小本金整手及開盤價量'),
         ('hk_equity_cash_cas', 'hk-equity-cash-cas-20261208-v2624', '港股 · 股債收市競價容量'),
+        ('hk_03110_literal_cash', 'hk-03110-literal-cash-20261208-v2625', '港股 · 03110單腿與現金'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
