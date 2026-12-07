@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T03:09:41.679815+08:00",
+  "updated_at": "2026-12-08T03:31:31.752475+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 小本金整手及開盤價量",
+        "status": "snapshot",
+        "task": "港股30%股腿盈富／03037三檔不足一手；03110＋03053普通競價雙腿1/0/0，連續組各見量18/20/20，雙核。"
+      },
       {
         "name": "美股 · SPYM/BIL月末與交收分離",
         "status": "snapshot",
@@ -24549,7 +24554,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T03:09:43.194927+08:00",
+    "checked_at": "2026-12-08T03:31:33.234180+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24781,7 +24786,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T03:09:42.223287+08:00",
+    "checked_at": "2026-12-08T03:31:32.304871+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26916,7 +26921,8 @@
     "us_spym_bil_hkma_cash": "e4a32102d1e2aea13acca914338fc04d3430e17f1549ebd565bb29a84a0bc4f5",
     "us_spym_bil_forward_seal": "2ab7123de8280dda6b69f89f719f349279660fd25b14b9d9b1196c9f48c6691f",
     "us_spym_bil_monthly_score": "a184953073b1965a6b329743fe7414705d30acc09ea6b7092dcc70b5b23efaa1",
-    "us_spym_bil_settlement_score": "00c49502474163a686b4dfc1c9b7e799f80d6d87af4a42dd4eac97dc16ded2d9"
+    "us_spym_bil_settlement_score": "00c49502474163a686b4dfc1c9b7e799f80d6d87af4a42dd4eac97dc16ded2d9",
+    "hk_small_lot_equity_cash": "d8e465e61e61ea6a4acc5806f9d8d3321bae70cf52bec3a3186b5a71ae2ffcea"
   },
   "filing_event": {
     "sources": [
