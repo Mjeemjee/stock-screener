@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T00:57:10.350684+08:00",
+  "updated_at": "2026-12-08T01:09:20.368344+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港美 · VTI／BIL 對港元貨基",
+        "status": "snapshot",
+        "task": "同期高騰雙源淨值，VTI/BIL壓力無補回勝0/2/6，付款日假設勝0/8/10，每檔10格；1萬全輸，獨核，非前向。"
+      },
       {
         "name": "美股 · VTI／BIL 2026 分派扣繳",
         "status": "snapshot",
@@ -24479,7 +24484,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T00:57:11.899312+08:00",
+    "checked_at": "2026-12-08T01:09:21.894356+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24711,7 +24716,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T00:57:10.903168+08:00",
+    "checked_at": "2026-12-08T01:09:20.929575+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26832,7 +26837,8 @@
     "us_ceg_reactor_load": "c8ba3b72f3bfb1838be4af02cc02b88b29473ad62cf41b59f8d290153e0ccd13",
     "us_new_home_completed_inventory": "4d552120d4f004c2161de7dceeefaea12e2eb3cf7c6087812b233aaa4eb97a5b",
     "hk_bank_receipts_first_release": "5b61fbd7a62335f5aa85ea795b7c7ab817f1d4ddc1e873307b1accd8433ca48f",
-    "us_vti_bil_2026_qii_overlay": "9c2b0bece93f52927885cdcabf9bea0cda3fd3f6dc8518d3d4ecc4e4a0688a24"
+    "us_vti_bil_2026_qii_overlay": "9c2b0bece93f52927885cdcabf9bea0cda3fd3f6dc8518d3d4ecc4e4a0688a24",
+    "us_vti_bil_hkd_cash_2026": "33bacde255388edd5b6260eb4496a66587805225a696a785e1cf83373e846245"
   },
   "filing_event": {
     "sources": [
