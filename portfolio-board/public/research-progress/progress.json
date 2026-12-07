@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T23:10:11.210072+08:00",
+  "updated_at": "2026-12-07T23:20:57.494411+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 九宗解禁競價容量",
+        "status": "snapshot",
+        "task": "九宗36端13無普通競價；全印量首場二／三萬−HK$2008/4254，遲場靠07688。去原最佳兩宗，兩臂三檔均負。"
+      },
       {
         "name": "港股 · 03310解禁與競價容量",
         "status": "snapshot",
@@ -24439,7 +24444,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T23:10:12.683081+08:00",
+    "checked_at": "2026-12-07T23:20:58.975663+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24671,7 +24676,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T23:10:11.746460+08:00",
+    "checked_at": "2026-12-07T23:20:58.037464+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26784,7 +26789,8 @@
     "hk_spread_twenty_boundary": "31fad12a44c9cbc6fbbba4ec89ced42adb6895bf8d3d829120882824688db041",
     "cross_dec07_paper_recovery": "b79719d04a98e64c01844c90ac6faa73bcb4b5d76046166250908db5b2f38bae",
     "us_vti_bil_qii_edge": "204e95166fb2288ee5eea01092fd7405221b58564c9f038d2f600c865469f0c1",
-    "hk_03310_unlock_endpoints": "ee9c52c2f53dd0143b3b48c9070c68527a01c7f7ca86a1cb8498484e2849e724"
+    "hk_03310_unlock_endpoints": "ee9c52c2f53dd0143b3b48c9070c68527a01c7f7ca86a1cb8498484e2849e724",
+    "hk_unlock_auction_capacity": "677fb3373531df92daf58421252d3e08b49b1dc608b0e5fc59ef324dec473403"
   },
   "filing_event": {
     "sources": [

@@ -7244,6 +7244,7 @@ def main():
         ('cross_dec07_paper_recovery', 'dec07-paper-recovery-20261207-v2598', '紙面 · 12月7日收盤及缺證'),
         ('us_vti_bil_qii_edge', 'us-vti-bil-qii-relative-cash-20261207-v2599', '美股 · VTI／BIL分派扣繳差'),
         ('hk_03310_unlock_endpoints', 'hk-03310-unlock-endpoints-20261207-v2600', '港股 · 03310解禁與競價容量'),
+        ('hk_unlock_auction_capacity', 'hk-unlock-auction-capacity-20261207-v2601', '港股 · 九宗解禁競價容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
