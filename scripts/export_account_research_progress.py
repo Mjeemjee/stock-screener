@@ -7284,6 +7284,7 @@ def main():
         ('us_spym_bil_native_close', 'us-spym-bil-native-close-20261208-v2638', '美股 · SPYM／BIL正式收盤來源'),
         ('us_ecommerce_retail_rotation', 'us-ecommerce-retail-rotation-20261208-v2639', '美股 · 零售電商增速'),
         ('us_spym_bil_2026_disjoint', 'us-spym-bil-2026-disjoint-20261208-v2640', '美股 · SPYM／BIL 2026歷史檢驗'),
+        ('us_fed_lending_fee_duration', 'us-fed-lending-fee-duration-20261208-v2641', '美股 · 中期國債借券費'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
