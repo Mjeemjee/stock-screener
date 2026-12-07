@@ -7271,6 +7271,7 @@ def main():
         ('hk_03110_literal_cash', 'hk-03110-literal-cash-20261208-v2625', '港股 · 03110單腿與現金'),
         ('hk_03110_intraday_sources', 'hk-03110-intraday-sources-20261208-v2626', '港股 · 03110／03053分時來源'),
         ('hk_03110_minute_integrity', 'hk-03110-minute-integrity-20261208-v2627', '港股 · 分鐘成交量對賬'),
+        ('us_corporate_tax_calendar_iwm', 'us-corporate-tax-calendar-iwm-20261208-v2628', '美股 · 企業預繳稅與小盤'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
