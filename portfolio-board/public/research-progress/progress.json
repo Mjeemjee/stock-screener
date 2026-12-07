@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T23:33:30.116522+08:00",
+  "updated_at": "2026-12-07T23:44:08.924260+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 半日交收資金時點",
+        "status": "snapshot",
+        "task": "新制2月3日成交交收提早5日；三檔按3%年息價值HK$4.11/8.22/12.33。券商半日可用時鐘未證，無收益。"
+      },
       {
         "name": "美股 · 銀行存款結構輪換",
         "status": "snapshot",
@@ -24449,7 +24454,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-07T23:33:31.666044+08:00",
+    "checked_at": "2026-12-07T23:44:10.358044+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24681,7 +24686,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-07T23:33:30.690250+08:00",
+    "checked_at": "2026-12-07T23:44:09.435910+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26796,7 +26801,8 @@
     "us_vti_bil_qii_edge": "204e95166fb2288ee5eea01092fd7405221b58564c9f038d2f600c865469f0c1",
     "hk_03310_unlock_endpoints": "ee9c52c2f53dd0143b3b48c9070c68527a01c7f7ca86a1cb8498484e2849e724",
     "hk_unlock_auction_capacity": "677fb3373531df92daf58421252d3e08b49b1dc608b0e5fc59ef324dec473403",
-    "us_h8_deposit_mix": "105f20b797436f26d8513f7907ea6f1365f8b17fc1be9de4bf68f34d7d81ec20"
+    "us_h8_deposit_mix": "105f20b797436f26d8513f7907ea6f1365f8b17fc1be9de4bf68f34d7d81ec20",
+    "hk_halfday_settlement_cash": "07d08300964b52a7f4c1b8ba8f5e771fe9adf486cbccd66ddc198dd00ec302ed"
   },
   "filing_event": {
     "sources": [
