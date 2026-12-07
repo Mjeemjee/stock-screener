@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T04:39:56.865747+08:00",
+  "updated_at": "2026-12-08T04:46:02.159171+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SPYM／BIL三年窗評分",
+        "status": "snapshot",
+        "task": "SPYM／BIL既見36月窗各36/36淨正勝雙對照，完整數值門14/15/16；均重疊，無前向。"
+      },
       {
         "name": "美股 · SPYM／BIL開盤條件",
         "status": "snapshot",
@@ -24599,7 +24604,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T04:39:59.267804+08:00",
+    "checked_at": "2026-12-08T04:46:03.669264+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24831,7 +24836,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T04:39:57.711560+08:00",
+    "checked_at": "2026-12-08T04:46:02.692704+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26976,7 +26981,8 @@
     "us_shelter_core_gap_iyr": "6a6daa9e98622578058c9683d438c7c3492abcff003cb98956b187c5cf2c5ffc",
     "us_spym_bil_missing_leg": "95e146fe6261bd115b38ea9216669e0b09139ffe7f3f1941a71b82b82660c958",
     "us_spym_bil_opening_inventory": "5dfee05b6d427d105283fbbad1b8fdbbdc0c75dc701e986dc6def746e4e3bc8a",
-    "us_spym_bil_opening_condition": "2a9354d30ad1617f31083cc620274b674cfea8b5fb4f3c53e30b7dde1531a814"
+    "us_spym_bil_opening_condition": "2a9354d30ad1617f31083cc620274b674cfea8b5fb4f3c53e30b7dde1531a814",
+    "us_spym_bil_rolling_score": "494b82c603da04766fe7a38475179d13188852da9a92618a147832963223f544"
   },
   "filing_event": {
     "sources": [
