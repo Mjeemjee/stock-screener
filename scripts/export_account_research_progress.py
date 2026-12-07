@@ -7256,6 +7256,7 @@ def main():
         ('us_tic_official_private', 'us-tic-official-private-20261208-v2610', '美股 · TIC外國官私美債交易'),
         ('us_private_power_construction', 'us-private-power-construction-20261208-v2611', '美股 · 私人電力工程支出'),
         ('us_cef_nav_conversion', 'us-cef-nav-conversion-20261208-v2612', '美股 · 封閉式基金轉ETF'),
+        ('us_cef_europe_comparator', 'us-cef-europe-comparator-20261208-v2613', '美股 · 基金轉型對同期歐股ETF'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
