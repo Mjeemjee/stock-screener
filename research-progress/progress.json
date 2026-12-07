@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T04:02:56.710971+08:00",
+  "updated_at": "2026-12-08T04:13:10.737931+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 企業預繳稅與小盤",
+        "status": "snapshot",
+        "task": "美股企業預繳稅日 IWM／SPY，12對僅4正；平均+0.759點集中六月，純價去峰轉負，雙源獨核篩退。"
+      },
       {
         "name": "港股 · 分鐘成交量對賬",
         "status": "snapshot",
@@ -24574,7 +24579,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-08T04:02:58.182683+08:00",
+    "checked_at": "2026-12-08T04:13:12.349916+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24806,7 +24811,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-08T04:02:57.242984+08:00",
+    "checked_at": "2026-12-08T04:13:11.324261+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -26946,7 +26951,8 @@
     "hk_equity_cash_cas": "4c0e503100f1165deaa3c2c25c7cc5ca3c614ca0d23eaf1e78520de11ef6acd9",
     "hk_03110_literal_cash": "871cb86aa345d2d74290074d142bdd7c9fd2bd0db01b60d8a3d0368db12dc61b",
     "hk_03110_intraday_sources": "676278084ae4d6d76450513dc0da115dace25f2f0caa64145fb8f073f395ebee",
-    "hk_03110_minute_integrity": "bcd34f8d93fea844b137459cc851e62f4056dcaccfc80e87b53cde1d3b9e7030"
+    "hk_03110_minute_integrity": "bcd34f8d93fea844b137459cc851e62f4056dcaccfc80e87b53cde1d3b9e7030",
+    "us_corporate_tax_calendar_iwm": "2b9a978e89225a3aeb161346dab043769092bf8efe47d17f1c24dc01109f26f1"
   },
   "filing_event": {
     "sources": [
