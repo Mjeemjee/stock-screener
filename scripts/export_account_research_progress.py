@@ -7308,6 +7308,7 @@ def main():
         ('us_emxc_issuer_cash_evidence', 'us-emxc-issuer-cash-evidence-20261210-v2662', '美股 · EMXC 分派與估值'),
         ('us_emxc_paper_risk_exit', 'us-emxc-paper-risk-exit-20261210-v2663', '美股 · EMXC 回撤退出演練'),
         ('us_emxc_clearing_calendar', 'us-emxc-clearing-calendar-20261210-v2664', '美股 · EMXC 清算日曆'),
+        ('us_five_year_real_yield_switch', 'us-five-year-real-yield-switch-20261210-v2665', '美股 · 實際利率成長開關'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
