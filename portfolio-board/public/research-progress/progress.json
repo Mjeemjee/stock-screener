@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T00:20:44.390594+08:00",
+  "updated_at": "2026-12-10T00:29:05.049757+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 03086 公開收盤與原帳",
+        "status": "snapshot",
+        "task": "03086公開至12/09，原規則復算15日、60分支日皆現金；OpenD連線逾時，原帳仍11/18。月底趨勢門檻HK$57.70。"
+      },
       {
         "name": "港股 · 遲場競價與回購紙面",
         "status": "snapshot",
@@ -24689,7 +24694,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T00:20:45.941923+08:00",
+    "checked_at": "2026-12-10T00:29:06.713264+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24921,7 +24926,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T00:20:44.959886+08:00",
+    "checked_at": "2026-12-10T00:29:05.654037+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27084,7 +27089,8 @@
     "hk_03455_2025_disjoint_static": "40c59b7295a4a5908cfdfcd5386feb26e5a0fbbf4f54298b3e0fc322c53d4da9",
     "us_spym_bil_independent_input_clock": "2f2e7183ce8a39141ccc82d742d65ca68497b86b804aac45a27b9ad8680c2019",
     "hk_unlock_dec08_late_preopen": "6acb8228fde5a6352de3ff9e42653071a44d480fa14a698e4d5eb54ba2daa0f7",
-    "hk_dec08_auction_dec09_mark": "b9be86aca5bd2b273feb31ad711c5fac4a9d25ab4620d58e1d95b88896858802"
+    "hk_dec08_auction_dec09_mark": "b9be86aca5bd2b273feb31ad711c5fac4a9d25ab4620d58e1d95b88896858802",
+    "hk_03086_dec09_cash": "32dc8219d51a99ad95dfafb5a4dc660abc357cd42a098ea36e800bae0b53bee2"
   },
   "filing_event": {
     "sources": [
