@@ -7304,6 +7304,7 @@ def main():
         ('us_short_credit_dec07_08', 'us-short-credit-dec07-08-observations-20261210-v2658', '美股 · 短債紙面續帳至12月8日'),
         ('us_spym_predecessor_monthly_score', 'us-spym-predecessor-monthly-score-20261210-v2659', '美股 · 前身股債36月穩定性'),
         ('us_emxc_dated_preopen', 'us-emxc-dated-preopen-20261210-v2660', '美股 · EMXC 日期化盤前登記'),
+        ('us_emxc_opening_ledger', 'us-emxc-opening-ledger-20261210-v2661', '美股 · EMXC 五場開盤核驗'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'

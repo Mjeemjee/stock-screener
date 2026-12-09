@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T01:41:18.293309+08:00",
+  "updated_at": "2026-12-10T01:51:31.203590+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EMXC 五場開盤核驗",
+        "status": "snapshot",
+        "task": "EMXC已接五場開盤取證、漏首及重試；84分支隔離演練，晚到及價量衝突不成交。未有正式T0及成交。"
+      },
       {
         "name": "美股 · EMXC 日期化盤前登記",
         "status": "snapshot",
@@ -24739,7 +24744,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T01:41:21.598298+08:00",
+    "checked_at": "2026-12-10T01:51:35.015135+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24971,7 +24976,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T01:41:19.174972+08:00",
+    "checked_at": "2026-12-10T01:51:32.275686+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27144,7 +27149,8 @@
     "hk_a50_fxi_us_residual": "c80288584996baf7d89f3413eec618436ce3c812a671ccf09bc0536bdeab225b",
     "us_short_credit_dec07_08": "2c9049fef0ad80711f71be15819b1c18096156e21cf3f94f30b1198791720f0e",
     "us_spym_predecessor_monthly_score": "3682431d0e482c50284490d5883a6f79c789fcd6188da8708cc4a22e040f7e37",
-    "us_emxc_dated_preopen": "61d7f518b99fe7374f01b667ba1da3a1311f5e8395f203740090918cd643d6d9"
+    "us_emxc_dated_preopen": "61d7f518b99fe7374f01b667ba1da3a1311f5e8395f203740090918cd643d6d9",
+    "us_emxc_opening_ledger": "8b510c7c58ec848c8b1d738e722065f7827b9ce0c56325e270801ab65bf1e17c"
   },
   "filing_event": {
     "sources": [
