@@ -7323,6 +7323,7 @@ def main():
         ('us_gas_oil_energy_tilt', 'us-gas-oil-energy-tilt-20261210-v2677', '美股 · 氣油相對價格輪換'),
         ('us_spym_bil_hkma_cadence', 'us-spym-bil-hkma-cadence-20261210-v2678', '前向 · 港匯發布頻率'),
         ('us_mub_personal_tax_calendar', 'us-mub-personal-tax-calendar-20261210-v2679', '美股 · 報稅後市政債'),
+        ('hk_us_lower_turnover_controls', 'us-cwb-lower-equity-control-20261210-v2680', '港美 · 低換手對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
