@@ -7292,6 +7292,8 @@ def main():
         ('hk_03455_static_cash_match', 'hk-03455-static-cash-match-20261208-v2646', '港股 · 03455靜持與貨基'),
         ('hk_03455_2025_disjoint_static', 'hk-03455-2025-disjoint-static-20261208-v2647', '港股 · 03455 2025不重疊檢驗'),
         ('us_spym_bil_independent_input_clock', 'us-spym-bil-independent-input-clock-20261208-v2648', '美股 · SPYM／BIL 盤前來源預檢'),
+        ('hk_unlock_dec08_late_preopen', 'hk-unlock-dec08-late-preopen-20261208-v2649', '港股 · 01081／01779遲場預檢'),
+        ('hk_dec08_auction_dec09_mark', 'hk-unlock-dec08-official-auction-20261210-v2650', '港股 · 遲場競價與回購紙面'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
