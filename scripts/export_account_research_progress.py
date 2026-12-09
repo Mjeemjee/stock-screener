@@ -7327,6 +7327,7 @@ def main():
         ('us_quarter_vti_later_window', 'us-quarter-vti-bil-later-window-20261210-v2681', '美股 · 四分之一寬基後段'),
         ('us_quarter_vti_2022_stress', 'us-quarter-vti-bil-2022-stress-20261210-v2682', '美股 · 寬基壓力與整股門檻'),
         ('us_quarter_itot_substitution', 'us-quarter-itot-bil-substitution-20261210-v2683', '美股 · ITOT 小額替代'),
+        ('us_quarter_schb_substitution', 'us-quarter-schb-bil-substitution-20261210-v2684', '美股 · SCHB 拆股整股'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
