@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T02:46:33.193401+08:00",
+  "updated_at": "2026-12-10T02:54:46.861643+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 私有化較大本金價差",
+        "status": "snapshot",
+        "task": "五宗大檔候選，一檔後三宗毛差歸零、兩宗三萬半倉毛上限HK$60.24，十五格淨上限仍負。"
+      },
       {
         "name": "港股 · 私有化一檔成交壓力",
         "status": "snapshot",
@@ -24784,7 +24789,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T02:46:36.957118+08:00",
+    "checked_at": "2026-12-10T02:54:50.722284+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25016,7 +25021,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T02:46:34.281467+08:00",
+    "checked_at": "2026-12-10T02:54:48.018309+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27198,7 +27203,8 @@
     "us_five_year_real_yield_payoff": "0d1bda34e6ec89b5f8aa28dc9c7dfe4b4ecf0c3f7dbe8de9257ad88f37f9528c",
     "us_cftc_vix_asset_manager": "2dfbf6704c65e902ce1f1e8fa342f4510ac69b31e09c696fa2bbebfabe3b1727",
     "hk_cash_scheme_vote_stage": "4090336ba1a1490a7642b3af83a137ee346ab47dfb8d0e2202cf4e2b64cd0da4",
-    "hk_cash_scheme_vote_one_tick": "3a6ebf6b6f07b7436c617efc04f99ce3e7b8667dc23320c4170a670a01c68f3f"
+    "hk_cash_scheme_vote_one_tick": "3a6ebf6b6f07b7436c617efc04f99ce3e7b8667dc23320c4170a670a01c68f3f",
+    "hk_cash_scheme_vote_large_budget": "c5cbcc133b51f96fb2d2678dfc6a205156e2b8c17d4639f898f34e98c13ece17"
   },
   "filing_event": {
     "sources": [
