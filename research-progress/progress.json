@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T00:58:08.330535+08:00",
+  "updated_at": "2026-12-10T01:09:40.159543+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 高股息ETF舊窗與競價",
+        "status": "snapshot",
+        "task": "03070兩路補2020開盤，日線條件萬／二萬檔輸貨基，三萬量不足；03110競價擴22場，開盤三檔7／12／10場。"
+      },
       {
         "name": "美股 · SPYM前身與BIL壓力",
         "status": "snapshot",
@@ -24714,7 +24719,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T00:58:12.138021+08:00",
+    "checked_at": "2026-12-10T01:09:44.844994+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24946,7 +24951,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T00:58:09.420812+08:00",
+    "checked_at": "2026-12-10T01:09:41.340254+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27114,7 +27119,8 @@
     "us_aok_bil_quarter_inversion": "5c2e16910b513d4bf7f84789301de5102639e595fb0c14532a6940c702e8ab5e",
     "us_sector_directional_selling": "63007a6c0f29c702e6edecd4be593947b15ccd39239e9c8212ce21dc2e95068d",
     "us_emxc_annual_restarts": "2c3b7c7dd8b3de33ce02fbd75bd50f010cba56e5a239ea22583db462598c2936",
-    "us_spym_bil_predecessor_stress": "cc66fc69d5c858a43027dfc4a8c15a22161284afb44645f8e2272552a2698e8f"
+    "us_spym_bil_predecessor_stress": "cc66fc69d5c858a43027dfc4a8c15a22161284afb44645f8e2272552a2698e8f",
+    "hk_income_etf_open_evidence": "d3b127b5c0d9cc8346d2ac55a5dafea68365d35a2414fe6530c8554209f6599e"
   },
   "filing_event": {
     "sources": [
