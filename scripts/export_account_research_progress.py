@@ -7310,6 +7310,7 @@ def main():
         ('us_emxc_clearing_calendar', 'us-emxc-clearing-calendar-20261210-v2664', '美股 · EMXC 清算日曆'),
         ('us_five_year_real_yield_switch', 'us-five-year-real-yield-switch-20261210-v2665', '美股 · 實際利率成長開關'),
         ('us_five_year_real_yield_payoff', 'us-five-year-real-yield-payoff-20261210-v2666', '美股 · 實際利率成長開關毛收益'),
+        ('us_cftc_vix_asset_manager', 'us-cftc-vix-asset-manager-20261210-v2667', '美股 · 資管 VIX 部位開關'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
