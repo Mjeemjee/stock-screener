@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T03:25:34.365461+08:00",
+  "updated_at": "2026-12-10T03:31:11.167406+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EMXC 分派付款日",
+        "status": "snapshot",
+        "task": "四ETF發行人付款日核對，三筆晚於證券交收，壓力費後皆零。1／2／3萬淨正仍4／6／6年，勝定存4／5／6年。"
+      },
       {
         "name": "美股 · EMXC 交收日港匯",
         "status": "snapshot",
@@ -24809,7 +24814,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T03:25:35.714831+08:00",
+    "checked_at": "2026-12-10T03:31:15.405517+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25041,7 +25046,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T03:25:34.849620+08:00",
+    "checked_at": "2026-12-10T03:31:12.392530+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27228,7 +27233,8 @@
     "hk_cash_scheme_vote_missing_opens": "1851641013306365561bd6afa311ddfef682cc6913a126238382244630c664a1",
     "us_wti_brazil_india_quarterly": "e058ce89a2049fa87f9dda37aa23bb8a8d3592bc69fe87096903bfca3c7bed92",
     "us_emxc_annual_restart_fx": "0001fcb964769445993797d783b22a61acbf3816f8ca2377e0b08f10ec62c2cb",
-    "us_emxc_settlement_fx": "b8bd1ec507c4318e5d4b010d866998b236709db0d97f810cc1eda454d4d759b3"
+    "us_emxc_settlement_fx": "b8bd1ec507c4318e5d4b010d866998b236709db0d97f810cc1eda454d4d759b3",
+    "us_emxc_distribution_settlement": "03e31763f36c5af863567ab1127cf514c23670e6698ed2c0afb70e368e1a5fb2"
   },
   "filing_event": {
     "sources": [
