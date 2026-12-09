@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:37:26.737578+00:00",
+  "generated_at": "2026-12-09T00:20:18.207731+00:00",
   "policy": {
     "version": "factor-study-v1",
     "pool_size": 40,
@@ -446,7 +446,7 @@
   "quality": [
     {
       "market": "US",
-      "session": 20261207,
+      "session": 20261208,
       "valid": 40,
       "total": 40,
       "coverage": 1.0,
@@ -456,7 +456,7 @@
     },
     {
       "market": "HK",
-      "session": 20261207,
+      "session": 20261208,
       "valid": 40,
       "total": 40,
       "coverage": 1.0,
@@ -571,20 +571,20 @@
       ],
       "last_checkpoint": 20,
       "metrics": {
-        "due": 23,
-        "paired": 23,
+        "due": 24,
+        "paired": 24,
         "coverage": 1.0,
-        "signal_rate": 0.2608695652173913,
+        "signal_rate": 0.2916666666666667,
         "independent": 6,
-        "mean_delta_pp": 0.8883124782608695,
-        "lower_delta_pp": -3.804323587957427,
-        "mean_return_pct": -1.0641203043478262,
-        "mean_excess_pp": -0.39297682608695655,
-        "stress_excess_pp": -0.46793319822968293,
+        "mean_delta_pp": 1.645123916666667,
+        "lower_delta_pp": -2.996491079340278,
+        "mean_return_pct": -0.3482538333333334,
+        "mean_excess_pp": 0.3702349583333335,
+        "stress_excess_pp": 0.28390883753227314,
         "worst_period_pct": -17.020955,
-        "rank_ic": -0.01018987877357614,
-        "pearson_ic": 0.009948787424128606,
-        "novelty": 0.47844003609820046
+        "rank_ic": -0.002146543226054426,
+        "pearson_ic": 0.017274412413391334,
+        "novelty": 0.4798974159039231
       },
       "historical": {
         "kind": "retrospective_diagnostic",
@@ -655,7 +655,7 @@
         "note": "当前固定股票池的历史回溯，存在幸存者及复权修订偏差；不计入前瞻成绩。公式未在测试折调参。"
       },
       "latest_selection": [],
-      "latest_frozen_at": "2026-12-08T03:37:26+00:00"
+      "latest_frozen_at": "2026-12-09T00:20:18+00:00"
     },
     {
       "name": "波动收缩突破",
@@ -775,20 +775,20 @@
       ],
       "last_checkpoint": 20,
       "metrics": {
-        "due": 23,
-        "paired": 23,
+        "due": 24,
+        "paired": 24,
         "coverage": 1.0,
-        "signal_rate": 0.30434782608695654,
+        "signal_rate": 0.3333333333333333,
         "independent": 6,
-        "mean_delta_pp": 1.1958096956521735,
-        "lower_delta_pp": -3.8874518249954706,
-        "mean_return_pct": -0.7566230869565217,
-        "mean_excess_pp": -0.08547960869565215,
-        "stress_excess_pp": -0.1743811271582255,
+        "mean_delta_pp": 1.9398087499999999,
+        "lower_delta_pp": -3.0198504968315976,
+        "mean_return_pct": -0.05356900000000001,
+        "mean_excess_pp": 0.6649197916666667,
+        "stress_excess_pp": 0.5652295723090862,
         "worst_period_pct": -8.622954,
-        "rank_ic": 0.06637051789248737,
-        "pearson_ic": 0.09145562328546275,
-        "novelty": 0.5735477119622114
+        "rank_ic": 0.0762196151498346,
+        "pearson_ic": 0.10099580301372439,
+        "novelty": 0.5820766279795486
       },
       "historical": {
         "kind": "retrospective_diagnostic",
@@ -858,8 +858,27 @@
         "status": "available",
         "note": "当前固定股票池的历史回溯，存在幸存者及复权修订偏差；不计入前瞻成绩。公式未在测试折调参。"
       },
-      "latest_selection": [],
-      "latest_frozen_at": "2026-12-08T03:37:26+00:00"
+      "latest_selection": [
+        {
+          "code": "US.META",
+          "score": 1.6837903623421875,
+          "features": {
+            "relative_volume": 1.132353863952451,
+            "close_location": 0.38439716312056693,
+            "breakout": 0.0021845322977032122,
+            "compression": -0.7936513083201817,
+            "reversal3": -0.052764099376902296,
+            "recovery": 0.044189504992562724,
+            "gap": 0.013802643713495266,
+            "downside_stability": -0.018857148318307277,
+            "volume_price": -0.171647566118457,
+            "legacy_bias": 65.08606216728803,
+            "legacy_slope": 0.536087288315321,
+            "legacy_efficiency": 1.0725695951539818
+          }
+        }
+      ],
+      "latest_frozen_at": "2026-12-09T00:20:18+00:00"
     },
     {
       "name": "短期超跌修复",
@@ -996,20 +1015,20 @@
       ],
       "last_checkpoint": 20,
       "metrics": {
-        "due": 23,
-        "paired": 23,
+        "due": 24,
+        "paired": 24,
         "coverage": 1.0,
-        "signal_rate": 0.782608695652174,
+        "signal_rate": 0.75,
         "independent": 6,
-        "mean_delta_pp": 2.535528217391304,
-        "lower_delta_pp": -1.8179033548414854,
-        "mean_return_pct": 0.583095434782609,
-        "mean_excess_pp": 1.2542389130434781,
-        "stress_excess_pp": 1.0180602728489334,
+        "mean_delta_pp": 2.5521775416666665,
+        "lower_delta_pp": -1.7024799332378473,
+        "mean_return_pct": 0.5587997916666666,
+        "mean_excess_pp": 1.2772885833333334,
+        "stress_excess_pp": 1.0509507198135613,
         "worst_period_pct": -17.122416,
-        "rank_ic": -0.004374761808627893,
-        "pearson_ic": -0.005586682300603333,
-        "novelty": 0.38808064355774763
+        "rank_ic": 0.0014991107893558575,
+        "pearson_ic": -0.005247682030133323,
+        "novelty": 0.4005413010488401
       },
       "historical": {
         "kind": "retrospective_diagnostic",
@@ -1081,187 +1100,115 @@
       },
       "latest_selection": [
         {
-          "code": "US.MSTR",
-          "score": 2.123234216612192,
-          "features": {
-            "relative_volume": 1.5472616994196242,
-            "close_location": 0.7294429708222787,
-            "breakout": -0.5019136558481323,
-            "compression": -1.4105654201905025,
-            "reversal3": 0.22508038585209011,
-            "recovery": 0.1531491698546035,
-            "gap": -0.00815217391304357,
-            "downside_stability": -0.06351445803618883,
-            "volume_price": -0.6088434167527822,
-            "legacy_bias": -134.1822247986943,
-            "legacy_slope": -220.97173353649615,
-            "legacy_efficiency": -41.18324697974642
-          }
-        },
-        {
           "code": "US.ORCL",
-          "score": 2.097572554585688,
+          "score": 2.27569434518825,
           "features": {
-            "relative_volume": 1.2869045616992938,
-            "close_location": 0.9003558718861207,
-            "breakout": -0.2750630878641891,
-            "compression": -0.7197487481817008,
-            "reversal3": 0.11558914077805771,
-            "recovery": 0.046710675450105904,
-            "gap": -0.03137817883511074,
+            "relative_volume": 1.0967834316625735,
+            "close_location": 0.8024691358024697,
+            "breakout": -0.25686319492238285,
+            "compression": -0.8480268092547598,
+            "reversal3": 0.09759494846318129,
+            "recovery": 0.2633767673967293,
+            "gap": 0.005063291139240533,
             "downside_stability": -0.03774642366610799,
-            "volume_price": -0.2381291793034936,
-            "legacy_bias": -22.1701367945436,
-            "legacy_slope": -54.79678012955369,
-            "legacy_efficiency": -8.635733402238378
+            "volume_price": -0.2120033193696654,
+            "legacy_bias": -27.399937021516898,
+            "legacy_slope": -61.279581676327545,
+            "legacy_efficiency": -8.2662133343762
           }
         },
         {
-          "code": "US.NVDA",
-          "score": 1.4842868304806585,
+          "code": "US.TSLA",
+          "score": 2.27569434518825,
           "features": {
-            "relative_volume": 0.8668683385238227,
-            "close_location": 0.7314189189189184,
-            "breakout": -0.32764776901538695,
-            "compression": -0.4870598514823496,
-            "reversal3": 0.13742420247824938,
-            "recovery": 0.0885673670187032,
-            "gap": -0.06577335926806427,
-            "downside_stability": -0.0502268501959395,
-            "volume_price": -0.09280257983601689,
-            "legacy_bias": -8.546254241333695,
-            "legacy_slope": -84.79428923319263,
-            "legacy_efficiency": -17.916058878587148
+            "relative_volume": 1.1878098973089624,
+            "close_location": 0.8756779021075008,
+            "breakout": -0.15284552845528454,
+            "compression": -0.9423487465500472,
+            "reversal3": 0.1413974950560316,
+            "recovery": 0.25936062950925104,
+            "gap": -0.02329403455394974,
+            "downside_stability": -0.032648181381707136,
+            "volume_price": -0.4264515925198804,
+            "legacy_bias": 17.736023694865167,
+            "legacy_slope": 3.9425874370797818,
+            "legacy_efficiency": -1.5932309164746008
+          }
+        },
+        {
+          "code": "US.CRWD",
+          "score": 2.274740513267943,
+          "features": {
+            "relative_volume": 1.0401805941111937,
+            "close_location": 0.605141803089695,
+            "breakout": -0.07594209146100506,
+            "compression": -1.352681243931626,
+            "reversal3": 0.05297842574184519,
+            "recovery": 0.5686305480966685,
+            "gap": 0.009043875015276814,
+            "downside_stability": -0.03223062024842803,
+            "volume_price": 0.07740206884940486,
+            "legacy_bias": 81.5533296816865,
+            "legacy_slope": 5.8497027817543295,
+            "legacy_efficiency": 0.1355070073098656
           }
         },
         {
           "code": "US.AVGO",
-          "score": 0.7619786290859033,
+          "score": 0.4151262072784352,
           "features": {
-            "relative_volume": 0.7260011577711802,
-            "close_location": 0.8813401582131245,
-            "breakout": -0.16115948299172567,
-            "compression": -0.8662245137089857,
-            "reversal3": 0.0885532965095781,
-            "recovery": 0.17194416477942737,
-            "gap": -0.033277634150955304,
-            "downside_stability": -0.03879282493315538,
-            "volume_price": -0.3054332611330338,
-            "legacy_bias": 22.409403937870483,
-            "legacy_slope": -2.010255323890498e-06,
-            "legacy_efficiency": -0.40685261191154426
-          }
-        },
-        {
-          "code": "US.LITE",
-          "score": 0.46877880084464835,
-          "features": {
-            "relative_volume": 0.7226459267415567,
-            "close_location": 0.8772583348854517,
-            "breakout": -0.18621716003359512,
-            "compression": -0.586114577005712,
-            "reversal3": 0.05964380576176542,
-            "recovery": 0.2064821254215177,
-            "gap": -0.06499731773582307,
-            "downside_stability": -0.051767539649382105,
-            "volume_price": 0.03222424997324537,
-            "legacy_bias": 167.21110681345266,
-            "legacy_slope": -8.697475051368297,
-            "legacy_efficiency": -6.256857136868283
-          }
-        },
-        {
-          "code": "US.MRVL",
-          "score": 0.4484486841763718,
-          "features": {
-            "relative_volume": 0.7731645244683776,
-            "close_location": 0.7716849451645073,
-            "breakout": -0.15939953016673347,
-            "compression": -0.6583258743907578,
-            "reversal3": 0.04684251559251551,
-            "recovery": 0.21871984560952096,
-            "gap": -0.054374300572707424,
-            "downside_stability": -0.045353430438935416,
-            "volume_price": 0.043875757389038206,
-            "legacy_bias": 209.73965434452717,
-            "legacy_slope": -4.128844562080042,
-            "legacy_efficiency": -3.735324429971098
+            "relative_volume": 0.7578315997465656,
+            "close_location": 0.6782700421940964,
+            "breakout": -0.15623816992050177,
+            "compression": -0.7112220893635071,
+            "reversal3": 0.0931178795628923,
+            "recovery": 0.012302593587587169,
+            "gap": 0.005077042099155493,
+            "downside_stability": -0.038792824933155376,
+            "volume_price": -0.36245476772262286,
+            "legacy_bias": 14.78210198982029,
+            "legacy_slope": -0.024510068174198454,
+            "legacy_efficiency": -0.4174385290430308
           }
         },
         {
           "code": "US.DELL",
-          "score": 0.2920940861623043,
+          "score": 0.20334089477830494,
           "features": {
-            "relative_volume": 0.787381064029371,
-            "close_location": 0.8650793650793652,
-            "breakout": -0.13768097241219135,
-            "compression": -0.729475466604559,
-            "reversal3": 0.06442671146577061,
-            "recovery": 0.0052277938564711185,
-            "gap": -0.059717881577836085,
+            "relative_volume": 0.6015579665682531,
+            "close_location": 0.7687411598302698,
+            "breakout": -0.11742238509380887,
+            "compression": -0.6070654869967498,
+            "reversal3": 0.09088734116646291,
+            "recovery": 0.17027314650585285,
+            "gap": 0.0062548632309811225,
             "downside_stability": -0.049771169847574404,
-            "volume_price": -0.21993269572596166,
-            "legacy_bias": 154.97644162657252,
-            "legacy_slope": -3.2808068797642256,
-            "legacy_efficiency": -3.0716496488361575
+            "volume_price": -0.20753445037119586,
+            "legacy_bias": 161.84529682025345,
+            "legacy_slope": -0.7073460912618087,
+            "legacy_efficiency": -2.2735060482789913
           }
         },
         {
-          "code": "US.AMAT",
-          "score": 0.18398584438857205,
+          "code": "US.STX",
+          "score": -0.09092884374169588,
           "features": {
-            "relative_volume": 0.7422233790696218,
-            "close_location": 0.7414589104339796,
-            "breakout": -0.22791825424315904,
-            "compression": -0.7334078113581707,
-            "reversal3": 0.05787519246445072,
-            "recovery": 0.04324265888298824,
-            "gap": -0.03314676616915435,
-            "downside_stability": -0.04067468505408143,
-            "volume_price": -0.19138610484407792,
-            "legacy_bias": 50.125836440295885,
-            "legacy_slope": -23.046415094824663,
-            "legacy_efficiency": -4.515942141706964
-          }
-        },
-        {
-          "code": "US.MSFT",
-          "score": 0.14566685672671306,
-          "features": {
-            "relative_volume": 0.8034333628915241,
-            "close_location": 0.834196891191708,
-            "breakout": -0.16212315000913569,
-            "compression": -1.167415346545126,
-            "reversal3": 0.037709321358123216,
-            "recovery": 0.0808389427284723,
-            "gap": 0.016222222222222138,
-            "downside_stability": -0.01652963083277302,
-            "volume_price": -0.4775445767694291,
-            "legacy_bias": -45.82656416808044,
-            "legacy_slope": -51.72525818208929,
-            "legacy_efficiency": -3.5030729757821204
-          }
-        },
-        {
-          "code": "US.PLTR",
-          "score": -0.012353999457884221,
-          "features": {
-            "relative_volume": 0.687186059888822,
-            "close_location": 0.48164464023494863,
-            "breakout": -0.03961922276009411,
-            "compression": -0.8163456214976391,
-            "reversal3": 0.03416013925152306,
-            "recovery": 0.15674982147936928,
-            "gap": -0.009611061151079014,
-            "downside_stability": -0.021638023441053335,
-            "volume_price": -0.522703325210455,
-            "legacy_bias": 94.94991862945274,
-            "legacy_slope": 0.8899969061772913,
-            "legacy_efficiency": -0.13309479836075142
+            "relative_volume": 0.5002594349542115,
+            "close_location": 0.8169336384439356,
+            "breakout": -0.16320846905537467,
+            "compression": -0.5147208835089484,
+            "reversal3": 0.11672884182296428,
+            "recovery": 0.0676813471502589,
+            "gap": 0.002011263073209868,
+            "downside_stability": -0.043273748270932194,
+            "volume_price": 0.25649139860020037,
+            "legacy_bias": 156.23772798660053,
+            "legacy_slope": 0.2595630468184092,
+            "legacy_efficiency": -2.50673068628815
           }
         }
       ],
-      "latest_frozen_at": "2026-12-08T03:37:26+00:00"
+      "latest_frozen_at": "2026-12-09T00:20:18+00:00"
     },
     {
       "name": "放量确认突破",
@@ -96357,521 +96304,603 @@
       "frozen_at": "2026-12-01T04:05:41+00:00",
       "entry_date": 20261201,
       "exit_date": 20261208,
-      "due": false,
+      "due": true,
       "branch": {
         "count": 1,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 1,
+        "return_pct": 16.116675
       },
       "parent": {
         "count": 40,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.AAPL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 350.985
+            "status": "matured",
+            "return_pct": -0.40181,
+            "entry_price": 350.99,
+            "exit_price": 350.63
           },
           {
             "code": "US.AMAT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 339.23
+            "status": "matured",
+            "return_pct": -6.508235,
+            "entry_price": 339.23,
+            "exit_price": 318.105
           },
           {
             "code": "US.AMD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 438.97
+            "status": "matured",
+            "return_pct": -1.599833,
+            "entry_price": 438.97,
+            "exit_price": 433.245
           },
           {
             "code": "US.AMZN",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 254.2
+            "status": "matured",
+            "return_pct": 0.714319,
+            "entry_price": 254.2,
+            "exit_price": 256.785
           },
           {
             "code": "US.ASML",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1326.52
+            "status": "matured",
+            "return_pct": 1.187102,
+            "entry_price": 1326.52,
+            "exit_price": 1346.3
           },
           {
             "code": "US.AVGO",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 332.51
+            "status": "matured",
+            "return_pct": -6.510777,
+            "entry_price": 332.51,
+            "exit_price": 311.795
           },
           {
             "code": "US.BAC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 48.83
+            "status": "matured",
+            "return_pct": -4.422847,
+            "entry_price": 48.819,
+            "exit_price": 46.8
           },
           {
             "code": "US.BE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 211.07
+            "status": "matured",
+            "return_pct": -6.964512,
+            "entry_price": 211.07,
+            "exit_price": 196.96
           },
           {
             "code": "US.COST",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1075.5
+            "status": "matured",
+            "return_pct": 1.302331,
+            "entry_price": 1075.5,
+            "exit_price": 1092.78
           },
           {
             "code": "US.CRWD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 230.15
+            "status": "matured",
+            "return_pct": 7.298737,
+            "entry_price": 230.15,
+            "exit_price": 247.69
           },
           {
             "code": "US.DELL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 333.78
+            "status": "matured",
+            "return_pct": 0.432267,
+            "entry_price": 333.78,
+            "exit_price": 336.23
           },
           {
             "code": "US.GOOG",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 291.55
+            "status": "matured",
+            "return_pct": -2.187944,
+            "entry_price": 291.542,
+            "exit_price": 286.02
           },
           {
             "code": "US.GOOGL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 295.062
+            "status": "matured",
+            "return_pct": -2.135005,
+            "entry_price": 295.062,
+            "exit_price": 289.63
           },
           {
             "code": "US.INTC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 60.02
+            "status": "matured",
+            "return_pct": -6.608486,
+            "entry_price": 60.02,
+            "exit_price": 56.222
           },
           {
             "code": "US.JPM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 324.94
+            "status": "matured",
+            "return_pct": -3.189863,
+            "entry_price": 324.94,
+            "exit_price": 315.52
           },
           {
             "code": "US.LITE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 570.21
+            "status": "matured",
+            "return_pct": -2.311184,
+            "entry_price": 570.21,
+            "exit_price": 558.705
           },
           {
             "code": "US.LLY",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1401.93
+            "status": "matured",
+            "return_pct": 1.693136,
+            "entry_price": 1401.93,
+            "exit_price": 1429.95
           },
           {
             "code": "US.LRCX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 202.04
+            "status": "matured",
+            "return_pct": -3.777382,
+            "entry_price": 202.048,
+            "exit_price": 195.0
           },
           {
             "code": "US.MDT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 95.14
+            "status": "matured",
+            "return_pct": -2.311584,
+            "entry_price": 95.14,
+            "exit_price": 93.22
           },
           {
             "code": "US.META",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 633.85
+            "status": "matured",
+            "return_pct": 3.74761,
+            "entry_price": 633.85,
+            "exit_price": 659.58
           },
           {
             "code": "US.MRNA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 242.0
+            "status": "matured",
+            "return_pct": 7.116185,
+            "entry_price": 242.0,
+            "exit_price": 260.0
           },
           {
             "code": "US.MRVL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 149.52
+            "status": "matured",
+            "return_pct": -0.842995,
+            "entry_price": 149.52,
+            "exit_price": 148.705
           },
           {
             "code": "US.MSFT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 484.3
+            "status": "matured",
+            "return_pct": -4.853286,
+            "entry_price": 484.3,
+            "exit_price": 462.18
           },
           {
             "code": "US.MSTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 85.06
+            "status": "matured",
+            "return_pct": -23.964635,
+            "entry_price": 85.06,
+            "exit_price": 64.87
           },
           {
             "code": "US.MU",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 707.58
+            "status": "matured",
+            "return_pct": -3.834818,
+            "entry_price": 707.58,
+            "exit_price": 682.49
           },
           {
             "code": "US.NBIS",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 97.97
+            "status": "matured",
+            "return_pct": -4.309143,
+            "entry_price": 97.97,
+            "exit_price": 94.03
           },
           {
             "code": "US.NFLX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 61.04
+            "status": "matured",
+            "return_pct": -3.713278,
+            "entry_price": 61.04,
+            "exit_price": 58.95
           },
           {
             "code": "US.NVDA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 156.785
+            "status": "matured",
+            "return_pct": -16.895626,
+            "entry_price": 156.789,
+            "exit_price": 130.69
           },
           {
             "code": "US.ORCL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 111.44
+            "status": "matured",
+            "return_pct": -14.757189,
+            "entry_price": 111.44,
+            "exit_price": 95.28
           },
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           },
           {
             "code": "US.PLTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 170.74
+            "status": "matured",
+            "return_pct": 4.856564,
+            "entry_price": 170.74,
+            "exit_price": 179.57
           },
           {
             "code": "US.SHOP",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 138.02
+            "status": "matured",
+            "return_pct": 6.678469,
+            "entry_price": 138.02,
+            "exit_price": 147.68
           },
           {
             "code": "US.SNOW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 293.0
+            "status": "matured",
+            "return_pct": -2.02134,
+            "entry_price": 293.0,
+            "exit_price": 287.94
           },
           {
             "code": "US.STX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 582.35
+            "status": "matured",
+            "return_pct": -12.573997,
+            "entry_price": 582.35,
+            "exit_price": 510.655
           },
           {
             "code": "US.TSLA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 417.75
+            "status": "matured",
+            "return_pct": -14.190789,
+            "entry_price": 417.75,
+            "exit_price": 359.545
           },
           {
             "code": "US.TSM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 371.355
+            "status": "matured",
+            "return_pct": -7.819503,
+            "entry_price": 371.36,
+            "exit_price": 343.35
           },
           {
             "code": "US.UNH",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 353.68
+            "status": "matured",
+            "return_pct": 2.175492,
+            "entry_price": 353.719,
+            "exit_price": 362.5
           },
           {
             "code": "US.V",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 429.24
+            "status": "matured",
+            "return_pct": 0.666701,
+            "entry_price": 429.24,
+            "exit_price": 433.4
           },
           {
             "code": "US.WDC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 331.974
+            "status": "matured",
+            "return_pct": -10.019304,
+            "entry_price": 331.974,
+            "exit_price": 299.61
           },
           {
             "code": "US.WFC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 81.99
+            "status": "matured",
+            "return_pct": -2.664685,
+            "entry_price": 81.99,
+            "exit_price": 80.045
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 40,
+        "return_pct": -2.935112
       },
       "pool": {
         "count": 40,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.AAPL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 350.985
+            "status": "matured",
+            "return_pct": -0.40181,
+            "entry_price": 350.99,
+            "exit_price": 350.63
           },
           {
             "code": "US.AMAT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 339.23
+            "status": "matured",
+            "return_pct": -6.508235,
+            "entry_price": 339.23,
+            "exit_price": 318.105
           },
           {
             "code": "US.AMD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 438.97
+            "status": "matured",
+            "return_pct": -1.599833,
+            "entry_price": 438.97,
+            "exit_price": 433.245
           },
           {
             "code": "US.AMZN",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 254.2
+            "status": "matured",
+            "return_pct": 0.714319,
+            "entry_price": 254.2,
+            "exit_price": 256.785
           },
           {
             "code": "US.ASML",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1326.52
+            "status": "matured",
+            "return_pct": 1.187102,
+            "entry_price": 1326.52,
+            "exit_price": 1346.3
           },
           {
             "code": "US.AVGO",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 332.51
+            "status": "matured",
+            "return_pct": -6.510777,
+            "entry_price": 332.51,
+            "exit_price": 311.795
           },
           {
             "code": "US.BAC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 48.83
+            "status": "matured",
+            "return_pct": -4.422847,
+            "entry_price": 48.819,
+            "exit_price": 46.8
           },
           {
             "code": "US.BE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 211.07
+            "status": "matured",
+            "return_pct": -6.964512,
+            "entry_price": 211.07,
+            "exit_price": 196.96
           },
           {
             "code": "US.COST",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1075.5
+            "status": "matured",
+            "return_pct": 1.302331,
+            "entry_price": 1075.5,
+            "exit_price": 1092.78
           },
           {
             "code": "US.CRWD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 230.15
+            "status": "matured",
+            "return_pct": 7.298737,
+            "entry_price": 230.15,
+            "exit_price": 247.69
           },
           {
             "code": "US.DELL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 333.78
+            "status": "matured",
+            "return_pct": 0.432267,
+            "entry_price": 333.78,
+            "exit_price": 336.23
           },
           {
             "code": "US.GOOG",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 291.55
+            "status": "matured",
+            "return_pct": -2.187944,
+            "entry_price": 291.542,
+            "exit_price": 286.02
           },
           {
             "code": "US.GOOGL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 295.062
+            "status": "matured",
+            "return_pct": -2.135005,
+            "entry_price": 295.062,
+            "exit_price": 289.63
           },
           {
             "code": "US.INTC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 60.02
+            "status": "matured",
+            "return_pct": -6.608486,
+            "entry_price": 60.02,
+            "exit_price": 56.222
           },
           {
             "code": "US.JPM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 324.94
+            "status": "matured",
+            "return_pct": -3.189863,
+            "entry_price": 324.94,
+            "exit_price": 315.52
           },
           {
             "code": "US.LITE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 570.21
+            "status": "matured",
+            "return_pct": -2.311184,
+            "entry_price": 570.21,
+            "exit_price": 558.705
           },
           {
             "code": "US.LLY",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1401.93
+            "status": "matured",
+            "return_pct": 1.693136,
+            "entry_price": 1401.93,
+            "exit_price": 1429.95
           },
           {
             "code": "US.LRCX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 202.04
+            "status": "matured",
+            "return_pct": -3.777382,
+            "entry_price": 202.048,
+            "exit_price": 195.0
           },
           {
             "code": "US.MDT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 95.14
+            "status": "matured",
+            "return_pct": -2.311584,
+            "entry_price": 95.14,
+            "exit_price": 93.22
           },
           {
             "code": "US.META",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 633.85
+            "status": "matured",
+            "return_pct": 3.74761,
+            "entry_price": 633.85,
+            "exit_price": 659.58
           },
           {
             "code": "US.MRNA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 242.0
+            "status": "matured",
+            "return_pct": 7.116185,
+            "entry_price": 242.0,
+            "exit_price": 260.0
           },
           {
             "code": "US.MRVL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 149.52
+            "status": "matured",
+            "return_pct": -0.842995,
+            "entry_price": 149.52,
+            "exit_price": 148.705
           },
           {
             "code": "US.MSFT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 484.3
+            "status": "matured",
+            "return_pct": -4.853286,
+            "entry_price": 484.3,
+            "exit_price": 462.18
           },
           {
             "code": "US.MSTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 85.06
+            "status": "matured",
+            "return_pct": -23.964635,
+            "entry_price": 85.06,
+            "exit_price": 64.87
           },
           {
             "code": "US.MU",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 707.58
+            "status": "matured",
+            "return_pct": -3.834818,
+            "entry_price": 707.58,
+            "exit_price": 682.49
           },
           {
             "code": "US.NBIS",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 97.97
+            "status": "matured",
+            "return_pct": -4.309143,
+            "entry_price": 97.97,
+            "exit_price": 94.03
           },
           {
             "code": "US.NFLX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 61.04
+            "status": "matured",
+            "return_pct": -3.713278,
+            "entry_price": 61.04,
+            "exit_price": 58.95
           },
           {
             "code": "US.NVDA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 156.785
+            "status": "matured",
+            "return_pct": -16.895626,
+            "entry_price": 156.789,
+            "exit_price": 130.69
           },
           {
             "code": "US.ORCL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 111.44
+            "status": "matured",
+            "return_pct": -14.757189,
+            "entry_price": 111.44,
+            "exit_price": 95.28
           },
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           },
           {
             "code": "US.PLTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 170.74
+            "status": "matured",
+            "return_pct": 4.856564,
+            "entry_price": 170.74,
+            "exit_price": 179.57
           },
           {
             "code": "US.SHOP",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 138.02
+            "status": "matured",
+            "return_pct": 6.678469,
+            "entry_price": 138.02,
+            "exit_price": 147.68
           },
           {
             "code": "US.SNOW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 293.0
+            "status": "matured",
+            "return_pct": -2.02134,
+            "entry_price": 293.0,
+            "exit_price": 287.94
           },
           {
             "code": "US.STX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 582.35
+            "status": "matured",
+            "return_pct": -12.573997,
+            "entry_price": 582.35,
+            "exit_price": 510.655
           },
           {
             "code": "US.TSLA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 417.75
+            "status": "matured",
+            "return_pct": -14.190789,
+            "entry_price": 417.75,
+            "exit_price": 359.545
           },
           {
             "code": "US.TSM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 371.355
+            "status": "matured",
+            "return_pct": -7.819503,
+            "entry_price": 371.36,
+            "exit_price": 343.35
           },
           {
             "code": "US.UNH",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 353.68
+            "status": "matured",
+            "return_pct": 2.175492,
+            "entry_price": 353.719,
+            "exit_price": 362.5
           },
           {
             "code": "US.V",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 429.24
+            "status": "matured",
+            "return_pct": 0.666701,
+            "entry_price": 429.24,
+            "exit_price": 433.4
           },
           {
             "code": "US.WDC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 331.974
+            "status": "matured",
+            "return_pct": -10.019304,
+            "entry_price": 331.974,
+            "exit_price": 299.61
           },
           {
             "code": "US.WFC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 81.99
+            "status": "matured",
+            "return_pct": -2.664685,
+            "entry_price": 81.99,
+            "exit_price": 80.045
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 40,
+        "return_pct": -2.935112
       },
-      "benchmark_pct": null,
-      "rank_ic": null,
-      "pearson_ic": null,
-      "novelty_max": null
+      "benchmark_pct": -1.807431,
+      "rank_ic": 0.18285017436694495,
+      "pearson_ic": 0.18576378716643413,
+      "novelty_max": 0.5134171514355413,
+      "q5_q1_pp": 2.99127025
     },
     {
       "trial_id": "factor_6651b9e80063d61f",
@@ -96881,521 +96910,603 @@
       "frozen_at": "2026-12-01T04:05:41+00:00",
       "entry_date": 20261201,
       "exit_date": 20261208,
-      "due": false,
+      "due": true,
       "branch": {
         "count": 1,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 1,
+        "return_pct": 16.116675
       },
       "parent": {
         "count": 40,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.AAPL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 350.985
+            "status": "matured",
+            "return_pct": -0.40181,
+            "entry_price": 350.99,
+            "exit_price": 350.63
           },
           {
             "code": "US.AMAT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 339.23
+            "status": "matured",
+            "return_pct": -6.508235,
+            "entry_price": 339.23,
+            "exit_price": 318.105
           },
           {
             "code": "US.AMD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 438.97
+            "status": "matured",
+            "return_pct": -1.599833,
+            "entry_price": 438.97,
+            "exit_price": 433.245
           },
           {
             "code": "US.AMZN",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 254.2
+            "status": "matured",
+            "return_pct": 0.714319,
+            "entry_price": 254.2,
+            "exit_price": 256.785
           },
           {
             "code": "US.ASML",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1326.52
+            "status": "matured",
+            "return_pct": 1.187102,
+            "entry_price": 1326.52,
+            "exit_price": 1346.3
           },
           {
             "code": "US.AVGO",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 332.51
+            "status": "matured",
+            "return_pct": -6.510777,
+            "entry_price": 332.51,
+            "exit_price": 311.795
           },
           {
             "code": "US.BAC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 48.83
+            "status": "matured",
+            "return_pct": -4.422847,
+            "entry_price": 48.819,
+            "exit_price": 46.8
           },
           {
             "code": "US.BE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 211.07
+            "status": "matured",
+            "return_pct": -6.964512,
+            "entry_price": 211.07,
+            "exit_price": 196.96
           },
           {
             "code": "US.COST",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1075.5
+            "status": "matured",
+            "return_pct": 1.302331,
+            "entry_price": 1075.5,
+            "exit_price": 1092.78
           },
           {
             "code": "US.CRWD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 230.15
+            "status": "matured",
+            "return_pct": 7.298737,
+            "entry_price": 230.15,
+            "exit_price": 247.69
           },
           {
             "code": "US.DELL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 333.78
+            "status": "matured",
+            "return_pct": 0.432267,
+            "entry_price": 333.78,
+            "exit_price": 336.23
           },
           {
             "code": "US.GOOG",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 291.55
+            "status": "matured",
+            "return_pct": -2.187944,
+            "entry_price": 291.542,
+            "exit_price": 286.02
           },
           {
             "code": "US.GOOGL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 295.062
+            "status": "matured",
+            "return_pct": -2.135005,
+            "entry_price": 295.062,
+            "exit_price": 289.63
           },
           {
             "code": "US.INTC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 60.02
+            "status": "matured",
+            "return_pct": -6.608486,
+            "entry_price": 60.02,
+            "exit_price": 56.222
           },
           {
             "code": "US.JPM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 324.94
+            "status": "matured",
+            "return_pct": -3.189863,
+            "entry_price": 324.94,
+            "exit_price": 315.52
           },
           {
             "code": "US.LITE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 570.21
+            "status": "matured",
+            "return_pct": -2.311184,
+            "entry_price": 570.21,
+            "exit_price": 558.705
           },
           {
             "code": "US.LLY",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1401.93
+            "status": "matured",
+            "return_pct": 1.693136,
+            "entry_price": 1401.93,
+            "exit_price": 1429.95
           },
           {
             "code": "US.LRCX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 202.04
+            "status": "matured",
+            "return_pct": -3.777382,
+            "entry_price": 202.048,
+            "exit_price": 195.0
           },
           {
             "code": "US.MDT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 95.14
+            "status": "matured",
+            "return_pct": -2.311584,
+            "entry_price": 95.14,
+            "exit_price": 93.22
           },
           {
             "code": "US.META",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 633.85
+            "status": "matured",
+            "return_pct": 3.74761,
+            "entry_price": 633.85,
+            "exit_price": 659.58
           },
           {
             "code": "US.MRNA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 242.0
+            "status": "matured",
+            "return_pct": 7.116185,
+            "entry_price": 242.0,
+            "exit_price": 260.0
           },
           {
             "code": "US.MRVL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 149.52
+            "status": "matured",
+            "return_pct": -0.842995,
+            "entry_price": 149.52,
+            "exit_price": 148.705
           },
           {
             "code": "US.MSFT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 484.3
+            "status": "matured",
+            "return_pct": -4.853286,
+            "entry_price": 484.3,
+            "exit_price": 462.18
           },
           {
             "code": "US.MSTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 85.06
+            "status": "matured",
+            "return_pct": -23.964635,
+            "entry_price": 85.06,
+            "exit_price": 64.87
           },
           {
             "code": "US.MU",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 707.58
+            "status": "matured",
+            "return_pct": -3.834818,
+            "entry_price": 707.58,
+            "exit_price": 682.49
           },
           {
             "code": "US.NBIS",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 97.97
+            "status": "matured",
+            "return_pct": -4.309143,
+            "entry_price": 97.97,
+            "exit_price": 94.03
           },
           {
             "code": "US.NFLX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 61.04
+            "status": "matured",
+            "return_pct": -3.713278,
+            "entry_price": 61.04,
+            "exit_price": 58.95
           },
           {
             "code": "US.NVDA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 156.785
+            "status": "matured",
+            "return_pct": -16.895626,
+            "entry_price": 156.789,
+            "exit_price": 130.69
           },
           {
             "code": "US.ORCL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 111.44
+            "status": "matured",
+            "return_pct": -14.757189,
+            "entry_price": 111.44,
+            "exit_price": 95.28
           },
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           },
           {
             "code": "US.PLTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 170.74
+            "status": "matured",
+            "return_pct": 4.856564,
+            "entry_price": 170.74,
+            "exit_price": 179.57
           },
           {
             "code": "US.SHOP",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 138.02
+            "status": "matured",
+            "return_pct": 6.678469,
+            "entry_price": 138.02,
+            "exit_price": 147.68
           },
           {
             "code": "US.SNOW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 293.0
+            "status": "matured",
+            "return_pct": -2.02134,
+            "entry_price": 293.0,
+            "exit_price": 287.94
           },
           {
             "code": "US.STX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 582.35
+            "status": "matured",
+            "return_pct": -12.573997,
+            "entry_price": 582.35,
+            "exit_price": 510.655
           },
           {
             "code": "US.TSLA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 417.75
+            "status": "matured",
+            "return_pct": -14.190789,
+            "entry_price": 417.75,
+            "exit_price": 359.545
           },
           {
             "code": "US.TSM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 371.355
+            "status": "matured",
+            "return_pct": -7.819503,
+            "entry_price": 371.36,
+            "exit_price": 343.35
           },
           {
             "code": "US.UNH",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 353.68
+            "status": "matured",
+            "return_pct": 2.175492,
+            "entry_price": 353.719,
+            "exit_price": 362.5
           },
           {
             "code": "US.V",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 429.24
+            "status": "matured",
+            "return_pct": 0.666701,
+            "entry_price": 429.24,
+            "exit_price": 433.4
           },
           {
             "code": "US.WDC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 331.974
+            "status": "matured",
+            "return_pct": -10.019304,
+            "entry_price": 331.974,
+            "exit_price": 299.61
           },
           {
             "code": "US.WFC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 81.99
+            "status": "matured",
+            "return_pct": -2.664685,
+            "entry_price": 81.99,
+            "exit_price": 80.045
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 40,
+        "return_pct": -2.935112
       },
       "pool": {
         "count": 40,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.AAPL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 350.985
+            "status": "matured",
+            "return_pct": -0.40181,
+            "entry_price": 350.99,
+            "exit_price": 350.63
           },
           {
             "code": "US.AMAT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 339.23
+            "status": "matured",
+            "return_pct": -6.508235,
+            "entry_price": 339.23,
+            "exit_price": 318.105
           },
           {
             "code": "US.AMD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 438.97
+            "status": "matured",
+            "return_pct": -1.599833,
+            "entry_price": 438.97,
+            "exit_price": 433.245
           },
           {
             "code": "US.AMZN",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 254.2
+            "status": "matured",
+            "return_pct": 0.714319,
+            "entry_price": 254.2,
+            "exit_price": 256.785
           },
           {
             "code": "US.ASML",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1326.52
+            "status": "matured",
+            "return_pct": 1.187102,
+            "entry_price": 1326.52,
+            "exit_price": 1346.3
           },
           {
             "code": "US.AVGO",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 332.51
+            "status": "matured",
+            "return_pct": -6.510777,
+            "entry_price": 332.51,
+            "exit_price": 311.795
           },
           {
             "code": "US.BAC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 48.83
+            "status": "matured",
+            "return_pct": -4.422847,
+            "entry_price": 48.819,
+            "exit_price": 46.8
           },
           {
             "code": "US.BE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 211.07
+            "status": "matured",
+            "return_pct": -6.964512,
+            "entry_price": 211.07,
+            "exit_price": 196.96
           },
           {
             "code": "US.COST",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1075.5
+            "status": "matured",
+            "return_pct": 1.302331,
+            "entry_price": 1075.5,
+            "exit_price": 1092.78
           },
           {
             "code": "US.CRWD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 230.15
+            "status": "matured",
+            "return_pct": 7.298737,
+            "entry_price": 230.15,
+            "exit_price": 247.69
           },
           {
             "code": "US.DELL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 333.78
+            "status": "matured",
+            "return_pct": 0.432267,
+            "entry_price": 333.78,
+            "exit_price": 336.23
           },
           {
             "code": "US.GOOG",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 291.55
+            "status": "matured",
+            "return_pct": -2.187944,
+            "entry_price": 291.542,
+            "exit_price": 286.02
           },
           {
             "code": "US.GOOGL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 295.062
+            "status": "matured",
+            "return_pct": -2.135005,
+            "entry_price": 295.062,
+            "exit_price": 289.63
           },
           {
             "code": "US.INTC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 60.02
+            "status": "matured",
+            "return_pct": -6.608486,
+            "entry_price": 60.02,
+            "exit_price": 56.222
           },
           {
             "code": "US.JPM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 324.94
+            "status": "matured",
+            "return_pct": -3.189863,
+            "entry_price": 324.94,
+            "exit_price": 315.52
           },
           {
             "code": "US.LITE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 570.21
+            "status": "matured",
+            "return_pct": -2.311184,
+            "entry_price": 570.21,
+            "exit_price": 558.705
           },
           {
             "code": "US.LLY",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1401.93
+            "status": "matured",
+            "return_pct": 1.693136,
+            "entry_price": 1401.93,
+            "exit_price": 1429.95
           },
           {
             "code": "US.LRCX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 202.04
+            "status": "matured",
+            "return_pct": -3.777382,
+            "entry_price": 202.048,
+            "exit_price": 195.0
           },
           {
             "code": "US.MDT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 95.14
+            "status": "matured",
+            "return_pct": -2.311584,
+            "entry_price": 95.14,
+            "exit_price": 93.22
           },
           {
             "code": "US.META",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 633.85
+            "status": "matured",
+            "return_pct": 3.74761,
+            "entry_price": 633.85,
+            "exit_price": 659.58
           },
           {
             "code": "US.MRNA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 242.0
+            "status": "matured",
+            "return_pct": 7.116185,
+            "entry_price": 242.0,
+            "exit_price": 260.0
           },
           {
             "code": "US.MRVL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 149.52
+            "status": "matured",
+            "return_pct": -0.842995,
+            "entry_price": 149.52,
+            "exit_price": 148.705
           },
           {
             "code": "US.MSFT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 484.3
+            "status": "matured",
+            "return_pct": -4.853286,
+            "entry_price": 484.3,
+            "exit_price": 462.18
           },
           {
             "code": "US.MSTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 85.06
+            "status": "matured",
+            "return_pct": -23.964635,
+            "entry_price": 85.06,
+            "exit_price": 64.87
           },
           {
             "code": "US.MU",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 707.58
+            "status": "matured",
+            "return_pct": -3.834818,
+            "entry_price": 707.58,
+            "exit_price": 682.49
           },
           {
             "code": "US.NBIS",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 97.97
+            "status": "matured",
+            "return_pct": -4.309143,
+            "entry_price": 97.97,
+            "exit_price": 94.03
           },
           {
             "code": "US.NFLX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 61.04
+            "status": "matured",
+            "return_pct": -3.713278,
+            "entry_price": 61.04,
+            "exit_price": 58.95
           },
           {
             "code": "US.NVDA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 156.785
+            "status": "matured",
+            "return_pct": -16.895626,
+            "entry_price": 156.789,
+            "exit_price": 130.69
           },
           {
             "code": "US.ORCL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 111.44
+            "status": "matured",
+            "return_pct": -14.757189,
+            "entry_price": 111.44,
+            "exit_price": 95.28
           },
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           },
           {
             "code": "US.PLTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 170.74
+            "status": "matured",
+            "return_pct": 4.856564,
+            "entry_price": 170.74,
+            "exit_price": 179.57
           },
           {
             "code": "US.SHOP",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 138.02
+            "status": "matured",
+            "return_pct": 6.678469,
+            "entry_price": 138.02,
+            "exit_price": 147.68
           },
           {
             "code": "US.SNOW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 293.0
+            "status": "matured",
+            "return_pct": -2.02134,
+            "entry_price": 293.0,
+            "exit_price": 287.94
           },
           {
             "code": "US.STX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 582.35
+            "status": "matured",
+            "return_pct": -12.573997,
+            "entry_price": 582.35,
+            "exit_price": 510.655
           },
           {
             "code": "US.TSLA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 417.75
+            "status": "matured",
+            "return_pct": -14.190789,
+            "entry_price": 417.75,
+            "exit_price": 359.545
           },
           {
             "code": "US.TSM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 371.355
+            "status": "matured",
+            "return_pct": -7.819503,
+            "entry_price": 371.36,
+            "exit_price": 343.35
           },
           {
             "code": "US.UNH",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 353.68
+            "status": "matured",
+            "return_pct": 2.175492,
+            "entry_price": 353.719,
+            "exit_price": 362.5
           },
           {
             "code": "US.V",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 429.24
+            "status": "matured",
+            "return_pct": 0.666701,
+            "entry_price": 429.24,
+            "exit_price": 433.4
           },
           {
             "code": "US.WDC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 331.974
+            "status": "matured",
+            "return_pct": -10.019304,
+            "entry_price": 331.974,
+            "exit_price": 299.61
           },
           {
             "code": "US.WFC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 81.99
+            "status": "matured",
+            "return_pct": -2.664685,
+            "entry_price": 81.99,
+            "exit_price": 80.045
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 40,
+        "return_pct": -2.935112
       },
-      "benchmark_pct": null,
-      "rank_ic": null,
-      "pearson_ic": null,
-      "novelty_max": null
+      "benchmark_pct": -1.807431,
+      "rank_ic": 0.3027488520688207,
+      "pearson_ic": 0.3204199367637422,
+      "novelty_max": 0.7782416963783074,
+      "q5_q1_pp": 7.966269625
     },
     {
       "trial_id": "factor_c37d333402b59ec1",
@@ -97405,513 +97516,594 @@
       "frozen_at": "2026-12-01T04:05:41+00:00",
       "entry_date": 20261201,
       "exit_date": 20261208,
-      "due": false,
+      "due": true,
       "branch": {
         "count": 0,
         "holdings": [],
-        "complete": false,
-        "return_pct": null
+        "complete": true,
+        "return_pct": 0.0
       },
       "parent": {
         "count": 40,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.AAPL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 350.985
+            "status": "matured",
+            "return_pct": -0.40181,
+            "entry_price": 350.99,
+            "exit_price": 350.63
           },
           {
             "code": "US.AMAT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 339.23
+            "status": "matured",
+            "return_pct": -6.508235,
+            "entry_price": 339.23,
+            "exit_price": 318.105
           },
           {
             "code": "US.AMD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 438.97
+            "status": "matured",
+            "return_pct": -1.599833,
+            "entry_price": 438.97,
+            "exit_price": 433.245
           },
           {
             "code": "US.AMZN",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 254.2
+            "status": "matured",
+            "return_pct": 0.714319,
+            "entry_price": 254.2,
+            "exit_price": 256.785
           },
           {
             "code": "US.ASML",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1326.52
+            "status": "matured",
+            "return_pct": 1.187102,
+            "entry_price": 1326.52,
+            "exit_price": 1346.3
           },
           {
             "code": "US.AVGO",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 332.51
+            "status": "matured",
+            "return_pct": -6.510777,
+            "entry_price": 332.51,
+            "exit_price": 311.795
           },
           {
             "code": "US.BAC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 48.83
+            "status": "matured",
+            "return_pct": -4.422847,
+            "entry_price": 48.819,
+            "exit_price": 46.8
           },
           {
             "code": "US.BE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 211.07
+            "status": "matured",
+            "return_pct": -6.964512,
+            "entry_price": 211.07,
+            "exit_price": 196.96
           },
           {
             "code": "US.COST",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1075.5
+            "status": "matured",
+            "return_pct": 1.302331,
+            "entry_price": 1075.5,
+            "exit_price": 1092.78
           },
           {
             "code": "US.CRWD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 230.15
+            "status": "matured",
+            "return_pct": 7.298737,
+            "entry_price": 230.15,
+            "exit_price": 247.69
           },
           {
             "code": "US.DELL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 333.78
+            "status": "matured",
+            "return_pct": 0.432267,
+            "entry_price": 333.78,
+            "exit_price": 336.23
           },
           {
             "code": "US.GOOG",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 291.55
+            "status": "matured",
+            "return_pct": -2.187944,
+            "entry_price": 291.542,
+            "exit_price": 286.02
           },
           {
             "code": "US.GOOGL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 295.062
+            "status": "matured",
+            "return_pct": -2.135005,
+            "entry_price": 295.062,
+            "exit_price": 289.63
           },
           {
             "code": "US.INTC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 60.02
+            "status": "matured",
+            "return_pct": -6.608486,
+            "entry_price": 60.02,
+            "exit_price": 56.222
           },
           {
             "code": "US.JPM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 324.94
+            "status": "matured",
+            "return_pct": -3.189863,
+            "entry_price": 324.94,
+            "exit_price": 315.52
           },
           {
             "code": "US.LITE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 570.21
+            "status": "matured",
+            "return_pct": -2.311184,
+            "entry_price": 570.21,
+            "exit_price": 558.705
           },
           {
             "code": "US.LLY",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1401.93
+            "status": "matured",
+            "return_pct": 1.693136,
+            "entry_price": 1401.93,
+            "exit_price": 1429.95
           },
           {
             "code": "US.LRCX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 202.04
+            "status": "matured",
+            "return_pct": -3.777382,
+            "entry_price": 202.048,
+            "exit_price": 195.0
           },
           {
             "code": "US.MDT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 95.14
+            "status": "matured",
+            "return_pct": -2.311584,
+            "entry_price": 95.14,
+            "exit_price": 93.22
           },
           {
             "code": "US.META",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 633.85
+            "status": "matured",
+            "return_pct": 3.74761,
+            "entry_price": 633.85,
+            "exit_price": 659.58
           },
           {
             "code": "US.MRNA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 242.0
+            "status": "matured",
+            "return_pct": 7.116185,
+            "entry_price": 242.0,
+            "exit_price": 260.0
           },
           {
             "code": "US.MRVL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 149.52
+            "status": "matured",
+            "return_pct": -0.842995,
+            "entry_price": 149.52,
+            "exit_price": 148.705
           },
           {
             "code": "US.MSFT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 484.3
+            "status": "matured",
+            "return_pct": -4.853286,
+            "entry_price": 484.3,
+            "exit_price": 462.18
           },
           {
             "code": "US.MSTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 85.06
+            "status": "matured",
+            "return_pct": -23.964635,
+            "entry_price": 85.06,
+            "exit_price": 64.87
           },
           {
             "code": "US.MU",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 707.58
+            "status": "matured",
+            "return_pct": -3.834818,
+            "entry_price": 707.58,
+            "exit_price": 682.49
           },
           {
             "code": "US.NBIS",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 97.97
+            "status": "matured",
+            "return_pct": -4.309143,
+            "entry_price": 97.97,
+            "exit_price": 94.03
           },
           {
             "code": "US.NFLX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 61.04
+            "status": "matured",
+            "return_pct": -3.713278,
+            "entry_price": 61.04,
+            "exit_price": 58.95
           },
           {
             "code": "US.NVDA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 156.785
+            "status": "matured",
+            "return_pct": -16.895626,
+            "entry_price": 156.789,
+            "exit_price": 130.69
           },
           {
             "code": "US.ORCL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 111.44
+            "status": "matured",
+            "return_pct": -14.757189,
+            "entry_price": 111.44,
+            "exit_price": 95.28
           },
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           },
           {
             "code": "US.PLTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 170.74
+            "status": "matured",
+            "return_pct": 4.856564,
+            "entry_price": 170.74,
+            "exit_price": 179.57
           },
           {
             "code": "US.SHOP",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 138.02
+            "status": "matured",
+            "return_pct": 6.678469,
+            "entry_price": 138.02,
+            "exit_price": 147.68
           },
           {
             "code": "US.SNOW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 293.0
+            "status": "matured",
+            "return_pct": -2.02134,
+            "entry_price": 293.0,
+            "exit_price": 287.94
           },
           {
             "code": "US.STX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 582.35
+            "status": "matured",
+            "return_pct": -12.573997,
+            "entry_price": 582.35,
+            "exit_price": 510.655
           },
           {
             "code": "US.TSLA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 417.75
+            "status": "matured",
+            "return_pct": -14.190789,
+            "entry_price": 417.75,
+            "exit_price": 359.545
           },
           {
             "code": "US.TSM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 371.355
+            "status": "matured",
+            "return_pct": -7.819503,
+            "entry_price": 371.36,
+            "exit_price": 343.35
           },
           {
             "code": "US.UNH",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 353.68
+            "status": "matured",
+            "return_pct": 2.175492,
+            "entry_price": 353.719,
+            "exit_price": 362.5
           },
           {
             "code": "US.V",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 429.24
+            "status": "matured",
+            "return_pct": 0.666701,
+            "entry_price": 429.24,
+            "exit_price": 433.4
           },
           {
             "code": "US.WDC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 331.974
+            "status": "matured",
+            "return_pct": -10.019304,
+            "entry_price": 331.974,
+            "exit_price": 299.61
           },
           {
             "code": "US.WFC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 81.99
+            "status": "matured",
+            "return_pct": -2.664685,
+            "entry_price": 81.99,
+            "exit_price": 80.045
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 40,
+        "return_pct": -2.935112
       },
       "pool": {
         "count": 40,
-        "complete": false,
+        "complete": true,
         "holdings": [
           {
             "code": "US.AAPL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 350.985
+            "status": "matured",
+            "return_pct": -0.40181,
+            "entry_price": 350.99,
+            "exit_price": 350.63
           },
           {
             "code": "US.AMAT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 339.23
+            "status": "matured",
+            "return_pct": -6.508235,
+            "entry_price": 339.23,
+            "exit_price": 318.105
           },
           {
             "code": "US.AMD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 438.97
+            "status": "matured",
+            "return_pct": -1.599833,
+            "entry_price": 438.97,
+            "exit_price": 433.245
           },
           {
             "code": "US.AMZN",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 254.2
+            "status": "matured",
+            "return_pct": 0.714319,
+            "entry_price": 254.2,
+            "exit_price": 256.785
           },
           {
             "code": "US.ASML",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1326.52
+            "status": "matured",
+            "return_pct": 1.187102,
+            "entry_price": 1326.52,
+            "exit_price": 1346.3
           },
           {
             "code": "US.AVGO",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 332.51
+            "status": "matured",
+            "return_pct": -6.510777,
+            "entry_price": 332.51,
+            "exit_price": 311.795
           },
           {
             "code": "US.BAC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 48.83
+            "status": "matured",
+            "return_pct": -4.422847,
+            "entry_price": 48.819,
+            "exit_price": 46.8
           },
           {
             "code": "US.BE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 211.07
+            "status": "matured",
+            "return_pct": -6.964512,
+            "entry_price": 211.07,
+            "exit_price": 196.96
           },
           {
             "code": "US.COST",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1075.5
+            "status": "matured",
+            "return_pct": 1.302331,
+            "entry_price": 1075.5,
+            "exit_price": 1092.78
           },
           {
             "code": "US.CRWD",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 230.15
+            "status": "matured",
+            "return_pct": 7.298737,
+            "entry_price": 230.15,
+            "exit_price": 247.69
           },
           {
             "code": "US.DELL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 333.78
+            "status": "matured",
+            "return_pct": 0.432267,
+            "entry_price": 333.78,
+            "exit_price": 336.23
           },
           {
             "code": "US.GOOG",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 291.55
+            "status": "matured",
+            "return_pct": -2.187944,
+            "entry_price": 291.542,
+            "exit_price": 286.02
           },
           {
             "code": "US.GOOGL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 295.062
+            "status": "matured",
+            "return_pct": -2.135005,
+            "entry_price": 295.062,
+            "exit_price": 289.63
           },
           {
             "code": "US.INTC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 60.02
+            "status": "matured",
+            "return_pct": -6.608486,
+            "entry_price": 60.02,
+            "exit_price": 56.222
           },
           {
             "code": "US.JPM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 324.94
+            "status": "matured",
+            "return_pct": -3.189863,
+            "entry_price": 324.94,
+            "exit_price": 315.52
           },
           {
             "code": "US.LITE",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 570.21
+            "status": "matured",
+            "return_pct": -2.311184,
+            "entry_price": 570.21,
+            "exit_price": 558.705
           },
           {
             "code": "US.LLY",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 1401.93
+            "status": "matured",
+            "return_pct": 1.693136,
+            "entry_price": 1401.93,
+            "exit_price": 1429.95
           },
           {
             "code": "US.LRCX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 202.04
+            "status": "matured",
+            "return_pct": -3.777382,
+            "entry_price": 202.048,
+            "exit_price": 195.0
           },
           {
             "code": "US.MDT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 95.14
+            "status": "matured",
+            "return_pct": -2.311584,
+            "entry_price": 95.14,
+            "exit_price": 93.22
           },
           {
             "code": "US.META",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 633.85
+            "status": "matured",
+            "return_pct": 3.74761,
+            "entry_price": 633.85,
+            "exit_price": 659.58
           },
           {
             "code": "US.MRNA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 242.0
+            "status": "matured",
+            "return_pct": 7.116185,
+            "entry_price": 242.0,
+            "exit_price": 260.0
           },
           {
             "code": "US.MRVL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 149.52
+            "status": "matured",
+            "return_pct": -0.842995,
+            "entry_price": 149.52,
+            "exit_price": 148.705
           },
           {
             "code": "US.MSFT",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 484.3
+            "status": "matured",
+            "return_pct": -4.853286,
+            "entry_price": 484.3,
+            "exit_price": 462.18
           },
           {
             "code": "US.MSTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 85.06
+            "status": "matured",
+            "return_pct": -23.964635,
+            "entry_price": 85.06,
+            "exit_price": 64.87
           },
           {
             "code": "US.MU",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 707.58
+            "status": "matured",
+            "return_pct": -3.834818,
+            "entry_price": 707.58,
+            "exit_price": 682.49
           },
           {
             "code": "US.NBIS",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 97.97
+            "status": "matured",
+            "return_pct": -4.309143,
+            "entry_price": 97.97,
+            "exit_price": 94.03
           },
           {
             "code": "US.NFLX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 61.04
+            "status": "matured",
+            "return_pct": -3.713278,
+            "entry_price": 61.04,
+            "exit_price": 58.95
           },
           {
             "code": "US.NVDA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 156.785
+            "status": "matured",
+            "return_pct": -16.895626,
+            "entry_price": 156.789,
+            "exit_price": 130.69
           },
           {
             "code": "US.ORCL",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 111.44
+            "status": "matured",
+            "return_pct": -14.757189,
+            "entry_price": 111.44,
+            "exit_price": 95.28
           },
           {
             "code": "US.PANW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 394.46
+            "status": "matured",
+            "return_pct": 16.116675,
+            "entry_price": 394.46,
+            "exit_price": 459.41
           },
           {
             "code": "US.PLTR",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 170.74
+            "status": "matured",
+            "return_pct": 4.856564,
+            "entry_price": 170.74,
+            "exit_price": 179.57
           },
           {
             "code": "US.SHOP",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 138.02
+            "status": "matured",
+            "return_pct": 6.678469,
+            "entry_price": 138.02,
+            "exit_price": 147.68
           },
           {
             "code": "US.SNOW",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 293.0
+            "status": "matured",
+            "return_pct": -2.02134,
+            "entry_price": 293.0,
+            "exit_price": 287.94
           },
           {
             "code": "US.STX",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 582.35
+            "status": "matured",
+            "return_pct": -12.573997,
+            "entry_price": 582.35,
+            "exit_price": 510.655
           },
           {
             "code": "US.TSLA",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 417.75
+            "status": "matured",
+            "return_pct": -14.190789,
+            "entry_price": 417.75,
+            "exit_price": 359.545
           },
           {
             "code": "US.TSM",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 371.355
+            "status": "matured",
+            "return_pct": -7.819503,
+            "entry_price": 371.36,
+            "exit_price": 343.35
           },
           {
             "code": "US.UNH",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 353.68
+            "status": "matured",
+            "return_pct": 2.175492,
+            "entry_price": 353.719,
+            "exit_price": 362.5
           },
           {
             "code": "US.V",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 429.24
+            "status": "matured",
+            "return_pct": 0.666701,
+            "entry_price": 429.24,
+            "exit_price": 433.4
           },
           {
             "code": "US.WDC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 331.974
+            "status": "matured",
+            "return_pct": -10.019304,
+            "entry_price": 331.974,
+            "exit_price": 299.61
           },
           {
             "code": "US.WFC",
-            "status": "pending",
-            "return_pct": null,
-            "entry_price": 81.99
+            "status": "matured",
+            "return_pct": -2.664685,
+            "entry_price": 81.99,
+            "exit_price": 80.045
           }
         ],
-        "known_count": 0,
-        "return_pct": null
+        "known_count": 40,
+        "return_pct": -2.935112
       },
-      "benchmark_pct": null,
-      "rank_ic": null,
-      "pearson_ic": null,
-      "novelty_max": null
+      "benchmark_pct": -1.807431,
+      "rank_ic": 0.13659818054298203,
+      "pearson_ic": 0.0025493241906769885,
+      "novelty_max": 0.6871364233439669,
+      "q5_q1_pp": 1.7794825000000007
     },
     {
       "trial_id": "factor_17ae34abae7e544a",
@@ -97980,7 +98172,7 @@
             "code": "US.BAC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 48.77
+            "entry_price": 48.759
           },
           {
             "code": "US.BE",
@@ -98010,7 +98202,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 295.1
+            "entry_price": 295.089
           },
           {
             "code": "US.GOOGL",
@@ -98022,7 +98214,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 60.815
+            "entry_price": 60.82
           },
           {
             "code": "US.JPM",
@@ -98046,7 +98238,7 @@
             "code": "US.LRCX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 201.535
+            "entry_price": 201.54
           },
           {
             "code": "US.MDT",
@@ -98160,7 +98352,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 351.88
+            "entry_price": 351.931
           },
           {
             "code": "US.V",
@@ -98228,7 +98420,7 @@
             "code": "US.BAC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 48.77
+            "entry_price": 48.759
           },
           {
             "code": "US.BE",
@@ -98258,7 +98450,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 295.1
+            "entry_price": 295.089
           },
           {
             "code": "US.GOOGL",
@@ -98270,7 +98462,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 60.815
+            "entry_price": 60.82
           },
           {
             "code": "US.JPM",
@@ -98294,7 +98486,7 @@
             "code": "US.LRCX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 201.535
+            "entry_price": 201.54
           },
           {
             "code": "US.MDT",
@@ -98408,7 +98600,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 351.88
+            "entry_price": 351.931
           },
           {
             "code": "US.V",
@@ -99034,7 +99226,7 @@
             "code": "US.BAC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 48.77
+            "entry_price": 48.759
           },
           {
             "code": "US.BE",
@@ -99064,7 +99256,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 295.1
+            "entry_price": 295.089
           },
           {
             "code": "US.GOOGL",
@@ -99076,7 +99268,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 60.815
+            "entry_price": 60.82
           },
           {
             "code": "US.JPM",
@@ -99100,7 +99292,7 @@
             "code": "US.LRCX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 201.535
+            "entry_price": 201.54
           },
           {
             "code": "US.MDT",
@@ -99214,7 +99406,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 351.88
+            "entry_price": 351.931
           },
           {
             "code": "US.V",
@@ -99282,7 +99474,7 @@
             "code": "US.BAC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 48.77
+            "entry_price": 48.759
           },
           {
             "code": "US.BE",
@@ -99312,7 +99504,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 295.1
+            "entry_price": 295.089
           },
           {
             "code": "US.GOOGL",
@@ -99324,7 +99516,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 60.815
+            "entry_price": 60.82
           },
           {
             "code": "US.JPM",
@@ -99348,7 +99540,7 @@
             "code": "US.LRCX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 201.535
+            "entry_price": 201.54
           },
           {
             "code": "US.MDT",
@@ -99462,7 +99654,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 351.88
+            "entry_price": 351.931
           },
           {
             "code": "US.V",
@@ -100080,7 +100272,7 @@
             "code": "US.BAC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 48.77
+            "entry_price": 48.759
           },
           {
             "code": "US.BE",
@@ -100110,7 +100302,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 295.1
+            "entry_price": 295.089
           },
           {
             "code": "US.GOOGL",
@@ -100122,7 +100314,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 60.815
+            "entry_price": 60.82
           },
           {
             "code": "US.JPM",
@@ -100146,7 +100338,7 @@
             "code": "US.LRCX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 201.535
+            "entry_price": 201.54
           },
           {
             "code": "US.MDT",
@@ -100260,7 +100452,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 351.88
+            "entry_price": 351.931
           },
           {
             "code": "US.V",
@@ -100328,7 +100520,7 @@
             "code": "US.BAC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 48.77
+            "entry_price": 48.759
           },
           {
             "code": "US.BE",
@@ -100358,7 +100550,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 295.1
+            "entry_price": 295.089
           },
           {
             "code": "US.GOOGL",
@@ -100370,7 +100562,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 60.815
+            "entry_price": 60.82
           },
           {
             "code": "US.JPM",
@@ -100394,7 +100586,7 @@
             "code": "US.LRCX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 201.535
+            "entry_price": 201.54
           },
           {
             "code": "US.MDT",
@@ -100508,7 +100700,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 351.88
+            "entry_price": 351.931
           },
           {
             "code": "US.V",
@@ -102662,7 +102854,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 328.025
+            "entry_price": 328.03
           },
           {
             "code": "US.BAC",
@@ -102698,7 +102890,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 285.46
+            "entry_price": 285.457
           },
           {
             "code": "US.GOOGL",
@@ -102710,7 +102902,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 59.835
+            "entry_price": 59.84
           },
           {
             "code": "US.JPM",
@@ -102800,7 +102992,7 @@
             "code": "US.ORCL",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 101.475
+            "entry_price": 101.48
           },
           {
             "code": "US.PANW",
@@ -102842,13 +103034,13 @@
             "code": "US.TSM",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 360.415
+            "entry_price": 360.42
           },
           {
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 366.28
+            "entry_price": 366.239
           },
           {
             "code": "US.V",
@@ -102910,7 +103102,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 328.025
+            "entry_price": 328.03
           },
           {
             "code": "US.BAC",
@@ -102946,7 +103138,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 285.46
+            "entry_price": 285.457
           },
           {
             "code": "US.GOOGL",
@@ -102958,7 +103150,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 59.835
+            "entry_price": 59.84
           },
           {
             "code": "US.JPM",
@@ -103048,7 +103240,7 @@
             "code": "US.ORCL",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 101.475
+            "entry_price": 101.48
           },
           {
             "code": "US.PANW",
@@ -103090,13 +103282,13 @@
             "code": "US.TSM",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 360.415
+            "entry_price": 360.42
           },
           {
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 366.28
+            "entry_price": 366.239
           },
           {
             "code": "US.V",
@@ -103702,7 +103894,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 328.025
+            "entry_price": 328.03
           },
           {
             "code": "US.BAC",
@@ -103738,7 +103930,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 285.46
+            "entry_price": 285.457
           },
           {
             "code": "US.GOOGL",
@@ -103750,7 +103942,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 59.835
+            "entry_price": 59.84
           },
           {
             "code": "US.JPM",
@@ -103840,7 +104032,7 @@
             "code": "US.ORCL",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 101.475
+            "entry_price": 101.48
           },
           {
             "code": "US.PANW",
@@ -103882,13 +104074,13 @@
             "code": "US.TSM",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 360.415
+            "entry_price": 360.42
           },
           {
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 366.28
+            "entry_price": 366.239
           },
           {
             "code": "US.V",
@@ -103950,7 +104142,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 328.025
+            "entry_price": 328.03
           },
           {
             "code": "US.BAC",
@@ -103986,7 +104178,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 285.46
+            "entry_price": 285.457
           },
           {
             "code": "US.GOOGL",
@@ -103998,7 +104190,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 59.835
+            "entry_price": 59.84
           },
           {
             "code": "US.JPM",
@@ -104088,7 +104280,7 @@
             "code": "US.ORCL",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 101.475
+            "entry_price": 101.48
           },
           {
             "code": "US.PANW",
@@ -104130,13 +104322,13 @@
             "code": "US.TSM",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 360.415
+            "entry_price": 360.42
           },
           {
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 366.28
+            "entry_price": 366.239
           },
           {
             "code": "US.V",
@@ -104742,7 +104934,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 328.025
+            "entry_price": 328.03
           },
           {
             "code": "US.BAC",
@@ -104778,7 +104970,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 285.46
+            "entry_price": 285.457
           },
           {
             "code": "US.GOOGL",
@@ -104790,7 +104982,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 59.835
+            "entry_price": 59.84
           },
           {
             "code": "US.JPM",
@@ -104880,7 +105072,7 @@
             "code": "US.ORCL",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 101.475
+            "entry_price": 101.48
           },
           {
             "code": "US.PANW",
@@ -104922,13 +105114,13 @@
             "code": "US.TSM",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 360.415
+            "entry_price": 360.42
           },
           {
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 366.28
+            "entry_price": 366.239
           },
           {
             "code": "US.V",
@@ -104990,7 +105182,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 328.025
+            "entry_price": 328.03
           },
           {
             "code": "US.BAC",
@@ -105026,7 +105218,7 @@
             "code": "US.GOOG",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 285.46
+            "entry_price": 285.457
           },
           {
             "code": "US.GOOGL",
@@ -105038,7 +105230,7 @@
             "code": "US.INTC",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 59.835
+            "entry_price": 59.84
           },
           {
             "code": "US.JPM",
@@ -105128,7 +105320,7 @@
             "code": "US.ORCL",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 101.475
+            "entry_price": 101.48
           },
           {
             "code": "US.PANW",
@@ -105170,13 +105362,13 @@
             "code": "US.TSM",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 360.415
+            "entry_price": 360.42
           },
           {
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 366.28
+            "entry_price": 366.239
           },
           {
             "code": "US.V",
@@ -105782,7 +105974,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 306.625
+            "entry_price": 306.63
           },
           {
             "code": "US.BAC",
@@ -105866,7 +106058,7 @@
             "code": "US.META",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 638.055
+            "entry_price": 638.06
           },
           {
             "code": "US.MRNA",
@@ -105890,13 +106082,13 @@
             "code": "US.MSTR",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 63.875
+            "entry_price": 63.88
           },
           {
             "code": "US.MU",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 682.125
+            "entry_price": 682.13
           },
           {
             "code": "US.NBIS",
@@ -105908,7 +106100,7 @@
             "code": "US.NFLX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 58.085
+            "entry_price": 58.09
           },
           {
             "code": "US.NVDA",
@@ -105968,7 +106160,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 362.465
+            "entry_price": 362.47
           },
           {
             "code": "US.V",
@@ -106030,7 +106222,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 306.625
+            "entry_price": 306.63
           },
           {
             "code": "US.BAC",
@@ -106114,7 +106306,7 @@
             "code": "US.META",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 638.055
+            "entry_price": 638.06
           },
           {
             "code": "US.MRNA",
@@ -106138,13 +106330,13 @@
             "code": "US.MSTR",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 63.875
+            "entry_price": 63.88
           },
           {
             "code": "US.MU",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 682.125
+            "entry_price": 682.13
           },
           {
             "code": "US.NBIS",
@@ -106156,7 +106348,7 @@
             "code": "US.NFLX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 58.085
+            "entry_price": 58.09
           },
           {
             "code": "US.NVDA",
@@ -106216,7 +106408,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 362.465
+            "entry_price": 362.47
           },
           {
             "code": "US.V",
@@ -106814,7 +107006,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 306.625
+            "entry_price": 306.63
           },
           {
             "code": "US.BAC",
@@ -106898,7 +107090,7 @@
             "code": "US.META",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 638.055
+            "entry_price": 638.06
           },
           {
             "code": "US.MRNA",
@@ -106922,13 +107114,13 @@
             "code": "US.MSTR",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 63.875
+            "entry_price": 63.88
           },
           {
             "code": "US.MU",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 682.125
+            "entry_price": 682.13
           },
           {
             "code": "US.NBIS",
@@ -106940,7 +107132,7 @@
             "code": "US.NFLX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 58.085
+            "entry_price": 58.09
           },
           {
             "code": "US.NVDA",
@@ -107000,7 +107192,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 362.465
+            "entry_price": 362.47
           },
           {
             "code": "US.V",
@@ -107062,7 +107254,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 306.625
+            "entry_price": 306.63
           },
           {
             "code": "US.BAC",
@@ -107146,7 +107338,7 @@
             "code": "US.META",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 638.055
+            "entry_price": 638.06
           },
           {
             "code": "US.MRNA",
@@ -107170,13 +107362,13 @@
             "code": "US.MSTR",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 63.875
+            "entry_price": 63.88
           },
           {
             "code": "US.MU",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 682.125
+            "entry_price": 682.13
           },
           {
             "code": "US.NBIS",
@@ -107188,7 +107380,7 @@
             "code": "US.NFLX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 58.085
+            "entry_price": 58.09
           },
           {
             "code": "US.NVDA",
@@ -107248,7 +107440,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 362.465
+            "entry_price": 362.47
           },
           {
             "code": "US.V",
@@ -107860,7 +108052,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 306.625
+            "entry_price": 306.63
           },
           {
             "code": "US.BAC",
@@ -107944,7 +108136,7 @@
             "code": "US.META",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 638.055
+            "entry_price": 638.06
           },
           {
             "code": "US.MRNA",
@@ -107968,13 +108160,13 @@
             "code": "US.MSTR",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 63.875
+            "entry_price": 63.88
           },
           {
             "code": "US.MU",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 682.125
+            "entry_price": 682.13
           },
           {
             "code": "US.NBIS",
@@ -107986,7 +108178,7 @@
             "code": "US.NFLX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 58.085
+            "entry_price": 58.09
           },
           {
             "code": "US.NVDA",
@@ -108046,7 +108238,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 362.465
+            "entry_price": 362.47
           },
           {
             "code": "US.V",
@@ -108108,7 +108300,7 @@
             "code": "US.AVGO",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 306.625
+            "entry_price": 306.63
           },
           {
             "code": "US.BAC",
@@ -108192,7 +108384,7 @@
             "code": "US.META",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 638.055
+            "entry_price": 638.06
           },
           {
             "code": "US.MRNA",
@@ -108216,13 +108408,13 @@
             "code": "US.MSTR",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 63.875
+            "entry_price": 63.88
           },
           {
             "code": "US.MU",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 682.125
+            "entry_price": 682.13
           },
           {
             "code": "US.NBIS",
@@ -108234,7 +108426,7 @@
             "code": "US.NFLX",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 58.085
+            "entry_price": 58.09
           },
           {
             "code": "US.NVDA",
@@ -108294,7 +108486,7 @@
             "code": "US.UNH",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 362.465
+            "entry_price": 362.47
           },
           {
             "code": "US.V",
@@ -108881,202 +109073,242 @@
           {
             "code": "US.AAPL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 350.63
           },
           {
             "code": "US.AMAT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 318.105
           },
           {
             "code": "US.AMD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.245
           },
           {
             "code": "US.AMZN",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 256.785
           },
           {
             "code": "US.ASML",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1346.3
           },
           {
             "code": "US.AVGO",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 311.795
           },
           {
             "code": "US.BAC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 46.8
           },
           {
             "code": "US.BE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 196.96
           },
           {
             "code": "US.COST",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1092.78
           },
           {
             "code": "US.CRWD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 247.69
           },
           {
             "code": "US.DELL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 336.23
           },
           {
             "code": "US.GOOG",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 286.02
           },
           {
             "code": "US.GOOGL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 289.63
           },
           {
             "code": "US.INTC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 56.222
           },
           {
             "code": "US.JPM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 315.52
           },
           {
             "code": "US.LITE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 558.705
           },
           {
             "code": "US.LLY",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1429.95
           },
           {
             "code": "US.LRCX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 195.0
           },
           {
             "code": "US.MDT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 93.22
           },
           {
             "code": "US.META",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 659.58
           },
           {
             "code": "US.MRNA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 260.0
           },
           {
             "code": "US.MRVL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 148.705
           },
           {
             "code": "US.MSFT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 462.18
           },
           {
             "code": "US.MSTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 64.87
           },
           {
             "code": "US.MU",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 682.49
           },
           {
             "code": "US.NBIS",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 94.03
           },
           {
             "code": "US.NFLX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 58.95
           },
           {
             "code": "US.NVDA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 130.69
           },
           {
             "code": "US.ORCL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 95.28
           },
           {
             "code": "US.PANW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 459.41
           },
           {
             "code": "US.PLTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 179.57
           },
           {
             "code": "US.SHOP",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 147.68
           },
           {
             "code": "US.SNOW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 287.94
           },
           {
             "code": "US.STX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 510.655
           },
           {
             "code": "US.TSLA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 359.545
           },
           {
             "code": "US.TSM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 343.35
           },
           {
             "code": "US.UNH",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 362.5
           },
           {
             "code": "US.V",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.4
           },
           {
             "code": "US.WDC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 299.61
           },
           {
             "code": "US.WFC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 80.045
           }
         ],
         "known_count": 0,
@@ -109089,202 +109321,242 @@
           {
             "code": "US.AAPL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 350.63
           },
           {
             "code": "US.AMAT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 318.105
           },
           {
             "code": "US.AMD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.245
           },
           {
             "code": "US.AMZN",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 256.785
           },
           {
             "code": "US.ASML",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1346.3
           },
           {
             "code": "US.AVGO",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 311.795
           },
           {
             "code": "US.BAC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 46.8
           },
           {
             "code": "US.BE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 196.96
           },
           {
             "code": "US.COST",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1092.78
           },
           {
             "code": "US.CRWD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 247.69
           },
           {
             "code": "US.DELL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 336.23
           },
           {
             "code": "US.GOOG",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 286.02
           },
           {
             "code": "US.GOOGL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 289.63
           },
           {
             "code": "US.INTC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 56.222
           },
           {
             "code": "US.JPM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 315.52
           },
           {
             "code": "US.LITE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 558.705
           },
           {
             "code": "US.LLY",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1429.95
           },
           {
             "code": "US.LRCX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 195.0
           },
           {
             "code": "US.MDT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 93.22
           },
           {
             "code": "US.META",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 659.58
           },
           {
             "code": "US.MRNA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 260.0
           },
           {
             "code": "US.MRVL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 148.705
           },
           {
             "code": "US.MSFT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 462.18
           },
           {
             "code": "US.MSTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 64.87
           },
           {
             "code": "US.MU",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 682.49
           },
           {
             "code": "US.NBIS",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 94.03
           },
           {
             "code": "US.NFLX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 58.95
           },
           {
             "code": "US.NVDA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 130.69
           },
           {
             "code": "US.ORCL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 95.28
           },
           {
             "code": "US.PANW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 459.41
           },
           {
             "code": "US.PLTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 179.57
           },
           {
             "code": "US.SHOP",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 147.68
           },
           {
             "code": "US.SNOW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 287.94
           },
           {
             "code": "US.STX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 510.655
           },
           {
             "code": "US.TSLA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 359.545
           },
           {
             "code": "US.TSM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 343.35
           },
           {
             "code": "US.UNH",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 362.5
           },
           {
             "code": "US.V",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.4
           },
           {
             "code": "US.WDC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 299.61
           },
           {
             "code": "US.WFC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 80.045
           }
         ],
         "known_count": 0,
@@ -109317,202 +109589,242 @@
           {
             "code": "US.AAPL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 350.63
           },
           {
             "code": "US.AMAT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 318.105
           },
           {
             "code": "US.AMD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.245
           },
           {
             "code": "US.AMZN",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 256.785
           },
           {
             "code": "US.ASML",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1346.3
           },
           {
             "code": "US.AVGO",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 311.795
           },
           {
             "code": "US.BAC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 46.8
           },
           {
             "code": "US.BE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 196.96
           },
           {
             "code": "US.COST",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1092.78
           },
           {
             "code": "US.CRWD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 247.69
           },
           {
             "code": "US.DELL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 336.23
           },
           {
             "code": "US.GOOG",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 286.02
           },
           {
             "code": "US.GOOGL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 289.63
           },
           {
             "code": "US.INTC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 56.222
           },
           {
             "code": "US.JPM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 315.52
           },
           {
             "code": "US.LITE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 558.705
           },
           {
             "code": "US.LLY",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1429.95
           },
           {
             "code": "US.LRCX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 195.0
           },
           {
             "code": "US.MDT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 93.22
           },
           {
             "code": "US.META",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 659.58
           },
           {
             "code": "US.MRNA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 260.0
           },
           {
             "code": "US.MRVL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 148.705
           },
           {
             "code": "US.MSFT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 462.18
           },
           {
             "code": "US.MSTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 64.87
           },
           {
             "code": "US.MU",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 682.49
           },
           {
             "code": "US.NBIS",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 94.03
           },
           {
             "code": "US.NFLX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 58.95
           },
           {
             "code": "US.NVDA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 130.69
           },
           {
             "code": "US.ORCL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 95.28
           },
           {
             "code": "US.PANW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 459.41
           },
           {
             "code": "US.PLTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 179.57
           },
           {
             "code": "US.SHOP",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 147.68
           },
           {
             "code": "US.SNOW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 287.94
           },
           {
             "code": "US.STX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 510.655
           },
           {
             "code": "US.TSLA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 359.545
           },
           {
             "code": "US.TSM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 343.35
           },
           {
             "code": "US.UNH",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 362.5
           },
           {
             "code": "US.V",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.4
           },
           {
             "code": "US.WDC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 299.61
           },
           {
             "code": "US.WFC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 80.045
           }
         ],
         "known_count": 0,
@@ -109525,202 +109837,242 @@
           {
             "code": "US.AAPL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 350.63
           },
           {
             "code": "US.AMAT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 318.105
           },
           {
             "code": "US.AMD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.245
           },
           {
             "code": "US.AMZN",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 256.785
           },
           {
             "code": "US.ASML",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1346.3
           },
           {
             "code": "US.AVGO",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 311.795
           },
           {
             "code": "US.BAC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 46.8
           },
           {
             "code": "US.BE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 196.96
           },
           {
             "code": "US.COST",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1092.78
           },
           {
             "code": "US.CRWD",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 247.69
           },
           {
             "code": "US.DELL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 336.23
           },
           {
             "code": "US.GOOG",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 286.02
           },
           {
             "code": "US.GOOGL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 289.63
           },
           {
             "code": "US.INTC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 56.222
           },
           {
             "code": "US.JPM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 315.52
           },
           {
             "code": "US.LITE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 558.705
           },
           {
             "code": "US.LLY",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 1429.95
           },
           {
             "code": "US.LRCX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 195.0
           },
           {
             "code": "US.MDT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 93.22
           },
           {
             "code": "US.META",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 659.58
           },
           {
             "code": "US.MRNA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 260.0
           },
           {
             "code": "US.MRVL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 148.705
           },
           {
             "code": "US.MSFT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 462.18
           },
           {
             "code": "US.MSTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 64.87
           },
           {
             "code": "US.MU",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 682.49
           },
           {
             "code": "US.NBIS",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 94.03
           },
           {
             "code": "US.NFLX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 58.95
           },
           {
             "code": "US.NVDA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 130.69
           },
           {
             "code": "US.ORCL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 95.28
           },
           {
             "code": "US.PANW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 459.41
           },
           {
             "code": "US.PLTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 179.57
           },
           {
             "code": "US.SHOP",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 147.68
           },
           {
             "code": "US.SNOW",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 287.94
           },
           {
             "code": "US.STX",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 510.655
           },
           {
             "code": "US.TSLA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 359.545
           },
           {
             "code": "US.TSM",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 343.35
           },
           {
             "code": "US.UNH",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 362.5
           },
           {
             "code": "US.V",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 433.4
           },
           {
             "code": "US.WDC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 299.61
           },
           {
             "code": "US.WFC",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 80.045
           }
         ],
         "known_count": 0,
@@ -109747,55 +110099,581 @@
           {
             "code": "US.MSTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 64.87
           },
           {
             "code": "US.ORCL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 95.28
           },
           {
             "code": "US.NVDA",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 130.69
           },
           {
             "code": "US.AVGO",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 311.795
           },
           {
             "code": "US.LITE",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 558.705
           },
           {
             "code": "US.MRVL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 148.705
           },
           {
             "code": "US.DELL",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 336.23
           },
           {
             "code": "US.AMAT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 318.105
           },
           {
             "code": "US.MSFT",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 462.18
           },
           {
             "code": "US.PLTR",
             "status": "pending",
-            "return_pct": null
+            "return_pct": null,
+            "entry_price": 179.57
           }
         ],
         "known_count": 0,
+        "return_pct": null
+      },
+      "parent": {
+        "count": 40,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.AAPL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 350.63
+          },
+          {
+            "code": "US.AMAT",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 318.105
+          },
+          {
+            "code": "US.AMD",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 433.245
+          },
+          {
+            "code": "US.AMZN",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 256.785
+          },
+          {
+            "code": "US.ASML",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 1346.3
+          },
+          {
+            "code": "US.AVGO",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 311.795
+          },
+          {
+            "code": "US.BAC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 46.8
+          },
+          {
+            "code": "US.BE",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 196.96
+          },
+          {
+            "code": "US.COST",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 1092.78
+          },
+          {
+            "code": "US.CRWD",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 247.69
+          },
+          {
+            "code": "US.DELL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 336.23
+          },
+          {
+            "code": "US.GOOG",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 286.02
+          },
+          {
+            "code": "US.GOOGL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 289.63
+          },
+          {
+            "code": "US.INTC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 56.222
+          },
+          {
+            "code": "US.JPM",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 315.52
+          },
+          {
+            "code": "US.LITE",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 558.705
+          },
+          {
+            "code": "US.LLY",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 1429.95
+          },
+          {
+            "code": "US.LRCX",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 195.0
+          },
+          {
+            "code": "US.MDT",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 93.22
+          },
+          {
+            "code": "US.META",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 659.58
+          },
+          {
+            "code": "US.MRNA",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 260.0
+          },
+          {
+            "code": "US.MRVL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 148.705
+          },
+          {
+            "code": "US.MSFT",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 462.18
+          },
+          {
+            "code": "US.MSTR",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 64.87
+          },
+          {
+            "code": "US.MU",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 682.49
+          },
+          {
+            "code": "US.NBIS",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 94.03
+          },
+          {
+            "code": "US.NFLX",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 58.95
+          },
+          {
+            "code": "US.NVDA",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 130.69
+          },
+          {
+            "code": "US.ORCL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 95.28
+          },
+          {
+            "code": "US.PANW",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 459.41
+          },
+          {
+            "code": "US.PLTR",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 179.57
+          },
+          {
+            "code": "US.SHOP",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 147.68
+          },
+          {
+            "code": "US.SNOW",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 287.94
+          },
+          {
+            "code": "US.STX",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 510.655
+          },
+          {
+            "code": "US.TSLA",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 359.545
+          },
+          {
+            "code": "US.TSM",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 343.35
+          },
+          {
+            "code": "US.UNH",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 362.5
+          },
+          {
+            "code": "US.V",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 433.4
+          },
+          {
+            "code": "US.WDC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 299.61
+          },
+          {
+            "code": "US.WFC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 80.045
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "pool": {
+        "count": 40,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.AAPL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 350.63
+          },
+          {
+            "code": "US.AMAT",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 318.105
+          },
+          {
+            "code": "US.AMD",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 433.245
+          },
+          {
+            "code": "US.AMZN",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 256.785
+          },
+          {
+            "code": "US.ASML",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 1346.3
+          },
+          {
+            "code": "US.AVGO",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 311.795
+          },
+          {
+            "code": "US.BAC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 46.8
+          },
+          {
+            "code": "US.BE",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 196.96
+          },
+          {
+            "code": "US.COST",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 1092.78
+          },
+          {
+            "code": "US.CRWD",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 247.69
+          },
+          {
+            "code": "US.DELL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 336.23
+          },
+          {
+            "code": "US.GOOG",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 286.02
+          },
+          {
+            "code": "US.GOOGL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 289.63
+          },
+          {
+            "code": "US.INTC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 56.222
+          },
+          {
+            "code": "US.JPM",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 315.52
+          },
+          {
+            "code": "US.LITE",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 558.705
+          },
+          {
+            "code": "US.LLY",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 1429.95
+          },
+          {
+            "code": "US.LRCX",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 195.0
+          },
+          {
+            "code": "US.MDT",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 93.22
+          },
+          {
+            "code": "US.META",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 659.58
+          },
+          {
+            "code": "US.MRNA",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 260.0
+          },
+          {
+            "code": "US.MRVL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 148.705
+          },
+          {
+            "code": "US.MSFT",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 462.18
+          },
+          {
+            "code": "US.MSTR",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 64.87
+          },
+          {
+            "code": "US.MU",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 682.49
+          },
+          {
+            "code": "US.NBIS",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 94.03
+          },
+          {
+            "code": "US.NFLX",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 58.95
+          },
+          {
+            "code": "US.NVDA",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 130.69
+          },
+          {
+            "code": "US.ORCL",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 95.28
+          },
+          {
+            "code": "US.PANW",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 459.41
+          },
+          {
+            "code": "US.PLTR",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 179.57
+          },
+          {
+            "code": "US.SHOP",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 147.68
+          },
+          {
+            "code": "US.SNOW",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 287.94
+          },
+          {
+            "code": "US.STX",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 510.655
+          },
+          {
+            "code": "US.TSLA",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 359.545
+          },
+          {
+            "code": "US.TSM",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 343.35
+          },
+          {
+            "code": "US.UNH",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 362.5
+          },
+          {
+            "code": "US.V",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 433.4
+          },
+          {
+            "code": "US.WDC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 299.61
+          },
+          {
+            "code": "US.WFC",
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 80.045
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "benchmark_pct": null,
+      "rank_ic": null,
+      "pearson_ic": null,
+      "novelty_max": null
+    },
+    {
+      "trial_id": "factor_17ae34abae7e544a",
+      "definition_hash": "f78e43e47b61338b5321375539134d221215c65e1eff69fc8d89665b44531f57",
+      "snapshot_id": "28e437624ddbc9e38f661577",
+      "input_id": "US_20261208",
+      "frozen_at": "2026-12-09T00:20:18+00:00",
+      "entry_date": 20261209,
+      "exit_date": 20261216,
+      "due": false,
+      "branch": {
+        "count": 0,
+        "holdings": [],
+        "complete": false,
         "return_pct": null
       },
       "parent": {
@@ -110656,6 +111534,449 @@
       "novelty_max": null
     },
     {
+      "trial_id": "factor_6651b9e80063d61f",
+      "definition_hash": "7ef7439909467b75c7c8a2494c4c3e35f21ed82fcf6a209c36aa711a772ae99e",
+      "snapshot_id": "28e437624ddbc9e38f661577",
+      "input_id": "US_20261208",
+      "frozen_at": "2026-12-09T00:20:18+00:00",
+      "entry_date": 20261209,
+      "exit_date": 20261216,
+      "due": false,
+      "branch": {
+        "count": 1,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.META",
+            "status": "pending",
+            "return_pct": null
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "parent": {
+        "count": 40,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.AAPL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMAT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMZN",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ASML",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AVGO",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BAC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.COST",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.CRWD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.DELL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOG",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOGL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.INTC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.JPM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LITE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LLY",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LRCX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MDT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.META",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRNA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRVL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSFT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MU",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NBIS",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NFLX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NVDA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ORCL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PANW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PLTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SHOP",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SNOW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.STX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSLA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.UNH",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.V",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WDC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WFC",
+            "status": "pending",
+            "return_pct": null
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "pool": {
+        "count": 40,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.AAPL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMAT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMZN",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ASML",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AVGO",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BAC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.COST",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.CRWD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.DELL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOG",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOGL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.INTC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.JPM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LITE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LLY",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LRCX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MDT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.META",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRNA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRVL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSFT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MU",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NBIS",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NFLX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NVDA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ORCL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PANW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PLTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SHOP",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SNOW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.STX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSLA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.UNH",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.V",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WDC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WFC",
+            "status": "pending",
+            "return_pct": null
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "benchmark_pct": null,
+      "rank_ic": null,
+      "pearson_ic": null,
+      "novelty_max": null
+    },
+    {
       "trial_id": "factor_9d65144e54b1fb7f",
       "definition_hash": "d2914b0d11f44de4b66f0afb66d8bf84c36747947222f43cb5beeae6ad084fbc",
       "snapshot_id": "f2038e05fa023d0bdb13c91e",
@@ -111079,6 +112400,474 @@
           },
           {
             "code": "HK.09999",
+            "status": "pending",
+            "return_pct": null
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "benchmark_pct": null,
+      "rank_ic": null,
+      "pearson_ic": null,
+      "novelty_max": null
+    },
+    {
+      "trial_id": "factor_c37d333402b59ec1",
+      "definition_hash": "3f725506ff114c479f1da2492fefdbef9b5dc40e92384c21de75a529b39ca41e",
+      "snapshot_id": "28e437624ddbc9e38f661577",
+      "input_id": "US_20261208",
+      "frozen_at": "2026-12-09T00:20:18+00:00",
+      "entry_date": 20261209,
+      "exit_date": 20261216,
+      "due": false,
+      "branch": {
+        "count": 6,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.ORCL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSLA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.CRWD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AVGO",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.DELL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.STX",
+            "status": "pending",
+            "return_pct": null
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "parent": {
+        "count": 40,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.AAPL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMAT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMZN",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ASML",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AVGO",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BAC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.COST",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.CRWD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.DELL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOG",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOGL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.INTC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.JPM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LITE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LLY",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LRCX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MDT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.META",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRNA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRVL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSFT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MU",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NBIS",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NFLX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NVDA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ORCL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PANW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PLTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SHOP",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SNOW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.STX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSLA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.UNH",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.V",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WDC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WFC",
+            "status": "pending",
+            "return_pct": null
+          }
+        ],
+        "known_count": 0,
+        "return_pct": null
+      },
+      "pool": {
+        "count": 40,
+        "complete": false,
+        "holdings": [
+          {
+            "code": "US.AAPL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMAT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AMZN",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ASML",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.AVGO",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BAC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.BE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.COST",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.CRWD",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.DELL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOG",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.GOOGL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.INTC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.JPM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LITE",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LLY",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.LRCX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MDT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.META",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRNA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MRVL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSFT",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MSTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.MU",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NBIS",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NFLX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.NVDA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.ORCL",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PANW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.PLTR",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SHOP",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.SNOW",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.STX",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSLA",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.TSM",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.UNH",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.V",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WDC",
+            "status": "pending",
+            "return_pct": null
+          },
+          {
+            "code": "US.WFC",
             "status": "pending",
             "return_pct": null
           }
@@ -113030,7 +114819,7 @@
     "provider": "DeepSeek",
     "model": "deepseek-flash",
     "connection": "verified",
-    "checked_at": "2026-12-08T03:38:18.419898+00:00",
+    "checked_at": "2026-12-09T00:20:21.893489+00:00",
     "max_calls": 6,
     "calls": [
       {
@@ -113058,14 +114847,14 @@
   "research_review": {
     "version": "research-review-v1",
     "mode": "read_only",
-    "source_generated_at": "2026-12-08T03:37:26.737578+00:00",
+    "source_generated_at": "2026-12-09T00:20:18.207731+00:00",
     "source_engine_version": "db7b29ce2b1976ad815c320dd80b11c4486dadabf2b6a6c81551b7bf91847db7",
     "source_policy_hash": "e46354853226b1044c026ba30ad08a8070d42c89e9533beb1321230268df34ab",
     "programs": [
       {
         "program_id": "factor_17ae34abae7e544a",
         "definition_hash": "f78e43e47b61338b5321375539134d221215c65e1eff69fc8d89665b44531f57",
-        "evidence_hash": "0af43e96196dc7f08c9fc6571789d0e228cdd8790b3230e54c93f4aac88da222",
+        "evidence_hash": "cd253ba13c55382cd85f3ba80a56f96edfbb8c0919eeb8b8bc66acd23de4f91c",
         "card": {
           "origin": "legacy",
           "hypothesis": "突破伴随相对放量和高位收盘，可能减少突破后回落。",
@@ -113081,23 +114870,23 @@
           "data_risks": "仅使用登记的量价因子；不代表已有新闻、财报或资金流数据。"
         },
         "summary": {
-          "total": 28,
+          "total": 29,
           "pending": 5,
-          "due": 23,
-          "paired": 23,
+          "due": 24,
+          "paired": 24,
           "missing": 0,
           "duplicate": false,
           "independent": 6,
-          "wins": 3,
+          "wins": 4,
           "losses": 3,
           "flat": 17,
-          "beat_parent": 15,
-          "beat_benchmark": 12,
+          "beat_parent": 16,
+          "beat_benchmark": 13,
           "cash": 17,
-          "mean_return_pct": -1.064120304347826,
-          "mean_delta_pp": 0.8883124782608695,
-          "mean_excess_pp": -0.3929768260869565,
-          "stress_excess_pp": -0.46793319822968293,
+          "mean_return_pct": -0.3482538333333333,
+          "mean_delta_pp": 1.6451239166666667,
+          "mean_excess_pp": 0.3702349583333335,
+          "stress_excess_pp": 0.283908837532273,
           "worst_period_pct": -17.020955
         },
         "checks": [
@@ -113111,13 +114900,13 @@
             "id": "coverage",
             "label": "到期成绩是否齐全",
             "status": "pass",
-            "detail": "到期 23 期，缺少完整配对 0 期；缺价不补零、不重新分配。"
+            "detail": "到期 24 期，缺少完整配对 0 期；缺价不补零、不重新分配。"
           },
           {
             "id": "sample",
             "label": "完整样本是否够首个关卡",
             "status": "pass",
-            "detail": "完整配对 23 期，首个固定关卡 20 期。"
+            "detail": "完整配对 24 期，首个固定关卡 20 期。"
           },
           {
             "id": "independent",
@@ -113129,19 +114918,19 @@
             "id": "mean_delta_pp",
             "label": "是否优于同期研究池等权",
             "status": "pass",
-            "detail": "平均差额 0.89 个百分点；不代表未来保证。"
+            "detail": "平均差额 1.65 个百分点；不代表未来保证。"
           },
           {
             "id": "mean_excess_pp",
             "label": "是否优于同期指数",
-            "status": "fail",
-            "detail": "平均差额 -0.39 个百分点；不代表未来保证。"
+            "status": "pass",
+            "detail": "平均差额 0.37 个百分点；不代表未来保证。"
           },
           {
             "id": "stress_excess_pp",
             "label": "成本加大后是否仍优于指数",
-            "status": "fail",
-            "detail": "平均差额 -0.47 个百分点；不代表未来保证。"
+            "status": "pass",
+            "detail": "平均差额 0.28 个百分点；不代表未来保证。"
           },
           {
             "id": "risk",
@@ -113162,7 +114951,7 @@
       {
         "program_id": "factor_6651b9e80063d61f",
         "definition_hash": "7ef7439909467b75c7c8a2494c4c3e35f21ed82fcf6a209c36aa711a772ae99e",
-        "evidence_hash": "e4f191420fe3c4660474125da8eee85a013b86ec12ef54237a830be879e9fa13",
+        "evidence_hash": "53822ca5e531f4875361ba2cea9251e0f2e5ae6f249530001ff515c7374b5a8f",
         "card": {
           "origin": "legacy",
           "hypothesis": "短期波动收窄后出现突破，可能包含不同于平稳趋势的信息。",
@@ -113178,23 +114967,23 @@
           "data_risks": "仅使用登记的量价因子；不代表已有新闻、财报或资金流数据。"
         },
         "summary": {
-          "total": 28,
+          "total": 29,
           "pending": 5,
-          "due": 23,
-          "paired": 23,
+          "due": 24,
+          "paired": 24,
           "missing": 0,
           "duplicate": false,
           "independent": 6,
-          "wins": 2,
+          "wins": 3,
           "losses": 5,
           "flat": 16,
-          "beat_parent": 16,
-          "beat_benchmark": 13,
+          "beat_parent": 17,
+          "beat_benchmark": 14,
           "cash": 16,
-          "mean_return_pct": -0.7566230869565217,
-          "mean_delta_pp": 1.1958096956521738,
-          "mean_excess_pp": -0.08547960869565216,
-          "stress_excess_pp": -0.17438112715822554,
+          "mean_return_pct": -0.05356899999999998,
+          "mean_delta_pp": 1.93980875,
+          "mean_excess_pp": 0.6649197916666668,
+          "stress_excess_pp": 0.5652295723090863,
           "worst_period_pct": -8.622954
         },
         "checks": [
@@ -113208,13 +114997,13 @@
             "id": "coverage",
             "label": "到期成绩是否齐全",
             "status": "pass",
-            "detail": "到期 23 期，缺少完整配对 0 期；缺价不补零、不重新分配。"
+            "detail": "到期 24 期，缺少完整配对 0 期；缺价不补零、不重新分配。"
           },
           {
             "id": "sample",
             "label": "完整样本是否够首个关卡",
             "status": "pass",
-            "detail": "完整配对 23 期，首个固定关卡 20 期。"
+            "detail": "完整配对 24 期，首个固定关卡 20 期。"
           },
           {
             "id": "independent",
@@ -113226,19 +115015,19 @@
             "id": "mean_delta_pp",
             "label": "是否优于同期研究池等权",
             "status": "pass",
-            "detail": "平均差额 1.20 个百分点；不代表未来保证。"
+            "detail": "平均差额 1.94 个百分点；不代表未来保证。"
           },
           {
             "id": "mean_excess_pp",
             "label": "是否优于同期指数",
-            "status": "fail",
-            "detail": "平均差额 -0.09 个百分点；不代表未来保证。"
+            "status": "pass",
+            "detail": "平均差额 0.66 个百分点；不代表未来保证。"
           },
           {
             "id": "stress_excess_pp",
             "label": "成本加大后是否仍优于指数",
-            "status": "fail",
-            "detail": "平均差额 -0.17 个百分点；不代表未来保证。"
+            "status": "pass",
+            "detail": "平均差额 0.57 个百分点；不代表未来保证。"
           },
           {
             "id": "risk",
@@ -113259,7 +115048,7 @@
       {
         "program_id": "factor_c37d333402b59ec1",
         "definition_hash": "3f725506ff114c479f1da2492fefdbef9b5dc40e92384c21de75a529b39ca41e",
-        "evidence_hash": "4c691518dbe56a42e33090ea5addd67b684c36390940f8faf8e2682836c91723",
+        "evidence_hash": "a0a1c56dd319aebfb6c2dcc2773618e8badca1cbbc81fffb7bc3bcc7f5d0393e",
         "card": {
           "origin": "legacy",
           "hypothesis": "短期急跌后出现日内修复和量能变化，可能有五日反转效应。",
@@ -113275,23 +115064,23 @@
           "data_risks": "仅使用登记的量价因子；不代表已有新闻、财报或资金流数据。"
         },
         "summary": {
-          "total": 28,
+          "total": 29,
           "pending": 5,
-          "due": 23,
-          "paired": 23,
+          "due": 24,
+          "paired": 24,
           "missing": 0,
           "duplicate": false,
           "independent": 6,
           "wins": 9,
           "losses": 9,
-          "flat": 5,
-          "beat_parent": 15,
-          "beat_benchmark": 11,
-          "cash": 5,
-          "mean_return_pct": 0.5830954347826086,
-          "mean_delta_pp": 2.5355282173913043,
-          "mean_excess_pp": 1.2542389130434781,
-          "stress_excess_pp": 1.0180602728489334,
+          "flat": 6,
+          "beat_parent": 16,
+          "beat_benchmark": 12,
+          "cash": 6,
+          "mean_return_pct": 0.5587997916666666,
+          "mean_delta_pp": 2.5521775416666665,
+          "mean_excess_pp": 1.2772885833333334,
+          "stress_excess_pp": 1.0509507198135613,
           "worst_period_pct": -17.122416
         },
         "checks": [
@@ -113305,13 +115094,13 @@
             "id": "coverage",
             "label": "到期成绩是否齐全",
             "status": "pass",
-            "detail": "到期 23 期，缺少完整配对 0 期；缺价不补零、不重新分配。"
+            "detail": "到期 24 期，缺少完整配对 0 期；缺价不补零、不重新分配。"
           },
           {
             "id": "sample",
             "label": "完整样本是否够首个关卡",
             "status": "pass",
-            "detail": "完整配对 23 期，首个固定关卡 20 期。"
+            "detail": "完整配对 24 期，首个固定关卡 20 期。"
           },
           {
             "id": "independent",
@@ -113323,19 +115112,19 @@
             "id": "mean_delta_pp",
             "label": "是否优于同期研究池等权",
             "status": "pass",
-            "detail": "平均差额 2.54 个百分点；不代表未来保证。"
+            "detail": "平均差额 2.55 个百分点；不代表未来保证。"
           },
           {
             "id": "mean_excess_pp",
             "label": "是否优于同期指数",
             "status": "pass",
-            "detail": "平均差额 1.25 个百分点；不代表未来保证。"
+            "detail": "平均差额 1.28 个百分点；不代表未来保证。"
           },
           {
             "id": "stress_excess_pp",
             "label": "成本加大后是否仍优于指数",
             "status": "pass",
-            "detail": "平均差额 1.02 个百分点；不代表未来保证。"
+            "detail": "平均差额 1.05 个百分点；不代表未来保证。"
           },
           {
             "id": "risk",
