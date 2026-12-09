@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T02:07:02.630158+08:00",
+  "updated_at": "2026-12-10T02:11:43.743121+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EMXC 清算日曆",
+        "status": "snapshot",
+        "task": "政府交收規則及清算公告下，12/24演練賣款於12/28可用；清算日曆僅覆蓋本月，跨年待補，仍無正式成交。"
+      },
       {
         "name": "美股 · EMXC 回撤退出演練",
         "status": "snapshot",
@@ -24754,7 +24759,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T02:07:03.996844+08:00",
+    "checked_at": "2026-12-10T02:11:45.304611+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24986,7 +24991,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T02:07:03.143459+08:00",
+    "checked_at": "2026-12-10T02:11:44.317261+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27162,7 +27167,8 @@
     "us_emxc_dated_preopen": "61d7f518b99fe7374f01b667ba1da3a1311f5e8395f203740090918cd643d6d9",
     "us_emxc_opening_ledger": "8b510c7c58ec848c8b1d738e722065f7827b9ce0c56325e270801ab65bf1e17c",
     "us_emxc_issuer_cash_evidence": "e1d8d247a09dc5e6d25167896e7f141fc7680b47be07ebd24f9dda5cab5b2c03",
-    "us_emxc_paper_risk_exit": "028a0e42201be7412afb1f09906d8c968b23cc403e153fa1a73f0484da062d70"
+    "us_emxc_paper_risk_exit": "028a0e42201be7412afb1f09906d8c968b23cc403e153fa1a73f0484da062d70",
+    "us_emxc_clearing_calendar": "e2af0d3ec1d6ea0ebf5e5bd76b908ca34d4a5c61f16c5583ddce42fed5cfc395"
   },
   "filing_event": {
     "sources": [
