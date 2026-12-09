@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T04:22:16.985447+08:00",
+  "updated_at": "2026-12-10T04:27:30.348042+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · ITOT 小額替代",
+        "status": "snapshot",
+        "task": "ITOT後段萬檔勝港元貨基474–536；2022三檔均虧且輸BIL；當前萬檔同預算僅1股。"
+      },
       {
         "name": "美股 · 寬基壓力與整股門檻",
         "status": "snapshot",
@@ -24849,7 +24854,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T04:22:21.188324+08:00",
+    "checked_at": "2026-12-10T04:27:31.688436+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25081,7 +25086,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T04:22:18.207301+08:00",
+    "checked_at": "2026-12-10T04:27:30.852191+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27276,7 +27281,8 @@
     "us_mub_personal_tax_calendar": "4d7e00a1f7126d679d907d8aba76f5153ea5df6d4e8ff9e8f7b3f318bdabf343",
     "hk_us_lower_turnover_controls": "c10b3940d97a5b4ecf67c6fe337c49808ea0ae66f1de03c370515ce261b01bd7",
     "us_quarter_vti_later_window": "a8a66872683a0ae2c53c2f0eca1c60ab3466936f5ea9c0dfd659ce9afc6cf5b4",
-    "us_quarter_vti_2022_stress": "2fbfd9e665674aee3b16648c0ec85de95d22657ee985664a61e81021634f83ac"
+    "us_quarter_vti_2022_stress": "2fbfd9e665674aee3b16648c0ec85de95d22657ee985664a61e81021634f83ac",
+    "us_quarter_itot_substitution": "4aee3d658dd7b2e8ce582b72645d30d5c08201ee8df6162a954a78a49c44767e"
   },
   "filing_event": {
     "sources": [
