@@ -7298,6 +7298,7 @@ def main():
         ('us_aok_bil_quarter_inversion', 'us-aok-bil-quarter-inversion-20261210-v2652', '美股 · AOK／BIL 季度倒掛'),
         ('us_sector_directional_selling', 'us-sector-directional-selling-20261210-v2653', '美股 · 行業ETF放量賣壓反轉'),
         ('us_emxc_annual_restarts', 'us-emxc-annual-restarts-20261210-v2654', '美股 · EMXC／BIL 逐年新入場'),
+        ('us_spym_bil_predecessor_stress', 'us-spym-bil-predecessor-stress-20261210-v2655', '美股 · SPYM前身與BIL壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
