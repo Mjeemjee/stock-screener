@@ -7314,6 +7314,7 @@ def main():
         ('hk_cash_scheme_vote_stage', 'hk-cash-scheme-vote-stage-20261210-v2668', '港股 · 私有化表決後價差'),
         ('hk_cash_scheme_vote_one_tick', 'hk-cash-scheme-vote-one-tick-20261210-v2669', '港股 · 私有化一檔成交壓力'),
         ('hk_cash_scheme_vote_large_budget', 'hk-cash-scheme-vote-large-budget-20261210-v2670', '港股 · 私有化較大本金價差'),
+        ('hk_cash_scheme_vote_missing_opens', 'hk-cash-scheme-vote-missing-opens-20261210-v2671', '港股 · 私有化退市股補價'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
