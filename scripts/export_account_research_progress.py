@@ -7319,6 +7319,7 @@ def main():
         ('us_emxc_annual_restart_fx', 'us-emxc-annual-restart-fx-20261210-v2673', '美股 · EMXC 年度港匯复算'),
         ('us_emxc_settlement_fx', 'us-emxc-settlement-fx-20261210-v2674', '美股 · EMXC 交收日港匯'),
         ('us_emxc_distribution_settlement', 'us-emxc-distribution-settlement-20261210-v2675', '美股 · EMXC 分派付款日'),
+        ('hk_us_two_mechanism_screen', 'us-breadth-semi-weighting-20261210-v2676', '港美 · 半導體輪換與否決反彈'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
