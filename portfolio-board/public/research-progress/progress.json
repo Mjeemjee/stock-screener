@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T04:46:16.779971+08:00",
+  "updated_at": "2026-12-10T04:52:42.467859+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · A50 日內與隔夜因子",
+        "status": "snapshot",
+        "task": "02823後段日內減隔夜較等敞口日內或全天動量弱，兩組進場皆落後，費前篩退。"
+      },
       {
         "name": "前向 · SCHB／BIL 收盤證據",
         "status": "snapshot",
@@ -24869,7 +24874,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T04:46:20.334995+08:00",
+    "checked_at": "2026-12-10T04:52:44.000101+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25101,7 +25106,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T04:46:17.775425+08:00",
+    "checked_at": "2026-12-10T04:52:42.997667+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27300,7 +27305,8 @@
     "us_quarter_itot_substitution": "4aee3d658dd7b2e8ce582b72645d30d5c08201ee8df6162a954a78a49c44767e",
     "us_quarter_schb_substitution": "474182a981e1e5f30de90257c4ebbe1205e6129de637e3cf71673cf79f091967",
     "us_exact_session_wide_quote": "d405cb7a7a7ec5c75a44a9d0abff8d18e433fecaa21d76342f6286f4dfb36334",
-    "us_schb_bil_close_source": "56c7ebb2273c89cb525a3641e6a04bad880b10fa27a7e0fa246c8c76e6604be9"
+    "us_schb_bil_close_source": "56c7ebb2273c89cb525a3641e6a04bad880b10fa27a7e0fa246c8c76e6604be9",
+    "hk_a50_session_return_spread": "25576664c1772d66084cc3b910dd4d6b5932d7ff08f5481403b7242d2671f85d"
   },
   "filing_event": {
     "sources": [

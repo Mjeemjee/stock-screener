@@ -7330,6 +7330,7 @@ def main():
         ('us_quarter_schb_substitution', 'us-quarter-schb-bil-substitution-20261210-v2684', '美股 · SCHB 拆股整股'),
         ('us_exact_session_wide_quote', 'us-exact-session-wide-quote-20261210-v2685', '前向 · Nasdaq 日期取證'),
         ('us_schb_bil_close_source', 'us-schb-bil-close-evidence-20261210-v2686', '前向 · SCHB／BIL 收盤證據'),
+        ('hk_a50_session_return_spread', 'hk-a50-session-return-spread-20261210-v2688', '港股 · A50 日內與隔夜因子'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
