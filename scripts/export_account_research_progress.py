@@ -7295,6 +7295,7 @@ def main():
         ('hk_unlock_dec08_late_preopen', 'hk-unlock-dec08-late-preopen-20261208-v2649', '港股 · 01081／01779遲場預檢'),
         ('hk_dec08_auction_dec09_mark', 'hk-unlock-dec08-official-auction-20261210-v2650', '港股 · 遲場競價與回購紙面'),
         ('hk_03086_dec09_cash', 'hk-03086-dec09-cash-20261210-v2651', '港股 · 03086 公開收盤與原帳'),
+        ('us_aok_bil_quarter_inversion', 'us-aok-bil-quarter-inversion-20261210-v2652', '美股 · AOK／BIL 季度倒掛'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
