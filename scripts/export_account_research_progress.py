@@ -7301,6 +7301,7 @@ def main():
         ('us_spym_bil_predecessor_stress', 'us-spym-bil-predecessor-stress-20261210-v2655', '美股 · SPYM前身與BIL壓力'),
         ('hk_income_etf_open_evidence', 'hk-income-etf-open-evidence-20261210-v2656', '港股 · 高股息ETF舊窗與競價'),
         ('hk_a50_fxi_us_residual', 'hk-a50-fxi-us-residual-20261210-v2657', '港股 · 美國時段FXI訊號與A50'),
+        ('us_short_credit_dec07_08', 'us-short-credit-dec07-08-observations-20261210-v2658', '美股 · 短債紙面續帳至12月8日'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
@@ -7316,6 +7317,13 @@ def main():
                 assert (audit['monthly_return_hkd'],audit['actual_cash_hkd'])==(None,None)
                 assert digest(baseline/'ENTRY-v1.json')==audit['entry_sha256']
                 assert digest(baseline/'INTENT-v1.json')==audit['intent_sha256']
+            elif key=='us_short_credit_dec07_08':
+                audit=read(gate.parent/'RESULT-v1.json')
+                assert (result['orders'],result['new_forward'],audit['observed_sessions'],
+                        audit['model_fills_total'])==(0,True,12,8)
+                assert [row['day'] for row in audit['rows']]==['2026-12-07','2026-12-08']
+                assert all(row['new_fills']==0 for row in audit['rows'])
+                assert all(digest(ROOT/file)==expected for file,expected in result['official_event_pins'].items())
             elif key=='paper_resume_dec04':
                 audit=read(gate.parent/'RESULT-v1.json')
                 assert (result['orders'],result['new_forward'],result['observations'],
