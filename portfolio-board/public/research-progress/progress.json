@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T00:35:31.946007+08:00",
+  "updated_at": "2026-12-10T00:43:18.949489+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 行業ETF放量賣壓反轉",
+        "status": "snapshot",
+        "task": "行業放量賣壓：44月雙源同選，毛+14.71%；各去最佳月後，較純反轉及SPY落後1.50%／2.75%，按原門檻篩退。"
+      },
       {
         "name": "美股 · AOK／BIL 季度倒掛",
         "status": "snapshot",
@@ -24699,7 +24704,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T00:35:33.237384+08:00",
+    "checked_at": "2026-12-10T00:43:22.212439+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24931,7 +24936,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T00:35:32.422881+08:00",
+    "checked_at": "2026-12-10T00:43:20.214911+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27096,7 +27101,8 @@
     "hk_unlock_dec08_late_preopen": "6acb8228fde5a6352de3ff9e42653071a44d480fa14a698e4d5eb54ba2daa0f7",
     "hk_dec08_auction_dec09_mark": "b9be86aca5bd2b273feb31ad711c5fac4a9d25ab4620d58e1d95b88896858802",
     "hk_03086_dec09_cash": "32dc8219d51a99ad95dfafb5a4dc660abc357cd42a098ea36e800bae0b53bee2",
-    "us_aok_bil_quarter_inversion": "5c2e16910b513d4bf7f84789301de5102639e595fb0c14532a6940c702e8ab5e"
+    "us_aok_bil_quarter_inversion": "5c2e16910b513d4bf7f84789301de5102639e595fb0c14532a6940c702e8ab5e",
+    "us_sector_directional_selling": "63007a6c0f29c702e6edecd4be593947b15ccd39239e9c8212ce21dc2e95068d"
   },
   "filing_event": {
     "sources": [
