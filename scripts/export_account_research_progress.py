@@ -7324,6 +7324,7 @@ def main():
         ('us_spym_bil_hkma_cadence', 'us-spym-bil-hkma-cadence-20261210-v2678', '前向 · 港匯發布頻率'),
         ('us_mub_personal_tax_calendar', 'us-mub-personal-tax-calendar-20261210-v2679', '美股 · 報稅後市政債'),
         ('hk_us_lower_turnover_controls', 'us-cwb-lower-equity-control-20261210-v2680', '港美 · 低換手對照'),
+        ('us_quarter_vti_later_window', 'us-quarter-vti-bil-later-window-20261210-v2681', '美股 · 四分之一寬基後段'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
