@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T01:28:01.954670+08:00",
+  "updated_at": "2026-12-10T01:32:41.927763+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 前身股債36月穩定性",
+        "status": "snapshot",
+        "task": "前身基金／BIL 2016–18按36月原數值門：萬檔去最佳年略輸定存，二／三萬通過；兩源每檔7負月，為歷史壓力。"
+      },
       {
         "name": "美股 · 短債紙面續帳至12月8日",
         "status": "snapshot",
@@ -24729,7 +24734,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T01:28:03.421940+08:00",
+    "checked_at": "2026-12-10T01:32:45.896018+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -24961,7 +24966,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T01:28:02.508507+08:00",
+    "checked_at": "2026-12-10T01:32:43.056626+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27132,7 +27137,8 @@
     "us_spym_bil_predecessor_stress": "cc66fc69d5c858a43027dfc4a8c15a22161284afb44645f8e2272552a2698e8f",
     "hk_income_etf_open_evidence": "d3b127b5c0d9cc8346d2ac55a5dafea68365d35a2414fe6530c8554209f6599e",
     "hk_a50_fxi_us_residual": "c80288584996baf7d89f3413eec618436ce3c812a671ccf09bc0536bdeab225b",
-    "us_short_credit_dec07_08": "2c9049fef0ad80711f71be15819b1c18096156e21cf3f94f30b1198791720f0e"
+    "us_short_credit_dec07_08": "2c9049fef0ad80711f71be15819b1c18096156e21cf3f94f30b1198791720f0e",
+    "us_spym_predecessor_monthly_score": "3682431d0e482c50284490d5883a6f79c789fcd6188da8708cc4a22e040f7e37"
   },
   "filing_event": {
     "sources": [
