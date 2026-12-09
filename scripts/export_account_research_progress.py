@@ -7300,6 +7300,7 @@ def main():
         ('us_emxc_annual_restarts', 'us-emxc-annual-restarts-20261210-v2654', '美股 · EMXC／BIL 逐年新入場'),
         ('us_spym_bil_predecessor_stress', 'us-spym-bil-predecessor-stress-20261210-v2655', '美股 · SPYM前身與BIL壓力'),
         ('hk_income_etf_open_evidence', 'hk-income-etf-open-evidence-20261210-v2656', '港股 · 高股息ETF舊窗與競價'),
+        ('hk_a50_fxi_us_residual', 'hk-a50-fxi-us-residual-20261210-v2657', '港股 · 美國時段FXI訊號與A50'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
