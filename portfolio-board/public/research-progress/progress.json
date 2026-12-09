@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T03:46:33.358595+08:00",
+  "updated_at": "2026-12-10T03:53:52.437706+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 港匯發布頻率",
+        "status": "snapshot",
+        "task": "金管局日值按月發布，本表12/03更新至11/30，距擬交易日10天。ECB有12/09日值，原遲場尚待原規取證。"
+      },
       {
         "name": "美股 · 氣油相對價格輪換",
         "status": "snapshot",
@@ -24824,7 +24829,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-10T03:46:37.776349+08:00",
+    "checked_at": "2026-12-10T03:53:56.758113+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25056,7 +25061,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-10T03:46:34.699141+08:00",
+    "checked_at": "2026-12-10T03:53:53.655292+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27246,7 +27251,8 @@
     "us_emxc_settlement_fx": "b8bd1ec507c4318e5d4b010d866998b236709db0d97f810cc1eda454d4d759b3",
     "us_emxc_distribution_settlement": "03e31763f36c5af863567ab1127cf514c23670e6698ed2c0afb70e368e1a5fb2",
     "hk_us_two_mechanism_screen": "99f379eacc86a8a35c67b4fb5b05d3817dcb84ba24afa6ee80dd127c38b10a4c",
-    "us_gas_oil_energy_tilt": "4d213a148a326a2322d42ec4e40a3bae13248952fd4faf38238571c6906aabaa"
+    "us_gas_oil_energy_tilt": "4d213a148a326a2322d42ec4e40a3bae13248952fd4faf38238571c6906aabaa",
+    "us_spym_bil_hkma_cadence": "c40812a910b186f50614e12f4e7b3ae6fe738d7c6e6fdf32569afef21f6d2f70"
   },
   "filing_event": {
     "sources": [
