@@ -7317,6 +7317,7 @@ def main():
         ('hk_cash_scheme_vote_missing_opens', 'hk-cash-scheme-vote-missing-opens-20261210-v2671', '港股 · 私有化退市股補價'),
         ('us_wti_brazil_india_quarterly', 'us-wti-brazil-india-quarterly-20261210-v2672', '美股 · 油價巴西印度季輪換'),
         ('us_emxc_annual_restart_fx', 'us-emxc-annual-restart-fx-20261210-v2673', '美股 · EMXC 年度港匯复算'),
+        ('us_emxc_settlement_fx', 'us-emxc-settlement-fx-20261210-v2674', '美股 · EMXC 交收日港匯'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
