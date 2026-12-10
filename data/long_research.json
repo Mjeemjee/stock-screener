@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T00:21:09.258141+00:00",
+  "generated_at": "2026-12-10T04:26:54.971177+00:00",
   "definition_hash": "ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9",
   "policy": {
     "version": "liq-momentum-forward-v2",
@@ -25,8 +25,8 @@
       "market": "HK",
       "quality": {
         "market": "HK",
-        "session": 20261208,
-        "valid": 188,
+        "session": 20261209,
+        "valid": 182,
         "total": 218,
         "status": "ready"
       },
@@ -106,8 +106,9 @@
               },
               {
                 "code": "HK.00551",
-                "status": "missing_entry",
-                "return_pct": null
+                "status": "pending",
+                "return_pct": null,
+                "entry_price": 13.39
               },
               {
                 "code": "HK.06823",
@@ -543,8 +544,9 @@
               },
               {
                 "code": "HK.00551",
-                "status": "missing_entry",
-                "return_pct": null
+                "status": "pending",
+                "return_pct": null,
+                "entry_price": 13.39
               },
               {
                 "code": "HK.06969",
@@ -791,8 +793,9 @@
             },
             {
               "code": "HK.00551",
-              "status": "missing_entry",
-              "return_pct": null
+              "status": "pending",
+              "return_pct": null,
+              "entry_price": 13.39
             },
             {
               "code": "HK.06823",
@@ -970,10 +973,10 @@
       "market": "US",
       "quality": {
         "market": "US",
-        "session": 20261208,
-        "valid": 214,
+        "session": 20261209,
+        "valid": 205,
         "total": 259,
-        "status": "ready"
+        "status": "insufficient_data"
       },
       "metrics": {
         "due": 1,
@@ -1023,7 +1026,7 @@
                 "code": "US.HPE",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 47.03
+                "entry_price": 46.861
               },
               {
                 "code": "US.FANG",
@@ -1087,8 +1090,9 @@
               },
               {
                 "code": "US.PNC",
-                "status": "missing_entry",
-                "return_pct": null
+                "status": "pending",
+                "return_pct": null,
+                "entry_price": 222.84
               },
               {
                 "code": "US.OXY",
@@ -1299,7 +1303,7 @@
                 "code": "US.HPE",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 47.03
+                "entry_price": 46.861
               },
               {
                 "code": "US.STX",
@@ -1538,8 +1542,9 @@
               },
               {
                 "code": "US.PNC",
-                "status": "missing_entry",
-                "return_pct": null
+                "status": "pending",
+                "return_pct": null,
+                "entry_price": 222.84
               },
               {
                 "code": "US.FANG",
@@ -1800,7 +1805,7 @@
               "code": "US.HPE",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 47.03
+              "entry_price": 46.861
             },
             {
               "code": "US.FANG",
@@ -1864,8 +1869,9 @@
             },
             {
               "code": "US.PNC",
-              "status": "missing_entry",
-              "return_pct": null
+              "status": "pending",
+              "return_pct": null,
+              "entry_price": 222.84
             },
             {
               "code": "US.OXY",
@@ -2449,9 +2455,9 @@
             {
               "code": "US.HPE",
               "status": "matured",
-              "return_pct": -20.052649,
-              "entry_price": 58.65,
-              "exit_price": 47.03
+              "return_pct": -20.052315,
+              "entry_price": 58.439,
+              "exit_price": 46.861
             },
             {
               "code": "US.BE",
@@ -3855,8 +3861,8 @@
             {
               "code": "HK.06055",
               "status": "matured",
-              "return_pct": -6.270995,
-              "entry_price": 26.38,
+              "return_pct": -4.90111,
+              "entry_price": 26.0,
               "exit_price": 24.8
             },
             {
@@ -3939,9 +3945,9 @@
             {
               "code": "HK.03898",
               "status": "matured",
-              "return_pct": -2.1666,
-              "entry_price": 26.7,
-              "exit_price": 26.2
+              "return_pct": -2.167263,
+              "entry_price": 26.477,
+              "exit_price": 25.981
             },
             {
               "code": "HK.09858",
@@ -4409,7 +4415,7 @@
               "code": "US.HPE",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 47.03
+              "entry_price": 46.861
             },
             {
               "code": "US.FANG",
@@ -4473,8 +4479,9 @@
             },
             {
               "code": "US.PNC",
-              "status": "missing_entry",
-              "return_pct": null
+              "status": "pending",
+              "return_pct": null,
+              "entry_price": 222.84
             },
             {
               "code": "US.OXY",
@@ -4685,7 +4692,7 @@
               "code": "US.HPE",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 47.03
+              "entry_price": 46.861
             },
             {
               "code": "US.STX",
@@ -4924,8 +4931,9 @@
             },
             {
               "code": "US.PNC",
-              "status": "missing_entry",
-              "return_pct": null
+              "status": "pending",
+              "return_pct": null,
+              "entry_price": 222.84
             },
             {
               "code": "US.FANG",
@@ -5186,7 +5194,7 @@
             "code": "US.HPE",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 47.03
+            "entry_price": 46.861
           },
           {
             "code": "US.FANG",
@@ -5250,8 +5258,9 @@
           },
           {
             "code": "US.PNC",
-            "status": "missing_entry",
-            "return_pct": null
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 222.84
           },
           {
             "code": "US.OXY",
@@ -5481,8 +5490,9 @@
             },
             {
               "code": "HK.00551",
-              "status": "missing_entry",
-              "return_pct": null
+              "status": "pending",
+              "return_pct": null,
+              "entry_price": 13.39
             },
             {
               "code": "HK.06823",
@@ -5918,8 +5928,9 @@
             },
             {
               "code": "HK.00551",
-              "status": "missing_entry",
-              "return_pct": null
+              "status": "pending",
+              "return_pct": null,
+              "entry_price": 13.39
             },
             {
               "code": "HK.06969",
@@ -6166,8 +6177,9 @@
           },
           {
             "code": "HK.00551",
-            "status": "missing_entry",
-            "return_pct": null
+            "status": "pending",
+            "return_pct": null,
+            "entry_price": 13.39
           },
           {
             "code": "HK.06823",
