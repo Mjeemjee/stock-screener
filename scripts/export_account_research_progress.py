@@ -7332,6 +7332,7 @@ def main():
         ('us_schb_bil_close_source', 'us-schb-bil-close-evidence-20261210-v2686', '前向 · SCHB／BIL 收盤證據'),
         ('hk_a50_session_return_spread', 'hk-a50-session-return-spread-20261210-v2688', '港股 · A50 日內與隔夜因子'),
         ('us_dec09_close_source_clock', 'us-schb-bil-budget-clock-20261210-v2687', '前向 · 美股收盤源時鐘'),
+        ('us_short_credit_dec09_10_forward', 'us-short-credit-dec09-10-forward-20261212-v2690', '前向 · 美股短債紙面續記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
@@ -7394,6 +7395,13 @@ def main():
                 assert result['new_forward'] == audit['new_forward'] == bool(audit['observations_added'])
                 assert audit['short_credit']['observations'] == 9 + audit['observations_added']
                 assert all(digest(ROOT/row['path']) == row['sha256'] for row in audit['pins'])
+            elif key == 'us_short_credit_dec09_10_forward':
+                audit = read(gate.parent/'RESULT-v1.json')
+                observed = audit['observations']
+                assert (result['orders'], result['new_forward']) == (0, True)
+                assert [(row['session'], row['observation']) for row in observed] == [('2026-12-09', 13), ('2026-12-10', 14)]
+                assert all(digest(ROOT/file) == expected for row in observed for file, expected in row['sources'].items())
+                assert all(digest(ROOT/file) == expected for file, expected in audit['schb_registration'].items())
             else:
                 assert (result['orders'],result['new_forward'])==(0,False)
             assert all(digest(gate.parent/file)==expected for file,expected in result['pins'].items())
