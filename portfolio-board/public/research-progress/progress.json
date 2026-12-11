@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T02:42:04.803472+08:00",
+  "updated_at": "2026-12-12T02:52:28.350609+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EMXC 低價韓股同敞口",
+        "status": "snapshot",
+        "task": "FLKR補上韓國整股腿；按實際股倉對照三檔EMXC仍領先，盤前鎖量及理論靜態配平敏感。"
+      },
+      {
+        "name": "港股 · 建行 A／H 有息現金對照",
+        "status": "snapshot",
+        "task": "建行AH留存兩三萬原淨正，加半倉貨基仍全輸同期全貨基。"
+      },
       {
         "name": "美股 · VXF 相對反彈",
         "status": "snapshot",
@@ -24991,7 +25001,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T02:42:06.051319+08:00",
+    "checked_at": "2026-12-12T02:52:29.583174+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25223,7 +25233,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T02:42:05.258335+08:00",
+    "checked_at": "2026-12-12T02:52:28.830950+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27445,8 +27455,10 @@
     "us_gold_fund_relative_gap": "0e83b7c53290746bfc7988fb508094ed7306a382bf61b9948d89fa79e9124dc3",
     "us_schb_bil_first_close": "40b8c0de3f9899ce210aa7cb0e97ff2b3c21ddfd132cdde78163f709707ad256",
     "us_schb_bil_hkd_fund_clock": "758bae26ac22f32004fb96460516d40d7c3fdc7494a7bddad7978dbbc5a816db",
-    "us_broker_credit_state_change": "e67738d3173184c4c4ebc18852b405b45e1acba87ad21ea63c51130f2fd7a213",
-    "us_vxf_relative_rebound": "3188d7822a4e67db94d17787570fb71ec517587f9b4af94c81c96935fb4016c8"
+    "us_broker_credit_state_change": "63b4dbb9e1e69a05c222c9b6023778412bac365c8893bb04fb1cbad9b888b2c2",
+    "us_vxf_relative_rebound": "1eddf15afec35933b4569774e795ba72679579ef3b3f594fb86e4471cb13c9a8",
+    "hk_ccb_ah_funded_cash": "f8dce9bef897f430bde0e63aee21a42323ff17f809b873ccd575df5363cc0e19",
+    "us_emxc_korea_integer_match": "08f062fed5091ffee2ce09d82f7dc0ae8786ac2c3da4cfd483ea00b497b3d60b"
   },
   "filing_event": {
     "sources": [
