@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T03:59:44.903529+08:00",
+  "updated_at": "2026-12-12T04:03:36.122234+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 短債第14場成本歸因",
+        "status": "snapshot",
+        "task": "短債第14場，VCSH二／三萬淨分派覆蓋價跌但未補交易費與滑點，仍比同幣現金少HK$74.58／80.87。"
+      },
       {
         "name": "前向 · SCHB／BIL 開盤分腿核對",
         "status": "snapshot",
@@ -25051,7 +25056,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T03:59:46.360659+08:00",
+    "checked_at": "2026-12-12T04:03:37.400776+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25283,7 +25288,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T03:59:45.416296+08:00",
+    "checked_at": "2026-12-12T04:03:36.600941+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27518,7 +27523,8 @@
     "hk_02834_first_print_robustness": "183e55f04d966e9177060a2fca23718f8c395a28e4deda6fdd10dbe3ae6121bf",
     "hk_02834_rebased_risk": "a8c284d9d96078b0a173812b1185f1558fa659ad3446cfc6ad66c9f959949669",
     "us_vix_vti_activity": "c82eb6e1e8165f3a4ac14f4d9572c7aae42df70335f9bcc0d65b8a6224182bce",
-    "us_schb_bil_partial_open": "3dea87bfdaded264d1768b60973ab2a1b6690d9ca2fdf2b2c7ee092e6880f95b"
+    "us_schb_bil_partial_open": "3dea87bfdaded264d1768b60973ab2a1b6690d9ca2fdf2b2c7ee092e6880f95b",
+    "us_short_credit_dec10_carry_gap": "adbd241f594e778b6e4768d6918c0fee418988ebc9c68f1f91021ea2eb4e2dcf"
   },
   "filing_event": {
     "sources": [
