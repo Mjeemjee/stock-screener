@@ -7338,6 +7338,7 @@ def main():
         ('hk_nasdaq_paired_capacity', 'hk-nasdaq-counter-paired-capacity-20261212-v2693', '港股 · 納指同窗整手對照'),
         ('hk_02834_03455_cost', 'hk-02834-03455-after-cost-20261212-v2695', '港股 · 納指同窗費後對照'),
         ('hk_02834_03455_2025_disjoint', 'hk-02834-03455-disjoint-2025-20261212-v2696', '港股 · 納指非重疊窗費後'),
+        ('hk_02834_static_forward', 'hk-02834-static-forward-20261212-v2697', '前向 · 02834首場預登記'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
@@ -7424,6 +7425,19 @@ def main():
                 current_work['capture_windows'] = sorted([*current_work.get('capture_windows', []), window],
                                                          key=lambda row: row['from'])
                 extra_sources['hk_03195_dec03_ticket'] = ticket
+            elif key == 'hk_02834_static_forward':
+                ticket = gate.parent / 'INTENT-v1.json'
+                receipt = read(gate.parent / 'COMPLETION-v1.json')
+                intent = read(ticket)['reference']
+                assert receipt['intent_sha256'] == digest(ticket)
+                opened, cutoff = result['capture_window']
+                assert datetime.fromisoformat(receipt['sealed']) < datetime.fromisoformat(intent['cutoff']) < datetime.fromisoformat(opened) < datetime.fromisoformat(cutoff)
+                window = dict(id='hk-02834-dec14-close', title='02834 首笔连续成交取证',
+                              **{'from': opened, 'until': cutoff},
+                              detail='盘前纸面意向已封存，盘后核首笔普通连续成交价格、份数和公司公告。')
+                current_work['capture_windows'] = sorted([*current_work.get('capture_windows', []), window],
+                                                         key=lambda row: row['from'])
+                extra_sources['hk_02834_static_intent'] = ticket
             elif key == 'us_dec04_price_first' and set(audit['pair']['after'].values()) == {'SEALED'}:
                 registration = MINING/'us-vti-bil-continuous-readiness-20261205-v2122/REGISTRATION-v1.json'
                 hkt = timezone(timedelta(hours=8))
