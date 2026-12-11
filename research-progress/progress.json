@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T04:09:13.061973+08:00",
+  "updated_at": "2026-12-12T04:13:49.458125+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · EMXC第二季收益集中度",
+        "status": "snapshot",
+        "task": "EMXC含台韓對照的24格在扣除第二季貢獻後仍全數領先；一萬檔領先HK$169–189，仍待真日期前向。"
+      },
       {
         "name": "美股 · SCHB／BIL 2020壓力",
         "status": "snapshot",
@@ -25061,7 +25066,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T04:09:14.402091+08:00",
+    "checked_at": "2026-12-12T04:13:50.795094+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25293,7 +25298,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T04:09:13.568765+08:00",
+    "checked_at": "2026-12-12T04:13:49.943332+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27530,7 +27535,8 @@
     "us_vix_vti_activity": "c82eb6e1e8165f3a4ac14f4d9572c7aae42df70335f9bcc0d65b8a6224182bce",
     "us_schb_bil_partial_open": "3dea87bfdaded264d1768b60973ab2a1b6690d9ca2fdf2b2c7ee092e6880f95b",
     "us_short_credit_dec10_carry_gap": "adbd241f594e778b6e4768d6918c0fee418988ebc9c68f1f91021ea2eb4e2dcf",
-    "us_schb_bil_2020_crisis": "66b4bc2a3a19bb7ef9ff9108e3872f082d1c319dc811396330fe74b9cecec90b"
+    "us_schb_bil_2020_crisis": "66b4bc2a3a19bb7ef9ff9108e3872f082d1c319dc811396330fe74b9cecec90b",
+    "us_emxc_flkr_q2_concentration": "f3e708695d82cafd7aa2ec217c2c508e5a41bd7ba740a794a806df65179bf7e8"
   },
   "filing_event": {
     "sources": [
