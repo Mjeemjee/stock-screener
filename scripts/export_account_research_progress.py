@@ -7379,6 +7379,7 @@ def main():
         ('us_emxc_2025_country_match', 'us-emxc-2025-country-match-20261212-v2728', '美股 · EMXC 2025台韓對照'),
         ('us_copper_crowding_copx', 'us-copper-crowding-copx-20261212-v2729', '美股 · 銅期貨倉位反向擇時'),
         ('hk_reit_floating_debt', 'hk-reit-floating-debt-20261212-v2730', '港股 · REIT浮息傳導'),
+        ('hk_chervon_confirmed_cash_distribution', 'hk-chervon-confirmed-cash-distribution-20261212-v2731', '港股 · 泉峰特息確認後的成本'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
