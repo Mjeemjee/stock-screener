@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T04:26:54.971177+00:00",
+  "generated_at": "2026-12-11T07:08:00.662893+00:00",
   "definition_hash": "ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9",
   "policy": {
     "version": "liq-momentum-forward-v2",
@@ -25,8 +25,8 @@
       "market": "HK",
       "quality": {
         "market": "HK",
-        "session": 20261209,
-        "valid": 182,
+        "session": 20261210,
+        "valid": 189,
         "total": 218,
         "status": "ready"
       },
@@ -973,10 +973,10 @@
       "market": "US",
       "quality": {
         "market": "US",
-        "session": 20261209,
-        "valid": 205,
+        "session": 20261210,
+        "valid": 213,
         "total": 259,
-        "status": "insufficient_data"
+        "status": "ready"
       },
       "metrics": {
         "due": 1,
@@ -1098,7 +1098,7 @@
                 "code": "US.OXY",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 54.17
+                "entry_price": 53.891
               },
               {
                 "code": "US.NTRA",
@@ -1128,7 +1128,7 @@
                 "code": "US.FTNT",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 135.76
+                "entry_price": 135.755
               },
               {
                 "code": "US.ON",
@@ -1339,7 +1339,7 @@
                 "code": "US.WDC",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 306.008
+                "entry_price": 305.995
               },
               {
                 "code": "US.MPC",
@@ -1363,7 +1363,7 @@
                 "code": "US.FTNT",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 135.76
+                "entry_price": 135.755
               },
               {
                 "code": "US.TER",
@@ -1423,19 +1423,19 @@
                 "code": "US.ADI",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 390.768
+                "entry_price": 390.9
               },
               {
                 "code": "US.LRCX",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 220.608
+                "entry_price": 220.625
               },
               {
                 "code": "US.AMAT",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 367.31
+                "entry_price": 367.313
               },
               {
                 "code": "US.PANW",
@@ -1513,7 +1513,7 @@
                 "code": "US.XOM",
                 "status": "pending",
                 "return_pct": null,
-                "entry_price": 161.33
+                "entry_price": 161.325
               }
             ],
             "return_pct": null
@@ -1877,7 +1877,7 @@
               "code": "US.OXY",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 54.17
+              "entry_price": 53.891
             },
             {
               "code": "US.NTRA",
@@ -1907,7 +1907,7 @@
               "code": "US.FTNT",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 135.76
+              "entry_price": 135.755
             },
             {
               "code": "US.ON",
@@ -2133,9 +2133,9 @@
             {
               "code": "US.FTNT",
               "status": "matured",
-              "return_pct": -18.594256,
+              "return_pct": -18.597254,
               "entry_price": 166.27,
-              "exit_price": 135.76
+              "exit_price": 135.755
             },
             {
               "code": "US.SLB",
@@ -2147,8 +2147,8 @@
             {
               "code": "US.TGT",
               "status": "matured",
-              "return_pct": 9.334052,
-              "entry_price": 152.258,
+              "return_pct": 9.39728,
+              "entry_price": 152.17,
               "exit_price": 166.97
             },
             {
@@ -2161,9 +2161,9 @@
             {
               "code": "US.OXY",
               "status": "matured",
-              "return_pct": -14.137149,
-              "entry_price": 62.9,
-              "exit_price": 54.17
+              "return_pct": -14.137099,
+              "entry_price": 62.576,
+              "exit_price": 53.891
             },
             {
               "code": "US.PSX",
@@ -2385,8 +2385,8 @@
             {
               "code": "US.MU",
               "status": "matured",
-              "return_pct": -20.095228,
-              "entry_price": 923.74,
+              "return_pct": -20.094796,
+              "entry_price": 923.735,
               "exit_price": 740.33
             },
             {
@@ -2399,9 +2399,9 @@
             {
               "code": "US.WDC",
               "status": "matured",
-              "return_pct": -19.722943,
-              "entry_price": 380.048,
-              "exit_price": 306.008
+              "return_pct": -19.732056,
+              "entry_price": 380.075,
+              "exit_price": 305.995
             },
             {
               "code": "US.DELL",
@@ -2420,8 +2420,8 @@
             {
               "code": "US.INTC",
               "status": "matured",
-              "return_pct": -38.640952,
-              "entry_price": 93.43,
+              "return_pct": -38.637668,
+              "entry_price": 93.425,
               "exit_price": 57.5
             },
             {
@@ -2469,8 +2469,8 @@
             {
               "code": "US.AMD",
               "status": "matured",
-              "return_pct": -0.986221,
-              "entry_price": 545.93,
+              "return_pct": -0.985314,
+              "entry_price": 545.925,
               "exit_price": 542.17
             },
             {
@@ -2545,16 +2545,16 @@
             {
               "code": "US.LRCX",
               "status": "matured",
-              "return_pct": -18.679043,
-              "entry_price": 270.468,
-              "exit_price": 220.608
+              "return_pct": -18.703435,
+              "entry_price": 270.57,
+              "exit_price": 220.625
             },
             {
               "code": "US.AMAT",
               "status": "matured",
-              "return_pct": -10.685348,
-              "entry_price": 410.022,
-              "exit_price": 367.31
+              "return_pct": -10.703784,
+              "entry_price": 410.11,
+              "exit_price": 367.313
             },
             {
               "code": "US.NTRA",
@@ -2573,9 +2573,9 @@
             {
               "code": "US.FTNT",
               "status": "matured",
-              "return_pct": -18.594256,
+              "return_pct": -18.597254,
               "entry_price": 166.27,
-              "exit_price": 135.76
+              "exit_price": 135.755
             },
             {
               "code": "US.CRWD",
@@ -2608,8 +2608,8 @@
             {
               "code": "US.GLW",
               "status": "matured",
-              "return_pct": -17.181783,
-              "entry_price": 135.192,
+              "return_pct": -17.201993,
+              "entry_price": 135.225,
               "exit_price": 112.3
             },
             {
@@ -2636,8 +2636,8 @@
             {
               "code": "US.TGT",
               "status": "matured",
-              "return_pct": 9.334052,
-              "entry_price": 152.258,
+              "return_pct": 9.39728,
+              "entry_price": 152.17,
               "exit_price": 166.97
             },
             {
@@ -2650,8 +2650,8 @@
             {
               "code": "US.ASML",
               "status": "matured",
-              "return_pct": -14.740087,
-              "entry_price": 1678.316,
+              "return_pct": -14.745472,
+              "entry_price": 1678.422,
               "exit_price": 1435.23
             },
             {
@@ -2887,9 +2887,9 @@
             {
               "code": "US.OXY",
               "status": "matured",
-              "return_pct": -14.137149,
-              "entry_price": 62.9,
-              "exit_price": 54.17
+              "return_pct": -14.137099,
+              "entry_price": 62.576,
+              "exit_price": 53.891
             },
             {
               "code": "US.REGN",
@@ -3056,9 +3056,9 @@
           {
             "code": "US.FTNT",
             "status": "matured",
-            "return_pct": -18.838109,
+            "return_pct": -18.841098,
             "entry_price": 166.27,
-            "exit_price": 135.76
+            "exit_price": 135.755
           },
           {
             "code": "US.SLB",
@@ -3070,8 +3070,8 @@
           {
             "code": "US.TGT",
             "status": "matured",
-            "return_pct": 9.006539,
-            "entry_price": 152.258,
+            "return_pct": 9.069578,
+            "entry_price": 152.17,
             "exit_price": 166.97
           },
           {
@@ -3084,9 +3084,9 @@
           {
             "code": "US.OXY",
             "status": "matured",
-            "return_pct": -14.394353,
-            "entry_price": 62.9,
-            "exit_price": 54.17
+            "return_pct": -14.394303,
+            "entry_price": 62.576,
+            "exit_price": 53.891
           },
           {
             "code": "US.PSX",
@@ -3310,8 +3310,8 @@
             {
               "code": "HK.01070",
               "status": "matured",
-              "return_pct": -6.549978,
-              "entry_price": 16.27,
+              "return_pct": -5.504546,
+              "entry_price": 16.09,
               "exit_price": 15.25
             },
             {
@@ -3442,8 +3442,8 @@
             {
               "code": "HK.00316",
               "status": "matured",
-              "return_pct": 0.302263,
-              "entry_price": 149.1,
+              "return_pct": -1.025365,
+              "entry_price": 151.1,
               "exit_price": 150.0
             },
             {
@@ -3659,8 +3659,8 @@
             {
               "code": "HK.01070",
               "status": "matured",
-              "return_pct": -6.549978,
-              "entry_price": 16.27,
+              "return_pct": -5.504546,
+              "entry_price": 16.09,
               "exit_price": 15.25
             },
             {
@@ -3832,7 +3832,7 @@
               "exit_price": 27.5
             }
           ],
-          "return_pct": -3.6373766315789484
+          "return_pct": -3.6098652631578956
         },
         "liquidity": {
           "count": 38,
@@ -3945,9 +3945,9 @@
             {
               "code": "HK.03898",
               "status": "matured",
-              "return_pct": -2.167263,
-              "entry_price": 26.477,
-              "exit_price": 25.981
+              "return_pct": -2.1666,
+              "entry_price": 26.7,
+              "exit_price": 26.2
             },
             {
               "code": "HK.09858",
@@ -4015,8 +4015,8 @@
             {
               "code": "HK.06881",
               "status": "matured",
-              "return_pct": -4.578349,
-              "entry_price": 6.734,
+              "return_pct": -6.941434,
+              "entry_price": 6.905,
               "exit_price": 6.445
             },
             {
@@ -4129,8 +4129,8 @@
           {
             "code": "HK.01070",
             "status": "matured",
-            "return_pct": -6.82991,
-            "entry_price": 16.27,
+            "return_pct": -5.787609,
+            "entry_price": 16.09,
             "exit_price": 15.25
           },
           {
@@ -4261,8 +4261,8 @@
           {
             "code": "HK.00316",
             "status": "matured",
-            "return_pct": 0.001805,
-            "entry_price": 149.1,
+            "return_pct": -1.321845,
+            "entry_price": 151.1,
             "exit_price": 150.0
           },
           {
@@ -4487,7 +4487,7 @@
               "code": "US.OXY",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 54.17
+              "entry_price": 53.891
             },
             {
               "code": "US.NTRA",
@@ -4517,7 +4517,7 @@
               "code": "US.FTNT",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 135.76
+              "entry_price": 135.755
             },
             {
               "code": "US.ON",
@@ -4728,7 +4728,7 @@
               "code": "US.WDC",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 306.008
+              "entry_price": 305.995
             },
             {
               "code": "US.MPC",
@@ -4752,7 +4752,7 @@
               "code": "US.FTNT",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 135.76
+              "entry_price": 135.755
             },
             {
               "code": "US.TER",
@@ -4812,19 +4812,19 @@
               "code": "US.ADI",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 390.768
+              "entry_price": 390.9
             },
             {
               "code": "US.LRCX",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 220.608
+              "entry_price": 220.625
             },
             {
               "code": "US.AMAT",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 367.31
+              "entry_price": 367.313
             },
             {
               "code": "US.PANW",
@@ -4902,7 +4902,7 @@
               "code": "US.XOM",
               "status": "pending",
               "return_pct": null,
-              "entry_price": 161.33
+              "entry_price": 161.325
             }
           ],
           "return_pct": null
@@ -5266,7 +5266,7 @@
             "code": "US.OXY",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 54.17
+            "entry_price": 53.891
           },
           {
             "code": "US.NTRA",
@@ -5296,7 +5296,7 @@
             "code": "US.FTNT",
             "status": "pending",
             "return_pct": null,
-            "entry_price": 135.76
+            "entry_price": 135.755
           },
           {
             "code": "US.ON",
