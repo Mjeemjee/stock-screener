@@ -7383,6 +7383,7 @@ def main():
         ('hk_confirmed_special_dividend_cohort', 'hk-confirmed-special-dividend-cohort-20261212-v2732', '港股 · 特息獲批跨公司復算'),
         ('us_dec11_paper_receipts', 'us-dec11-paper-receipts-20261212-v2733', '美股 · 12月11日收盤取證'),
         ('us_gold_silver_later_regime', 'us-gold-silver-later-regime-20261212-v2734', '美股 · 金銀輪換後續歷史'),
+        ('us_fed_mbs_runoff_quarter', 'us-fed-mbs-runoff-quarter-20261212-v2735', '美股 · 聯儲自持抵押債季輪換'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T05:11:00.431807+08:00",
+  "updated_at": "2026-12-12T05:18:01.521598+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 聯儲自持抵押債季輪換",
+        "status": "snapshot",
+        "task": "聯儲自持抵押債12季毛15.03%，輸全SGOV 15.28%；去最佳季亦輸同配置，雙源費前篩退。港股02003早場有量、公告後晨盤漏單，僅核來源。"
+      },
       {
         "name": "美股 · 金銀輪換後續歷史",
         "status": "snapshot",
@@ -25106,7 +25111,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T05:11:01.746899+08:00",
+    "checked_at": "2026-12-12T05:18:02.778977+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25338,7 +25343,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T05:11:00.911267+08:00",
+    "checked_at": "2026-12-12T05:18:01.980632+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27584,7 +27589,8 @@
     "hk_chervon_confirmed_cash_distribution": "3ecbfc04f2243794cc0c72730c10364e7acd05dcfc2e765674de5facbba6b8d6",
     "hk_confirmed_special_dividend_cohort": "59acfd5a1ef427c2191cfee157002957e2e919b092d8dab12e66f6557062c189",
     "us_dec11_paper_receipts": "39785b47fc1a91ef2069c8becb0b3641a0170057b371517e1236ef4d888f1455",
-    "us_gold_silver_later_regime": "d6c96b36744e862e1547eea458695f9dd073baefe1e13954a2f7657ca3e56d8f"
+    "us_gold_silver_later_regime": "d6c96b36744e862e1547eea458695f9dd073baefe1e13954a2f7657ca3e56d8f",
+    "us_fed_mbs_runoff_quarter": "7b5e77375ad3026ea3ec502df96344d0ebb3c08b3d405584113eae5f51220dd0"
   },
   "filing_event": {
     "sources": [
