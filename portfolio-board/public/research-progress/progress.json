@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T01:46:15.220991+08:00",
+  "updated_at": "2026-12-12T01:53:13.946314+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 萬洲豬肉價差同股對照",
+        "status": "snapshot",
+        "task": "萬洲00288季度豬肉價差，三檔費後勝同股近似實倉；去最佳持有段全負，篩退。"
+      },
       {
         "name": "港股 · 基石解禁同股對照",
         "status": "snapshot",
@@ -24941,7 +24946,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T01:46:16.515915+08:00",
+    "checked_at": "2026-12-12T01:53:15.278079+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25173,7 +25178,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T01:46:15.687375+08:00",
+    "checked_at": "2026-12-12T01:53:14.426754+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27386,7 +27391,8 @@
     "hk_02834_first_mark": "9a16853a4cf60afd6e25ae2df91aaa4fa135b4d0a3f9f3622bcf7fc3feb6efe6",
     "hk_02834_monthly_coverage": "a943097ebeccb50633d284210f36055055e00b9ff479437217303c2b00f1b656",
     "us_seer_latest_hurdle": "7395b7354ee4dffa37b216ac6cc9928484e32478898560191082c65b5744a963",
-    "hk_ipo_unlock_paired_window": "9759d5d5c1f942bfc41246398220f6b1d9ea06c56e1c0cc5e101d19e9bb2bbf2"
+    "hk_ipo_unlock_paired_window": "9759d5d5c1f942bfc41246398220f6b1d9ea06c56e1c0cc5e101d19e9bb2bbf2",
+    "hk_wh_pork_realized_exposure": "4d588a0752c3b44c08a4e4754e7ac2aa6ba3466cb1220ac2af050c37765150e0"
   },
   "filing_event": {
     "sources": [

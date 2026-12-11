@@ -7343,6 +7343,7 @@ def main():
         ('hk_02834_monthly_coverage', 'hk-02834-paper-monthly-20261212-v2699', '前向 · 02834月度覆蓋預檢'),
         ('us_seer_latest_hurdle', 'us-seer-tender-dec10-hurdle-20261212-v2700', '美股 · SEER回購盈虧門檻'),
         ('hk_ipo_unlock_paired_window', 'hk-ipo-unlock-paired-prewindow-20261212-v2701', '港股 · 基石解禁同股對照'),
+        ('hk_wh_pork_realized_exposure', 'hk-wh-pork-realized-exposure-20261212-v2702', '港股 · 萬洲豬肉價差同股對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
