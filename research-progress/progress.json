@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T04:51:06.683089+08:00",
+  "updated_at": "2026-12-12T05:04:03.051045+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 12月11日收盤取證",
+        "status": "snapshot",
+        "task": "美東12/11收盤已實取雙批。短債缺當日完整價及發行人更新，原帳記缺證；SCHB及EMXC尚未封存12/14意向。"
+      },
       {
         "name": "港股 · 特息獲批跨公司復算",
         "status": "snapshot",
@@ -25096,7 +25101,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T04:51:07.984761+08:00",
+    "checked_at": "2026-12-12T05:04:04.470534+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25328,7 +25333,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T04:51:07.166847+08:00",
+    "checked_at": "2026-12-12T05:04:03.554147+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27572,7 +27577,8 @@
     "us_copper_crowding_copx": "b282d48b1f117ea11262025029267bf24610028a1f102361a272e44205a1f265",
     "hk_reit_floating_debt": "3538affdbd39fc98426bfcb0e5aea2f7fbb664075e95ca47c2f035f4add5643b",
     "hk_chervon_confirmed_cash_distribution": "3ecbfc04f2243794cc0c72730c10364e7acd05dcfc2e765674de5facbba6b8d6",
-    "hk_confirmed_special_dividend_cohort": "59acfd5a1ef427c2191cfee157002957e2e919b092d8dab12e66f6557062c189"
+    "hk_confirmed_special_dividend_cohort": "59acfd5a1ef427c2191cfee157002957e2e919b092d8dab12e66f6557062c189",
+    "us_dec11_paper_receipts": "39785b47fc1a91ef2069c8becb0b3641a0170057b371517e1236ef4d888f1455"
   },
   "filing_event": {
     "sources": [
