@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T01:06:39.645512+08:00",
+  "updated_at": "2026-12-12T01:13:41.924157+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "港股 · 納指同窗費後對照",
+        "status": "snapshot",
+        "task": "02834同窗壓力費後兩萬檔勝高騰約124–145港元，三萬檔351–393港元；兩萬檔對03455差小，仍為單窗歷史。"
+      },
       {
         "name": "港股 · 納指同窗整手對照",
         "status": "snapshot",
@@ -24899,7 +24904,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T01:06:40.938622+08:00",
+    "checked_at": "2026-12-12T01:13:43.205315+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25131,7 +25136,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T01:06:40.125273+08:00",
+    "checked_at": "2026-12-12T01:13:42.384040+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27336,7 +27341,8 @@
     "us_short_credit_dec09_10_forward": "27aa095110a3331b20221abc12ded14abddce2c2b49a20b39bc8775f5d017cfc",
     "hk_03086_dec10_11_cash": "7a9e9c21cb74cf5945cb8eae618ede49bc108981f34874e988def4afcb9ba31c",
     "us_short_credit_14_cash": "dd31bc0767c67fd1cef662f45e81e151c60cfce80b139b6a6d35fe0db9f78f5c",
-    "hk_nasdaq_paired_capacity": "a1004f0ae47e5b9ff45b6801effea28554f6a52471015c52c4e742ebed4e4c29"
+    "hk_nasdaq_paired_capacity": "a1004f0ae47e5b9ff45b6801effea28554f6a52471015c52c4e742ebed4e4c29",
+    "hk_02834_03455_cost": "5817f200a9c69c5b94f0634c2623243d400726de65fdd2a1d7c5625c3980c1d2"
   },
   "filing_event": {
     "sources": [
