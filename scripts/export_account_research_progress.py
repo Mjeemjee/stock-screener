@@ -7371,6 +7371,7 @@ def main():
         ('hk_02834_first_print_robustness', 'hk-02834-first-print-robustness-20261212-v2720', '港股 · 02834 首筆容量'),
         ('hk_02834_rebased_risk', 'hk-02834-2022-rebased-risk-20261212-v2721', '港股 · 02834 歷史回撤壓力'),
         ('us_vix_vti_activity', 'us-vix-vti-2026-activity-20261212-v2722', '美股 · VIX 開關觸發檢驗'),
+        ('us_schb_bil_partial_open', 'us-schb-bil-partial-open-20261212-v2723', '前向 · SCHB／BIL 開盤分腿核對'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
