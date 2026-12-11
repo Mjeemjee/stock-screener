@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T01:19:46.108644+08:00",
+  "updated_at": "2026-12-12T01:26:45.559806+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "前向 · 02834首場預登記",
+        "status": "snapshot",
+        "task": "02834 12/14紙面首場事前意向已封；限價498.70，1／2／3萬為0／10／20股。待當日首筆取證，零成交。"
+      },
       {
         "name": "港股 · 納指非重疊窗費後",
         "status": "snapshot",
@@ -19779,6 +19784,13 @@
         "from": "2026-12-07T22:35:00+08:00",
         "until": "2026-12-07T22:35:05+08:00",
         "detail": "两张双源前收票已封。按 BZX、EDGX 的冻结顺序核验公开买卖盘，盘口旁证不计策略收益。"
+      },
+      {
+        "id": "hk-02834-dec14-close",
+        "title": "02834 首笔连续成交取证",
+        "from": "2026-12-14T16:30:00+08:00",
+        "until": "2026-12-15T09:30:00+08:00",
+        "detail": "盘前纸面意向已封存，盘后核首笔普通连续成交价格、份数和公司公告。"
       }
     ]
   },
@@ -24909,7 +24921,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T01:19:47.378622+08:00",
+    "checked_at": "2026-12-12T01:26:46.840916+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25141,7 +25153,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T01:19:46.573992+08:00",
+    "checked_at": "2026-12-12T01:26:46.039170+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27348,7 +27360,9 @@
     "us_short_credit_14_cash": "dd31bc0767c67fd1cef662f45e81e151c60cfce80b139b6a6d35fe0db9f78f5c",
     "hk_nasdaq_paired_capacity": "a1004f0ae47e5b9ff45b6801effea28554f6a52471015c52c4e742ebed4e4c29",
     "hk_02834_03455_cost": "5817f200a9c69c5b94f0634c2623243d400726de65fdd2a1d7c5625c3980c1d2",
-    "hk_02834_03455_2025_disjoint": "56a8d5bde683880df21cc596647d97a029472b3c019cda26053de67b687f98f2"
+    "hk_02834_03455_2025_disjoint": "56a8d5bde683880df21cc596647d97a029472b3c019cda26053de67b687f98f2",
+    "hk_02834_static_forward": "d47ef22abed852aea91d1bab7619d7b5a68b4078bedd837f99ac57a49448dfcd",
+    "hk_02834_static_intent": "97e7eaa2b5b0724298c983b8ea1bc8b4e934d830d6af08c336747a532a3f80f6"
   },
   "filing_event": {
     "sources": [
