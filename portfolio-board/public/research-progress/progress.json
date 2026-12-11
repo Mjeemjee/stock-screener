@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T04:24:00.225832+08:00",
+  "updated_at": "2026-12-12T04:28:56.686551+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 銅期貨倉位反向擇時",
+        "status": "snapshot",
+        "task": "CFTC銅期貨低倉反向COPX開發段毛虧7.54%，同平均敞口盈利7.00%，按原計劃淘汰。"
+      },
       {
         "name": "美股 · EMXC 2025台韓對照",
         "status": "snapshot",
@@ -25076,7 +25081,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T04:24:01.637826+08:00",
+    "checked_at": "2026-12-12T04:28:58.375564+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25308,7 +25313,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T04:24:00.722563+08:00",
+    "checked_at": "2026-12-12T04:28:57.323199+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27548,7 +27553,8 @@
     "us_schb_bil_2020_crisis": "66b4bc2a3a19bb7ef9ff9108e3872f082d1c319dc811396330fe74b9cecec90b",
     "us_emxc_flkr_q2_concentration": "f3e708695d82cafd7aa2ec217c2c508e5a41bd7ba740a794a806df65179bf7e8",
     "us_emxc_symmetric_preopen": "6a814da228ec18df581a12f46e0faddab6c47e1909e04dbf0485789c9016d6b3",
-    "us_emxc_2025_country_match": "5d4d36bdea40becae969794dd659fb00b7aacb7ed5d61692744401ee17fff08d"
+    "us_emxc_2025_country_match": "5d4d36bdea40becae969794dd659fb00b7aacb7ed5d61692744401ee17fff08d",
+    "us_copper_crowding_copx": "b282d48b1f117ea11262025029267bf24610028a1f102361a272e44205a1f265"
   },
   "filing_event": {
     "sources": [

@@ -7377,6 +7377,7 @@ def main():
         ('us_emxc_flkr_q2_concentration', 'us-emxc-flkr-q2-concentration-20261212-v2726', '美股 · EMXC第二季收益集中度'),
         ('us_emxc_symmetric_preopen', 'us-emxc-symmetric-preopen-20261212-v2727', '美股 · EMXC與台韓對照同時鎖量'),
         ('us_emxc_2025_country_match', 'us-emxc-2025-country-match-20261212-v2728', '美股 · EMXC 2025台韓對照'),
+        ('us_copper_crowding_copx', 'us-copper-crowding-copx-20261212-v2729', '美股 · 銅期貨倉位反向擇時'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
