@@ -7368,6 +7368,7 @@ def main():
         ('us_qqq_qqqm_relative_nav', 'us-qqq-qqqm-relative-nav-20261212-v2717', '美股 · QQQ／QQQM 季末折價'),
         ('us_dws_muni_liquidation_compare', 'us-dws-liquidation-muni-comparator-20261212-v2718', '美股 · 市政債清算同窗比較'),
         ('hk_green_bond_maturity', 'hk-retail-green-bond-maturity-20261212-v2719', '港股 · 零售綠債末九十日'),
+        ('hk_02834_first_print_robustness', 'hk-02834-first-print-robustness-20261212-v2720', '港股 · 02834 首筆容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
