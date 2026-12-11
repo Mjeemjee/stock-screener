@@ -7366,6 +7366,7 @@ def main():
         ('us_emxc_wide_preopen', 'us-emxc-wide-preopen-20261212-v2715', '美股 · EMXC 精確前收寬查'),
         ('dashboard_hash_streaming', 'dashboard-hash-streaming-20261212-v2716', '研究流程 · 網頁驗簽分塊讀取'),
         ('us_qqq_qqqm_relative_nav', 'us-qqq-qqqm-relative-nav-20261212-v2717', '美股 · QQQ／QQQM 季末折價'),
+        ('us_dws_muni_liquidation_compare', 'us-dws-liquidation-muni-comparator-20261212-v2718', '美股 · 市政債清算同窗比較'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
