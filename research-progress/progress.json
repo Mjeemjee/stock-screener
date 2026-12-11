@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T05:04:03.051045+08:00",
+  "updated_at": "2026-12-12T05:11:00.431807+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 金銀輪換後續歷史",
+        "status": "snapshot",
+        "task": "金銀輪換接續2025Q4至2026/11，12格費後淨虧並落後全BIL；即使漏唯一換腿仍輸。"
+      },
       {
         "name": "美股 · 12月11日收盤取證",
         "status": "snapshot",
@@ -25101,7 +25106,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T05:04:04.470534+08:00",
+    "checked_at": "2026-12-12T05:11:01.746899+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25333,7 +25338,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T05:04:03.554147+08:00",
+    "checked_at": "2026-12-12T05:11:00.911267+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27578,7 +27583,8 @@
     "hk_reit_floating_debt": "3538affdbd39fc98426bfcb0e5aea2f7fbb664075e95ca47c2f035f4add5643b",
     "hk_chervon_confirmed_cash_distribution": "3ecbfc04f2243794cc0c72730c10364e7acd05dcfc2e765674de5facbba6b8d6",
     "hk_confirmed_special_dividend_cohort": "59acfd5a1ef427c2191cfee157002957e2e919b092d8dab12e66f6557062c189",
-    "us_dec11_paper_receipts": "39785b47fc1a91ef2069c8becb0b3641a0170057b371517e1236ef4d888f1455"
+    "us_dec11_paper_receipts": "39785b47fc1a91ef2069c8becb0b3641a0170057b371517e1236ef4d888f1455",
+    "us_gold_silver_later_regime": "d6c96b36744e862e1547eea458695f9dd073baefe1e13954a2f7657ca3e56d8f"
   },
   "filing_event": {
     "sources": [
