@@ -7373,6 +7373,7 @@ def main():
         ('us_vix_vti_activity', 'us-vix-vti-2026-activity-20261212-v2722', '美股 · VIX 開關觸發檢驗'),
         ('us_schb_bil_partial_open', 'us-schb-bil-partial-open-20261212-v2723', '前向 · SCHB／BIL 開盤分腿核對'),
         ('us_short_credit_dec10_carry_gap', 'us-short-credit-dec10-carry-gap-20261212-v2724', '前向 · 短債第14場成本歸因'),
+        ('us_schb_bil_2020_crisis', 'us-schb-bil-2020-crisis-20261212-v2725', '美股 · SCHB／BIL 2020壓力'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
