@@ -7337,6 +7337,7 @@ def main():
         ('us_short_credit_14_cash', 'us-short-credit-fourteen-session-parity-20261212-v2692', '前向 · 短債與同幣現金比較'),
         ('hk_nasdaq_paired_capacity', 'hk-nasdaq-counter-paired-capacity-20261212-v2693', '港股 · 納指同窗整手對照'),
         ('hk_02834_03455_cost', 'hk-02834-03455-after-cost-20261212-v2695', '港股 · 納指同窗費後對照'),
+        ('hk_02834_03455_2025_disjoint', 'hk-02834-03455-disjoint-2025-20261212-v2696', '港股 · 納指非重疊窗費後'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
