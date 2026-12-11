@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T02:11:46.071802+08:00",
+  "updated_at": "2026-12-12T02:20:22.182642+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,16 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · GLD／GLDM 同黃金價差",
+        "status": "snapshot",
+        "task": "黃金同敞口八季零觸發；最深3.80bp，三萬25%倉樂觀毛HK$2.85，低於單票費。"
+      },
+      {
+        "name": "美股 · 降級債 FALN 同觸發比較",
+        "status": "snapshot",
+        "task": "FALN同一2025Q2觸發毛+2.84%，輸ANGL與HYG；費後三檔均輸普通高收益債。"
+      },
       {
         "name": "港股 · REIT 兩檔實派收益率差",
         "status": "snapshot",
@@ -24961,7 +24971,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T02:11:47.369001+08:00",
+    "checked_at": "2026-12-12T02:20:23.576797+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25193,7 +25203,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T02:11:46.522077+08:00",
+    "checked_at": "2026-12-12T02:20:22.716212+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27410,7 +27420,9 @@
     "hk_wh_pork_realized_exposure": "4d588a0752c3b44c08a4e4754e7ac2aa6ba3466cb1220ac2af050c37765150e0",
     "us_schb_bil_distribution_clock": "42c28adc5cdc4007d994941a7a3ad6b76aca945ee0f3d1fb94ea2f80eba9983d",
     "hk_02823_five_session_auction": "388f3e529fe424dcd1870b2bad0c6f7f472ce2c8659f03af861c4ffec408ab78",
-    "hk_reit_paid_yield_spread": "be165c3a8713e894674bf1ccea233a00c2375ba32988e7d40ee007a85254f7f8"
+    "hk_reit_paid_yield_spread": "be165c3a8713e894674bf1ccea233a00c2375ba32988e7d40ee007a85254f7f8",
+    "us_faln_same_trigger": "3334a4e439477fc6009cede8ae92faeb3cbb355b16cb421ab01de9157ffca8b7",
+    "us_gold_fund_relative_gap": "0e83b7c53290746bfc7988fb508094ed7306a382bf61b9948d89fa79e9124dc3"
   },
   "filing_event": {
     "sources": [
