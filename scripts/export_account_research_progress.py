@@ -7351,6 +7351,8 @@ def main():
         ('us_gold_fund_relative_gap', 'us-gold-fund-relative-gap-20261212-v2707', '美股 · GLD／GLDM 同黃金價差'),
         ('us_schb_bil_first_close', 'us-schb-bil-first-close-20261212-v2708', '美股 · SCHB／BIL 首場日終估值'),
         ('us_schb_bil_hkd_fund_clock', 'us-schb-bil-hkd-fund-clock-20261212-v2709', '美股 · SCHB／BIL 港元貨基同起點'),
+        ('us_broker_credit_state_change', 'us-broker-credit-state-change-20261212-v2710', '美股 · 保證金總額低換手'),
+        ('us_vxf_relative_rebound', 'us-vxf-relative-rebound-20261212-v2711', '美股 · VXF 相對反彈'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
