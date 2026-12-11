@@ -7345,6 +7345,7 @@ def main():
         ('hk_ipo_unlock_paired_window', 'hk-ipo-unlock-paired-prewindow-20261212-v2701', '港股 · 基石解禁同股對照'),
         ('hk_wh_pork_realized_exposure', 'hk-wh-pork-realized-exposure-20261212-v2702', '港股 · 萬洲豬肉價差同股對照'),
         ('us_schb_bil_distribution_clock', 'us-schb-bil-distribution-clock-20261212-v2703', '美股 · SCHB／BIL 首月分派權益'),
+        ('hk_02823_five_session_auction', 'hk-02823-five-session-auction-20261212-v2704', '港股 · A50 五場開盤競價容量'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
