@@ -7333,6 +7333,7 @@ def main():
         ('hk_a50_session_return_spread', 'hk-a50-session-return-spread-20261210-v2688', '港股 · A50 日內與隔夜因子'),
         ('us_dec09_close_source_clock', 'us-schb-bil-budget-clock-20261210-v2687', '前向 · 美股收盤源時鐘'),
         ('us_short_credit_dec09_10_forward', 'us-short-credit-dec09-10-forward-20261212-v2690', '前向 · 美股短債紙面續記'),
+        ('hk_03086_dec10_11_cash', 'hk-03086-dec10-11-cash-20261212-v2691', '港股 · 03086公開現金覆核'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
