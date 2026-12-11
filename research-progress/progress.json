@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T03:17:25.496248+08:00",
+  "updated_at": "2026-12-12T03:23:51.908920+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · 市政債清算同窗比較",
+        "status": "snapshot",
+        "task": "市政債清算KSM勝同期MUB、首場僅小勝現金；同發行人KTF三檔落後兩基準。兩案缺入場前近時NAV，暫不納入紙面。"
+      },
       {
         "name": "美股 · QQQ／QQQM 季末折價",
         "status": "snapshot",
@@ -25021,7 +25026,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T03:17:26.765794+08:00",
+    "checked_at": "2026-12-12T03:23:53.201429+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25253,7 +25258,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T03:17:25.952459+08:00",
+    "checked_at": "2026-12-12T03:23:52.387421+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27482,7 +27487,8 @@
     "us_emxc_live_open_feed_check": "a242cc8d9d9c1bf35dc3b2a0f44242d53297eb48f9e75962fc6ef8e96bbc3486",
     "us_emxc_wide_preopen": "fafc10f55552994e2d97aafdd43f7e009aeb72a03c711f15df4a1828ac69664d",
     "dashboard_hash_streaming": "2bb9e898bd05182e49ae68a71e11f610aa2bb4d8ac4092ba2828ce75337e0303",
-    "us_qqq_qqqm_relative_nav": "e5524b23c6b7372134267f4baf08fe8d2b9d953431808b6f634969241a43f80e"
+    "us_qqq_qqqm_relative_nav": "e5524b23c6b7372134267f4baf08fe8d2b9d953431808b6f634969241a43f80e",
+    "us_dws_muni_liquidation_compare": "ba7a9c41ce5dafb27d826922e28ae136c653264b6e43e579cc546231e13c36e6"
   },
   "filing_event": {
     "sources": [
