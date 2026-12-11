@@ -7341,6 +7341,8 @@ def main():
         ('hk_02834_static_forward', 'hk-02834-static-forward-20261212-v2697', '前向 · 02834首場預登記'),
         ('hk_02834_first_mark', 'hk-02834-forward-valuation-20261212-v2698', '前向 · 02834首日估值預檢'),
         ('hk_02834_monthly_coverage', 'hk-02834-paper-monthly-20261212-v2699', '前向 · 02834月度覆蓋預檢'),
+        ('us_seer_latest_hurdle', 'us-seer-tender-dec10-hurdle-20261212-v2700', '美股 · SEER回購盈虧門檻'),
+        ('hk_ipo_unlock_paired_window', 'hk-ipo-unlock-paired-prewindow-20261212-v2701', '港股 · 基石解禁同股對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
