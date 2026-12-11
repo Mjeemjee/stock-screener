@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T02:27:31.094387+08:00",
+  "updated_at": "2026-12-12T02:33:29.036016+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · SCHB／BIL 港元貨基同起點",
+        "status": "snapshot",
+        "task": "高騰12/11雙源11.74057；美股晚於港幣貨基截止，同步申購首收盤不計貨基收益；富途資格待核。"
+      },
       {
         "name": "美股 · SCHB／BIL 首場日終估值",
         "status": "snapshot",
@@ -24976,7 +24981,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T02:27:32.348212+08:00",
+    "checked_at": "2026-12-12T02:33:30.378628+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25208,7 +25213,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T02:27:31.527201+08:00",
+    "checked_at": "2026-12-12T02:33:29.534731+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27428,7 +27433,8 @@
     "hk_reit_paid_yield_spread": "be165c3a8713e894674bf1ccea233a00c2375ba32988e7d40ee007a85254f7f8",
     "us_faln_same_trigger": "3334a4e439477fc6009cede8ae92faeb3cbb355b16cb421ab01de9157ffca8b7",
     "us_gold_fund_relative_gap": "0e83b7c53290746bfc7988fb508094ed7306a382bf61b9948d89fa79e9124dc3",
-    "us_schb_bil_first_close": "40b8c0de3f9899ce210aa7cb0e97ff2b3c21ddfd132cdde78163f709707ad256"
+    "us_schb_bil_first_close": "40b8c0de3f9899ce210aa7cb0e97ff2b3c21ddfd132cdde78163f709707ad256",
+    "us_schb_bil_hkd_fund_clock": "758bae26ac22f32004fb96460516d40d7c3fdc7494a7bddad7978dbbc5a816db"
   },
   "filing_event": {
     "sources": [
