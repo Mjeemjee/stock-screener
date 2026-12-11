@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T03:12:29.099555+08:00",
+  "updated_at": "2026-12-12T03:17:25.496248+08:00",
   "market_data_through": "2026-11-18",
   "activity": {
     "status": "checking",
@@ -9016,6 +9016,11 @@
     "source_status": "LIMITED_GROSS_RIGHTS_DIAGNOSTIC_DATA_ONLY",
     "scope": "港美个股及普通非杠杆ETF；持续研究与原03086／SGOV纸面并行。",
     "owners": [
+      {
+        "name": "美股 · QQQ／QQQM 季末折價",
+        "status": "snapshot",
+        "task": "QQQ／QQQM 11個季末最大相對折價5.47基點；三檔最佳修復僅HK$2.74／5.47／8.21，低於基礎兩票HK$31.04，三檔均篩退。"
+      },
       {
         "name": "研究流程 · 網頁驗簽分塊讀取",
         "status": "snapshot",
@@ -25016,7 +25021,7 @@
     "activation_utc": "2026-11-17T11:29:30.611908+00:00",
     "first_session": "2026-11-17",
     "source_quote_through": "2026-11-17",
-    "checked_at": "2026-12-12T03:12:30.488573+08:00",
+    "checked_at": "2026-12-12T03:17:26.765794+08:00",
     "accounts": [
       {
         "id": "HKD20000_base",
@@ -25248,7 +25253,7 @@
     "root_receipt_sha256": "8f987347a237abe84e3d6e65c6022d859af1d330b360ddb7b86ad359cdaa59e1"
   },
   "paper": {
-    "checked_at": "2026-12-12T03:12:29.638429+08:00",
+    "checked_at": "2026-12-12T03:17:25.952459+08:00",
     "activation_utc": "2026-11-16T13:37:03.450249+00:00",
     "first_forward_session": "2026-11-17",
     "account_count": 4,
@@ -27476,7 +27481,8 @@
     "us_emxc_korea_integer_match": "08f062fed5091ffee2ce09d82f7dc0ae8786ac2c3da4cfd483ea00b497b3d60b",
     "us_emxc_live_open_feed_check": "a242cc8d9d9c1bf35dc3b2a0f44242d53297eb48f9e75962fc6ef8e96bbc3486",
     "us_emxc_wide_preopen": "fafc10f55552994e2d97aafdd43f7e009aeb72a03c711f15df4a1828ac69664d",
-    "dashboard_hash_streaming": "2bb9e898bd05182e49ae68a71e11f610aa2bb4d8ac4092ba2828ce75337e0303"
+    "dashboard_hash_streaming": "2bb9e898bd05182e49ae68a71e11f610aa2bb4d8ac4092ba2828ce75337e0303",
+    "us_qqq_qqqm_relative_nav": "e5524b23c6b7372134267f4baf08fe8d2b9d953431808b6f634969241a43f80e"
   },
   "filing_event": {
     "sources": [
