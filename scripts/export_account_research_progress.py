@@ -36,7 +36,14 @@ TENDER_EXECUTION=MINING/'acceptance/US-ISSUER-TENDER-EXECUTION-v279-ROOT-v1.json
 TENDER_BROKER=MINING/'acceptance/US-ISSUER-TENDER-BROKER-FIRST-v283-ROOT-v1.json'
 OUT=ROOT/'portfolio-board/public/research-progress'
 def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
-def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def digest(path):
+    with path.open('rb') as source:
+        block = source.read(256 * 1024)
+        checksum = hashlib.sha256(block)
+        if len(block) == 256 * 1024:
+            for block in iter(lambda: source.read(256 * 1024), b''):
+                checksum.update(block)
+    return checksum.hexdigest()
 def clean(text):return re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',text).replace('`','').replace('**','').strip()
 
 
@@ -7357,6 +7364,7 @@ def main():
         ('us_emxc_korea_integer_match', 'us-emxc-korea-integer-match-20261212-v2713', '美股 · EMXC 低價韓股同敞口'),
         ('us_emxc_live_open_feed_check', 'us-emxc-live-open-feed-check-20261212-v2714', '美股 · EMXC 盤中開盤來源'),
         ('us_emxc_wide_preopen', 'us-emxc-wide-preopen-20261212-v2715', '美股 · EMXC 精確前收寬查'),
+        ('dashboard_hash_streaming', 'dashboard-hash-streaming-20261212-v2716', '研究流程 · 網頁驗簽分塊讀取'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
