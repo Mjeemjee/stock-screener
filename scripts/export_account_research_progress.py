@@ -7376,6 +7376,7 @@ def main():
         ('us_schb_bil_2020_crisis', 'us-schb-bil-2020-crisis-20261212-v2725', '美股 · SCHB／BIL 2020壓力'),
         ('us_emxc_flkr_q2_concentration', 'us-emxc-flkr-q2-concentration-20261212-v2726', '美股 · EMXC第二季收益集中度'),
         ('us_emxc_symmetric_preopen', 'us-emxc-symmetric-preopen-20261212-v2727', '美股 · EMXC與台韓對照同時鎖量'),
+        ('us_emxc_2025_country_match', 'us-emxc-2025-country-match-20261212-v2728', '美股 · EMXC 2025台韓對照'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
