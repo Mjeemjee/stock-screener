@@ -7381,6 +7381,7 @@ def main():
         ('hk_reit_floating_debt', 'hk-reit-floating-debt-20261212-v2730', '港股 · REIT浮息傳導'),
         ('hk_chervon_confirmed_cash_distribution', 'hk-chervon-confirmed-cash-distribution-20261212-v2731', '港股 · 泉峰特息確認後的成本'),
         ('hk_confirmed_special_dividend_cohort', 'hk-confirmed-special-dividend-cohort-20261212-v2732', '港股 · 特息獲批跨公司復算'),
+        ('us_dec11_paper_receipts', 'us-dec11-paper-receipts-20261212-v2733', '美股 · 12月11日收盤取證'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
