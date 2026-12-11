@@ -7339,6 +7339,7 @@ def main():
         ('hk_02834_03455_cost', 'hk-02834-03455-after-cost-20261212-v2695', '港股 · 納指同窗費後對照'),
         ('hk_02834_03455_2025_disjoint', 'hk-02834-03455-disjoint-2025-20261212-v2696', '港股 · 納指非重疊窗費後'),
         ('hk_02834_static_forward', 'hk-02834-static-forward-20261212-v2697', '前向 · 02834首場預登記'),
+        ('hk_02834_first_mark', 'hk-02834-forward-valuation-20261212-v2698', '前向 · 02834首日估值預檢'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
