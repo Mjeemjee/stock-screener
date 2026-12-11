@@ -7356,6 +7356,7 @@ def main():
         ('hk_ccb_ah_funded_cash', 'hk-ccb-ah-funded-cash-benchmark-20261212-v2712', '港股 · 建行 A／H 有息現金對照'),
         ('us_emxc_korea_integer_match', 'us-emxc-korea-integer-match-20261212-v2713', '美股 · EMXC 低價韓股同敞口'),
         ('us_emxc_live_open_feed_check', 'us-emxc-live-open-feed-check-20261212-v2714', '美股 · EMXC 盤中開盤來源'),
+        ('us_emxc_wide_preopen', 'us-emxc-wide-preopen-20261212-v2715', '美股 · EMXC 精確前收寬查'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
