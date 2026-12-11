@@ -7349,6 +7349,7 @@ def main():
         ('hk_reit_paid_yield_spread', 'hk-reit-paid-yield-spread-20261212-v2705', '港股 · REIT 兩檔實派收益率差'),
         ('us_faln_same_trigger', 'us-faln-same-trigger-20261212-v2706', '美股 · 降級債 FALN 同觸發比較'),
         ('us_gold_fund_relative_gap', 'us-gold-fund-relative-gap-20261212-v2707', '美股 · GLD／GLDM 同黃金價差'),
+        ('us_schb_bil_first_close', 'us-schb-bil-first-close-20261212-v2708', '美股 · SCHB／BIL 首場日終估值'),
     )
     for key, folder, title in avuv_evidence_updates:
         gate_name = 'WEBSITE-GATE-v2.json' if key == 'hk_director_market_buy' else 'WEBSITE-GATE-v1.json'
