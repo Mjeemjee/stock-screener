@@ -1,4 +1,4 @@
-import { RollingSr, nearestBelow } from '../srLevels'
+import { RollingSr } from '../srLevels'
 import { sma } from '../engine'
 import type { StrategyModule } from '../types'
 
@@ -27,23 +27,27 @@ export const strategy: StrategyModule = {
     const avgV = sma(vols, 20)
     const entries = new Array<boolean>(n).fill(false)
     const exits = new Array<boolean>(n).fill(false)
+    let brokenResistance: number | null = null
     for (let i = 1; i < n; i++) {
-      const levels = sr.at(i)
-      if (levels.length === 0) continue
       const b = bars[i]
       const pc = bars[i - 1].c
+      if (brokenResistance != null && b.c < brokenResistance) {
+        exits[i] = true
+        brokenResistance = null
+      }
       // 入场：昨日收盘 ≤ 区带上沿、今日收盘 > 区带上沿（上穿），且放量
-      let entry = false
-      for (const l of levels) {
+      let resistance: number | null = null
+      for (const l of sr.at(i)) {
         if (l.kind !== 'resistance') continue
-        if (pc <= l.upper && b.c > l.upper) {
-          if (avgV[i] == null || vols[i] > avgV[i]! * p.volMult) { entry = true; break }
+        if (pc <= l.upper && b.c > l.upper && avgV[i] != null &&
+          vols[i] > 0 && vols[i] >= avgV[i]! * p.volMult) {
+          resistance = Math.max(resistance ?? l.price, l.price)
         }
       }
-      entries[i] = entry
-      // 出场：回落失守最近下方支撑（突破后的原阻力位已翻转为支撑）
-      const below = nearestBelow(levels, b.c)
-      if (below && b.c < below.price) exits[i] = true
+      if (resistance != null) {
+        entries[i] = true
+        brokenResistance = resistance
+      }
     }
     return { entries, exits }
   },

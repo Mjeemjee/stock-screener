@@ -1,0 +1,184 @@
+import type { Basket, TrackingData } from '@/types/tracking'
+import { validationGroups } from './validation'
+
+type TrackingInput = Pick<TrackingData, 'archives' | 'evaluations'> | null | undefined
+interface AttributionFilter {
+  strategyId: string
+  market: string
+  horizon: number
+  version?: string
+}
+
+export const CAPITAL_AMOUNTS = [10000, 20000, 30000] as const
+export const BASKET_SIZES = [3, 5, 10] as const
+export const USD_HKD = 7.80
+export const HK_ROUND_TRIP_MINIMUM = 36
+const US_SIDE_MINIMUM = 1.99
+const US_CLEARING_PER_SHARE = 0.003
+
+type Holding = Basket['holdings'][number]
+type SettledHolding = Holding & { return_pct: number }
+type ContributionGroup = 'added' | 'dropped' | 'overlap'
+export interface Contribution {
+  group: ContributionGroup
+  entryDate: number
+  code: string
+  netPct: number
+  contributionPp: number
+}
+
+const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
+const positivePrice = (value: unknown): value is number => finite(value) && value > 0
+
+function positions(basket: Basket | undefined) {
+  if (basket?.complete !== true || !finite(basket.return_pct) || basket.count < 1 ||
+    basket.known_count !== basket.count || !Array.isArray(basket.holdings) ||
+    basket.holdings.length !== basket.count) return null
+
+  const result = new Map<string, SettledHolding>()
+  for (const holding of basket.holdings) {
+    if (!holding?.code || result.has(holding.code) || !finite(holding.return_pct) ||
+      !['matured', 'no_trade'].includes(holding.status)) return null
+    result.set(holding.code, { ...holding, return_pct: holding.return_pct })
+  }
+  return result
+}
+
+function matchingGroup(data: TrackingInput, { strategyId, market, horizon, version }: AttributionFilter) {
+  if (!data) return undefined
+  return validationGroups(data).groups.find(group => group.strategy === strategyId &&
+    group.market === market && group.horizon === horizon && (version === undefined || group.version === version))
+}
+
+export function computeRerankAttribution(data: TrackingInput, filter: AttributionFilter) {
+  const group = matchingGroup(data, filter)
+  const totals = { added: 0, dropped: 0, overlap: 0 }
+  const details: Contribution[] = []
+  let maturePeriods = 0
+  let changedPeriods = 0
+
+  for (const { row, entry } of group?.periods ?? []) {
+    if (!row.entry_date || !row.exit_date) continue
+    const selected = positions(row.baskets?.selected)
+    const original = positions(row.baskets?.original)
+    if (!selected || !original) continue
+    maturePeriods++
+    let changed = false
+
+    for (const holding of selected.values()) {
+      const prior = original.get(holding.code)
+      const contributionPp = holding.return_pct / selected.size - (prior ? prior.return_pct / original.size : 0)
+      const category = prior ? 'overlap' : 'added'
+      totals[category] += contributionPp
+      details.push({ group: category, entryDate: entry, code: holding.code, netPct: holding.return_pct, contributionPp })
+      if (!prior) changed = true
+    }
+    for (const holding of original.values()) {
+      if (selected.has(holding.code)) continue
+      const contributionPp = -holding.return_pct / original.size
+      totals.dropped += contributionPp
+      details.push({ group: 'dropped', entryDate: entry, code: holding.code, netPct: holding.return_pct, contributionPp })
+      changed = true
+    }
+    if (changed) changedPeriods++
+  }
+
+  const addedPp = maturePeriods ? totals.added / maturePeriods : null
+  const droppedPp = maturePeriods ? totals.dropped / maturePeriods : null
+  const overlapPp = maturePeriods ? totals.overlap / maturePeriods : null
+  const order = (a: Contribution, b: Contribution) => a.entryDate - b.entryDate || a.code.localeCompare(b.code)
+  return {
+    version: group?.version, maturePeriods, changedPeriods, hasRerankDiff: changedPeriods > 0,
+    addedPp, droppedPp, overlapPp,
+    totalPp: maturePeriods ? (totals.added + totals.dropped + totals.overlap) / maturePeriods : null,
+    topPositive: details.filter(item => item.contributionPp > 0)
+      .sort((a, b) => b.contributionPp - a.contributionPp || order(a, b)).slice(0, 3),
+    topNegative: details.filter(item => item.contributionPp < 0)
+      .sort((a, b) => a.contributionPp - b.contributionPp || order(a, b)).slice(0, 3),
+  }
+}
+
+export interface SmallCapitalFilter extends AttributionFilter {
+  capitalHkd: (typeof CAPITAL_AMOUNTS)[number]
+  topN: (typeof BASKET_SIZES)[number]
+}
+
+const cents = (value: number) => Math.round((value + value * Number.EPSILON) * 100) / 100
+
+// M4 fixed-plan model. Each entry/exit is a single order.
+function usOrderFees(shares: number, price: number, sell = false) {
+  const notional = shares * price
+  const cap = notional * 0.005
+  const commission = Math.max(0.99, Math.min(cap, shares * 0.0049))
+  const platform = Math.max(1, Math.min(cap, shares * 0.005))
+  const clearing = cents(shares * US_CLEARING_PER_SHARE)
+  const cat = cents(shares * 0.000003)
+  const sec = sell ? Math.max(0.01, cents(notional * 0.0000206)) : 0
+  const taf = sell ? Math.min(9.79, Math.max(0.01, cents(shares * 0.000195))) : 0
+  return cents(commission) + cents(platform) + clearing + cat + sec + taf
+}
+
+function affordableShares(price: number, budget: number) {
+  let low = 0
+  // Clearing rounds to cents, so 0.005 USD of headroom preserves the upper bound.
+  let high = Math.floor((budget + 0.005) / (price + US_CLEARING_PER_SHARE))
+  while (low < high) {
+    const shares = Math.floor((low + high + 1) / 2)
+    if (shares * price + usOrderFees(shares, price) <= budget + budget * Number.EPSILON) low = shares
+    else high = shares - 1
+  }
+  return low
+}
+
+export function simulateSmallCapital(data: TrackingInput, filter: SmallCapitalFilter) {
+  const { market, capitalHkd, topN } = filter
+  const group = matchingGroup(data, filter)
+  const lotSizeUnavailable = market === 'HK'
+  const capitalUsd = capitalHkd / USD_HKD
+  let maturePeriods = 0
+  let replayedPeriods = 0
+  let boughtSlots = 0
+  let fullyBoughtPeriods = 0
+  let deployed = 0
+  let gross = 0
+  let fees = 0
+
+  for (const { row } of group?.periods ?? []) {
+    if (!row.entry_date || !row.exit_date) continue
+    const selected = positions(row.baskets?.selected)
+    if (!selected) continue
+    maturePeriods++
+    if (lotSizeUnavailable) continue
+
+    const holdings = [...selected.values()].slice(0, topN)
+    if (holdings.some(h => h.status !== 'no_trade' && (!positivePrice(h.entry_price) || !positivePrice(h.exit_price)))) continue
+    replayedPeriods++
+    let bought = 0
+    for (const holding of holdings) {
+      if (holding.status === 'no_trade') continue
+      const entry = holding.entry_price!
+      const exit = holding.exit_price!
+      const shares = affordableShares(entry, capitalUsd / topN)
+      if (!shares) continue
+      bought++
+      deployed += shares * entry
+      gross += shares * (exit - entry)
+      fees += usOrderFees(shares, entry) + usOrderFees(shares, exit, true)
+    }
+    boughtSlots += bought
+    if (bought === topN) fullyBoughtPeriods++
+  }
+
+  const rate = (dollars: number) => replayedPeriods ? dollars / capitalUsd / replayedPeriods * 100 : null
+  return {
+    version: group?.version, maturePeriods, replayedPeriods, lotSizeUnavailable,
+    fixedFeeLowerBoundPp: lotSizeUnavailable ? HK_ROUND_TRIP_MINIMUM * topN / capitalHkd * 100 : null,
+    buyablePct: replayedPeriods ? boughtSlots / (replayedPeriods * topN) * 100 : null,
+    fullyBoughtPeriods: replayedPeriods ? fullyBoughtPeriods : null,
+    deploymentPct: rate(deployed),
+    fixedFeeDragPp: rate(boughtSlots * 2 * US_SIDE_MINIMUM),
+    totalFeeDragPp: rate(fees),
+    grossReturnPct: rate(gross),
+    netReturnPct: rate(gross - fees),
+  }
+}

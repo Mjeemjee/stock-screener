@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import LabTabs from '@/components/LabTabs'
+import LabCountdown from '@/components/LabCountdown'
 import { Link } from 'react-router'
 import { Check, Clock3, Download, ExternalLink, GitFork, RefreshCw, X } from 'lucide-react'
 import { Bar, BarChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -7,6 +8,7 @@ import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
 import { useLab } from '@/hooks/useLab'
 import { formatNumber, scanTimeInfo } from '@/lib/screener'
+import { labCountdown } from '@/lib/ops'
 import type { LabData, LabTrial } from '@/types/lab'
 
 const STATUS = { testing: '验证中', review: '待晋级审核', rejected: '已淘汰', approved: '已批准', paused: '已暂停' }
@@ -50,6 +52,9 @@ function Detail({ trial, data }: { trial: LabTrial; data: LabData }) {
       <div><dt className="text-xs text-muted-foreground">最差单期收益</dt><dd className="mt-1 tnum">{metric(values?.worst_period_pct, '%')}</dd></div>
       <div><dt className="text-xs text-muted-foreground">非重叠配对样本</dt><dd className="mt-1 tnum">{values?.independent ?? 0}</dd></div>
     </dl>
+    <div className="mt-4 max-w-md">
+      <LabCountdown name={trial.name} countdown={labCountdown(trial, data.policy)} showProgress={trial.status === 'testing'} />
+    </div>
     <p className="mt-4 text-sm leading-relaxed">{trial.hypothesis}</p>
     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{trial.expected}</p>
     <div className="mt-5">
@@ -109,7 +114,29 @@ export default function StrategyLab() {
         </div>)}</div>
       </section>
       <section><h2 className="text-sm font-semibold">实验分支</h2>
-        {!trials.length ? <div className="border-b py-8 text-sm text-muted-foreground">{data.trials.length ? '当前条件下没有实验。' : '尚未生成分支。母策略达到探索门槛后，下一轮自动创建实验。'}<Link to="/tracking" className="ml-2 text-primary underline underline-offset-4">查看收益追踪</Link></div> : <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[600px] text-left text-xs"><thead className="border-b text-muted-foreground"><tr>{['分支 / 世代', '市场', '状态', '到期 / 配对', '配对改善', '最差单期'].map(label => <th key={label} className="whitespace-nowrap p-2 font-normal">{label}</th>)}</tr></thead><tbody>{trials.map(trial => <tr key={trial.id} className={`border-b ${trial.id === selectedTrial?.id ? 'bg-muted/50' : ''}`}><td className="p-2"><button onClick={() => setSelectedId(trial.id)} aria-label={`查看实验 ${trial.id}`} className="text-left text-primary hover:underline"><span className="flex items-center gap-1"><GitFork className="h-3 w-3" />{trial.name}</span><span className="mt-1 block text-[10px] text-muted-foreground">第 {trial.generation} 代 · {trial.id.slice(-6)}</span></button></td><td className="p-2">{trial.market}</td><td className="whitespace-nowrap p-2">{STATUS[trial.status]}</td><td className="p-2 tnum">{trial.metrics?.due ?? 0} / {trial.metrics?.paired ?? 0}</td><td className="whitespace-nowrap p-2 tnum">{metric(trial.metrics?.mean_delta_pp)}</td><td className="whitespace-nowrap p-2 tnum">{metric(trial.metrics?.worst_period_pct, '%')}</td></tr>)}</tbody></table></div>}
+        {!trials.length ? <div className="border-b py-8 text-sm text-muted-foreground">{data.trials.length ? '当前条件下没有实验。' : '尚未生成分支。母策略达到探索门槛后，下一轮自动创建实验。'}<Link to="/tracking" className="ml-2 text-primary underline underline-offset-4">查看收益追踪</Link></div> : <>
+          <div className="mt-3 grid gap-2 lg:hidden">
+            {trials.map(trial => <article key={trial.id} className={`space-y-2 rounded-md border p-3 ${trial.id === selectedTrial?.id ? 'bg-muted/50' : ''}`}>
+              <button onClick={() => setSelectedId(trial.id)} aria-label={`查看实验 ${trial.id}`} aria-pressed={trial.id === selectedTrial?.id}
+                className="text-left text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring">{trial.name}</button>
+              <p className="text-xs text-muted-foreground tnum">{trial.market} · 第 {trial.generation} 代 · {STATUS[trial.status]} · 到期 / 配对 {trial.metrics?.due ?? 0} / {trial.metrics?.paired ?? 0}</p>
+              <p className="text-xs text-muted-foreground tnum">配对改善 {metric(trial.metrics?.mean_delta_pp)} · 最差单期 {metric(trial.metrics?.worst_period_pct, '%')}</p>
+              <LabCountdown name={trial.name} countdown={labCountdown(trial, data.policy)} showProgress={trial.status === 'testing'} />
+            </article>)}
+          </div>
+          <table className="mt-3 hidden w-full text-left text-xs lg:table">
+            <thead className="border-b text-muted-foreground"><tr>{['分支 / 世代', '市场', '状态', '到期 / 配对', '配对改善', '最差单期', '检查点'].map(label => <th key={label} scope="col" className="whitespace-nowrap p-2 font-normal">{label}</th>)}</tr></thead>
+            <tbody>{trials.map(trial => <tr key={trial.id} className={`border-b ${trial.id === selectedTrial?.id ? 'bg-muted/50' : ''}`}>
+              <td className="p-2"><button onClick={() => setSelectedId(trial.id)} aria-label={`查看实验 ${trial.id}`} aria-pressed={trial.id === selectedTrial?.id}
+                className="text-left text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"><span className="flex items-center gap-1"><GitFork className="h-3 w-3 shrink-0" />{trial.name}</span><span className="mt-1 block text-[10px] text-muted-foreground">第 {trial.generation} 代 · {trial.id.slice(-6)}</span></button></td>
+              <td className="p-2">{trial.market}</td><td className="whitespace-nowrap p-2">{STATUS[trial.status]}</td>
+              <td className="p-2 tnum">{trial.metrics?.due ?? 0} / {trial.metrics?.paired ?? 0}</td>
+              <td className="whitespace-nowrap p-2 tnum">{metric(trial.metrics?.mean_delta_pp)}</td>
+              <td className="whitespace-nowrap p-2 tnum">{metric(trial.metrics?.worst_period_pct, '%')}</td>
+              <td className="w-1/4 p-2"><LabCountdown name={trial.name} countdown={labCountdown(trial, data.policy)} showProgress={trial.status === 'testing'} /></td>
+            </tr>)}</tbody>
+          </table>
+        </>}
       </section>
       {selectedTrial && <Detail trial={selectedTrial} data={data} />}
       <details className="border-t pt-4 text-xs leading-relaxed"><summary className="cursor-pointer font-semibold">研究规则与晋级条件</summary><div className="mt-3 space-y-2 text-muted-foreground">

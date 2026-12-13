@@ -1,0 +1,252 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
+import { AlertTriangle, ArrowRight, CircleAlert, RefreshCw } from 'lucide-react'
+import AppShell from '@/components/AppShell'
+import FundamentalsHealth from '@/components/FundamentalsHealth'
+import LabCountdown from '@/components/LabCountdown'
+import LabTabs from '@/components/LabTabs'
+import { Button } from '@/components/ui/button'
+import { dataUrl } from '@/lib/dataSource'
+import { buildOpsSummary, OPS_SOURCES, type OpsSummary } from '@/lib/ops'
+import { formatNumber, scanTimeInfo } from '@/lib/screener'
+import { dateLabel } from '@/lib/validation'
+
+const FOCUS = 'rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+const LINK_CLASS = `${FOCUS} inline-flex items-center gap-1 text-xs font-medium text-primary underline underline-offset-4`
+const LEVELS = {
+  blocker: { text: '阻塞', style: 'border-rose-200 bg-rose-50/70 text-rose-900', icon: CircleAlert },
+  warning: { text: '预警', style: 'border-amber-200 bg-amber-50/70 text-amber-900', icon: AlertTriangle },
+  monitor: { text: '观察', style: 'border-border bg-muted/50 text-foreground', icon: CircleAlert },
+}
+const SOURCE_STATES = { current: '近期更新', stale: '已陈旧', unavailable: '读取失败', unknown: '生成时间待核对', future: '生成时间待核对' }
+const CALL_LABELS: Record<string, string> = {
+  verified: '连接已核验', missing_key: '尚未配置', authentication_failed: '认证失败', unavailable: '连接不可用',
+  model_unavailable: '模型不可用', unknown: '状态未公开', completed: '完成', incomplete: '未完成',
+  failed: '失败', cancelled: '已取消', queued: '排队中', in_progress: '进行中', interrupted: '中断',
+  input_too_large: '输入超限', http_error: 'HTTP 错误', response_limit: '响应超限', network_error: '网络错误',
+  invalid_response: '响应格式异常', invalid_proposals: '候选格式异常',
+  max_output_tokens: '达到输出上限', content_filter: '内容过滤', server_error: '服务异常',
+  rate_limit_exceeded: '请求频率受限', invalid_prompt: '输入无效', timeout: '调用超时',
+}
+const BASKETS: Record<string, string> = { combined: '流动性＋动量', momentum: '纯动量', liquidity: '纯流动性' }
+const number = (value: number | null) => value === null ? '—' : value.toLocaleString()
+const value = (n: number | null, unit: string) => n === null ? '—' : `${formatNumber(n)}${unit}`
+const time = (at: string | null) => at ? scanTimeInfo(at).display : '—'
+const marketName = (market: string) => market === 'HK' ? '港股' : '美股'
+
+function Jump({ to, children }: { to: string; children: ReactNode }) {
+  return <Link to={to} className={LINK_CLASS}>{children}<ArrowRight aria-hidden="true" className="size-3.5" /></Link>
+}
+
+function Section({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
+  return <section id={id} aria-labelledby={`${id}-title`} className="min-w-0 space-y-3 border-t pt-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id={`${id}-title`} className="text-base font-semibold">{title}</h2>{action}
+    </div>
+    {children}
+  </section>
+}
+
+function Alerts({ triggers }: Pick<OpsSummary, 'triggers'>) {
+  return <section aria-label="行动告警" className="space-y-2" aria-live="polite">
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <h2 className="text-base font-semibold">行动告警</h2>
+      <p className="text-xs text-muted-foreground tnum">
+        {(['blocker', 'warning', 'monitor'] as const).map(level => `${triggers.filter(t => t.severity === level).length} 项${LEVELS[level].text}`).join(' · ')}
+      </p>
+    </div>
+    {!triggers.length ? <p className="rounded-md border bg-card p-3 text-sm">本轮未检出告警。</p> : <ul className="space-y-1.5">
+      {triggers.map(trigger => {
+        const { text, style, icon: Icon } = LEVELS[trigger.severity]
+        return <li key={trigger.id} className={`flex items-start gap-2 rounded-md border px-3 py-2 text-xs ${style}`}>
+          <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <div className="min-w-0 flex-1 break-words leading-5">
+            <span className="mr-2 font-medium">{text}</span><strong>{trigger.title}</strong>
+            <span className="block sm:ml-2 sm:inline">{trigger.detail}</span>
+          </div>
+          {trigger.target.startsWith('#') ? <a href={trigger.target} onClick={event => {
+            event.preventDefault()
+            const section = document.getElementById(trigger.target.slice(1))
+            section?.scrollIntoView({ block: 'center' })
+            section?.querySelector('h2')?.focus({ preventScroll: true })
+          }} className={`${FOCUS} shrink-0 py-0.5 underline underline-offset-4`}>看快照</a>
+            : <Link to={trigger.target} className={`${FOCUS} shrink-0 py-0.5 underline underline-offset-4`}>查看详情</Link>}
+        </li>
+      })}
+    </ul>}
+  </section>
+}
+
+function TrackingStats({ stats, scope }: { stats: OpsSummary['trackingOverview']['overview'][number]['all']; scope?: string }) {
+  return <div className="space-y-1.5 text-xs tnum">
+    {scope && <p className="font-medium">{scope}</p>}
+    <p className="text-muted-foreground">成熟 {stats.complete} · 缺证 {stats.missing} · 待到期 {stats.pending}</p>
+    <div className="grid grid-cols-3 gap-2">
+      <div><span className="block text-muted-foreground">净收益</span><span>{value(stats.net, '%')}</span></div>
+      <div><span className="block text-muted-foreground">超额</span><Signed amount={stats.excess} /></div>
+      <div><span className="block text-muted-foreground">重排差</span><Signed amount={stats.delta} /></div>
+    </div>
+  </div>
+}
+
+function Signed({ amount }: { amount: number | null }) {
+  const style = amount !== null && amount > 0 ? 'font-semibold text-emerald-800'
+    : amount !== null && amount < 0 ? 'text-rose-800' : 'text-muted-foreground'
+  return <span className={`whitespace-nowrap ${style}`}>{amount !== null && amount > 0 ? '+' : ''}{value(amount, ' pp')}</span>
+}
+
+function TrackingSection({ data }: { data: OpsSummary['trackingOverview'] }) {
+  const { archiveCount, prospectiveCount, version, overview, missingWindows, missingBenchmark, hotspots } = data
+  return <Section id="tracking-overview" title="实盘追踪归因" action={<nav aria-label="追踪与验证" className="flex gap-4">
+    <Jump to="/tracking">收益追踪</Jump><Jump to="/validation">验证口径</Jump>
+  </nav>}>
+    {version ? <p className="break-words text-xs text-muted-foreground tnum">
+      {archiveCount} 次扫描留档 · {prospectiveCount} 次前向冻结 · 当前追踪版本 <code title={version}>{version.slice(0, 12)}</code>
+    </p> : <p className="text-sm text-muted-foreground">当前快照没有可识别的前向策略版本。</p>}
+    {missingWindows > 0 && <div className="rounded-md border bg-muted/30 p-3 text-xs leading-5">
+      <p className="font-medium tnum">到期缺证 {missingWindows} 窗 · 其中基准缺价 {missingBenchmark} 窗</p>
+      {hotspots.length > 0 && <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <strong>缺价热点 Top {hotspots.length}</strong>
+        <ol className="flex flex-wrap gap-x-4 gap-y-1 tnum">{hotspots.map(({ code, periods }) =>
+          <li key={code}><span className="font-medium">{code}</span> {periods} 窗</li>)}</ol>
+      </div>}
+    </div>}
+    {overview.length === 0 ? <p className="text-sm text-muted-foreground">暂无当前版本的 5／20 日前向窗口。</p> : <>
+      <div className="grid gap-2 md:hidden">
+        {overview.map(row => <article key={`${row.strategy}-${row.market}-${row.horizon}`} className="space-y-3 rounded-md border bg-card p-3">
+          <h3 className="text-sm font-semibold">{row.name} · {marketName(row.market)} · {row.horizon} 日</h3>
+          <TrackingStats stats={row.all} scope="全部成熟" />
+          <div className="border-t pt-2"><TrackingStats stats={row.separated} scope="严格不重叠" /></div>
+        </article>)}
+      </div>
+      <table aria-label="当前策略版本的 5 日和 20 日归因" className="hidden w-full table-fixed text-left md:table">
+        <thead className="border-b bg-muted/40 text-xs text-muted-foreground"><tr>
+          <th scope="col" className="w-1/4 p-3 font-medium">策略 / 市场 / 持有期</th>
+          <th scope="col" className="p-3 font-medium">全部成熟</th>
+          <th scope="col" className="p-3 font-medium">严格不重叠</th>
+        </tr></thead>
+        <tbody>{overview.map(row => <tr key={`${row.strategy}-${row.market}-${row.horizon}`} className="border-b align-top">
+          <th scope="row" className="break-words p-3 text-sm font-medium">{row.name}
+            <span className="mt-1 block text-xs font-normal text-muted-foreground tnum">{marketName(row.market)} · {row.horizon} 日</span>
+          </th>
+          <td className="p-3"><TrackingStats stats={row.all} /></td>
+          <td className="p-3"><TrackingStats stats={row.separated} /></td>
+        </tr>)}</tbody>
+      </table>
+    </>}
+    <p className="text-xs leading-5 text-muted-foreground">按冻结信号和留档开盘价模拟，收益已扣费。重排差为所选篮子减原排序篮子，美股动量突破使用三因子重排。严格不重叠先固定排期，窗口缺证时整组收益留空。单组样本有限，重叠期次不可连乘，不重叠期也可能处于同一市场阶段。</p>
+  </Section>
+}
+
+export default function OpsHealth() {
+  const [summary, setSummary] = useState<OpsSummary | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [request, setRequest] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 15_000)
+    setLoading(true)
+    void Promise.allSettled(Object.entries(OPS_SOURCES).map(async ([key, file]) => {
+      const response = await fetch(dataUrl(file), { cache: 'no-cache', signal: controller.signal })
+      if (!response.ok) throw new Error('Public snapshot unavailable')
+      return [key, await response.json()] as const
+    })).then(results => {
+      if (!active) return
+      setSummary(buildOpsSummary(Object.fromEntries(results.flatMap(result =>
+        result.status === 'fulfilled' ? [result.value] : [])), Date.now()))
+      setLoading(false)
+    }).finally(() => window.clearTimeout(timeout))
+    return () => { active = false; window.clearTimeout(timeout); controller.abort() }
+  }, [request])
+
+  return <AppShell title="运行闭环" subtitle="云端数据健康 · 实验室检查点 · 前向追踪">
+    <LabTabs />
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <p className="text-xs text-muted-foreground tnum">巡检基准日 {summary?.referenceDay ?? '—'} · 香港时间</p>
+      <Button variant="outline" size="sm" disabled={loading} onClick={() => setRequest(value => value + 1)}>
+        <RefreshCw aria-hidden="true" className={loading ? 'motion-safe:animate-spin' : undefined} />{loading ? '正在读取快照' : '刷新公开快照'}
+      </Button>
+    </div>
+    {loading && !summary && <p role="status" className="py-8 text-sm text-muted-foreground">正在读取五份公开快照…</p>}
+    {summary && <div className="space-y-6">
+      <Alerts triggers={summary.triggers} />
+      <section id="scan-health" aria-labelledby="scan-health-title" className="space-y-3 border-t pt-4">
+        <h2 id="scan-health-title" tabIndex={-1} className={`${FOCUS} w-fit text-base font-semibold`}>扫描与基本面</h2>
+        <div className="grid gap-3 lg:grid-cols-3">
+          <div className="min-w-0 rounded-md border bg-card p-4">
+            <h3 className="text-sm font-semibold">全市场扫描</h3>
+            <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs tnum">
+              <div><dt className="text-muted-foreground">报价覆盖</dt><dd className="mt-1 text-sm font-semibold">{value(summary.scan.coveragePct, '%')}
+                <span className="ml-1 text-xs font-normal text-muted-foreground">({number(summary.scan.received)} / {number(summary.scan.requested)})</span></dd></div>
+              <div><dt className="text-muted-foreground">基础过滤后</dt><dd className="mt-1 text-sm">{number(summary.scan.afterFilter)}</dd></div>
+              <div><dt className="text-muted-foreground">失败批次</dt><dd className="mt-1 text-sm">{number(summary.scan.failedBatches)}</dd></div>
+            </dl>
+          </div>
+          {summary.scan.fundamentals.map(health => <FundamentalsHealth key={health.market} health={health} />)}
+        </div>
+        <dl aria-label="公开快照状态" className="grid grid-cols-2 gap-3 rounded-md border px-3 py-2 text-xs tnum sm:grid-cols-5">
+          {summary.sources.map(source => <div key={source.source}><dt className="font-medium">{source.label}</dt>
+            <dd className={source.state === 'current' ? 'text-muted-foreground' : 'text-amber-800'}>
+              {time(source.generatedAt)}<span className="block">{SOURCE_STATES[source.state]}</span>
+            </dd></div>)}
+        </dl>
+      </section>
+      <Section id="lab-countdown" title="实验室检查点" action={<Jump to="/lab">查看参数分支</Jump>}>
+        <p className="text-xs text-muted-foreground">按到期窗口推进 20／40／60 期检查点。已配对数反映可比较的窗口。</p>
+        {summary.labCountdowns.length === 0 ? <p className="text-sm text-muted-foreground">当前快照暂无验证中的分支。</p>
+          : <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{summary.labCountdowns.map(branch =>
+            <article key={branch.id} className="space-y-2 rounded-md border bg-card p-3">
+              <h3 className="break-words text-sm font-semibold">{marketName(branch.market)} · {branch.name}</h3>
+              <p className="text-xs text-muted-foreground tnum">已配对 / 已到期 {number(branch.paired)} / {number(branch.due)} · 最差单期 {value(branch.worstPct, '%')}</p>
+              <LabCountdown name={`${marketName(branch.market)} ${branch.name}`} countdown={branch} />
+            </article>)}</div>}
+      </Section>
+      <Section id="long-horizon" title="长期 21 日验证" action={<Jump to="/lab/long-horizon">查看长期验证</Jump>}>
+        <p className="text-xs text-muted-foreground tnum">{summary.longHorizon.cohorts} 个留档窗口 · {summary.longHorizon.due} 个到期 · {summary.longHorizon.blockers.length} 个缺证</p>
+        {!summary.longHorizon.blockers.length ? <p className="text-sm text-muted-foreground">
+          {summary.longHorizon.due ? '已到期窗口的数据齐全。' : '当前快照暂无到期窗口。'}
+        </p> : <ul className="grid gap-3 sm:grid-cols-2">
+          {summary.longHorizon.blockers.map((block, index) => <li key={block.id ?? index} className="space-y-1 rounded-md border border-rose-200 bg-rose-50/50 p-3 text-sm">
+            <p className="font-semibold tnum">{marketName(block.market)} · 到期 {block.exit ? dateLabel(block.exit) : '—'}</p>
+            <p className="break-words text-rose-900">{block.codes.length ? block.codes.join('、') : '快照未提供缺价代码'}</p>
+            <p className="text-xs text-muted-foreground">{[...block.incomplete.map(key => BASKETS[key]), ...(block.benchmarkMissing ? ['基准'] : [])].join('、')}缺证
+              {block.id && <code className="mt-1 block break-all">{block.id}</code>}</p>
+          </li>)}
+        </ul>}
+      </Section>
+      <Section id="factor-research" title="因子研究与 DeepSeek" action={<Jump to="/lab/research">查看因子研究</Jump>}>
+        {!summary.researchStatus.parents.length ? <p className="text-sm text-muted-foreground">当前快照暂无因子父式。</p>
+          : <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{summary.researchStatus.parents.map(parent =>
+            <li key={parent.id} className="space-y-1 rounded-md border bg-card p-3 text-xs tnum">
+              <h3 className="text-sm font-semibold">{marketName(parent.market)} · {parent.name}</h3>
+              <p className={parent.signalBlocked ? 'font-medium text-amber-800' : 'text-muted-foreground'}>
+                触发率 {parent.signalRate === null ? '—' : value(parent.signalRate * 100, '%')}{parent.signalBlocked && ' · 低于 50% 门槛'}
+              </p>
+              <p className="text-muted-foreground">平均增量 <Signed amount={parent.meanDelta} /> · 下界 <Signed amount={parent.lowerDelta} /></p>
+            </li>)}</ul>}
+        <details className="rounded-md border bg-muted/30 p-3 text-xs">
+          <summary className={`${FOCUS} cursor-pointer font-medium`}>DeepSeek · {CALL_LABELS[summary.researchStatus.deepSeek.connection]} · {summary.researchStatus.deepSeek.calls.length} 次留档调用</summary>
+          <p className="mt-2 text-muted-foreground">连接核验 {time(summary.researchStatus.deepSeek.checkedAt)} · 调用额度 {number(summary.researchStatus.deepSeek.maxCalls)}</p>
+          <ul className="mt-1 divide-y">{summary.researchStatus.deepSeek.calls.map((call, index) => {
+            const details = [
+              call.providerStatus && `服务端 ${CALL_LABELS[call.providerStatus]}`,
+              call.abortReason && `中止原因 ${CALL_LABELS[call.abortReason]}`,
+              call.attempts !== null && `尝试 ${call.attempts} 次`,
+              call.maxOutputTokens !== null && `输出上限 ${number(call.maxOutputTokens)} tokens`,
+              call.usage.inputTokens !== null && `输入 ${number(call.usage.inputTokens)} tokens`,
+              call.usage.outputTokens !== null && `输出 ${number(call.usage.outputTokens)} tokens`,
+              call.usage.totalTokens !== null && `总用量 ${number(call.usage.totalTokens)} tokens`,
+            ].filter(Boolean)
+            return <li key={index} className="flex flex-wrap gap-x-3 gap-y-1 py-2 tnum">
+              <span>{time(call.at)}</span><strong>{CALL_LABELS[call.status]}</strong>
+              <span className="text-muted-foreground">{details.join(' · ') || '暂无公开诊断'}</span>
+            </li>
+          })}</ul>
+        </details>
+      </Section>
+      <TrackingSection data={summary.trackingOverview} />
+    </div>}
+  </AppShell>
+}

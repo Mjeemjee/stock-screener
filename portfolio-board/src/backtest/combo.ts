@@ -16,7 +16,7 @@ export type ExitMode = 'any' | 'all'
 
 export interface ComboConfig {
   entryMode: EntryMode
-  /** 加权投票阈值（0~100），仅 entryMode=vote 生效 */
+  /** 加权投票阈值（1~100），仅 entryMode=vote 生效 */
   voteThresholdPct: number
   exitMode: ExitMode
 }
@@ -43,7 +43,7 @@ export type ResolveStrategy = (id: string) => StrategyModule | undefined
 
 /** 参与合成的块：启用且权重 > 0 */
 export function activeBlocks(stack: StackConfig): StrategyBlock[] {
-  return stack.blocks.filter((b) => b.enabled && b.weight > 0)
+  return stack.blocks.filter((b) => b.enabled && Number.isFinite(b.weight) && b.weight > 0)
 }
 
 /** 把组合编译成信号提供者（引擎统一入口） */
@@ -55,8 +55,13 @@ export function combineSignals(stack: StackConfig, resolve: ResolveStrategy): Si
     if (!m) throw new Error(`未知策略模块：${b.strategyId}`)
     return { m, w: b.weight, params: b.params }
   })
-  const totalW = mods.reduce((a, x) => a + x.w, 0)
+  const maxWeight = mods.reduce((max, { w }) => Math.max(max, w), 0)
+  const weights = mods.map(({ w }) => w / maxWeight)
+  const totalW = weights.reduce((a, w) => a + w, 0)
   const combo = stack.combo
+  const threshold = Number.isFinite(combo.voteThresholdPct)
+    ? Math.min(100, Math.max(1, combo.voteThresholdPct))
+    : DEFAULT_COMBO.voteThresholdPct
   return {
     id: 'combo:' + mods.map((x) => x.m.id).join('+'),
     prepare(bars: Bar[]) {
@@ -71,8 +76,8 @@ export function combineSignals(stack: StackConfig, resolve: ResolveStrategy): Si
           entries[i] = sigs.some((s) => s.entries[i])
         } else {
           let w = 0
-          for (let k = 0; k < sigs.length; k++) if (sigs[k].entries[i]) w += mods[k].w
-          entries[i] = (w / totalW) * 100 >= combo.voteThresholdPct - 1e-9
+          for (let k = 0; k < sigs.length; k++) if (sigs[k].entries[i]) w += weights[k]
+          entries[i] = (w / totalW) * 100 >= threshold - 1e-9
         }
         exits[i] =
           combo.exitMode === 'all' ? sigs.every((s) => s.exits[i]) : sigs.some((s) => s.exits[i])

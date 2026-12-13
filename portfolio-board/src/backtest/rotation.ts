@@ -19,16 +19,19 @@
  *     AC-404）。原作是 09:35 盘中同刻下单，本引擎延后一根 K 线。
  *   - **不模拟涨跌停**：原作在候选涨停/持仓跌停时跳过换仓；本站 ETF/个股历史数据
  *     不含涨跌停价字段，故不建模（ETF 涨跌停极少触发，影响可忽略）。
- *   - **停牌顺延**：某标的当日无 K 线则顺延到下一交易日成交（引擎统一行为）。
+ *   - **开盘可成交性**：轮动换仓要求两腿同日可成交，否则等当日收盘重新排名；风控卖单保留到可交易日。
  */
-import { computeMetrics, r4 } from './engine'
+import {
+  benchmarkValues, canMark, canOpen, computeDrawdown, computeMetrics, displayTrades,
+  initialCapital, netValue, riskExit, signalBars, tradeAt, tradingCost, validPrice,
+} from './engine'
+import type { Position } from './engine'
 import { threeFactorSeries } from './threeFactors'
 import type {
   BacktestOptions,
   BacktestResult,
   Bar,
   EquityPoint,
-  Metrics,
   StockSeries,
   Trade,
 } from './types'
@@ -90,7 +93,8 @@ export function runRotationBacktest(
   bench?: Bar[],
 ): RotationResult {
   const t0 = performance.now()
-  const cost = opts.costPct / 100
+  const cost = tradingCost(opts)
+  const initialCash = initialCapital(opts)
   const inRange = (d: number) =>
     (!opts.startDate || d >= opts.startDate) && (!opts.endDate || d <= opts.endDate)
   const historyN = cfg.historyN ?? cfg.biasN + cfg.momN - 1
@@ -100,21 +104,24 @@ export function runRotationBacktest(
     s: StockSeries
     series: ReturnType<typeof threeFactorSeries>
     dateIdx: Map<number, number>
+    factorIdx: Map<number, number>
   }
   const prepared: Prepared[] = []
   for (const s of pool) {
-    if (s.bars.length < historyN) continue
+    if (s.bars.length === 0) continue
+    const usable = signalBars(s.bars)
     const dateIdx = new Map<number, number>()
     s.bars.forEach((b, i) => dateIdx.set(b.d, i))
     prepared.push({
       s,
-      series: threeFactorSeries(s.bars, {
+      series: threeFactorSeries(usable, {
         biasN: cfg.biasN,
         momN: cfg.momN,
         slopeN: cfg.slopeN,
         effN: cfg.effN,
       }),
       dateIdx,
+      factorIdx: new Map(usable.map((b, i) => [b.d, i])),
     })
   }
   const byCode = new Map(prepared.map((p) => [p.s.code, p]))
@@ -126,93 +133,63 @@ export function runRotationBacktest(
   const calendar = [...dateSet].sort((a, b) => a - b)
 
   // 基准归一化
-  const benchMap = new Map<number, number>()
-  if (bench && bench.length > 0) {
-    const inR = bench.filter((b) => inRange(b.d))
-    const base = inR[0]?.c
-    if (base) for (const b of inR) benchMap.set(b.d, b.c / base)
-  }
+  const benchMap = benchmarkValues(bench, inRange)
 
   // 3) 逐日模拟（满仓单标的）
-  let cash = opts.initialCash
-  let held: {
-    code: string
-    name: string
-    shares: number
-    entryPrice: number
-    entryDate: number
-    entryBarIdx: number
-    entryCost: number
-    lastClose: number
-    lastDate: number
-  } | null = null
+  let cash = initialCash
+  let held: Position | null = null
   const trades: Trade[] = []
   const equity: EquityPoint[] = []
   const rotation: RotationLogEntry[] = []
   let switchCount = 0
   /** 待执行动作：下一交易日开盘执行 */
-  let pending: { target: string | null; reason: string } | null = null
+  type Order = { target: string | null; reason: string }
+  let pending: Order | null = null
 
-  const closeTrade = (pos: NonNullable<typeof held>, price: number, d: number, reason: string, barIdx: number) => {
-    const proceeds = pos.shares * price * (1 - cost)
+  const closeTrade = (pos: Position, price: number, d: number, reason: string, barIdx: number) => {
+    const { proceeds, trade } = tradeAt(pos, price, d, reason, barIdx, cost)
     cash += proceeds
-    trades.push({
-      code: pos.code,
-      name: pos.name,
-      entryDate: pos.entryDate,
-      entryPrice: r4(pos.entryPrice),
-      exitDate: d,
-      exitPrice: r4(price),
-      pnlPct: r4(((price * (1 - cost)) / (pos.entryPrice * (1 + cost)) - 1) * 100),
-      pnl: Math.round(proceeds - pos.entryCost),
-      holdingDays: barIdx - pos.entryBarIdx,
-      reason,
-    })
+    trades.push(trade)
   }
 
   for (const d of calendar) {
     // 3a 开盘先执行上一交易日的待办（卖出 → 买入）
     if (pending) {
-      const target: string | null = pending.target
-      const reason: string = pending.reason
-      // 卖出当前持仓
-      if (held) {
-        const prep = byCode.get(held.code)
-        const i = prep?.dateIdx.get(d)
-        if (prep && i != null) {
-          closeTrade(held, prep.s.bars[i].o, d, reason, i)
+      const order: Order = pending
+      const incumbent = held && byCode.get(held.code)
+      const sellIndex = incumbent ? incumbent.dateIdx.get(d) : undefined
+      const sellBar = sellIndex != null && incumbent ? incumbent.s.bars[sellIndex] : undefined
+      const target = order.target == null ? undefined : byCode.get(order.target)
+      const buyIndex = target?.dateIdx.get(d)
+      const buyBar = target && buyIndex != null ? target.s.bars[buyIndex] : undefined
+      const canSell = !held || (sellBar && canOpen(sellBar))
+      const canBuy = order.target == null || (buyBar && canOpen(buyBar))
+      if (canSell && canBuy) {
+        const switching = held != null && order.target != null
+        if (held && sellBar && sellIndex != null) {
+          closeTrade(held, sellBar.o, d, order.reason, sellIndex)
           held = null
         }
-        // 停牌则顺延：pending 保留，held 保留
-        else {
-          // 无法在今日卖出，放弃本次换仓（下一交易日重新决策）
-          pending = null
-        }
-      }
-      // 买入目标
-      if (pending && target && !held) {
-        const prep = byCode.get(target)
-        const i = prep?.dateIdx.get(d)
-        if (prep && i != null) {
-          const price = prep.s.bars[i].o
-          if (price > 0) {
-            const shares = cash / (price * (1 + cost))
-            cash -= shares * price * (1 + cost)
+        if (target && buyBar && buyIndex != null) {
+          const shares = cash / buyBar.o / (1 + cost)
+          if (validPrice(shares)) {
             held = {
-              code: target,
-              name: prep.s.name,
+              code: target.s.code,
+              name: target.s.name,
               shares,
-              entryPrice: price,
+              entryPrice: buyBar.o,
               entryDate: d,
-              entryBarIdx: i,
-              entryCost: shares * price * (1 + cost),
-              lastClose: prep.s.bars[i].c,
-              lastDate: d,
+              entryBarIdx: buyIndex,
+              entryCost: cash,
+              lastClose: buyBar.o,
             }
+            cash = 0
+            if (switching) switchCount++
           }
         }
       }
-      pending = null
+      // 风控卖单保留；成交失败的排名订单由收盘新排名更新。
+      if (order.target != null || canSell) pending = null
     }
 
     // 3b 收盘：更新持仓估值 + 止损/止盈（可选）+ 重新打分决策
@@ -220,28 +197,19 @@ export function runRotationBacktest(
       const prep = byCode.get(held.code)
       const i = prep?.dateIdx.get(d)
       if (prep && i != null) {
-        held.lastClose = prep.s.bars[i].c
-        held.lastDate = d
-        const chgPct = (prep.s.bars[i].c / held.entryPrice - 1) * 100
-        if (opts.stopLossPct > 0 && chgPct <= -opts.stopLossPct) {
-          pending = { target: null, reason: `止损 -${opts.stopLossPct}%` }
-        } else if (opts.takeProfitPct > 0 && chgPct >= opts.takeProfitPct) {
-          pending = { target: null, reason: `止盈 +${opts.takeProfitPct}%` }
-        } else if (
-          opts.maxHoldDays > 0 &&
-          i - held.entryBarIdx >= opts.maxHoldDays
-        ) {
-          pending = { target: null, reason: `持有满 ${opts.maxHoldDays} 根K线` }
-        }
+        const bar = prep.s.bars[i]
+        if (canMark(bar)) held.lastClose = bar.c
+        const reason: string | null = pending ? null : riskExit(held, bar, i, opts)
+        if (reason) pending = { target: null, reason }
       }
     }
 
     // 3c 横截面打分（仅在无待办动作时决策）
     if (!pending) {
       const eligible: string[] = []
-      const raw: Record<string, { bias: number; slope: number; efficiency: number }> = {}
+      const raw: Record<string, { bias: number; slope: number; efficiency: number }> = Object.create(null)
       for (const p of prepared) {
-        const i = p.dateIdx.get(d)
+        const i = p.factorIdx.get(d)
         if (i == null || i < historyN - 1) continue
         const f = p.series[i]
         if (!isNum(f.bias) || !isNum(f.slope) || !isNum(f.efficiency)) continue
@@ -252,7 +220,7 @@ export function runRotationBacktest(
       const { scores, challenger } = scoreCrossSection(eligible, raw, cfg.weights)
 
       const incumbent: string | null = held ? held.code : null
-      let action: RotationLogEntry['action'] = 'flat'
+      let action: RotationLogEntry['action'] = incumbent == null ? 'flat' : 'hold'
       if (challenger != null) {
         if (incumbent == null) {
           action = 'buy'
@@ -266,7 +234,6 @@ export function runRotationBacktest(
           action = 'hold'
         } else {
           action = 'switch'
-          switchCount++
           pending = { target: challenger, reason: '轮动换仓' }
         }
       }
@@ -276,40 +243,33 @@ export function runRotationBacktest(
     // 3d 收盘估值
     let eq = cash
     if (held) eq += held.shares * held.lastClose
-    equity.push({ d, v: eq / opts.initialCash, bench: benchMap.get(d) ?? null })
+    equity.push({ d, v: netValue(eq, initialCash), bench: benchMap.get(d) ?? null })
   }
 
-  // 4) 期末强制清算（按最后已知收盘价）
+  // 4) 期末结算：持仓没有可成交的终日收盘时保留估值。
   const lastDay = calendar[calendar.length - 1] ?? 0
   if (held) {
     const prep = byCode.get(held.code)
-    const barIdx = prep ? (prep.dateIdx.get(held.lastDate) ?? held.entryBarIdx) : held.entryBarIdx
-    closeTrade(held, held.lastClose, lastDay, '期末清算', barIdx)
-    held = null
+    const i = prep?.dateIdx.get(lastDay)
+    if (prep && i != null && canMark(prep.s.bars[i])) {
+      closeTrade(held, prep.s.bars[i].c, lastDay, '期末清算', i)
+      held = null
+    }
   }
   if (equity.length > 0) {
     equity[equity.length - 1] = {
       d: lastDay,
-      v: cash / opts.initialCash,
+      v: netValue(cash + (held ? held.shares * held.lastClose : 0), initialCash),
       bench: benchMap.get(lastDay) ?? null,
     }
   }
 
   // 5) 回撤序列与指标（与 engine.ts 同一套定义）
-  let peak = -Infinity
-  const drawdown = equity.map((p) => {
-    if (p.v > peak) peak = p.v
-    return { d: p.d, dd: r4((p.v / peak - 1) * 100) }
-  })
-  trades.sort((a, b) => b.exitDate - a.exitDate)
-
-  const metrics: Metrics = computeMetrics(equity, trades, opts.initialCash)
-
   return {
-    metrics,
+    metrics: computeMetrics(equity, trades, initialCash),
     equity,
-    drawdown,
-    trades,
+    drawdown: computeDrawdown(equity),
+    trades: displayTrades(trades),
     strategyId: 'rotation',
     label: `横截面轮动 · ${prepared.length} 只池 · 阈值 ${cfg.rebalanceThreshold}`,
     params: {},
@@ -332,9 +292,9 @@ export function scoreCrossSection(
   raw: Record<string, { bias: number; slope: number; efficiency: number }>,
   weights: RotationWeights,
 ): { scores: Record<string, number>; challenger: string | null } {
-  const scores: Record<string, number> = {}
+  const scores: Record<string, number> = Object.create(null)
   let challenger: string | null = null
-  if (eligible.length === 0) return { scores, challenger }
+  if (eligible.length === 0) return { scores: {}, challenger }
 
   const keys: (keyof RotationWeights)[] = ['bias', 'slope', 'efficiency']
   const zByKey: Record<string, Record<string, number>> = {}
@@ -343,7 +303,7 @@ export function scoreCrossSection(
     const mean = vals.reduce((a, b) => a + b, 0) / vals.length
     const variance = vals.reduce((a, b) => a + (b - mean) * (b - mean), 0) / vals.length
     const std = Math.sqrt(variance)
-    const z: Record<string, number> = {}
+    const z: Record<string, number> = Object.create(null)
     for (const c of eligible) z[c] = std > 0 ? (raw[c][k] - mean) / std : 0
     zByKey[k] = z
   }
@@ -360,5 +320,5 @@ export function scoreCrossSection(
       challenger = c
     }
   }
-  return { scores, challenger }
+  return { scores: { ...scores }, challenger }
 }

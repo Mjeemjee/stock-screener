@@ -23,7 +23,7 @@ export const strategy: StrategyModule = {
     const exits = new Array<boolean>(bars.length).fill(false)
     for (let i = 0; i < bars.length; i++) {
       if (hi[i] != null && avgV[i] != null)
-        entries[i] = closes[i] > hi[i]! && vols[i] > avgV[i]! * p.volMult
+        entries[i] = closes[i] > hi[i]! && vols[i] > 0 && vols[i] >= avgV[i]! * p.volMult
       if (lo[i] != null) exits[i] = closes[i] < lo[i]!
     }
     return { entries, exits }

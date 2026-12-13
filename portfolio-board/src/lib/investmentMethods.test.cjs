@@ -15,14 +15,15 @@ const { combineSignals } = require('../backtest/combo.ts')
 const { runBacktestCore, runBacktest } = require('../backtest/engine.ts')
 const resolve = id => id === breakout.id ? breakout : undefined
 
-test('six unique methods retain attributable sources and honest execution bindings', () => {
-  assert.equal(INVESTMENT_METHODS.length, 6)
-  assert.equal(new Set(INVESTMENT_METHODS.map(m => m.id)).size, 6)
+test('eight unique methods retain attributable sources and honest execution bindings', () => {
+  assert.equal(INVESTMENT_METHODS.length, 8)
+  assert.equal(new Set(INVESTMENT_METHODS.map(m => m.id)).size, 8)
   assert.equal(INVESTMENT_METHODS.filter(m => m.executionBinding.backtestId).length, 1)
+  const observationIds = ['low_vol_quality_trend', 'value_dividend_us']
+  assert.deepEqual(INVESTMENT_METHODS.flatMap(m => m.executionBinding.screenerId ?? []).sort(), observationIds)
   for (const method of INVESTMENT_METHODS) {
     assert.notEqual(method.representation, 'rule_replication')
     assert.ok(method.limitations.length && method.requiredData.length && method.people.length)
-    assert.equal(method.executionBinding.screenerId, null)
     for (const source of method.sources) {
       assert.equal(new URL(source.url).protocol, 'https:')
       assert.ok(source.supports && source.limitations && source.sourceType && source.checkedOn)
@@ -30,12 +31,31 @@ test('six unique methods retain attributable sources and honest execution bindin
   }
 })
 
+test('observation bindings cite primary papers and keep their rules pending prospective validation', () => {
+  const lowVol = INVESTMENT_METHODS.find(m => m.id === 'low_vol_quality_trend')
+  const value = INVESTMENT_METHODS.find(m => m.id === 'value_dividend_us')
+  assert.deepEqual(lowVol.sources.map(s => s.url), [
+    'https://www.bauer.uh.edu/tgeorge/papers/gh4-paper.pdf',
+    'https://www.hbs.edu/ris/Publication%20Files/Benchmarks%20as%20Limits%20to%20Arbitrage_4c97001f-33d4-426e-8c74-6fbc00b3482e.pdf',
+  ])
+  assert.equal(value.sources[0].url, 'https://pages.stern.nyu.edu/~jmei/fama.pdf')
+  for (const method of [lowVol, value]) {
+    assert.ok(method.sources.every(s => s.sourceType === 'author_original'))
+    assert.equal(method.executionBinding.screenerId, method.id)
+    assert.equal(method.executionBinding.backtestId, null)
+    assert.equal(method.evidenceStatus, 'prospective_validation_pending')
+    assert.ok(method.quantitativeRules.every(rule => rule.origin === 'project'))
+    assert.deepEqual(method.validationEvidence, [])
+    assert.ok(investmentMethodPreset(method.id, resolve).error)
+  }
+})
+
 test('combined filters preserve the conjunction and expose missing capabilities', () => {
   assert.equal(filterInvestmentMethods('巴菲特', 'ALL', 'HK', 'ALL').length, 1)
   assert.equal(filterInvestmentMethods('巴菲特', 'ALL', 'HK', 'backtest').length, 0)
-  assert.equal(filterInvestmentMethods('', 'ALL', 'ALL', 'reference').length, 5)
+  assert.equal(filterInvestmentMethods('', 'ALL', 'ALL', 'reference').length, 7)
   assert.equal(filterInvestmentMethods('', '趋势突破', 'HK', 'backtest').length, 1)
-  assert.equal(filterInvestmentMethods('', 'ALL', 'ALL', 'ALL').length, 6)
+  assert.equal(filterInvestmentMethods('', 'ALL', 'ALL', 'ALL').length, 8)
 })
 
 test('deep link resolves only an existing bound module and validates parameter defaults', () => {

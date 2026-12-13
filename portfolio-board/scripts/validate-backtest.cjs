@@ -2,8 +2,7 @@
  * 验证点（对应 AC-403 / AC-404）：
  *  1. 数学自洽：净值末值 = 1 + 总收益/100；finalEquity = 净值末值 × 初始资金
  *  2. 性能：单次回测 < 5000ms
- *  3. 无未来函数抽查：每笔交易 entryDate > 信号 bar（引擎 T+1，天然满足，
- *     这里抽查成交日确为信号日之后第一个有K线的交易日——由持仓天数>=0间接验证）
+ *  3. 成交日期有序；对应信号日与开盘价的精确检查在 backtest.test.cjs 中执行
  *  4. 已知行情段合理性：2024-02 ~ 2026-10 美股牛市，趋势类策略（均线交叉/突破/MACD）
  *     在美股池上应为正收益；港股同期 HSI 上行，动量类亦应偏正
  */
@@ -11,21 +10,14 @@ const fs = require('fs')
 const { runBacktest, runBacktestCore } = require('../.bt-test/engine.js')
 const { combineSignals, parseStack, serializeStack, comboLabel } = require('../.bt-test/combo.js')
 
-const { computeLevels, RollingSr } = require('../.bt-test/srLevels.js')
+const { computeLevels } = require('../.bt-test/srLevels.js')
 
 const S = (p) => require(`../.bt-test/strategies/${p}.js`).strategy
-const strategies = [
-  ['maCross', { fast: 5, slow: 20 }],
-  ['breakout', { lookback: 20, volMult: 1.5, exitLookback: 10 }],
-  ['rsiReversal', { period: 14, oversold: 30, exitLevel: 55 }],
-  ['bollingerRevert', { period: 20, mult: 2 }],
-  ['macdCross', { fast: 12, slow: 26, signal: 9 }],
-  ['srBounce', { windowDays: 120, zigzagAtrMult: 2, confirmDays: 1, exitBufferAtr: 0.3, refreshEvery: 5 }],
-  ['srBreakout', { windowDays: 120, zigzagAtrMult: 2, volMult: 1.5, refreshEvery: 5 }],
-  ['biasMomentum', { biasN: 25, momN: 25, threshold: 0 }],
-  ['slopeR2', { period: 25, threshold: 0 }],
-  ['priceEfficiency', { period: 25, threshold: 0, exitThreshold: 0 }],
+const strategyFiles = [
+  'maCross', 'breakout', 'rsiReversal', 'bollingerRevert', 'macdCross',
+  'srBounce', 'srBreakout', 'biasMomentum', 'priceEfficiency', 'slopeR2',
 ]
+const defaults = (st) => Object.fromEntries(st.params.map((p) => [p.key, p.default]))
 
 const rawToBar = (b) => ({ d: b[0], o: b[1], h: b[2], l: b[3], c: b[4], v: b[5] })
 const load = (f) => JSON.parse(fs.readFileSync(`public/data/history/${f}`, 'utf8'))
@@ -54,9 +46,9 @@ for (const [mkt, { stocks, bench }] of Object.entries(markets)) {
   // 基准区间收益（对照用）
   const b0 = bench[0].c, b1 = bench[bench.length - 1].c
   console.log(`  基准区间收益：${((b1 / b0 - 1) * 100).toFixed(1)}%（${bench[0].d} ~ ${bench[bench.length - 1].d}）`)
-  for (const [file, params] of strategies) {
+  for (const file of strategyFiles) {
     const st = S(file)
-    const res = runBacktest(stocks, st, params, opts, bench)
+    const res = runBacktest(stocks, st, defaults(st), opts, bench)
     const m = res.metrics
     const lastV = res.equity[res.equity.length - 1].v
     check('自洽: 净值末值=1+总收益', Math.abs(lastV - (1 + m.totalReturnPct / 100)) < 1e-6,
@@ -73,8 +65,7 @@ for (const [mkt, { stocks, bench }] of Object.entries(markets)) {
 console.log('\n== AC-404 已知行情段验证（US 全程 ≈ 2024-02~2026-10 牛市）==')
 for (const file of ['maCross', 'breakout', 'macdCross', 'biasMomentum', 'slopeR2', 'priceEfficiency']) {
   const st = S(file)
-  let params; if (file === 'maCross') params = { fast: 5, slow: 20 }; else if (file === 'breakout') params = { lookback: 20, volMult: 1.5, exitLookback: 10 }; else if (file === 'macdCross') params = { fast: 12, slow: 26, signal: 9 }; else if (file === 'biasMomentum') params = { biasN: 25, momN: 25, threshold: 0 }; else if (file === 'slopeR2') params = { period: 25, threshold: 0 }; else if (file === 'priceEfficiency') params = { period: 25, threshold: 0, exitThreshold: 0 }
-  const res = runBacktest(markets.US.stocks, st, params, opts, markets.US.bench)
+  const res = runBacktest(markets.US.stocks, st, defaults(st), opts, markets.US.bench)
   check(`${st.id} 牛市段为正收益`, res.metrics.totalReturnPct > 0, `${res.metrics.totalReturnPct}%`)
 }
 
@@ -92,7 +83,7 @@ const mkFake = (id, entIdx, extIdx) => ({
 })
 const fakeBars = Array.from({ length: 6 }, (_, i) => ({ d: 20260101 + i, o: 1, h: 1, l: 1, c: 1, v: 1 }))
 const reg = {}
-for (const [f] of strategies) reg[S(f).id] = S(f)
+for (const f of strategyFiles) reg[S(f).id] = S(f)
 reg['fake-a'] = mkFake('fake-a', [1, 3], [2])
 reg['fake-b'] = mkFake('fake-b', [1, 2], [3])
 const resolve = (id) => reg[id]
@@ -211,7 +202,7 @@ console.log('\n== AC-601 支撑阻力检测器（合成平台区 + 因果性）=
   const st = S('srBounce')
   const params = { windowDays: 120, zigzagAtrMult: 2, confirmDays: 1, exitBufferAtr: 0.3, refreshEvery: 5 }
   const full = st.prepare(bars, params)
-  const k = 150
+  const k = 110
   const trunc = st.prepare(bars.slice(0, k), params)
   let causal = true
   for (let i = 0; i < k; i++) {

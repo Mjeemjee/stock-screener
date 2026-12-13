@@ -13,6 +13,10 @@
     "value_dividend": {
       "US": {"min_market_val": 5000000000},
       "HK": {"min_market_val": 39000000000}
+    },
+    "low_vol_quality_trend": {
+      "US": {"min_market_val": 5000000000, "min_median_turnover_20d": 20000000},
+      "HK": {"min_market_val": 39000000000, "min_median_turnover_20d": 156000000}
     }
   }
 }

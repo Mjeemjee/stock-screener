@@ -1,12 +1,13 @@
 from datetime import timedelta
+import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
-from screener import long_horizon as study
+from screener import long_history_refresh, long_horizon as study
 from screener.tracking import read_archives, write_json
 
 
@@ -118,7 +119,6 @@ class LongStudyTests(unittest.TestCase):
         self.assertEqual(result['total_due'], 74)
 
     def test_fixed_pool_refresh_is_bounded_and_rotates_failed_or_absent_members(self):
-        from screener import long_history_refresh
         universe = self.path / 'universe.json'
         write_json(universe, {'US': self.members})
         fetched = []
@@ -130,6 +130,110 @@ class LongStudyTests(unittest.TestCase):
             long_history_refresh.refresh(self.path, self.history, now=self.now, budget=3, fetch=fetch)
         self.assertEqual(len(fetched), 6)
         self.assertEqual(len(set(fetched)), 6)
+
+    def test_single_exact_exit_outranks_entire_pool_and_survives_same_date_history(self):
+        first = self.run_study()
+        cohort = first['cohorts'][0]
+        directory = self.path / 'long_study'
+        definition = (directory / 'definition.json').read_bytes()
+        snapshot = directory / 'snapshots' / (cohort['id'] + '.json')
+        frozen = snapshot.read_bytes()
+        code = cohort['baskets']['combined']['holdings'][0]['code']
+        exit_day = cohort['exit_date']
+        now = self.cal.session_close(str(exit_day)).to_pydatetime() + timedelta(minutes=1)
+        exact = next(b for b in self.prices[code] if b[0] == exit_day)
+        incomplete = [b for b in self.prices[code] if b[0] != exit_day]
+        cache = directory / 'prices' / (code + '.json')
+        write_json(cache, {'bars': incomplete})
+        write_json(self.history / 'us.json', {'stocks': [
+            {'code': key, 'bars': incomplete if key == code else bars} for key, bars in self.prices.items()
+        ]})
+        universe = self.path / 'universe.json'
+        competitors = [{'code': f'US.A{i:03d}'} for i in range(477 - len(self.members))]
+        write_json(universe, {'US': competitors + self.members})
+        attempts = directory / 'prices/_fetch_attempts.json'
+        write_json(attempts, {code: self.now.isoformat()})
+        with patch.object(long_history_refresh, 'UNIVERSE', universe):
+            fetch = Mock(return_value=[exact])
+            long_history_refresh.refresh(self.path, self.history, now=now, budget=1, fetch=fetch)
+        fetch.assert_called_once_with(code)
+        self.assertEqual(json.loads(cache.read_text(encoding='utf-8'))['bars'][-1], incomplete[-1])
+        settled = self.run_study(now)['cohorts'][0]
+        self.assertTrue(all(basket['complete'] for basket in settled['baskets'].values()))
+        self.assertEqual(next(h['exit_price'] for h in settled['baskets']['combined']['holdings']
+                              if h['code'] == code), exact[1])
+        self.assertEqual((directory / 'definition.json').read_bytes(), definition)
+        self.assertEqual(snapshot.read_bytes(), frozen)
+
+    def test_hk_due_gap_rejects_adjacent_bar_and_can_expire_before_io(self):
+        now = study.calendar('HK').session_close('2026-11-24').to_pydatetime()
+        frozen_at = self.now.replace(year=2026, month=10, day=25)
+        code = 'HK.00826'
+        portfolio = {variant: [code] for variant in study.VARIANTS}
+        record = study.freeze_snapshot({'generated_at': frozen_at.isoformat(), 'strategies': [],
+                                        'market': 'HK', 'selected': portfolio},
+                                       self.path / 'long_study', frozen_at=frozen_at)
+        entry, exit_day = study.cohort_dates(record)
+        self.assertEqual((entry, exit_day), (20261026, 20261124))
+        entry_bar = [entry, 100, 102, 99, 101, 1000]
+        near_bar = [20261123, 102, 104, 101, 103, 1000]
+        prices = {code: [entry_bar, near_bar]}
+        fetch = Mock(return_value=[near_bar])
+        universe = self.path / 'universe.json'
+        write_json(universe, {'HK': [{'code': code}]})
+        with patch.object(long_history_refresh, 'UNIVERSE', universe), \
+             patch.object(long_history_refresh, 'load_histories', return_value=(prices, {})):
+            with patch.object(long_history_refresh, 'REFRESH_SECONDS', 0):
+                long_history_refresh.refresh(self.path, self.history, now=now, budget=1, fetch=fetch)
+            fetch.assert_not_called()
+            long_history_refresh.refresh(self.path, self.history, now=now, budget=1, fetch=fetch)
+        fetch.assert_called_once_with(code)
+        self.assertFalse((self.path / 'long_study/prices' / (code + '.json')).exists())
+        self.assertEqual(study.basket([code], prices, entry, exit_day, now, 'HK')['holdings'][0]['status'],
+                         'missing_exit')
+
+    def test_next_session_entry_gaps_rotate_ahead_of_regular_members(self):
+        cohort = self.run_study()['cohorts'][0]
+        codes = sorted(h['code'] for h in cohort['baskets']['combined']['holdings'])[:2]
+        entry = cohort['entry_date']
+        before_exit = self.cal.previous_session(str(cohort['exit_date']))
+        now = self.cal.session_close(before_exit).to_pydatetime() + timedelta(minutes=1)
+        directory = self.path / 'long_study'
+        universe = self.path / 'universe.json'
+        write_json(universe, {'US': [{'code': 'US.AAA'}] + self.members})
+        prices = dict(self.prices)
+        for code in codes:
+            prices[code] = [b for b in prices[code] if b[0] != entry]
+            write_json(directory / 'prices' / (code + '.json'), {'bars': prices[code]})
+        with patch.object(long_history_refresh, 'UNIVERSE', universe), \
+             patch.object(long_history_refresh, 'load_histories', return_value=(prices, {})), \
+             patch('screener.history_fetch.us_bars', return_value=[]) as fetch:
+            long_history_refresh.refresh(self.path, self.history, now=now, budget=1)
+            long_history_refresh.refresh(self.path, self.history, now=now + timedelta(minutes=1), budget=1)
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], codes)
+        self.assertTrue(all(call.kwargs['required'] == {entry: False} for call in fetch.call_args_list))
+
+    def test_regular_refresh_rejects_short_series_even_with_a_fresh_bar(self):
+        member = self.members[0]
+        code = member['code']
+        universe = self.path / 'universe.json'
+        write_json(universe, {'US': [member]})
+        with patch.object(long_history_refresh, 'UNIVERSE', universe), \
+             patch.object(long_history_refresh, 'load_histories', return_value=({}, {})):
+            long_history_refresh.refresh(self.path, self.history, now=self.now, budget=1,
+                                         fetch=lambda _: [self.prices[code][350]])
+        self.assertFalse((self.path / 'long_study/prices' / (code + '.json')).exists())
+
+    def test_sparse_bars_cover_scoring_endpoints_but_fail_251_bar_gate(self):
+        sparse = {code: [bars[100], *bars[329:351]] for code, bars in self.prices.items()}
+        _, quality, _ = study.signal(sparse, self.members, 'US', study.day(self.today))
+        self.assertEqual(quality['valid'], 0)
+        self.assertEqual(quality['status'], 'insufficient_data')
+
+    def test_production_definition_hash_remains_readable(self):
+        members = json.loads(study.UNIVERSE.read_text(encoding='utf-8'))
+        self.assertEqual(study.digest({'policy': study.POLICY, 'members': members, 'engine': study.V2_ENGINE}),
+                         'ffac6ed3d6ab96da346e18a8b2e6da7fab8f376a907807291b2b5a3ad63b2fc9')
 
 
 if __name__ == '__main__':

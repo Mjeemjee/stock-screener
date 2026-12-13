@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { AlertTriangle, ArrowDownWideNarrow, ArrowUpNarrowWide, Download, Loader2, RefreshCw, Search, X } from 'lucide-react'
-import { dataUrl } from '@/lib/dataSource'
+import { useScreenerResults } from '@/hooks/useScreenerResults'
 import {
   currencyOf, filterAndSortHits, formatNumber, hitsToCsv, isFiniteNumber,
-  isScreenerResults, marketOf, marketValue, scanTimeInfo,
+  marketOf, marketValue, marketValueBasis, scanTimeInfo, fundamentalsHealth, marketFundamentals,
   type MarketFilter, type SortDirection, type SortKey,
 } from '@/lib/screener'
 import AppShell from '@/components/AppShell'
+import FundamentalsHealth from '@/components/FundamentalsHealth'
 import WatchButton from '@/components/WatchButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -55,8 +56,10 @@ function FactorValue({ hit }: { hit: ScreenHit }) {
   </span>
 }
 
-function StrategyDetails({ result }: { result: StrategyResult }) {
+function StrategyDetails({ result, data }: { result: StrategyResult; data: ScreenerResults }) {
   const status = STATUS_STYLE[result.meta.status] ?? STATUS_STYLE.watch
+  const valueMarket = result.meta.id === 'value_dividend_us' ? 'US' : result.meta.id === 'value_dividend_hk' ? 'HK' : null
+  const market = valueMarket ?? (result.meta.markets.length === 1 ? result.meta.markets[0] : null)
   return <details className="border-b py-4">
     <summary className="cursor-pointer text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
       {result.meta.name}
@@ -67,12 +70,18 @@ function StrategyDetails({ result }: { result: StrategyResult }) {
       <p>{result.meta.principle}</p>
       <p className="text-xs text-muted-foreground break-words">来源：{result.meta.source}</p>
       {result.meta.cloud_note && <p className="text-xs text-sky-700">{result.meta.cloud_note}</p>}
-      {result.meta.fundamentals && <p className="text-xs text-muted-foreground">财务数据：{result.meta.fundamentals.source}；匹配 {result.meta.fundamentals.matched_count}/{result.meta.fundamentals.requested_count}，价格核对通过 {result.meta.fundamentals.verified_count}，股息可用 {result.meta.fundamentals.dividend_available_count}。{result.meta.fundamentals.error && '本期数据源请求失败。'}采集时间 {scanTimeInfo(result.meta.fundamentals.fetched_at).display}，不是财报公告时间。</p>}
+      {(market === 'HK' || market === 'US') && (valueMarket || result.meta.fundamentals) &&
+        <FundamentalsHealth health={fundamentalsHealth(result.meta.fundamentals ?? marketFundamentals(data, market), market)} />}
       {result.meta.market_params && <div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr className="border-b text-muted-foreground"><th className="p-2">市场</th><th className="p-2">市值下限</th><th className="p-2">成交额下限</th><th className="p-2">20 日中位数过滤</th></tr></thead><tbody>{Object.entries(result.meta.market_params).map(([market, params]) => <tr key={market} className="border-b"><td className="p-2">{market}</td><td className="whitespace-nowrap p-2">{fmtMv(params.min_market_val)} {market === 'US' ? 'USD' : 'HKD'}</td><td className="whitespace-nowrap p-2">{fmtMv(params.min_turnover)} {market === 'US' ? 'USD' : 'HKD'}</td><td className="p-2">{params.use_median_liquidity ? fmtMv(params.min_median_turnover_20d) : '未启用'}</td></tr>)}</tbody></table><p className="mt-2 text-xs text-muted-foreground">市场配置 {result.meta.policy_version}；港币门槛以固定 7.8 比例作规模对齐，属于初始参数，未声称已优化收益。</p></div>}
       <pre className="max-w-full overflow-x-auto rounded-md bg-muted p-3 text-xs">{JSON.stringify(result.meta.params, null, 2)}</pre>
       <p className="text-xs text-amber-700">{result.meta.risk}</p>
     </div>
   </details>
+}
+
+function capLabel(hit: ScreenHit) {
+  const basis = marketValueBasis(hit)
+  return basis === 'us_total' ? '总市值' : basis === 'hk_listed' ? '港股市值' : '市值'
 }
 
 function HitRows({ hits }: { hits: ScreenHit[] }) {
@@ -93,7 +102,7 @@ function HitRows({ hits }: { hits: ScreenHit[] }) {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 text-xs tnum">
-          <div><span className="text-muted-foreground">{hit.market_cap_basis === 'hk_listed' ? '港股市值' : '市值'} </span>{fmtMv(marketValue(hit))} {currencyOf(hit.code)}</div>
+          <div><span className="text-muted-foreground">{capLabel(hit)} </span>{fmtMv(marketValue(hit))} {currencyOf(hit.code)}</div>
           <div className="text-right"><span className="text-muted-foreground">因子 </span><FactorValue hit={hit} /></div>
         </div>
         <p className="break-words text-xs leading-relaxed text-muted-foreground">{hit.reason}</p>
@@ -116,7 +125,7 @@ function HitRows({ hits }: { hits: ScreenHit[] }) {
           </div></TableCell>
           <TableCell className="text-right tnum">{formatNumber(hit.last_price)}<div className="text-[10px] text-muted-foreground">{currencyOf(hit.code)}</div></TableCell>
           <TableCell className="text-right tnum"><ChangeText value={hit.change_rate} /></TableCell>
-          <TableCell className="text-right tnum">{fmtMv(marketValue(hit))}<div className="text-[10px] text-muted-foreground">{currencyOf(hit.code)}{hit.market_cap_basis === 'hk_listed' ? ' · 港股市值' : ''}</div></TableCell>
+          <TableCell className="text-right tnum">{fmtMv(marketValue(hit))}<div className="text-[10px] text-muted-foreground">{currencyOf(hit.code)}{capLabel(hit) !== '市值' && ` · ${capLabel(hit)}`}</div></TableCell>
           <TableCell className="whitespace-normal break-words text-xs leading-relaxed text-muted-foreground">{hit.reason}</TableCell>
           <TableCell className="whitespace-normal break-words text-right text-xs tnum"><FactorValue hit={hit} /></TableCell>
         </TableRow>)}</TableBody>
@@ -144,39 +153,21 @@ function FactorSummary({ data }: { data: ScreenerResults }) {
 }
 
 export default function Screener() {
-  const [data, setData] = useState<ScreenerResults | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [request, setRequest] = useState(0)
-  const [strategyId, setStrategyId] = useState('')
+  const { data, error, loading, retry } = useScreenerResults()
+  const [params, setParams] = useSearchParams()
+  const strategyId = params.get('strategy')
+  const setStrategyId = (id: string) => {
+    const next = new URLSearchParams(params)
+    next.set('strategy', id)
+    setParams(next, { replace: true })
+  }
   const [query, setQuery] = useState('')
   const [market, setMarket] = useState<MarketFilter>('ALL')
   const [sort, setSort] = useState<SortKey>('strategy')
   const [direction, setDirection] = useState<SortDirection>('desc')
 
-  useEffect(() => {
-    const controller = new AbortController()
-    let timedOut = false
-    let disposed = false
-    const timeout = window.setTimeout(() => { timedOut = true; controller.abort() }, 20_000)
-    setLoading(true)
-    setError(null)
-    fetch(dataUrl('screener_results.json'), { signal: controller.signal, cache: 'no-cache' })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`数据文件无法读取（HTTP ${response.status}）`)
-        const value: unknown = await response.json()
-        if (!isScreenerResults(value)) throw new Error('数据格式不完整，请等待下一次扫描后重试')
-        if (!disposed) setData(value)
-      })
-      .catch((reason: unknown) => {
-        if (!disposed) setError(timedOut ? '读取超时，请重试' : reason instanceof Error ? reason.message : '网络连接失败，请重试')
-      })
-      .finally(() => { window.clearTimeout(timeout); if (!disposed) setLoading(false) })
-    return () => { disposed = true; window.clearTimeout(timeout); controller.abort() }
-  }, [request])
-
   const active = data?.strategies.filter((strategy) => strategy.meta.status !== 'paused') ?? []
-  const selected = active.find((strategy) => strategy.meta.id === strategyId) ?? active[0]
+  const selected = strategyId ? active.find((strategy) => strategy.meta.id === strategyId) : active[0]
   const hits = useMemo(() => filterAndSortHits(selected?.hits ?? [], query, market, sort, direction), [selected, query, market, sort, direction])
   const scan = data ? scanTimeInfo(data.generated_at) : null
   const filtersActive = query !== '' || market !== 'ALL' || sort !== 'strategy'
@@ -210,7 +201,7 @@ export default function Screener() {
           {scan?.stale && <p role="status" className="flex items-start gap-1.5 text-xs text-amber-700"><AlertTriangle className="mt-0.5 size-3.5 shrink-0" />扫描已超过 72 小时，当前展示为历史快照。</p>}
           {scan?.future && <p role="status" className="text-xs text-amber-700">扫描时间晚于当前时间，请核对数据时间。</p>}
         </div>
-        <Button variant="outline" size="icon" disabled={loading} aria-label="重新读取选股数据" title="重新读取选股数据" onClick={() => setRequest((value) => value + 1)}>
+        <Button variant="outline" size="icon" disabled={loading} aria-label="重新读取选股数据" title="重新读取选股数据" onClick={retry}>
           {loading ? <Loader2 className="animate-spin motion-reduce:animate-none" /> : <RefreshCw />}
         </Button>
       </div>
@@ -218,7 +209,7 @@ export default function Screener() {
       {error && <div role="alert" className="space-y-3 border-l-2 border-destructive bg-destructive/5 p-4">
         <p className="text-sm text-destructive">选股数据加载失败：{error}</p>
         {data && <p className="text-xs text-muted-foreground">当前保留上一次成功读取的结果。</p>}
-        <Button variant="outline" size="sm" disabled={loading} onClick={() => setRequest((value) => value + 1)}><RefreshCw />重试</Button>
+        <Button variant="outline" size="sm" disabled={loading} onClick={retry}><RefreshCw />重试</Button>
       </div>}
 
       {loading && !data && <div role="status" className="flex min-h-48 items-center justify-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin motion-reduce:animate-none" />正在读取选股数据</div>}
@@ -228,7 +219,8 @@ export default function Screener() {
           <FactorSummary data={data} />
           {isFiniteNumber(data.data_quality?.coverage_pct) && data.data_quality.coverage_pct < 99.9 && <p className="text-xs leading-relaxed text-amber-700">行情覆盖 {data.data_quality.coverage_pct.toFixed(1)}%，部分请求未返回快照；本期命中范围受限。</p>}
         </section>
-        {active.length === 0 ? <p className="py-10 text-sm text-muted-foreground">本期没有启用或观察中的策略。</p> : <Tabs value={selected?.meta.id} onValueChange={setStrategyId}>
+        {strategyId && !selected && <p role="status" className="break-words text-sm text-amber-700">最新扫描暂无此策略的结果（{strategyId}）。</p>}
+        {active.length === 0 ? <p className="py-10 text-sm text-muted-foreground">本期没有启用或观察中的策略。</p> : <Tabs value={selected?.meta.id ?? ''} onValueChange={setStrategyId}>
           <TabsList aria-label="选股策略" className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap">
             {active.map((strategy) => <TabsTrigger key={strategy.meta.id} value={strategy.meta.id} className="min-h-9 shrink-0 justify-between gap-2 whitespace-nowrap text-left">
               <span>{strategy.meta.name}</span><span className="tnum">{strategy.meta.error ? '异常' : strategy.meta.execution_status === 'unavailable' ? '数据缺失' : strategy.meta.hit_count}</span>
@@ -281,7 +273,7 @@ export default function Screener() {
 
         <section className="border-t pt-4">
           <div className="flex items-baseline justify-between gap-3"><h2 className="text-sm font-semibold">策略与参数</h2><Link to="/guide" className="text-xs text-primary underline underline-offset-4">策略指南</Link></div>
-          {data.strategies.map((strategy) => <StrategyDetails key={strategy.meta.id} result={strategy} />)}
+          {data.strategies.map((strategy) => <StrategyDetails key={strategy.meta.id} result={strategy} data={data} />)}
         </section>
       </>}
     </div>

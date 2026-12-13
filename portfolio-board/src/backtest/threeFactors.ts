@@ -10,7 +10,7 @@
  * 保证二者与原始 Python 的因子口径完全一致。
  */
 import type { Bar } from './types'
-import { sma } from './engine'
+import { sma, validPrice } from './engine'
 
 /** bias 因子：偏移动量（斜率 × 10000） */
 export function biasScore(
@@ -21,11 +21,11 @@ export function biasScore(
   const n = closes.length
   const score: (number | null)[] = new Array(n).fill(null)
   const need = biasN + momN - 1
-  if (need > n) return score
+  if (!Number.isInteger(biasN) || biasN < 1 || !Number.isInteger(momN) || momN < 2 || need > n) return score
 
-  const ma = sma(closes, biasN)
+  const ma = sma(closes.map((close) => validPrice(close) ? close : NaN), biasN)
   const bias: (number | null)[] = closes.map((c, i) =>
-    ma[i] != null && ma[i]! > 0 ? c / ma[i]! : null,
+    validPrice(c) && ma[i] != null && ma[i]! > 0 ? c / ma[i]! : null,
   )
 
   const xMean = (momN - 1) / 2
@@ -46,7 +46,8 @@ export function biasScore(
     const yMean = y.reduce((a, b) => a + b, 0) / momN
     let cov = 0
     for (let x = 0; x < momN; x++) cov += (x - xMean) * (y[x] - yMean)
-    score[i] = (cov / ssx) * 10000
+    const value = (cov / ssx) * 10000
+    if (Number.isFinite(value)) score[i] = value
   }
   return score
 }
@@ -56,7 +57,7 @@ export function slopeR2Score(closes: number[], period: number): (number | null)[
   const n = closes.length
   const score: (number | null)[] = new Array(n).fill(null)
   const need = period
-  if (need > n) return score
+  if (!Number.isInteger(period) || period < 2 || need > n) return score
 
   const xMean = (period - 1) / 2
   let ssx = 0
@@ -65,9 +66,12 @@ export function slopeR2Score(closes: number[], period: number): (number | null)[
   for (let i = need - 1; i < n; i++) {
     const start = i - period + 1
     const p0 = closes[start]
-    if (p0 <= 0) continue
+    if (!validPrice(p0)) continue
     const y: number[] = []
-    for (let j = start; j <= i; j++) y.push(closes[j] / p0)
+    for (let j = start; j <= i; j++) {
+      if (!validPrice(closes[j])) break
+      y.push(closes[j] / p0)
+    }
     if (y.length < period) continue
 
     const yMean = y.reduce((a, b) => a + b, 0) / period
@@ -82,11 +86,12 @@ export function slopeR2Score(closes: number[], period: number): (number | null)[
     let r2 = 0
     if (ssy > 1e-12) {
       const residual = ssy - (cov * cov) / ssx
-      r2 = Math.max(0, 1 - residual / ssy)
+      r2 = Math.min(1, Math.max(0, 1 - residual / ssy))
     } else {
       r2 = 1
     }
-    score[i] = slope * r2 * 10000
+    const value = slope * r2 * 10000
+    if (Number.isFinite(value)) score[i] = value
   }
   return score
 }
@@ -95,18 +100,19 @@ export function slopeR2Score(closes: number[], period: number): (number | null)[
 export function efficiencyScore(bars: Bar[], period: number): (number | null)[] {
   const n = bars.length
   const eff: (number | null)[] = new Array(n).fill(null)
-  const pivot = bars.map((b) => (b.o + b.h + b.l + b.c) / 4)
+  if (!Number.isInteger(period) || period < 2) return eff
+  const logPivot = bars.map(({ o, h, l, c }) =>
+    [o, h, l, c].every(validPrice) ? Math.log(o / 4 + h / 4 + l / 4 + c / 4) : NaN,
+  )
 
   for (let i = period - 1; i < n; i++) {
     const start = i - period + 1
-    const p0 = pivot[start]
-    if (p0 <= 0) continue
-    const netMove = Math.log(pivot[i]) - Math.log(p0)
+    const netMove = logPivot[i] - logPivot[start]
     let path = 0
     for (let j = start + 1; j <= i; j++) {
-      path += Math.abs(Math.log(pivot[j]) - Math.log(pivot[j - 1]))
+      path += Math.abs(logPivot[j] - logPivot[j - 1])
     }
-    eff[i] = path > 0 ? (100 * netMove * Math.abs(netMove)) / path : 0
+    if (Number.isFinite(path)) eff[i] = path > 0 ? (100 * netMove * Math.abs(netMove)) / path : 0
   }
   return eff
 }

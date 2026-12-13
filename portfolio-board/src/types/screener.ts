@@ -1,5 +1,23 @@
 // 与 data/screener_results.json 的结构对应（由 screener/cloud_engine.py 或 engine.py 生成）
 
+export interface FundamentalsSummary {
+  source?: string
+  status?: string
+  status_reason?: string | null
+  fetched_at?: string | null
+  completed_session?: string | null
+  requested_count?: number
+  matched_count?: number
+  verified_count?: number
+  dividend_available_count?: number
+  candidate_count?: number
+  candidate_verified_pct?: number | null
+  quote_mode?: string | null
+  intraday_reference_count?: number
+  failure_reason_counts?: Record<string, number>
+  error?: string
+}
+
 export interface StrategyMeta {
   id: string
   name: string
@@ -21,16 +39,7 @@ export interface StrategyMeta {
   unavailable_count?: number
   error?: string
   cloud_note?: string
-  fundamentals?: {
-    source: string
-    status: string
-    fetched_at: string
-    requested_count: number
-    matched_count: number
-    verified_count: number
-    dividend_available_count: number
-    error?: string
-  }
+  fundamentals?: FundamentalsSummary
 }
 
 export interface ScreenHit {
@@ -47,6 +56,7 @@ export interface ScreenHit {
   lowest52weeks_price?: number | null
   circular_market_val?: number | null
   hk_market_val?: number | null
+  us_total_market_val?: number | null
   market_cap_basis?: string
   fundamentals_source?: string | null
   fundamentals_fetched_at?: string | null
@@ -89,6 +99,8 @@ export interface ScreenerResults {
   data_source?: string
   universe_total: number
   universe_after_filter: number
+  fundamentals?: FundamentalsSummary
+  us_fundamentals?: FundamentalsSummary
   data_quality?: {
     snapshot_count: number
     filtered_count: number

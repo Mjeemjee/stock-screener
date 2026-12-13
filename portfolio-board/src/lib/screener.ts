@@ -21,7 +21,15 @@ export function formatNumber(value: unknown, digits = 2) {
 }
 
 export function marketValue(hit: ScreenHit) {
-  return hit.market_cap_basis === 'hk_listed' ? hit.hk_market_val : hit.circular_market_val
+  const basis = marketValueBasis(hit)
+  if (basis === 'us_total') {
+    return isFiniteNumber(hit.us_total_market_val) ? hit.us_total_market_val : hit.circular_market_val
+  }
+  return basis === 'hk_listed' ? hit.hk_market_val : hit.circular_market_val
+}
+
+export function marketValueBasis(hit: ScreenHit) {
+  return hit.market_cap_basis ?? (marketOf(hit.code) === 'US' && isFiniteNumber(hit.us_total_market_val) ? 'us_total' : undefined)
 }
 
 export function filterAndSortHits(
@@ -67,7 +75,7 @@ export function hitsToCsv(hits: ScreenHit[], strategyName: string, generatedAt: 
     strategyName, generatedAt, hit.code, hit.name, marketOf(hit.code), currencyOf(hit.code),
     hit.last_price, hit.change_rate, marketValue(hit), hit.turnover,
     hit.factor_rank, hit.factor_score, hit.factor_status, hit.factor_as_of, hit.reason,
-    hit.market_cap_basis, hit.pe_ttm_ratio, hit.pb_ratio, hit.dividend_ratio_ttm,
+    marketValueBasis(hit), hit.pe_ttm_ratio, hit.pb_ratio, hit.dividend_ratio_ttm,
     hit.fundamentals_source, hit.fundamentals_fetched_at, hit.fundamentals_report_date,
   ])
   return '\uFEFF' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
@@ -89,8 +97,56 @@ export function scanTimeInfo(generatedAt: string, now = Date.now()) {
   }
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+export function countOrNull(value: unknown): number | null {
+  return isFiniteNumber(value) && Number.isSafeInteger(value) && value >= 0 ? value : null
+}
+
+export function textOrNull(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() ? value : null
+}
+
+export function fundamentalsHealth(value: unknown, market: 'HK' | 'US') {
+  const data = isRecord(value) ? value : {}
+  const status = data.status
+  const intradayCount = countOrNull(data.intraday_reference_count)
+  const mode = data.quote_mode === 'intraday_reference' || status === 'intraday_reference' || data.status_reason === 'intraday_reference'
+    ? 'intraday_reference' : data.quote_mode === 'completed_session' ? 'completed_session' : null
+  const state = data.error || status === 'error' ? 'unavailable'
+    : mode === 'intraday_reference' || (intradayCount ?? 0) > 0 ? 'intraday_reference'
+    : status === 'ok' ? 'available'
+    : status === 'unavailable' ? 'unavailable'
+    : status === 'not_applicable' ? 'not_applicable' : 'unknown'
+  const requested = countOrNull(data.requested_count)
+  const verified = countOrNull(data.verified_count)
+  const candidates = countOrNull(data.candidate_count)
+  const denominator = market === 'US' ? candidates : requested
+  const suppliedPct = data.candidate_verified_pct
+  const verifiedPct = denominator === 0 ? null
+    : isFiniteNumber(suppliedPct) && suppliedPct >= 0 && suppliedPct <= 100 ? suppliedPct
+    : denominator && verified !== null && verified <= denominator ? verified / denominator * 100 : null
+  const failures = Object.entries(isRecord(data.failure_reason_counts) ? data.failure_reason_counts : {}).flatMap(([reason, value]) => {
+    const count = countOrNull(value)
+    return count && /^[a-z][a-z0-9_]{0,59}$/.test(reason) && reason !== 'outside_candidate_envelope' ? [{ reason, count }] : []
+  }).sort((a, b) => b.count - a.count || a.reason.localeCompare(b.reason))
+  return { market, state, mode, verifiedPct, requested, verified, candidates, intradayCount, failures,
+    matched: countOrNull(data.matched_count), dividends: countOrNull(data.dividend_available_count),
+    source: textOrNull(data.source), fetchedAt: textOrNull(data.fetched_at), session: textOrNull(data.completed_session),
+    noCandidates: data.status_reason === 'no_candidates',
+  } as const
+}
+
+export function marketFundamentals(value: unknown, market: 'HK' | 'US') {
+  const scan = isRecord(value) ? value : {}
+  const summary = market === 'HK' ? scan.fundamentals : scan.us_fundamentals
+  if (isRecord(summary)) return summary
+  const strategies: unknown[] = Array.isArray(scan.strategies) ? scan.strategies : []
+  const id = market === 'HK' ? 'value_dividend_hk' : 'value_dividend_us'
+  const fallback = strategies.find(strategy => isRecord(strategy) && isRecord(strategy.meta) && strategy.meta.id === id)
+  return isRecord(fallback) && isRecord(fallback.meta) ? fallback.meta.fundamentals : undefined
 }
 
 export function isScreenerResults(value: unknown): value is ScreenerResults {

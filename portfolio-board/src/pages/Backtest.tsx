@@ -322,7 +322,7 @@ function BlockCard({
             }`}
           >
             <span
-              className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+              className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
                 block.enabled ? 'translate-x-[22px]' : 'translate-x-0.5'
               }`}
             />
@@ -331,7 +331,7 @@ function BlockCard({
             type="button"
             onClick={onRemove}
             aria-label="移除该策略块"
-            className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/15 hover:text-destructive"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/15 hover:text-destructive"
           >
             ✕
           </button>

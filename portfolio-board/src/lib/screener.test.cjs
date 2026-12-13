@@ -11,7 +11,7 @@ const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
 }).outputText
 const loaded = new Module(filename, module)
 loaded._compile(compiled, filename)
-const { filterAndSortHits, hitsToCsv, csvCell, scanTimeInfo, formatNumber, isScreenerResults } = loaded.exports
+const { filterAndSortHits, hitsToCsv, csvCell, scanTimeInfo, formatNumber, isScreenerResults, fundamentalsHealth, marketValue } = loaded.exports
 
 const hit = (code, score, patch = {}) => ({
   code, name: code, last_price: 10, prev_close_price: 9,
@@ -83,4 +83,26 @@ test('malformed feed is rejected before rendering and shipped legacy data remain
   const broken = structuredClone(legacy)
   broken.strategies[0].hits[0].code = null
   assert.equal(isScreenerResults(broken), false)
+})
+
+test('US total-cap drives sorting and export with a backward-compatible declared basis fallback', () => {
+  const a = hit('US.A', null, { us_total_market_val: 85e9, circular_market_val: 1e9 })
+  const b = hit('US.B', null, { circular_market_val: 75e9, market_cap_basis: 'us_total' })
+  assert.deepEqual(filterAndSortHits([b, a], '', 'US', 'circular_market_val', 'desc').map(h => h.code), ['US.A', 'US.B'])
+  const csv = hitsToCsv([a, b], 'US value', '2026-12-14T12:00:00Z')
+  assert.ok(csv.includes('"85000000000"'))
+  assert.ok(csv.includes('"us_total"'))
+  assert.equal(marketValue(hit('US.LEGACY', null, { circular_market_val: 3 })), 3)
+})
+
+test('normalizes F10 counts and hides the zero-candidate denominator', () => {
+  const us = fundamentalsHealth({ status: 'ok', status_reason: 'no_candidates',
+    candidate_count: 0, candidate_verified_pct: 0, failure_reason_counts: {
+      missing_tencent_quote: 2, outside_candidate_envelope: 50, source_error: -1, invalid_count: '4',
+    } }, 'US')
+  assert.equal(us.state, 'available')
+  assert.equal(us.noCandidates, true)
+  assert.equal(us.verifiedPct, null)
+  assert.deepEqual(us.failures, [{ reason: 'missing_tencent_quote', count: 2 }])
+  assert.equal(fundamentalsHealth({ status: 'ok', requested_count: 0, verified_count: 0 }, 'HK').verifiedPct, null)
 })

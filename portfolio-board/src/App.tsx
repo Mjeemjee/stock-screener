@@ -14,6 +14,7 @@ const InvestmentMethods = lazy(() => import('./pages/InvestmentMethods'))
 const StrategyLab = lazy(() => import('./pages/StrategyLab'))
 const FactorResearch = lazy(() => import('./pages/FactorResearch'))
 const LongHorizon = lazy(() => import('./pages/LongHorizon'))
+const OpsHealth = lazy(() => import('./pages/OpsHealth'))
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
       <Route path="/lab" element={<StrategyLab />} />
       <Route path="/lab/research" element={<FactorResearch />} />
       <Route path="/lab/long-horizon" element={<LongHorizon />} />
+      <Route path="/lab/ops" element={<OpsHealth />} />
       <Route path="/stock/:code" element={<StockDetail />} />
       <Route path="/watchlist" element={<Watchlist />} />
       </Routes>

@@ -4,10 +4,38 @@ import { RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
 import { useTracking } from '@/hooks/useTracking'
+import { computeRerankAttribution, type Contribution } from '@/lib/attribution'
 import { formatNumber, scanTimeInfo } from '@/lib/screener'
+import { validationGroups } from '@/lib/validation'
 
 const percent = (value: number | null | undefined) => value == null ? '-' : `${value > 0 ? '+' : ''}${formatNumber(value)}%`
 const dateLabel = (value?: number) => value ? `${String(value).slice(0, 4)}-${String(value).slice(4, 6)}-${String(value).slice(6, 8)}` : '-'
+const points = (value: number | null) => value === null ? '—' : `${value >= 0.005 ? '+' : ''}${(Math.abs(value) < 0.005 ? 0 : value).toFixed(2)} pp`
+const groupNames = { added: '拉入', dropped: '挤出', overlap: '共同持有' }
+const scrollRegion = 'overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+
+function ContributionTable({ title, items }: { title: string; items: Contribution[] }) {
+  return <div className="min-w-0 space-y-2">
+    <h4 className="text-sm font-semibold">{title}</h4>
+    {items.length === 0 ? <p className="text-xs text-muted-foreground">本组暂无记录。</p> :
+      <div className={scrollRegion} tabIndex={0} role="region" aria-label={title}>
+        <table className="w-full text-left text-xs tnum">
+          <thead><tr className="border-b text-muted-foreground">
+            <th scope="col" className="px-1 py-2 font-medium sm:px-2">开仓日</th>
+            <th scope="col" className="px-1 py-2 font-medium sm:px-2">代码 / 归因</th>
+            <th scope="col" className="px-1 py-2 text-right font-medium sm:px-2">单股净收益</th>
+            <th scope="col" className="px-1 py-2 text-right font-medium sm:px-2">当期贡献</th>
+          </tr></thead>
+          <tbody>{items.map(item => <tr key={`${item.entryDate}-${item.code}`} className="border-b last:border-0">
+            <td className="whitespace-nowrap px-1 py-2 sm:px-2">{dateLabel(item.entryDate)}</td>
+            <td className="px-1 py-2 sm:px-2"><span className="font-medium">{item.code}</span><span className="block text-muted-foreground">{groupNames[item.group]}</span></td>
+            <td className="whitespace-nowrap px-1 py-2 text-right sm:px-2">{percent(item.netPct)}</td>
+            <td className="whitespace-nowrap px-1 py-2 text-right font-semibold sm:px-2">{points(item.contributionPp)}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>}
+  </div>
+}
 
 export default function Tracking() {
   const { data, error, loading, retry } = useTracking()
@@ -20,6 +48,14 @@ export default function Tracking() {
   const summary = data?.summary.filter(row => row.market === market && row.horizon === horizon &&
     (strategy === 'ALL' || row.strategy_id === strategy)) ?? []
   const names = new Map(data?.evaluations.map(row => [row.strategy_id, row.strategy_name]) ?? [])
+  const attribution = useMemo(() => {
+    if (!data) return []
+    return validationGroups(data).groups.filter(group => group.market === market && group.horizon === horizon &&
+      (strategy === 'ALL' || group.strategy === strategy)).flatMap(group => {
+      const result = computeRerankAttribution(data, { strategyId: group.strategy, market, horizon, version: group.version })
+      return result.hasRerankDiff ? [{ ...result, strategyId: group.strategy }] : []
+    })
+  }, [data, market, horizon, strategy])
   return <AppShell title="选股效果追踪" subtitle="每日冻结名单 · 原排序与最终排序对照">
     <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
       <div className="text-sm text-muted-foreground">
@@ -56,6 +92,28 @@ export default function Tracking() {
         <p className="text-xs text-muted-foreground">仅美股动量候选使用因子重排，其他策略保留原排序。</p>
         <p className="text-xs text-muted-foreground">同一入场日与版本仅计最早冻结的一份名单，周末或手动重复扫描不增加样本数。</p>
       </section>
+      {attribution.length > 0 && <section aria-labelledby="rerank-attribution-title" className="space-y-3">
+        <h2 id="rerank-attribution-title" className="text-sm font-semibold">三因子重排逐股归因</h2>
+        <p className="text-xs leading-6 text-muted-foreground">比较最终排序与原排序。按各篮子等权拆解逐股净收益，每组贡献除以全部成熟配对期数。</p>
+        {attribution.map(item => <article key={`${item.strategyId}-${item.version}`} className="space-y-4 rounded-lg border bg-card p-3 sm:p-5">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 className="text-sm font-semibold">{names.get(item.strategyId) ?? item.strategyId}</h3>
+            <p className="text-xs text-muted-foreground tnum">{item.maturePeriods} 期成熟配对 · {item.changedPeriods} 期换股 · {item.version?.slice(0, 10)}</p>
+          </div>
+          <table className="w-full text-left text-xs tnum">
+            <thead><tr className="border-b text-muted-foreground"><th scope="col" className="px-2 py-2 font-medium">归因</th><th scope="col" className="px-2 py-2 text-right font-medium">平均单期贡献</th></tr></thead>
+            <tbody>{([[groupNames.added, item.addedPp], [groupNames.dropped, item.droppedPp], [groupNames.overlap, item.overlapPp], ['总重排差', item.totalPp]] as const).map(([label, value], i) =>
+              <tr key={label} className={i === 3 ? 'bg-accent/50 font-semibold' : 'border-b'}>
+                <th scope="row" className="px-2 py-2 font-medium">{label}</th><td className="px-2 py-2 text-right">{points(value)}</td>
+              </tr>)}</tbody>
+          </table>
+          <div className="grid gap-4 xl:grid-cols-2">
+            <ContributionTable title="Top 3 正贡献" items={item.topPositive} />
+            <ContributionTable title="Top 3 负拖累" items={item.topNegative} />
+          </div>
+        </article>)}
+        <p className="rounded-md border-l-4 border-amber-600 bg-amber-50/60 px-3 py-2 text-xs leading-6 text-muted-foreground">成熟样本有限，持有窗口可能共享行情。全量窗口的重排差区间也可能跨零，当前均值只描述这批样本。</p>
+      </section>}
       <section className="space-y-3">
         <h2 className="text-sm font-semibold">逐期结果</h2>
         {rows.length === 0 ? <p className="py-6 text-sm text-muted-foreground">当前市场和策略暂无记录。</p> : <div className="overflow-x-auto">

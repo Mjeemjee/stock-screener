@@ -12,7 +12,7 @@
 未确认字段（[43]/[71]/[72] 疑似换手/PE静/股息率但样本矛盾）一律不映射。
 
 与本机版（engine.py）的差异：
-  - 港股 PE_TTM/PB/股息由免费东方财富接口补充，逐条与腾讯价格核对；美股仍缺这些字段
+  - 港美股 PE_TTM/PB/股息由免费东方财富接口补充，逐条与腾讯核对
   - circular_market_val 用总市值代替流通市值（筛选口径影响可接受）
   - 美股代码格式与 futu 对齐：US.AAPL / US.BRK.B（NASDAQ 的 BRK/B → BRK.B）
   - 港股代码格式与 futu 对齐：HK.00700
@@ -72,15 +72,19 @@ def fetch_hk_universe() -> pd.DataFrame:
 def fetch_us_universe() -> pd.DataFrame:
     """NASDAQ screener → 美股宇宙（含行业信息，顺便作为后备名称来源）"""
     r = _get(NASDAQ_URL)
-    rows = r.json()["data"]["rows"]
-    df = pd.DataFrame(rows)
+    data = r.json()["data"]
+    df = pd.DataFrame(data["rows"])
+    as_of = data.get("asOf") or data.get("asof")
+    if as_of is not None:
+        df["asOf"] = df["asOf"].fillna(as_of) if "asOf" in df else as_of
     # 剔除明显非普通股：权证/单位/优先股常见符号特征
     df = df[~df["symbol"].str.contains(r"[\^~]", regex=True, na=False)]
     # futu 代码格式：BRK/B -> US.BRK.B（腾讯接口同样用点格式，已实测）
     df["code"] = "US." + df["symbol"].str.replace("/", ".", regex=False)
     df["market"] = "US"
     print(f"[universe] NASDAQ 美股 {len(df)} 只", flush=True)
-    return df[["code", "market", "name", "sector", "industry", "country"]]
+    fields = ["code", "market", "name", "sector", "industry", "country"]
+    return df[fields + [field for field in ("lastsale", "marketCap", "asOf") if field in df]]
 
 
 def to_tx_code(code: str) -> str:
@@ -104,7 +108,7 @@ def parse_tx_line(line: str) -> dict | None:
         except (ValueError, IndexError):
             return None
 
-    return {
+    record = {
         "tx_code": line.split("=", 1)[0].replace("v_", "").strip(),
         "name": f[1],
         "last_price": num(3),
@@ -118,6 +122,18 @@ def parse_tx_line(line: str) -> dict | None:
         "highest52weeks_price": num(48),
         "lowest52weeks_price": num(49),
     }
+    if record["tx_code"].startswith("us"):
+        total_cap = num(45)
+        total_cap = total_cap * 1e8 if total_cap is not None else None
+        record.update(
+            tx_pe_ttm=num(39),
+            tx_pe_static=num(41),
+            tx_total_market_val=total_cap if total_cap is not None and math.isfinite(total_cap) else None,
+            tx_pb_ratio=num(51),
+            tx_dividend_yield=num(52),
+            tx_security_type=(f[56].strip() or None) if len(f) > 56 else None,
+        )
+    return record
 
 
 def fetch_tx_snapshots(codes: list) -> pd.DataFrame:
@@ -182,9 +198,11 @@ def main(*, output_path=None, include_history=True, archive_dir=None) -> None:
     snap["name"] = snap["name"].fillna(snap.get("name_nasdaq"))
     snap = snap.drop(columns=[c for c in ["name_nasdaq"] if c in snap.columns])
 
-    from screener.free_hk_fundamentals import enrich, cloud_strategy
-    snap, fundamentals_summary = enrich(snap, hk["code"].tolist())
+    from screener import free_hk_fundamentals, free_us_fundamentals
+    snap, fundamentals_summary = free_hk_fundamentals.enrich(snap, hk["code"].tolist())
     print(f"[fundamentals] {fundamentals_summary}", flush=True)
+    us_snap, us_fundamentals_summary = free_us_fundamentals.enrich(snap, us["code"].tolist())
+    print(f"[us_fundamentals] {us_fundamentals_summary}", flush=True)
     df = clean(snap)
     from screener.risk import enrich_snapshot
     df = enrich_snapshot(df)
@@ -192,11 +210,17 @@ def main(*, output_path=None, include_history=True, archive_dir=None) -> None:
 
     strategies = load_strategies()
     # The cloud listed-share-cap variant has a new identity; local Futu keeps its original rules.
-    strategies = [cloud_strategy(fundamentals_summary) if mod.META["id"] == "value_dividend" else mod
-                  for mod in strategies]
-    print(f"[strategies] 发现 {len(strategies)} 个策略", flush=True)
+    strategies = [free_hk_fundamentals.cloud_strategy(fundamentals_summary)
+                  if mod.META["id"] == "value_dividend" else mod for mod in strategies]
+    print(f"[strategies] 发现 {len(strategies) + 1} 个策略", flush=True)
 
     results = run_strategies(df, strategies)
+    # Preserve the inputs to existing signals, including oversold's static-PE fallback.
+    us_df = df.loc[df["market"].eq("US")].copy()
+    fields = list(free_us_fundamentals.NUMERIC)
+    us_values = us_snap.drop_duplicates("code", keep="last").set_index("code")[fields]
+    us_df[fields] = us_values.reindex(us_df["code"]).to_numpy()
+    results.extend(run_strategies(us_df, [free_us_fundamentals.cloud_strategy(us_fundamentals_summary)]))
 
     # 三因子二次筛（方案 B）：对初筛命中名单拉 K 线做横截面重排序。
     # 失败不影响选股结果——策略本身的命中名单仍然完整可用。
@@ -212,8 +236,9 @@ def main(*, output_path=None, include_history=True, archive_dir=None) -> None:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "elapsed_sec": round(time.time() - t0, 1),
-        "data_source": "cloud (HKEX + NASDAQ + Tencent + Eastmoney HK fundamentals)",
+        "data_source": "cloud (HKEX + NASDAQ + Tencent + Eastmoney HK/US fundamentals)",
         "fundamentals": fundamentals_summary,
+        "us_fundamentals": us_fundamentals_summary,
         "universe_total": int(len(uni)),
         "universe_after_filter": int(len(df)),
         "data_quality": {**df.attrs.get("data_quality", {}), **snapshot_quality},

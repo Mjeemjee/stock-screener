@@ -25,7 +25,7 @@ EXTRA_COLS = ["sector", "industry", "quote_time", "risk_status", "risk_as_of",
               "volatility_20d_pct", "drawdown_120d_pct", "risk_window_sessions",
               "median_turnover_20d", "earnings_date", "market_cap_basis", "fundamentals_source",
               "fundamentals_fetched_at", "fundamentals_report_date", "fundamentals_quote_date",
-              "fundamentals_status"]
+              "fundamentals_status", "us_total_market_val"]
 
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
@@ -56,7 +56,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     # 流动性预过滤：正常交易、价格 >= 1 原币、当日有成交
     tradable = (df["last_price"] >= 1) & (df["turnover"] > 0)
     if "suspension" in df.columns:
-        suspended = df["suspension"].astype("string").str.lower().isin(["true", "1", "1.0", "yes"])
+        suspended = df["suspension"].astype("string").str.strip().str.lower().isin(["true", "1", "1.0", "yes"])
         tradable &= ~suspended
     df = df[tradable].copy()
     df["market"] = df["code"].str.split(".").str[0]
@@ -85,8 +85,13 @@ def load_strategies():
     for info in pkgutil.iter_modules(pkg.__path__):
         if info.name.startswith("_"):
             continue
-        mod = importlib.import_module(f"screener.strategies.{info.name}")
-        if hasattr(mod, "META") and hasattr(mod, "run"):
+        try:
+            mod = importlib.import_module(f"screener.strategies.{info.name}")
+        except Exception as exc:
+            print(f"  - {info.name}: 加载失败 {exc}", flush=True)
+            continue
+        meta = getattr(mod, "META", None)
+        if isinstance(meta, dict) and isinstance(meta.get("id"), str) and callable(getattr(mod, "run", None)):
             mods.append(mod)
     return sorted(mods, key=lambda m: m.META["id"])
 
@@ -117,6 +122,9 @@ def run_strategies(df: pd.DataFrame, strategies=None, limit: int | None = None) 
             meta["policy_version"] = version
             meta["market_params"] = policies
             source = df[df["market"].isin(meta.get("markets", ["US", "HK"]))].copy()
+            if meta.get("execution_status") == "unavailable":
+                meta.update(unavailable_count=len(source), missing_fields=[])
+                continue
             frames, eligible_count, missing_fields = [], 0, set()
             for market, group in source.groupby("market", sort=False):
                 params = policies.get(market, meta.get("params", {}))
@@ -146,15 +154,16 @@ def run_strategies(df: pd.DataFrame, strategies=None, limit: int | None = None) 
             hits = pd.concat(frames) if frames else source.iloc[0:0].copy()
             if "reason" not in hits.columns:
                 hits["reason"] = "命中筛选条件"
-            meta["execution_status"] = "ok"
-            meta["hit_count"] = int(len(hits))
-            result["hits"] = to_records(hits)
+            records = to_records(hits)
             market_ranks = {}
-            for rank, hit in enumerate(result["hits"], 1):
+            for rank, hit in enumerate(records, 1):
                 market = hit["code"].split(".")[0]
                 market_ranks[market] = market_ranks.get(market, 0) + 1
                 hit["original_rank"] = rank
                 hit["original_market_rank"] = market_ranks[market]
+            result["hits"] = records
+            meta["execution_status"] = "ok"
+            meta["hit_count"] = len(records)
             print(f"  - {meta['id']}: {len(hits)} 命中", flush=True)
         except Exception as exc:
             meta["execution_status"] = "error"
@@ -187,7 +196,9 @@ def finalize_results(results: list, limit: int | None = 50) -> list:
 
 def save_payload(payload: dict, path: str = OUT) -> None:
     payload = json.loads(json.dumps(payload, ensure_ascii=False, default=str), parse_constant=lambda _: None)
+    content = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False)
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"saved: {path}（耗时 {payload['elapsed_sec']}s）", flush=True)
+        f.write(content)
+    elapsed = f"（耗时 {payload['elapsed_sec']}s）" if "elapsed_sec" in payload else ""
+    print(f"saved: {path}{elapsed}", flush=True)

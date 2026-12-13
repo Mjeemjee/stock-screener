@@ -4,9 +4,11 @@ import { ArrowRight, RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
 import { useTracking } from '@/hooks/useTracking'
+import { BASKET_SIZES, CAPITAL_AMOUNTS, HK_ROUND_TRIP_MINIMUM, USD_HKD, simulateSmallCapital, type SmallCapitalFilter } from '@/lib/attribution'
 import { scanTimeInfo } from '@/lib/screener'
 import { dateLabel, fundingSlots, validationGroups } from '@/lib/validation'
-import type { PeriodStats } from '@/lib/validation'
+import type { PeriodStats, ValidationGroup } from '@/lib/validation'
+import type { TrackingData } from '@/types/tracking'
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 const percent = (value: number | null) => value === null ? '待定' : `${value > 0 ? '+' : ''}${value.toFixed(2)}%`
@@ -105,6 +107,87 @@ function FundingLesson() {
   </section>
 }
 
+interface CapitalTrialProps {
+  data: TrackingData | null
+  group: ValidationGroup | undefined
+  choices: ValidationGroup[]
+  onStrategyChange: (value: string) => void
+}
+
+function CapitalTrial({ data, group, choices, onStrategyChange }: CapitalTrialProps) {
+  const [capitalHkd, setCapital] = useState<SmallCapitalFilter['capitalHkd']>(10000)
+  const [topN, setTopN] = useState<SmallCapitalFilter['topN']>(10)
+  const result = useMemo(() => data && group ? simulateSmallCapital(data, {
+    strategyId: group.strategy, market: group.market, horizon: group.horizon,
+    version: group.version, capitalHkd, topN,
+  }) : null, [data, group, capitalHkd, topN])
+  const magnitude = (value: number | null, unit: string) => value === null ? '—' : `${value.toFixed(2)}${unit}`
+
+  return <section aria-labelledby="capital-trial-title" className="space-y-4 border-t pt-7">
+    <div className="space-y-2">
+      <h2 id="capital-trial-title" className="font-display text-xl font-semibold">小资金整股与固定费摩擦试算</h2>
+      <p className="text-sm leading-6 text-muted-foreground">每期用同一笔本金等分给最终排序的前 N 只。买入费用计入配额，剩余资金留现金。</p>
+    </div>
+    <div className="space-y-4 rounded-lg border bg-card p-4 sm:p-6">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+        <label className="flex min-w-0 flex-col gap-1.5 text-xs text-muted-foreground" htmlFor="capital-strategy">试算策略
+          <select id="capital-strategy" className={field} disabled={!choices.length} value={group?.strategy ?? ''} onChange={event => onStrategyChange(event.target.value)}>
+            {!choices.length && <option value="">暂无策略</option>}
+            {choices.map(choice => <option key={choice.strategy} value={choice.strategy}>{choice.name}</option>)}
+          </select>
+        </label>
+        <fieldset className="min-w-0">
+          <legend className="mb-1.5 text-xs text-muted-foreground">本金（港元）</legend>
+          <div className="flex flex-wrap gap-1.5">
+            {CAPITAL_AMOUNTS.map(amount => <button key={amount} type="button" aria-pressed={amount === capitalHkd} onClick={() => setCapital(amount)}
+              className={`rounded-md px-3 py-2 text-sm tnum ${focus} ${amount === capitalHkd ? 'bg-primary text-primary-foreground' : 'bg-secondary hover:bg-accent'}`}>{amount / 10000} 万</button>)}
+          </div>
+        </fieldset>
+        <fieldset className="min-w-0">
+          <legend className="mb-1.5 text-xs text-muted-foreground">目标仓位</legend>
+          <div className="flex flex-wrap gap-1.5">
+            {BASKET_SIZES.map(size => <button key={size} type="button" aria-pressed={size === topN} onClick={() => setTopN(size)}
+              className={`rounded-md px-3 py-2 text-sm tnum ${focus} ${size === topN ? 'bg-primary text-primary-foreground' : 'bg-secondary hover:bg-accent'}`}>Top {size}</button>)}
+          </div>
+        </fieldset>
+      </div>
+      <div className="space-y-3 border-t pt-4" aria-live="polite">
+        {group && <p className="text-xs text-muted-foreground tnum">{group.market === 'US' ? '美股' : '港股'} · {group.horizon} 个交易日 · 版本 {group.version.slice(0, 10)} · {result?.maturePeriods ?? 0} 期成熟</p>}
+        {result?.lotSizeUnavailable ? <div className="rounded-md border-l-4 border-amber-600 bg-amber-50/60 px-4 py-3 text-sm leading-6">
+          <p className="font-semibold">港股历史每手股数缺失</p>
+          <p>若买齐 Top {topN} 并逐笔卖出，按每只往返最低 {HK_ROUND_TRIP_MINIMUM} 港元计，理论固定费下界为 <strong className="tnum">{magnitude(result.fixedFeeLowerBoundPp, ' pp')}</strong>。</p>
+          <p className="text-muted-foreground">整手门槛会让小资金缺仓。M4 港股价值股息 5 日回放中，1 万港元 Top 10 买齐 0／28 期。</p>
+        </div> : !result?.replayedPeriods ? <p className="text-sm text-muted-foreground">当前筛选下暂无可用完整开盘价回放的成熟期次。</p> :
+          <>
+            <dl className="grid grid-cols-2 gap-2 tnum md:grid-cols-4">
+              {[
+                ['可买率', magnitude(result.buyablePct, '%')],
+                ['资金部署率', magnitude(result.deploymentPct, '%')],
+                ['固定费拖累', magnitude(result.fixedFeeDragPp, ' pp')],
+                ['买齐期数', `${result.fullyBoughtPeriods}／${result.replayedPeriods}`],
+              ].map(([label, value]) => <div key={label} className="rounded-md border px-3 py-2.5">
+                <dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 whitespace-nowrap text-lg font-semibold">{value}</dd>
+              </div>)}
+            </dl>
+            <dl className="grid grid-cols-1 divide-y rounded-md border bg-accent/40 tnum sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {[
+                ['模拟毛收益', percent(result.grossReturnPct)],
+                ['总费用拖累', magnitude(result.totalFeeDragPp, ' pp')],
+                ['模拟净收益', percent(result.netReturnPct)],
+              ].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-3 px-3 py-2.5 sm:block">
+                <dt className="text-xs text-muted-foreground">{label}</dt><dd className="text-lg font-semibold sm:mt-1">{value}</dd>
+              </div>)}
+            </dl>
+            <p className="text-xs leading-6 text-muted-foreground">可买率以目标仓位为分母。部署率按买入金额计算，费用另列。平均单期收益包含现金，重叠期次各自计算。
+              {result.maturePeriods > result.replayedPeriods && ` 有 ${result.maturePeriods - result.replayedPeriods} 期缺可用开盘价，未计入试算。`}
+            </p>
+          </>}
+      </div>
+      <p className="text-xs leading-6 text-muted-foreground">美股按复权开盘代理价和固定 {USD_HKD.toFixed(2)} 港元／美元回放整股。按 M4 固定档费率，往返最低佣金及平台费合计 3.98 美元，另计适用交收及监管费。实际成交需核对未复权价格、汇率与账户费用。港股可买率、部署率及收益需用入场当日每手股数回放。</p>
+    </div>
+  </section>
+}
+
 export default function Validation() {
   const { data, loading, error, retry } = useTracking()
   const [market, setMarket] = useState('US')
@@ -170,6 +253,7 @@ export default function Validation() {
         <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className={`inline-flex items-center gap-1 text-primary underline underline-offset-4 ${focus}`} to="/tracking">查看股票与逐期跟踪 <ArrowRight className="h-3 w-3" /></Link><Link className={`text-primary underline underline-offset-4 ${focus}`} to="/lab/research">查看因子研究的验收条件</Link></div>
       </section>
       <FundingLesson />
+      <CapitalTrial data={data} group={group} choices={choices} onStrategyChange={setStrategy} />
       <section aria-labelledby="next-title" className="border-t pt-7">
         <h2 id="next-title" className="font-display text-xl font-semibold">接下来，怎样积累更可靠的证据？</h2>
         <ol className="mt-4 grid gap-4 text-sm sm:grid-cols-3">

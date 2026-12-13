@@ -302,5 +302,84 @@ export const INVESTMENT_METHODS: InvestmentMethod[] = [
     "validationEvidence": [
       "项目简化版绑定已有 breakout 模块；工程验证不代表收益有效性。"
     ]
+  },
+  {
+    "id": "low_vol_quality_trend",
+    "version": "1.0.0",
+    "people": ["Thomas J. George", "Chuan-Yang Hwang", "Malcolm Baker", "Brendan Bradley", "Jeffrey Wurgler"],
+    "name": "低波稳健趋势",
+    "style": "低波动与趋势",
+    "targetMarkets": ["US", "HK"],
+    "representation": "quantitative_approximation",
+    "evidenceStatus": "prospective_validation_pending",
+    "summary": "观察靠近 52 周高点、近期波动与回撤较小的港美股，并用流动性及正市盈率限定候选范围。项目规则待前瞻验证。",
+    "sources": [
+      {
+        "title": "George & Hwang (2004), The 52-Week High and Momentum Investing",
+        "url": "https://www.bauer.uh.edu/tgeorge/papers/gh4-paper.pdf",
+        "sourceType": "author_original",
+        "checkedOn": "2026-12-14",
+        "supports": "原论文研究价格接近 52 周高点与后续动量的历史关系。",
+        "limitations": "项目的价格距离阈值、低波和流动性条件均为自行设定。"
+      },
+      {
+        "title": "Baker, Bradley & Wurgler (2011), Benchmarks as Limits to Arbitrage: Understanding the Low-Volatility Anomaly",
+        "url": "https://www.hbs.edu/ris/Publication%20Files/Benchmarks%20as%20Limits%20to%20Arbitrage_4c97001f-33d4-426e-8c74-6fbc00b3482e.pdf",
+        "sourceType": "author_original",
+        "checkedOn": "2026-12-14",
+        "supports": "原论文记录历史低波动和低贝塔组合现象，并讨论基准约束的可能解释。",
+        "limitations": "论文的历史组合设计与本项目的 20 日波动、120 日回撤、趋势联合筛选口径有别。"
+      }
+    ],
+    "requiredData": ["52 周高点与行情快照", "已完成日线的波动率、最大回撤与中位成交额", "市值和快照市盈率"],
+    "quantitativeRules": [
+      {
+        "origin": "project",
+        "rule": "默认对 52 周高点的偏离介于 −6% 和 +0.5%，20 日年化波动大于 0 且不超过 35%，回看最多 120 日的最大回撤不深于 18%，风险数据至少覆盖 60 个交易日。",
+        "implementation": "screener/strategies/low_vol_quality_trend.py"
+      },
+      {
+        "origin": "project",
+        "rule": "要求流通市值至少 50 亿原币、20 日中位成交额至少 2,000 万原币；市盈率须为正，优先采用 PE_TTM。",
+        "implementation": "screener/strategies/low_vol_quality_trend.py"
+      }
+    ],
+    "projectAddedRules": ["历史波动和回撤过滤", "正市盈率", "流通市值和成交额门槛"],
+    "limitations": ["风险数据仅覆盖有合格日线的标的；跳空和趋势反转仍可能造成损失。", "项目规则待前瞻验证，尚无足够证据判断扣费后表现。"],
+    "executionBinding": { "screenerId": "low_vol_quality_trend", "backtestId": null, "learningId": null },
+    "validationEvidence": []
+  },
+  {
+    "id": "value_dividend_us",
+    "version": "1.0.0",
+    "people": ["Eugene F. Fama", "Kenneth R. French"],
+    "name": "美股低估值高股息",
+    "style": "价值与股息",
+    "targetMarkets": ["US"],
+    "representation": "quantitative_approximation",
+    "evidenceStatus": "prospective_validation_pending",
+    "summary": "观察市盈率和市净率较低、过去 12 个月股息率较高的美股，采用双源核验的美元总市值。项目规则待前瞻验证。",
+    "sources": [
+      {
+        "title": "Fama & French (1998), Value versus Growth: The International Evidence",
+        "url": "https://pages.stern.nyu.edu/~jmei/fama.pdf",
+        "sourceType": "author_original",
+        "checkedOn": "2026-12-14",
+        "supports": "原论文使用账面市值比、盈利价格比和股息价格比等指标形成历史价值与成长组合。",
+        "limitations": "项目的固定阈值、联合筛选、数据核验和持有期均为自行设定。"
+      }
+    ],
+    "requiredData": ["收盘日对齐的双源行情及财报数据", "PE_TTM、PB 与 TTM 股息率", "以美元计的美股总市值"],
+    "quantitativeRules": [
+      {
+        "origin": "project",
+        "rule": "默认 PE_TTM 大于 0 且不超过 12，PB 大于 0 且不超过 1.5，TTM 股息率至少 5%，美股总市值至少 50 亿美元。",
+        "implementation": "screener/free_us_fundamentals.py"
+      }
+    ],
+    "projectAddedRules": ["固定估值与股息阈值", "美元总市值门槛", "双源收盘核验"],
+    "limitations": ["高历史股息率可能来自价格下跌或一次性派息；缺少合格数据的标的会被排除。", "项目规则待前瞻验证，尚无足够证据判断扣费后表现。"],
+    "executionBinding": { "screenerId": "value_dividend_us", "backtestId": null, "learningId": null },
+    "validationEvidence": []
   }
 ]

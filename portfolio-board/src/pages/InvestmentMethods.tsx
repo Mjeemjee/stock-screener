@@ -15,21 +15,23 @@ const SOURCE_TYPES: Record<string, string> = {
 
 function MethodDetail({ method }: { method: InvestmentMethod }) {
   const canBacktest = !!method.executionBinding.backtestId
+  const screenerId = method.executionBinding.screenerId
+  const capability = canBacktest ? '可回测简化版' : screenerId ? '选股观察 · 待前瞻验证' : '待补规则或数据'
   return <div className="mx-auto max-w-3xl space-y-6" data-testid="method-detail">
     <Link className="text-sm text-primary underline underline-offset-4" to="/methods">返回全部方法</Link>
     <header className="space-y-3 border-b pb-5">
       <p className="text-sm text-muted-foreground">{method.people.join(' / ')} · {method.style}</p>
       <h2 className="font-display text-2xl font-semibold leading-snug">{method.name}</h2>
-      <div className="flex flex-wrap gap-2"><Badge variant="secondary">{REPRESENTATIONS[method.representation]}</Badge><Badge variant="outline">{canBacktest ? '可回测简化版' : '待补规则或数据'}</Badge></div>
+      <div className="flex flex-wrap gap-2"><Badge variant="secondary">{REPRESENTATIONS[method.representation]}</Badge><Badge variant="outline">{capability}</Badge></div>
       <p className="text-sm leading-7">{method.summary}</p>
       <p className="text-xs text-muted-foreground">研究目标市场：{method.targetMarkets.join(' / ')}；表示研究范围，实际执行能力以下方工具为准。方法版本 {method.version}。</p>
     </header>
     <section className="space-y-3" aria-label="工具与结果">
       <h3 className="font-medium">工具与结果</h3>
       {canBacktest ? <><Button asChild><Link to={`/backtest?method=${encodeURIComponent(method.id)}`}>回测简化版</Link></Button><p className="text-sm leading-6 text-muted-foreground">复用现有突破模块，进入回测页后检查数据是否加载成功。改变参数或增加其他模块后，显示为自定义配置；组合权重代表信号票数。</p></>
-        : <p className="rounded-md border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">尚未接入可运行的回测模块。需先核对完整规则并补齐下方数据；当前只提供方法与出处参考。</p>}
+        : !screenerId && <p className="rounded-md border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">尚未接入可运行的回测模块。需先核对完整规则并补齐下方数据；当前只提供方法与出处参考。</p>}
       <div className="grid gap-3 text-sm sm:grid-cols-2">
-        <div className="rounded-md border p-4"><p className="font-medium">选股结果</p>{method.executionBinding.screenerId ? <Link to="/" className="text-primary underline">查看选股</Link> : <p className="mt-2 text-muted-foreground">暂无绑定的选股策略，不借用其他策略名单。</p>}</div>
+        <div className="rounded-md border p-4"><p className="font-medium">选股结果</p>{screenerId ? <Link to={`/?strategy=${encodeURIComponent(screenerId)}`} className="mt-2 inline-block text-primary underline">查看此策略的最新扫描</Link> : <p className="mt-2 text-muted-foreground">暂无绑定的选股策略，不借用其他策略名单。</p>}</div>
         <div className="rounded-md border p-4"><p className="font-medium">验证与追踪</p><p className="mt-2 text-muted-foreground">暂无对应策略版本的收益验证记录。</p><Link to="/tracking" className="mt-2 inline-block text-xs text-primary underline">查看站内选股追踪</Link></div>
       </div>
       {method.validationEvidence.map(note => <p key={note} className="text-xs leading-6 text-muted-foreground">{note}</p>)}
@@ -59,11 +61,11 @@ export default function InvestmentMethods() {
   return <AppShell title="投资方法库" subtitle="从公开出处理解方法，再检查规则、数据和验证证据。人物理念的量化近似需要单独验证。">
     {id ? method ? <MethodDetail method={method} /> : <div className="space-y-4 py-12 text-center"><p role="alert">未找到该投资方法。</p><Link to="/methods" className="text-primary underline">返回方法库</Link></div> : <>
       <div className="mb-6 space-y-4 border-b pb-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="font-display text-xl font-semibold">六组方法，一个研究入口</h2><p className="text-xs text-muted-foreground">{filtered.length} / {INVESTMENT_METHODS.length} 组 · {INVESTMENT_METHODS.filter(m => m.executionBinding.backtestId).length} 组已接入简化版回测</p></div>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><Input aria-label="搜索人物或投资方法" placeholder="搜索人物或方法" value={query} onChange={e => setQuery(e.target.value)} /><select aria-label="方法流派" value={style} onChange={e => setStyle(e.target.value)} className={selectClass}><option value="ALL">全部流派</option>{[...new Set(INVESTMENT_METHODS.map(m => m.style))].map(s => <option key={s}>{s}</option>)}</select><select aria-label="研究目标市场" value={market} onChange={e => setMarket(e.target.value)} className={selectClass}><option value="ALL">全部研究市场</option><option value="US">美股</option><option value="HK">港股</option></select><select aria-label="工具能力" value={capability} onChange={e => setCapability(e.target.value)} className={selectClass}><option value="ALL">全部能力</option><option value="backtest">可回测简化版</option><option value="reference">待补规则或数据</option></select></div>
+        <p className="text-sm text-muted-foreground">{filtered.length} / {INVESTMENT_METHODS.length} 组 · {INVESTMENT_METHODS.filter(m => m.executionBinding.backtestId).length} 组已接入简化版回测</p>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><Input aria-label="搜索人物或投资方法" placeholder="搜索人物或方法" value={query} onChange={e => setQuery(e.target.value)} /><select aria-label="方法流派" value={style} onChange={e => setStyle(e.target.value)} className={selectClass}><option value="ALL">全部流派</option>{[...new Set(INVESTMENT_METHODS.map(m => m.style))].map(s => <option key={s}>{s}</option>)}</select><select aria-label="研究目标市场" value={market} onChange={e => setMarket(e.target.value)} className={selectClass}><option value="ALL">全部研究市场</option><option value="US">美股</option><option value="HK">港股</option></select><select aria-label="工具能力" value={capability} onChange={e => setCapability(e.target.value)} className={selectClass}><option value="ALL">全部能力</option><option value="backtest">可回测简化版</option><option value="reference">选股观察或出处参考</option></select></div>
         {(query || style !== 'ALL' || market !== 'ALL' || capability !== 'ALL') && <Button variant="outline" size="sm" onClick={() => { setQuery(''); setStyle('ALL'); setMarket('ALL'); setCapability('ALL') }}>清除筛选</Button>}
       </div>
-      <div className="grid gap-4 md:grid-cols-2">{filtered.map(m => <article key={m.id} data-testid="method-card" className="flex flex-col gap-4 rounded-lg border bg-card p-5"><div><p className="mb-2 text-xs text-muted-foreground">{m.people.join(' / ')} · {m.style}</p><h3 className="font-display text-lg font-semibold"><Link to={`/methods/${m.id}`} className="hover:text-primary">{m.name}</Link></h3></div><p className="text-sm leading-7 text-muted-foreground">{m.summary}</p><div className="flex flex-wrap gap-2"><Badge variant="secondary">{REPRESENTATIONS[m.representation]}</Badge><Badge variant="outline">{m.executionBinding.backtestId ? '可回测简化版' : '待补规则或数据'}</Badge></div><p className="text-xs leading-6 text-muted-foreground">{m.limitations[0]}</p><Link className="mt-auto text-sm font-medium text-primary underline underline-offset-4" to={`/methods/${m.id}`}>查看规则与出处</Link></article>)}</div>
+      <div className="grid gap-4 md:grid-cols-2">{filtered.map(m => <article key={m.id} data-testid="method-card" className="flex flex-col gap-4 rounded-lg border bg-card p-5"><div><p className="mb-2 text-xs text-muted-foreground">{m.people.join(' / ')} · {m.style}</p><h3 className="font-display text-lg font-semibold"><Link to={`/methods/${m.id}`} className="hover:text-primary">{m.name}</Link></h3></div><p className="text-sm leading-7 text-muted-foreground">{m.summary}</p><div className="flex flex-wrap gap-2"><Badge variant="secondary">{REPRESENTATIONS[m.representation]}</Badge><Badge variant="outline">{m.executionBinding.backtestId ? '可回测简化版' : m.executionBinding.screenerId ? '选股观察 · 待前瞻验证' : '待补规则或数据'}</Badge></div><p className="text-xs leading-6 text-muted-foreground">{m.limitations[0]}</p><Link className="mt-auto text-sm font-medium text-primary underline underline-offset-4" to={`/methods/${m.id}`}>查看规则与出处</Link></article>)}</div>
       {!filtered.length && <p role="status" className="py-14 text-center text-sm text-muted-foreground">没有符合当前条件的方法，请调整或清除筛选。</p>}
     </>}
   </AppShell>

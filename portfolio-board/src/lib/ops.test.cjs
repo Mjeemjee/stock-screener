@@ -1,0 +1,189 @@
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const ts = require('typescript')
+
+require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText, filename)
+const { buildOpsSummary, labCountdown } = require('./ops.ts')
+delete require.extensions['.ts']
+
+const now = Date.parse('2026-12-14T04:00:00Z')
+const generated_at = '2026-12-12T01:00:00Z'
+const summarize = data => buildOpsSummary(data, now)
+const rules = { checkpoints: [20, 40, 60], worst_period_floor_pct: -10 }
+const trial = (id, status, due, worst, fields = {}) => ({ id, name: id, market: 'HK', status,
+  metrics: { due, paired: due - 2, worst_period_pct: worst }, ...fields })
+
+function basket(value, missing = []) {
+  return { count: 1, known_count: value === null ? 0 : 1, complete: value !== null, return_pct: value,
+    holdings: missing.map(code => ({ code, status: 'missing_exit', return_pct: null })) }
+}
+
+function evaluation(id, entry, exit, selected = 3, fields = {}) {
+  return { snapshot_id: id, strategy_id: 'momentum_breakout', strategy_name: '动量突破', market: 'US', strategy_version: 'v2',
+    horizon: 5, prospective: true, scheduled_entry_date: entry, scheduled_exit_date: exit, entry_date: entry, exit_date: exit,
+    baskets: { selected: basket(selected), original: basket(1) }, benchmark_pct: 2, ...fields }
+}
+
+function history(evaluations) {
+  return { generated_at, evaluations, archives: evaluations.map((row, index) => ({
+    id: row.snapshot_id, strategy_version: row.strategy_version, frozen_at: `2026-10-${String(index + 1).padStart(2, '0')}T18:00:00Z`,
+    provenance: row.prospective ? 'prospective' : 'historical_import',
+  })) }
+}
+
+test('reports independently unavailable sources and degrades empty payloads', () => {
+  const summary = summarize({ screener: null, tracking: [], lab: { generated_at, trials: [] },
+    research: { programs: [] }, longResearch: { generated_at, cohorts: [] } })
+  assert.deepEqual(summary.sources.map(s => s.state), ['unavailable', 'unavailable', 'current', 'unknown', 'current'])
+  assert.deepEqual(summary.labCountdowns, [])
+  assert.deepEqual(summary.researchStatus.parents, [])
+  assert.deepEqual(summary.longHorizon.blockers, [])
+  assert.deepEqual(summary.trackingOverview.overview, [])
+  assert.doesNotThrow(() => summarize({ tracking: { evaluations: [null, {}, { prospective: true, strategy_id: {} }] } }))
+})
+
+test('uses Hong Kong calendar days, crossing the threshold at four days', () => {
+  const summary = summarize({ screener: { generated_at: '2026-12-10T16:00:00Z' }, lab: { generated_at: '2026-12-10T15:59:59Z' },
+    tracking: { generated_at: '2026-12-14T05:00:00Z' }, research: { generated_at: '2026-12-12 01:00:00' } })
+  assert.equal(summary.referenceDay, '2026-12-14')
+  assert.deepEqual(summary.sources.slice(0, 4).map(s => [s.ageDays, s.state]), [[3, 'current'], [0, 'future'], [4, 'stale'], [null, 'unknown']])
+  assert.ok(summary.triggers.some(t => t.id === 'source-lab' && t.severity === 'warning'))
+})
+
+test('reports a failed scan and distinct HK and US fundamental conditions', () => {
+  const summary = summarize({ screener: { generated_at, data_quality: { failed_batches: 2, coverage_pct: 97 },
+    fundamentals: { status: 'ok', quote_mode: 'intraday_reference', intraday_reference_count: 12 },
+    us_fundamentals: { status: 'unavailable', candidate_verified_pct: 43.5 } } })
+  assert.equal(summary.scan.coveragePct, 97)
+  assert.equal(summary.scan.fundamentals[1].verifiedPct, 43.5)
+  assert.equal(summary.triggers[0].id, 'scan-batches')
+  assert.equal(summary.triggers.find(t => t.id === 'f10-HK').severity, 'monitor')
+  assert.equal(summary.triggers.find(t => t.id === 'f10-US').severity, 'warning')
+})
+
+test('accepts legacy F10 fields and the strategy-level fallback', () => {
+  const summary = summarize({ screener: { generated_at, strategies: [{ meta: { id: 'value_dividend_hk',
+    fundamentals: { status: 'ok', requested_count: 20, verified_count: 15, dividend_available_count: 7 } } }] } })
+  const [hk, us] = summary.scan.fundamentals
+  assert.equal(hk.verifiedPct, 75)
+  assert.equal(hk.dividends, 7)
+  assert.equal(hk.intradayCount, null)
+  assert.equal(us.state, 'unknown')
+})
+
+test('advances lab by due windows and resumes after recorded reviews', () => {
+  const first = labCountdown(trial('a', 'testing', 15, -10), rules)
+  assert.deepEqual([first.paired, first.due, first.nextCheckpoint, first.remaining, first.progressPct, first.floorBreached], [13, 15, 20, 5, 75, false])
+  const second = labCountdown(trial('b', 'testing', 23, -10.001, { assessments: [{ checkpoint: 20 }] }), rules)
+  assert.deepEqual([second.nextCheckpoint, second.remaining, second.floorBreached], [40, 17, true])
+  assert.ok(Math.abs(second.progressPct - 57.5) < 1e-10)
+  assert.equal(labCountdown(trial('c', 'testing', 44, -8, { last_checkpoint: 40 }), rules).nextCheckpoint, 60)
+  assert.equal(labCountdown(trial('d', 'testing', 61, -8, { last_checkpoint: 60 }), rules).nextCheckpoint, null)
+})
+
+test('caps overdue progress, flags risk and queued reviews, and skips inactive countdowns', () => {
+  const summary = summarize({ lab: { generated_at, policy: rules,
+    trials: [trial('a', 'testing', 26, -11), trial('b', 'review', 20, -5, { last_checkpoint: 20 }), trial('c', 'paused', 8, -12)] } })
+  assert.deepEqual(summary.labCountdowns.map(r => [r.id, r.remaining, r.progressPct]), [['a', 0, 100]])
+  assert.deepEqual(summary.triggers.filter(t => t.target === '/lab').map(t => [t.id, t.severity]),
+    [['floor-a', 'blocker'], ['checkpoint-a', 'warning'], ['checkpoint-b', 'warning']])
+  assert.equal(labCountdown({ metrics: { paired: '5', due: -1 } }, {}).remaining, null)
+})
+
+test('extracts exact codes across long-horizon baskets once per due cohort', () => {
+  const complete = { complete: true, return_pct: 0 }
+  const summary = summarize({ longResearch: { generated_at, cohorts: [
+    { id: 'us', market: 'US', due: true, exit_date: 20261119, benchmark_pct: 0,
+      baskets: { combined: basket(null, ['US.TTMI']), momentum: complete, liquidity: basket(null, ['US.TTMI']) } },
+    { id: 'hk', market: 'HK', due: true, benchmark_pct: null,
+      baskets: { combined: complete, momentum: complete, liquidity: basket(null, ['HK.00826']) } },
+    { id: 'pending', market: 'HK', due: false, baskets: { combined: basket(null, ['HK.00001']) } },
+  ] } })
+  assert.equal(summary.longHorizon.due, 2)
+  assert.deepEqual(summary.longHorizon.blockers.map(b => [b.id, b.codes, b.benchmarkMissing]),
+    [['us', ['US.TTMI'], false], ['hk', ['HK.00826'], true]])
+  assert.ok(summary.triggers.some(t => t.id === 'long-gap-HK' && t.detail.includes('HK.00826')))
+})
+
+test('keeps missing benchmark separate from exact equity codes', () => {
+  const complete = { complete: true, return_pct: 1 }
+  const summary = summarize({ longResearch: { generated_at, cohorts: [{ id: 'index', market: 'HK', due: true,
+    baskets: { combined: complete, momentum: complete, liquidity: complete } }] } })
+  const [blocker] = summary.longHorizon.blockers
+  assert.equal(blocker.benchmarkMissing, true)
+  assert.deepEqual(blocker.codes, [])
+  assert.deepEqual(blocker.incomplete, [])
+})
+
+test('evaluates parent triggers precisely at 50 percent and preserves signed deltas', () => {
+  const summary = summarize({ research: { generated_at, programs: [
+    { id: 'a', market: 'US', metrics: { signal_rate: .49, mean_delta_pp: 2, lower_delta_pp: -1 } },
+    { id: 'b', market: 'HK', metrics: { signal_rate: .5 } },
+    { id: 'c', market: 'HK', parent_id: 'b', metrics: { signal_rate: 0 } }, { id: 'd', market: 'HK' },
+  ] } })
+  assert.deepEqual(summary.researchStatus.parents.map(p => [p.id, p.signalBlocked, p.meanDelta, p.lowerDelta]),
+    [['a', true, 2, -1], ['b', false, null, null], ['d', false, null, null]])
+})
+
+test('normalizes DeepSeek enums, legacy abort reasons, and numerical diagnostics only', () => {
+  const privateText = 'sk-do-not-copy-credentials'
+  const summary = summarize({ research: { model_connected: true, model_research: { max_calls: 6, calls: [
+    { at: '2026-12-10T06:00:00Z', status: 'incomplete', provider_status: 'failed', abort_reason: 'timeout',
+      attempts: 2, max_output_tokens: 4096, usage: { output_tokens: 0, arbitrary: privateText } },
+    { at: '2026-12-11T06:00:00Z', status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' },
+      provider_status: privateText, raw_error: privateText },
+    { status: 'completed' },
+  ] } } })
+  const { deepSeek } = summary.researchStatus
+  assert.equal(deepSeek.connection, 'verified')
+  assert.equal(deepSeek.incompleteCalls, 2)
+  assert.deepEqual(deepSeek.calls.slice(0, 2).map(c => [c.providerStatus, c.abortReason, c.usage.outputTokens]),
+    [['unknown', 'max_output_tokens', null], ['failed', 'timeout', 0]])
+  assert.doesNotMatch(JSON.stringify(deepSeek), /sk-do-not-copy/)
+})
+
+test('retains the earliest due window, withholds strict stats when it is missing, and computes signed full delta', () => {
+  const rows = [
+    evaluation('gap', 20261102, 20261109, null),
+    evaluation('duplicate', 20261102, 20261109, 99),
+    evaluation('overlap', 20261103, 20261110, 0),
+    evaluation('next', 20261109, 20261116, -2),
+  ]
+  const original = history(rows)
+  const before = structuredClone(original)
+  const [group] = summarize({ tracking: original }).trackingOverview.overview
+  assert.deepEqual(original, before)
+  assert.deepEqual([group.all.complete, group.all.missing, group.all.net, group.all.excess, group.all.delta], [2, 1, -1, -3, -2])
+  assert.deepEqual([group.separated.complete, group.separated.missing, group.separated.net, group.separated.excess, group.separated.delta],
+    [1, 1, null, null, null])
+})
+
+test('attributes only the latest prospective version and 5 or 20 day horizons', () => {
+  const rows = [
+    evaluation('old', 20261102, 20261109, 12, { strategy_version: 'v1', strategy_id: 'legacy' }),
+    evaluation('new', 20261102, 20261109, 3),
+    evaluation('new20', 20261102, 20261130, 4, { horizon: 20 }),
+    evaluation('new60', 20261102, 20261211, 5, { horizon: 60 }),
+    evaluation('archive', 20261103, 20261110, 99, { strategy_version: 'v3', prospective: false }),
+  ]
+  const tracking = summarize({ tracking: history(rows) }).trackingOverview
+  assert.equal(tracking.version, 'v2')
+  assert.equal(tracking.archiveCount, 5)
+  assert.equal(tracking.prospectiveCount, 4)
+  assert.deepEqual(tracking.overview.map(g => [g.horizon, g.separated.delta, g.separated.excess]), [[5, 2, 1], [20, 3, 2]])
+})
+
+test('ranks five missing-price codes by deduplicated due windows with a stable tie break', () => {
+  const r1 = evaluation('a', 20261102, 20261109, null, { benchmark_pct: null,
+    baskets: { selected: basket(null, ['US.X', 'US.F', 'US.E']), original: basket(null, ['US.X', 'US.A', 'US.B', 'US.C']) } })
+  const r2 = evaluation('b', 20261109, 20261116, null, { baskets: { selected: basket(null, ['US.X', 'US.C']), original: basket(1) } })
+  const pending = evaluation('pending', 20261110, 20261117, null, { exit_date: null,
+    baskets: { selected: basket(null, ['US.Z']), original: basket(1) } })
+  const tracking = summarize({ tracking: history([r1, r2, pending]) }).trackingOverview
+  assert.equal(tracking.missingWindows, 2)
+  assert.equal(tracking.missingBenchmark, 1)
+  assert.deepEqual(tracking.hotspots.map(h => [h.code, h.periods]), [['US.C', 2], ['US.X', 2], ['US.A', 1], ['US.B', 1], ['US.E', 1]])
+})

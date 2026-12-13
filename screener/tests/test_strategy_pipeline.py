@@ -71,7 +71,7 @@ class CleaningTests(unittest.TestCase):
         df = clean(pd.DataFrame([{"code": "US.A", "last_price": 10, "turnover": 100}]))
         self.assertTrue(pd.isna(df.iloc[0]["off_52w_high_pct"]))
         results = run_strategies(clean(pd.DataFrame()))
-        self.assertEqual(len(results), 3)
+        self.assertEqual(len(results), 4)
         self.assertTrue(all(result["meta"]["execution_status"] == "ok" for result in results))
 
     def test_serialization_never_exports_infinity_or_nan(self):

@@ -6,14 +6,15 @@
  *     并按时间衰减加权（半衰期 = 窗口一半），近期成交权重更高
  *  3. ZigZag 摆动点：反转幅度 ≥ zigzagAtrMult × ATR 才确认一个摆动高低点
  *  4. 候选关键位 = 剖面峰 + 摆动点簇心，区带半宽夹逼到 [0.3, 1.2] × ATR
- *  5. 触及统计：价格进入区带计一次触及，离开 ≥ 0.5×ATR 后才计下一次（去重）
- *  6. 打分 = log1p(触及次数) + 0.8 × 陈旧度（越久未被考验越不可靠），NMS 合并（0.5×ATR）
+ *  5. 触及统计：用区带内已确认的摆动点计数，每次反转计一次
+ *  6. 打分 = log1p(触及次数) + 0.8 × 近期度，NMS 合并（0.5×ATR）
  *  7. 相对参考收盘分类支撑/阻力，距离过滤到 [minDistAtr, maxDistAtr] × ATR
  *
  * 因果性：computeLevels(bars, end, ...) 只读取 bars[0..end]；
  * 策略在滚动刷新时以 end = i-1 调用，第 i 根 K 线的信号不接触第 i 根数据（策略自身的入场判断除外）。
  */
 import type { Bar } from './types'
+import { hasVolume, validPrice } from './engine'
 
 export interface SrLevel {
   /** 关键位中心价 */
@@ -26,7 +27,7 @@ export interface SrLevel {
   kind: 'support' | 'resistance'
   /** 窗口内触及次数（去重后） */
   touches: number
-  /** log1p(触及) + 0.8 × 陈旧度，越大越可靠 */
+  /** log1p(触及) + 0.8 × 近期度，越大越可靠 */
   score: number
 }
 
@@ -51,25 +52,27 @@ export const SR_DEFAULTS: SrDetectOptions = {
   maxDistAtr: 5,
 }
 
-/** ATR（Wilder 平滑），前 period-1 项为 null */
+const validRange = (b: Bar) => validPrice(b.h) && validPrice(b.l) && b.h >= b.l
+
+/** ATR（Wilder 平滑），首个值出现在下标 period。 */
 export function atrSeries(bars: Bar[], period = 14): (number | null)[] {
   const n = bars.length
   const out: (number | null)[] = new Array(n).fill(null)
-  if (n < period + 1) return out
-  let sum = 0
-  for (let i = 1; i <= period; i++) {
+  if (!Number.isInteger(period) || period < 1) return out
+  let count = 0
+  let atr = 0
+  for (let i = 1; i < n; i++) {
     const b = bars[i]
     const pc = bars[i - 1].c
-    sum += Math.max(b.h - b.l, Math.abs(b.h - pc), Math.abs(b.l - pc))
-  }
-  let atr = sum / period
-  out[period] = atr
-  for (let i = period + 1; i < n; i++) {
-    const b = bars[i]
-    const pc = bars[i - 1].c
+    if (!validRange(b) || !validPrice(pc)) {
+      count = 0
+      atr = 0
+      continue
+    }
     const tr = Math.max(b.h - b.l, Math.abs(b.h - pc), Math.abs(b.l - pc))
-    atr = (atr * (period - 1) + tr) / period
-    out[i] = atr
+    count = Math.min(count + 1, period)
+    atr += (tr - atr) / count
+    if (count === period) out[i] = atr
   }
   return out
 }
@@ -84,6 +87,7 @@ interface Candidate {
 interface Pivot {
   price: number
   idx: number
+  confirmedAt: number
 }
 
 /** ZigZag 摆动点（窗口内，反转阈值 zigzagAtrMult × ATR），返回价格与所在 K 线下标 */
@@ -100,37 +104,36 @@ function zigzagPivots(bars: Bar[], from: number, to: number, threshold: number):
   let i = from + 1
   for (; i <= to; i++) {
     const b = bars[i]
+    const up = b.h - runLo >= threshold && b.l >= runLo
+    const down = runHi - b.l >= threshold && b.h <= runHi
+    if (up !== down) {
+      dir = up ? 1 : -1
+      pts.push({ price: up ? runLo : runHi, idx: up ? runLoIdx : runHiIdx, confirmedAt: i })
+      extreme = up ? b.h : b.l
+      extremeIdx = i
+      i++
+      break
+    }
     if (b.h > runHi) { runHi = b.h; runHiIdx = i }
     if (b.l < runLo) { runLo = b.l; runLoIdx = i }
-    if (b.h - runLo >= threshold) {
-      pts.push({ price: runLo, idx: runLoIdx }) // 低点之后单边上行 → 低点是摆动点
-      dir = 1
-      extreme = runHi
-      extremeIdx = runHiIdx
-      i++
-      break
-    }
-    if (runHi - b.l >= threshold) {
-      pts.push({ price: runHi, idx: runHiIdx }) // 高点之后单边下行 → 高点是摆动点
-      dir = -1
-      extreme = runLo
-      extremeIdx = runLoIdx
-      i++
-      break
-    }
   }
   // 跟踪阶段：dir 为 ±1，两分支互斥
   for (; i <= to; i++) {
     const b = bars[i]
-    if (dir > 0 && b.h > extreme) { extreme = b.h; extremeIdx = i }
-    if (dir < 0 && b.l < extreme) { extreme = b.l; extremeIdx = i }
-    if (dir > 0 && extreme - b.l >= threshold) {
-      pts.push({ price: extreme, idx: extremeIdx }) // 摆动高点
+    // 同一根日 K 同时创新极值并走出反转幅度时，日内高低先后未知。
+    if (dir > 0 && b.h > extreme) {
+      extreme = b.h
+      extremeIdx = i
+    } else if (dir < 0 && b.l < extreme) {
+      extreme = b.l
+      extremeIdx = i
+    } else if (dir > 0 && extreme - b.l >= threshold) {
+      pts.push({ price: extreme, idx: extremeIdx, confirmedAt: i })
       dir = -1
       extreme = b.l
       extremeIdx = i
     } else if (dir < 0 && b.h - extreme >= threshold) {
-      pts.push({ price: extreme, idx: extremeIdx }) // 摆动低点
+      pts.push({ price: extreme, idx: extremeIdx, confirmedAt: i })
       dir = 1
       extreme = b.h
       extremeIdx = i
@@ -144,16 +147,22 @@ function zigzagPivots(bars: Bar[], from: number, to: number, threshold: number):
  * 计算量 O(window × bins)，供滚动刷新调用。
  */
 export function computeLevels(bars: Bar[], end: number, opts: SrDetectOptions): SrLevel[] {
-  if (end < 20) return []
-  const atr = atrSeries(bars)[end]
-  if (atr == null || atr <= 0) return []
+  if (!Number.isInteger(end) || end < 20 || end >= bars.length) return []
+  return levelsAt(bars, end, opts, atrSeries(bars.slice(0, end + 1))[end])
+}
+
+function levelsAt(bars: Bar[], end: number, opts: SrDetectOptions, atr: number | null): SrLevel[] {
+  if (atr == null || !validPrice(atr) || !validPrice(opts.zigzagAtrMult)) return []
+  if (!Number.isInteger(opts.windowDays) || opts.windowDays < 2) return []
   const from = Math.max(1, end - opts.windowDays + 1)
   const refClose = bars[end].c
+  if (!validPrice(refClose)) return []
 
   // ---- 体积守恒成交量剖面（时间衰减加权） ----
   let pmin = Infinity
   let pmax = -Infinity
   for (let i = from; i <= end; i++) {
+    if (!validRange(bars[i])) return []
     if (bars[i].l < pmin) pmin = bars[i].l
     if (bars[i].h > pmax) pmax = bars[i].h
   }
@@ -168,7 +177,7 @@ export function computeLevels(bars: Bar[], end: number, opts: SrDetectOptions): 
     const decay = Math.pow(0.5, (end - i) / halfLife)
     const lo = Math.max(0, Math.floor((b.l - pmin) / binW))
     const hi = Math.min(nBins - 1, Math.floor((b.h - pmin) / binW))
-    const share = (b.v * decay) / (hi - lo + 1) // 守恒：总量 = v × decay
+    const share = hasVolume(b) ? (b.v * decay) / (hi - lo + 1) : 0 // 守恒：总量 = v × decay
     for (let k = lo; k <= hi; k++) profile[k] += share
   }
   // 轻平滑（3 箱滑动均值）
@@ -200,6 +209,7 @@ export function computeLevels(bars: Bar[], end: number, opts: SrDetectOptions): 
   }
   // ---- 候选：ZigZag 摆动点（按 0.5×ATR 聚类取均值；区带包住整簇） ----
   const pivots = zigzagPivots(bars, from, end, opts.zigzagAtrMult * atr)
+    .filter((p) => p.idx < p.confirmedAt && p.confirmedAt <= end)
   const sorted = [...pivots].sort((a, b) => a.price - b.price)
   for (let i = 0; i < sorted.length; i++) {
     let sum = sorted[i].price
@@ -223,7 +233,7 @@ export function computeLevels(bars: Bar[], end: number, opts: SrDetectOptions): 
     for (const p of pivots) {
       if (p.price >= c.price - c.halfWidth && p.price <= c.price + c.halfWidth) {
         c.touches++
-        if (p.idx > c.lastTouch) c.lastTouch = p.idx
+        if (p.confirmedAt > c.lastTouch) c.lastTouch = p.confirmedAt
       }
     }
   }
@@ -232,8 +242,8 @@ export function computeLevels(bars: Bar[], end: number, opts: SrDetectOptions): 
   const scored = cands
     .filter((c) => c.touches >= 2)
     .map((c) => {
-      const staleness = c.lastTouch < 0 ? 1 : (end - c.lastTouch) / span
-      return { c, score: Math.log1p(c.touches) + 0.8 * staleness }
+      const freshness = 1 - (end - c.lastTouch) / span
+      return { c, score: Math.log1p(c.touches) + 0.8 * freshness }
     })
     .sort((a, b) => b.score - a.score)
   const kept: typeof scored = []
@@ -267,20 +277,24 @@ export function computeLevels(bars: Bar[], end: number, opts: SrDetectOptions): 
 export class RollingSr {
   private levels: SrLevel[] = []
   private lastRefresh = -Infinity
+  private atr: (number | null)[]
   private bars: Bar[]
   private opts: SrDetectOptions
   private refreshEvery: number
   constructor(bars: Bar[], opts: SrDetectOptions, refreshEvery: number) {
     this.bars = bars
     this.opts = opts
-    this.refreshEvery = refreshEvery
+    this.refreshEvery = Number.isInteger(refreshEvery) && refreshEvery > 0 ? refreshEvery : 1
+    this.atr = atrSeries(bars)
   }
 
   /** 第 i 根收盘时点可用的关键位（数据 ≤ i-1） */
   at(i: number): SrLevel[] {
-    if (i - this.lastRefresh >= this.refreshEvery && i - 1 >= 20) {
-      this.levels = computeLevels(this.bars, i - 1, this.opts)
-      this.lastRefresh = i
+    if (!Number.isInteger(i) || i < 21 || i > this.bars.length) return []
+    const refresh = i - (i - 21) % this.refreshEvery
+    if (refresh !== this.lastRefresh) {
+      this.levels = levelsAt(this.bars, refresh - 1, this.opts, this.atr[refresh - 1])
+      this.lastRefresh = refresh
     }
     return this.levels
   }

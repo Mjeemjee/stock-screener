@@ -9,6 +9,7 @@ import exchange_calendars as xcals
 import numpy as np
 import pandas as pd
 
+from screener.daily_bars import merge_latest
 from screener.factor_research import digest, sealed, read_sealed
 from screener.risk import load_histories
 from screener.tracking import ARCHIVE_DIR, ROOT, freeze_snapshot, read_archives, write_json, evaluate_holding
@@ -20,6 +21,9 @@ POLICY = {"version": "liq-momentum-forward-v2", "horizon": 21, "lookback": 251,
 VARIANTS = {"combined": "流动性与长期动量", "momentum": "仅长期动量", "liquidity": "仅流动性"}
 UNIVERSE = Path(__file__).with_name("long_horizon_universe.json")
 HISTORY = Path(__file__).with_name("long_horizon_history.json")
+# Identity of the already frozen v2 study. Price ingestion can change without
+# redefining frozen signals, selections or the settlement protocol.
+V2_ENGINE = "1906487433cf9f9f311dcc45efd2c70182b744cff969f7b82230bedf8b9c270b"
 
 
 @lru_cache(maxsize=2)
@@ -73,7 +77,9 @@ def signal(prices, members, market, session):
         volume[code] = [bars[d][5] if d in bars else np.nan for d in days]
     c, v = pd.DataFrame(close, index=days), pd.DataFrame(volume, index=days)
     c = c.where(np.isfinite(c) & (c > 0)); v = v.where(np.isfinite(v) & (v >= 0))
-    scores = {k: frame.iloc[-1].dropna() for k, frame in score_panel(c, v).items()}
+    enough_history = (c.notna() & v.notna()).sum() >= POLICY["lookback"]
+    scores = {k: frame.iloc[-1].dropna()
+              for k, frame in score_panel(c.loc[:, enough_history], v.loc[:, enough_history]).items()}
     valid = len(scores["combined"])
     ready = valid >= POLICY["min_cross_section"] and valid / len(members) >= POLICY["min_coverage"]
     k = max(1, int(valid * POLICY["top_fraction"]))
@@ -137,13 +143,18 @@ def metrics(rows):
                      "等待样本" if len(paired) < 6 else "初步观察" if len(paired) < 12 else "持续验证"}
 
 
+def cohort_dates(record):
+    market = record["payload"]["market"]
+    entry = next_entry(market, datetime.fromisoformat(record["frozen_at"]))
+    return entry, day(calendar(market).session_offset(str(entry), POLICY["horizon"]))
+
+
 def evaluate(records, prices, indexes, directory, now):
     output = []
     for record in records:
         payload = record["payload"]
         market, selected = payload["market"], payload["selected"]
-        entry = next_entry(market, datetime.fromisoformat(record["frozen_at"]))
-        exit_day = day(calendar(market).session_offset(str(entry), POLICY["horizon"]))
+        entry, exit_day = cohort_dates(record)
         path = Path(directory) / "settled" / (record["id"] + ".json")
         if path.exists():
             output.append(read_sealed(path)); continue
@@ -166,8 +177,7 @@ def run(archive_dir=ARCHIVE_DIR, history_dir=None, output=None, *, now=None, uni
     output = Path(output or ROOT / "portfolio-board/public/data/long_research.json")
     directory = Path(archive_dir) / "long_study"
     members = universe or json.loads(UNIVERSE.read_text(encoding="utf-8"))
-    definition = {"policy": POLICY, "members": members,
-                  "engine": digest(Path(__file__).read_text(encoding="utf-8"))}
+    definition = {"policy": POLICY, "members": members, "engine": V2_ENGINE}
     definition_hash = sealed(directory / "definition.json", definition)
     prices, indexes = load_histories(history_dir)
     for market, stocks in members.items():
@@ -176,10 +186,10 @@ def run(archive_dir=ARCHIVE_DIR, history_dir=None, output=None, *, now=None, uni
             path = directory / "prices" / (code + ".json")
             cached = json.loads(path.read_text(encoding="utf-8"))["bars"] if path.exists() else []
             incoming = prices.get(code, [])
-            if incoming and (not cached or incoming[-1][0] >= cached[-1][0]):
-                write_json(path, {"bars": incoming})
-            else:
-                prices[code] = cached
+            merged = merge_latest(cached, incoming)
+            if merged != cached:
+                write_json(path, {"bars": merged})
+            prices[code] = merged
     records = read_archives(directory)
     quality = []
     for market, stocks in members.items():

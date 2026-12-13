@@ -35,8 +35,12 @@ export const strategy: StrategyModule = {
 2. **纯函数**：prepare 不发起网络请求、不读全局状态；同一输入必须同一输出。
 3. **参数取值**：`p[key]` 一律为 number；需要整数时自行 `Math.round`。
 4. **工具函数**：`sma / ema / rsi / macd / rollingMaxPrev / rollingMinPrev / rollingStd / crossUp / crossDown` 由 `../engine` 提供，优先复用。
-5. **共用交易规则**（引擎统一执行，策略不用管）：T+1 开盘成交、等权分仓、单边成本、止损/止盈/最大持有天数（用户在网页高级参数里配）。
+5. **共用交易规则**：收盘信号最早在下一次可成交开盘执行，先卖后买。单标的模式等权分仓，每笔买卖分别扣单边成本。止损、止盈用收盘判断，最大持有 K 线数包含建仓日，触发后等待可成交的开盘。交易表的持有天数仍为两次成交相隔的 K 线数。
 6. 出场若只依赖策略信号不够，提示用户在高级参数里加止损——在 description 里写明。
+
+日线成交量仅用于判定历史开盘是否存在可用的成交机会。零量、缺 K 线或开盘价无效时跳过该开盘。策略和因子只接收有效、有成交的 K 线。估值用有效收盘，缺失时沿用最近有效价格。回测终日如果有可用收盘，则按该收盘价独立做期末清算并扣卖出成本，其他持仓继续按最近有效价格估值。指标的最大回撤报正值 `0–100%`，图表回撤序列以 `0% 到 -100%` 绘制。
+
+支撑阻力快照 `computeLevels(bars, end, opts)` 使用截至 `end` 的 K 线。ZigZag 极值需等反转收盘确认，盘中高低顺序不明时等待后续 K 线。滚动策略在刷新时传入信号根之前的收盘截点，当前 K 线只用于判断回踩、突破或失守。
 
 ## 横截面轮动（另一类引擎）
 
@@ -44,6 +48,8 @@ export const strategy: StrategyModule = {
 
 - 单标的：`engine.ts`，每只股票独立出信号，等权分仓、最多持有 N 只。
 - 横截面轮动：`rotation.ts`，固定池内打分排名，满仓持有单一标的，乘法换仓阈值（挑战者 > 持仓 × 阈值）才换仓。
+
+轮动的两腿都能在同一开盘成交时才换仓并计数。遇到不可成交的轮动订单会用当日收盘重新排名，风控卖单保留到可成交开盘。提高阈值可以抑制同一持仓、同一横截面分数下的换仓；跨整段比较时，先前的决策会改变后续持仓，累计换仓次数可能不单调。
 
 三因子的数学定义抽在 `threeFactors.ts`（biasScore / slopeR2Score / efficiencyScore），
 单标的策略模块与轮动引擎共用同一份实现，保证口径一致。
@@ -65,14 +71,19 @@ ETF 池数据由 `screener/etf_fetch.py` 生成（东财前复权），产出 `p
 回归验证（改动引擎或策略后建议跑）：
 
 ```bash
+# 在仓库根目录运行，使用本地 TypeScript 和 Node，无需预编译
+node --test portfolio-board/src/lib/*.test.cjs
+
 cd portfolio-board
 npx tsc src/backtest/engine.ts src/backtest/combo.ts src/backtest/srLevels.ts src/backtest/strategies/maCross.ts \
   src/backtest/strategies/breakout.ts src/backtest/strategies/rsiReversal.ts \
   src/backtest/strategies/bollingerRevert.ts src/backtest/strategies/macdCross.ts \
   src/backtest/strategies/srBounce.ts src/backtest/strategies/srBreakout.ts \
+  src/backtest/strategies/biasMomentum.ts src/backtest/strategies/priceEfficiency.ts \
+  src/backtest/strategies/slopeR2.ts src/backtest/rotation.ts \
   --outDir .bt-test --module commonjs --target es2020 --moduleResolution node --skipLibCheck
 # 在 .bt-test/ 写入 {"type":"commonjs"} 的 package.json（项目根是 ESM，需要覆盖）
 node scripts/validate-backtest.cjs                   # 在 portfolio-board 根目录运行
 ```
 
-注意：编译列表不要包含 `strategies/index.ts`（import.meta.glob 是构建期特性，CJS 下无法编译）；`scripts/validate-backtest.cjs` 顶部的 strategies 数组是手维护的，新增策略后把模块名+默认参数加进去。
+手工历史行情脚本用上述编译产物。编译列表排除 `strategies/index.ts`，其中的 `import.meta.glob` 由 Vite 处理。新增策略时同步更新两份回归的模块清单，历史行情脚本从各策略的参数定义读取默认值。

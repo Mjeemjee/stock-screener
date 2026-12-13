@@ -4,6 +4,7 @@
 数据源（全部免费、无需密钥；2026-10-03 实测，见 reports/research.md）：
   - 港股：腾讯 fqkline 前复权（640 根 ≈ 2.5 年）；兜底 东财 push2his（116 前缀）→ 雅虎（0700.HK 格式）
   - 美股：东财 push2his 前复权（105/106/107 前缀自动探测）；兜底 Yahoo chart
+    指定日期仍缺价时，可用通过尺度校验的新浪未复权日K补齐所需日期。
   - 基准指数：东财 100.SPX / 100.HSI；兜底 Yahoo ^GSPC / ^HSI
   - 腾讯美股历史已失效（任何复权参数均只返回 2 根），不可用作美股来源
 
@@ -11,7 +12,7 @@
   portfolio-board/public/data/history/hk.json     港股池
   portfolio-board/public/data/history/us.json     美股池
   portfolio-board/public/data/history/index.json  基准指数（SPX/HSI）
-bar 格式：[yyyymmdd(int), open, high, low, close, volume]，前复权，按日期升序。
+bar 格式：[yyyymmdd(int), open, high, low, close, volume]，按日期升序。历史池使用前复权价。
 
 已知偏差（必须在 UI 披露）：股票池按「当日」成交额选取流动性 Top N，
 对历史区间回测存在幸存者偏差（已退市/流动性衰退的标的不在池中），结果偏乐观。
@@ -20,12 +21,22 @@ bar 格式：[yyyymmdd(int), open, high, low, close, volume]，前复权，按�
   独立运行：python -m screener.history_fetch             （自行拉快照确定股票池）
   被 cloud_engine 调用：history_fetch.main(snap=df)      （复用当日快照，不重复拉取）
 """
+from bisect import bisect_left, bisect_right
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 import json
+import math
 import os
+import re
 import time
+from urllib.parse import quote, urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import pandas as pd
 import requests
+
+from screener.daily_bars import merge_bars, price_rows, usable_open
+from screener.risk import ZONES
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(BASE_DIR, "portfolio-board", "public", "data", "history")
@@ -33,6 +44,7 @@ OUT_DIR = os.path.join(BASE_DIR, "portfolio-board", "public", "data", "history")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 TX_HEADERS = {**UA, "Referer": "https://gu.qq.com/"}
 EM_HEADERS = {**UA, "Referer": "https://quote.eastmoney.com/"}
+SINA_HEADERS = {**UA, "Referer": "https://stock.finance.sina.com.cn/usstock/"}
 
 TX_KLINE_URL = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,,,{count},qfq"
 EM_KLINE_URL = (
@@ -40,13 +52,24 @@ EM_KLINE_URL = (
     "&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56"
     "&klt=101&fqt=1&beg=0&end=20500101&lmt={count}"
 )
-YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=3y&interval=1d"
+YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=5y&interval=1d"
+SINA_US_KLINE_URL = (
+    "https://stock.finance.sina.com.cn/usstock/api/jsonp_v2.php/var%20x=/"
+    "US_MinKService.getDailyK?symbol={symbol}"
+)
+SINA_US_JSONP = re.compile(r"\bvar\s+x\s*=\s*\(?\s*(\[.*\])\s*\)?\s*;?\s*$", re.DOTALL)
+SINA_SCALE_TOL = .02
+SINA_JUMP_TOL = .45
+SINA_CHECK_PADDING = 5
 
 BAR_COUNT = 640        # 每标的日K根数（≈2.5 年）
 POOL_SIZE = 300        # 每市场股票池大小（按当日成交额 Top N）
 MIN_BARS = 480         # 少于此根数的标的剔除（上市时间太短，指标无法稳定）
 RETRY = 3
 SLEEP = 0.15           # 单标的请求间隔（礼貌限速）
+MAX_BACKOFF = 8
+TRANSIENT = {429, 500, 502, 503, 504}
+_RETRY_AFTER = {}
 
 # 东财美股 secid 市场前缀（NASDAQ/NYSE/AMEX），按命中率顺序探测
 EM_US_PREFIXES = ["105", "106", "107"]
@@ -54,21 +77,53 @@ EM_INDEX = {"SPX": "100.SPX", "HSI": "100.HSI"}   # 基准：标普500 / 恒生�
 YAHOO_INDEX = {"SPX": "^GSPC", "HSI": "^HSI"}
 
 
-def _get(url, *, headers=None, timeout=25):
-    """带重试的 GET。返回 (response|None, 是否网络层失败)。
-    HTTP 状态错误（4xx/5xx）是确定性失败，不重试；网络错误重试 RETRY 次。"""
-    for i in range(RETRY):
+def _retry_delay(response, attempt):
+    delay = 2 ** (attempt + 1)
+    value = response.headers.get("Retry-After", "")
+    try:
+        seconds = int(value)
+    except ValueError:
         try:
-            r = requests.get(url, headers=headers or UA, timeout=timeout)
+            seconds = (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds()
+        except (TypeError, ValueError, OverflowError):
+            seconds = 0
+    return max(delay, seconds)
+
+
+def _get(url, *, headers=None, timeout=25, deadline=None):
+    """GET with bounded retries and per-host Retry-After cooldown."""
+    host = urlsplit(url).netloc
+    network_failed = False
+    for i in range(RETRY):
+        now = time.monotonic()
+        remaining = deadline - now if deadline is not None else float("inf")
+        if remaining <= 0 or now < _RETRY_AFTER.get(host, 0):
+            break
+        request_timeout = min(timeout, remaining / 2)
+        if deadline is not None:
+            request_timeout = min(request_timeout, 5)
+        try:
+            r = requests.get(url, headers=headers or UA, timeout=request_timeout, allow_redirects=False)
             r.raise_for_status()
-            return r, False
+            return (r if 200 <= r.status_code < 300 else None), False
         except requests.exceptions.HTTPError as e:
-            print(f"  [http] 状态错误不重试：{e.response.status_code} {url[:90]}", flush=True)
-            return None, False
-        except Exception as e:
-            print(f"  [http] 第 {i+1} 次失败：{type(e).__name__} {str(e)[:60]}", flush=True)
-            time.sleep(2 * (i + 1))
-    return None, True
+            network_failed = False
+            response = e.response
+            if response is None or response.status_code not in TRANSIENT:
+                return None, False
+            delay = _retry_delay(response, i)
+            # A long server-requested wait should defer this host across symbols.
+            if i == RETRY - 1 or delay > MAX_BACKOFF or (deadline is not None and time.monotonic() + delay >= deadline):
+                _RETRY_AFTER[host] = time.monotonic() + delay
+                break
+        except requests.exceptions.RequestException:
+            network_failed = True
+            delay = 2 ** (i + 1)
+        if i < RETRY - 1 and (deadline is None or time.monotonic() + delay < deadline):
+            time.sleep(delay)
+        else:
+            break
+    return None, network_failed
 
 
 # 东财接口熔断器：连续网络失败 3 次判定主机不可达，本轮不再尝试
@@ -76,39 +131,52 @@ def _get(url, *, headers=None, timeout=25):
 _EM = {"consec_fails": 0, "down": False}
 
 
-def _ymd(date_str: str) -> int:
-    return int(date_str.replace("-", ""))
-
-
 def _bar(date_str, o, h, l, c, v):
-    return [_ymd(date_str), round(float(o), 3), round(float(h), 3),
-            round(float(l), 3), round(float(c), 3), int(float(v))]
+    try:
+        day = int(date.fromisoformat(date_str).strftime("%Y%m%d"))
+        o, h, l, c = (round(float(x), 3) for x in (o, h, l, c))
+        volume = float(v)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not all(math.isfinite(x) for x in (o, h, l, c, volume)):
+        return None
+    if min(o, h, l, c) <= 0 or volume < 0 or h < max(o, c) or l > min(o, c):
+        return None
+    return [day, o, h, l, c, int(volume)]
+
+
+def _series(raw, count, min_bars, required=()):
+    rows = {row[0]: row for row in raw if row is not None}
+    days = sorted(rows)
+    keep = set(days[-count:]).union(required)
+    bars = [rows[day] for day in days if day in keep]
+    return bars if len(bars) >= min_bars else None
 
 
 # ---------------------------------------------------------------- 各源取数
 
-def fetch_tx_kline(tx_code: str, count: int = BAR_COUNT) -> list | None:
+def fetch_tx_kline(tx_code: str, count: int = BAR_COUNT, *, min_bars=10, deadline=None) -> list | None:
     """腾讯前复权日K（港股主用）。返回 [date,o,h,l,c,v] 升序，失败 None。
     响应行格式：[date, open, close, high, low, volume, ...] → 重排为 o,h,l,c,v"""
-    r, _ = _get(TX_KLINE_URL.format(code=tx_code, count=count), headers=TX_HEADERS)
+    r, _ = _get(TX_KLINE_URL.format(code=tx_code, count=count), headers=TX_HEADERS, deadline=deadline)
     if r is None:
         return None
     try:
         node = r.json()["data"][tx_code]
-        key = next((k for k in node if "day" in k), None)
-        raw = node[key] if key else []
+        key = "qfqday" if "qfqday" in node else "day"
+        raw = node.get(key, [])
         bars = [_bar(b[0], b[1], b[3], b[4], b[2], b[5]) for b in raw if len(b) >= 6]
-        return bars if len(bars) >= 10 else None
+        return _series(bars, count, min_bars)
     except Exception:
         return None
 
 
-def fetch_em_kline(secid: str, count: int = BAR_COUNT) -> list | None:
+def fetch_em_kline(secid: str, count: int = BAR_COUNT, *, min_bars=10, deadline=None) -> list | None:
     """东财前复权日K（美股主用、港股/指数兜底）。带主机级熔断。
     klines 行格式：date,open,close,high,low,volume → 重排为 o,h,l,c,v"""
     if _EM["down"]:
         return None
-    r, network_failed = _get(EM_KLINE_URL.format(secid=secid, count=count), headers=EM_HEADERS)
+    r, network_failed = _get(EM_KLINE_URL.format(secid=secid, count=count), headers=EM_HEADERS, deadline=deadline)
     if r is None:
         if network_failed:
             _EM["consec_fails"] += 1
@@ -119,70 +187,168 @@ def fetch_em_kline(secid: str, count: int = BAR_COUNT) -> list | None:
     _EM["consec_fails"] = 0
     try:
         data = r.json().get("data")
+        if data and data.get("code") and _dot_symbol(data["code"]) != _dot_symbol(secid.split(".", 1)[1]):
+            return None
         raw = data["klines"] if data else []
         bars = []
         for line in raw:
             f = line.split(",")
             if len(f) >= 6:
                 bars.append(_bar(f[0], f[1], f[3], f[4], f[2], f[5]))
-        return bars[-count:] if len(bars) >= 10 else None
+        return _series(bars, count, min_bars)
     except Exception:
         return None
 
 
-def fetch_em_us_kline(symbol: str, count: int = BAR_COUNT) -> list | None:
-    """美股东财日K：自动探测 secid 市场前缀（105/106/107）"""
-    for prefix in EM_US_PREFIXES:
-        bars = fetch_em_kline(f"{prefix}.{symbol}", count)
-        if bars:
-            return bars
-    return None
+def _dot_symbol(symbol):
+    return symbol.upper().replace("/", ".").replace("-", ".")
 
 
-def fetch_yahoo_kline(symbol: str, count: int = BAR_COUNT) -> list | None:
+def _select_series(sources, required, min_bars):
+    """Try the next source when the response lacks an exact requested session."""
+    merged = []
+    for bars in sources:
+        if not bars:
+            continue
+        merged = merge_bars(merged, bars)
+        if required:
+            rows = price_rows(merged)
+            if all(usable_open(rows.get(day), traded=traded) for day, traded in required.items()):
+                return merged
+        elif len(merged) >= min_bars:
+            return merged
+    return merged or None
+
+
+def fetch_em_us_kline(symbol: str, count: int = BAR_COUNT, *, required=None, min_bars=10, deadline=None) -> list | None:
+    """Probe NASDAQ, NYSE and AMEX using the supplied symbol and class-share alias."""
+    dotted = _dot_symbol(symbol)
+    aliases = dict.fromkeys((symbol.upper().replace("/", "."), dotted, dotted.replace(".", "-")))
+    sources = (fetch_em_kline(f"{prefix}.{alias}", count, min_bars=1, deadline=deadline)
+               for alias in aliases for prefix in EM_US_PREFIXES)
+    bars = _select_series(sources, required, min_bars)
+    return bars if bars and (required or len(bars) >= min_bars) else None
+
+
+def fetch_yahoo_kline(symbol: str, count: int = BAR_COUNT, *, min_bars=10, required=(), deadline=None) -> list | None:
     """Yahoo chart 日K（兜底，含拆股调整的 adjclose；此处用原始 OHLC + adjclose 修正收盘）"""
-    r, _ = _get(YAHOO_URL.format(symbol=symbol), headers=UA)
+    r, _ = _get(YAHOO_URL.format(symbol=quote(symbol, safe="")), headers=UA, deadline=deadline)
     if r is None:
         return None
     try:
         res = r.json()["chart"]["result"][0]
+        fallback_zone = ZONES["HK" if symbol.endswith(".HK") or symbol == "^HSI" else "US"]
+        try:
+            exchange_zone = ZoneInfo(res.get("meta", {}).get("exchangeTimezoneName") or fallback_zone)
+        except ZoneInfoNotFoundError:
+            exchange_zone = ZoneInfo(fallback_zone)
         ts = res["timestamp"]
         q = res["indicators"]["quote"][0]
-        adj = res["indicators"].get("adjclose", [{}])[0].get("adjclose", q["close"])
+        adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose") or []
         bars = []
-        for i, t in enumerate(ts):
-            o, h, l, c, v = q["open"][i], q["high"][i], q["low"][i], q["close"][i], q["volume"][i]
-            if None in (o, h, l, c) or v is None:
+        for i, (t, o, h, l, c, v) in enumerate(zip(ts, q["open"], q["high"], q["low"], q["close"], q["volume"])):
+            if None in (t, o, h, l, c, v):
                 continue
             # 用 adjclose/close 比例把 OHLC 调整为前复权口径
-            ratio = (adj[i] / c) if c and adj[i] else 1.0
-            d = time.strftime("%Y-%m-%d", time.gmtime(t))
+            try:
+                ratio = (adj[i] / c) if c and i < len(adj) and adj[i] else 1.0
+                d = datetime.fromtimestamp(t, exchange_zone).date().isoformat()
+            except (TypeError, ValueError, OverflowError, OSError):
+                continue
             bars.append(_bar(d, o * ratio, h * ratio, l * ratio, c * ratio, v))
-        return bars[-count:] if len(bars) >= 10 else None
+        return _series(bars, count, min_bars, required)
     except Exception:
         return None
 
 
+def fetch_sina_us_kline(symbol: str, *, deadline=None) -> list | None:
+    """Fetch the raw, unadjusted Sina series for exact-date coverage and scale checks."""
+    url = SINA_US_KLINE_URL.format(symbol=quote(symbol.lower(), safe=""))
+    response, _ = _get(url, headers=SINA_HEADERS, timeout=5, deadline=deadline)
+    if response is None or not (match := SINA_US_JSONP.search(response.text)):
+        return None
+    try:
+        raw = json.loads(match[1])
+    except ValueError:
+        return None
+
+    bars = []
+    for item in raw:
+        if isinstance(item, dict):
+            values = [item.get(key) for key in ("d", "o", "h", "l", "c", "v")]
+            if not any(isinstance(value, bool) for value in values):
+                bars.append(_bar(*values))
+    return _series(bars, len(raw), min_bars=1)
+
+
+def _sina_us_fill(symbol, required, eastmoney, yahoo, *, deadline):
+    sina = fetch_sina_us_kline(symbol, deadline=deadline)
+    if not sina:
+        return None
+
+    preferred = price_rows(merge_bars(eastmoney or [], yahoo or []))
+    days = [row[0] for row in sina]
+    raw = price_rows(sina)
+    fill = [raw[day] for day, traded in sorted(required.items())
+            if not usable_open(preferred.get(day), traded=traded) and usable_open(raw.get(day), traded=traded)]
+    if not fill:
+        return None
+
+    # Check both sources even when one of their overlapping rows lost merge priority.
+    anchors = set()
+    for source in (eastmoney, yahoo):
+        for day, _, _, _, close, _ in source or []:
+            if day in raw:
+                if abs(raw[day][4] / close - 1) > SINA_SCALE_TOL + 1e-12:
+                    return None
+                anchors.add(day)
+    if not anchors:
+        return None
+
+    start = max(0, bisect_left(days, min(required)) - SINA_CHECK_PADDING)
+    stop = min(len(days), bisect_right(days, max(required)) + SINA_CHECK_PADDING)
+    # An overlap outside the requested window still needs an unbroken price path to it.
+    nearest = min((bisect_left(days, day) for day in sorted(anchors)),
+                  key=lambda i: max(start - i, i - stop + 1, 0))
+    start, stop = min(start, nearest), max(stop, nearest + 1)
+    for previous, current in zip(sina[start:stop], sina[start + 1:stop]):
+        if any(abs(price / previous[4] - 1) > SINA_JUMP_TOL + 1e-12 for price in (current[1], current[4])):
+            return None
+    return fill
+
+
 # ---------------------------------------------------------------- 按市场封装
 
-def hk_bars(code: str) -> list | None:
+def hk_bars(code: str, *, required=None, min_bars=10, deadline=None) -> list | None:
     """HK.00700 → 前复权日K（腾讯主，东财备，雅虎 0700.HK 兜底）"""
     sym = code.split(".", 1)[1]
-    bars = fetch_tx_kline("hk" + sym)
-    if bars is None:
-        bars = fetch_em_kline(f"116.{sym}")
-    if bars is None:
-        bars = fetch_yahoo_kline(f"{int(sym):04d}.HK")
-    return bars
+    def sources():
+        yield fetch_tx_kline("hk" + sym, min_bars=1, deadline=deadline)
+        yield fetch_em_kline(f"116.{sym}", min_bars=1, deadline=deadline)
+        yield fetch_yahoo_kline(f"{int(sym):04d}.HK", min_bars=1, required=required or (), deadline=deadline)
+    bars = _select_series(sources(), required, min_bars)
+    return bars if bars and (required or len(bars) >= min_bars) else None
 
 
-def us_bars(code: str) -> list | None:
-    """US.BRK.B → 前复权日K（东财主，Yahoo 备；Yahoo 符号用 BRK-B 横线格式）"""
+def us_bars(code: str, *, required=None, required_dates=None, min_bars=10, deadline=None) -> list | None:
+    """US 日K。required 映射保留逐日成交量要求，required_dates 要求真实成交。"""
+    if required_dates is not None:
+        if required is not None:
+            raise ValueError("Pass either required or required_dates")
+        required = dict.fromkeys(required_dates, True)
     sym = code.split(".", 1)[1]
-    bars = fetch_em_us_kline(sym)
-    if bars is None:
-        bars = fetch_yahoo_kline(sym.replace(".", "-"))
-    return bars
+
+    def sources():
+        eastmoney = fetch_em_us_kline(sym, required=required, min_bars=min_bars, deadline=deadline)
+        yield eastmoney
+        yahoo = fetch_yahoo_kline(_dot_symbol(sym).replace(".", "-"), min_bars=1,
+                                  required=required or (), deadline=deadline)
+        yield yahoo
+        if required:
+            yield _sina_us_fill(sym, required, eastmoney, yahoo, deadline=deadline)
+
+    bars = _select_series(sources(), required, min_bars)
+    return bars if bars and (required or len(bars) >= min_bars) else None
 
 
 def fetch_index_bars(key: str) -> list | None:

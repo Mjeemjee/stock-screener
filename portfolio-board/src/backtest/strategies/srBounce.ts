@@ -4,7 +4,7 @@ import type { StrategyModule } from '../types'
 
 /** 支撑回踩企稳：价格回落至成交量密集支撑区、出现企稳迹象时买入，跌破支撑失效离场。
  * 均值回复类策略——关键位由体积守恒成交量剖面与 ZigZag 摆动点共同确认，
- * 触及次数与陈旧度决定可靠度；震荡市胜率高，单边下跌市会连续失效。 */
+ * 触及次数与近期度决定可靠度；震荡市胜率高，单边下跌市会连续失效。 */
 export const strategy: StrategyModule = {
   id: 'srBounce',
   name: '支撑回踩企稳',
@@ -51,8 +51,8 @@ export const strategy: StrategyModule = {
         if (ok) { entry = true; break }
       }
       entries[i] = entry
-      // 出场：收盘跌破最近下方支撑位（缓冲 exitBufferAtr × ATR）
-      const below = nearestBelow(levels, b.c)
+      // 以昨日收盘选支撑，今日收盘可落到该支撑下方。
+      const below = nearestBelow(levels.filter((l) => l.kind === 'support'), bars[i - 1].c)
       if (below && b.c < below.price - p.exitBufferAtr * a) exits[i] = true
     }
     return { entries, exits }

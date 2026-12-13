@@ -1,40 +1,137 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import WatchButton from '@/components/WatchButton'
 import { Button } from '@/components/ui/button'
+import { useScreenerResults } from '@/hooks/useScreenerResults'
 import { useTracking } from '@/hooks/useTracking'
-import { currencyOf, formatNumber, isFiniteNumber, scanTimeInfo } from '@/lib/screener'
+import { formatNumber, isFiniteNumber, scanTimeInfo } from '@/lib/screener'
+import { summarizeStockHistory, type HoldingHistory } from '@/lib/stockInsights'
 
 const StockCandles = lazy(() => import('@/components/StockCandles'))
+const CAP_LABELS = { us_total: '美股总市值', hk_listed: '港股挂牌市值', circulating: '流通市值' }
+const percentage = (value: number | null) => value === null ? '暂无' : `${formatNumber(value)}%`
+
+function SettlementCard({ period }: { period: HoldingHistory }) {
+  const metrics = [
+    ['胜率', percentage(period.winRatePct)],
+    ['平均单次净收益', percentage(period.meanNetReturnPct)],
+    ['最差单次净收益', percentage(period.worstNetReturnPct)],
+    ['最佳单次净收益', percentage(period.bestNetReturnPct)],
+  ]
+  return <article className="min-w-0 space-y-3 rounded-lg border bg-card p-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h3 className="font-semibold">{period.horizon} 日持有</h3>
+      {period.matured < 5 && <span className="text-xs text-amber-800">小样本 · 成熟少于 5 次</span>}
+    </div>
+    <p className="text-sm text-muted-foreground tnum">成熟 <strong className="text-foreground">{period.matured}</strong> / 出现 {period.appearances} 次 · 缺价 {period.missingPrices} 次</p>
+    <dl className="grid grid-cols-2 gap-3 border-t pt-3">
+      {metrics.map(([label, value]) => <div key={label} className="min-w-0"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-words font-semibold tnum">{value}</dd></div>)}
+    </dl>
+  </article>
+}
 
 export default function StockDetail() {
-  const { code = '' } = useParams()
-  const { data, error, loading, retry } = useTracking()
+  const code = (useParams().code ?? '').toUpperCase()
+  const tracking = useTracking()
+  const scan = useScreenerResults()
+  const { data } = tracking
+  const loading = tracking.loading || scan.loading
   const security = data?.securities[code]
   const observations = data?.appearances[code] ?? []
-  const metrics = [
-    ['最新价', security ? `${formatNumber(security.last_price)} ${currencyOf(code)}` : '-'],
-    ['20 日年化波动', isFiniteNumber(security?.volatility_20d_pct) ? `${formatNumber(security.volatility_20d_pct)}%` : '暂无'],
-    [`${security?.risk_window_sessions ?? 120} 日最大回撤`, isFiniteNumber(security?.drawdown_120d_pct) ? `${formatNumber(security.drawdown_120d_pct)}%` : '暂无'],
-    ['20 日成交额中位数估算', isFiniteNumber(security?.median_turnover_20d) ? `${formatNumber(security.median_turnover_20d / 1e6)}M ${currencyOf(code)}` : '暂无'],
+  const stock = useMemo(() => summarizeStockHistory(code, data, scan.data), [code, data, scan.data])
+  const { fundamentals, currency } = stock
+  const cap = fundamentals.marketCap
+  const baseMetrics = [
+    ['最新价', stock.last_price === null ? '暂无' : `${formatNumber(stock.last_price)} ${currency}`],
+    ['20 日年化波动', percentage(stock.volatility_20d_pct)],
+    [`${stock.risk_window_sessions ?? 120} 日最大回撤`, percentage(stock.drawdown_120d_pct)],
+    ['20 日成交额中位数估算', stock.median_turnover_20d === null ? '暂无' : `${formatNumber(stock.median_turnover_20d / 1e6)}M ${currency}`],
   ]
-  return <AppShell title={security?.name ?? code} subtitle={code}>
+  const valuation = [
+    { label: '市盈率（PE_TTM）', display: fundamentals.pe_ttm_ratio.value === null ? '暂无' : formatNumber(fundamentals.pe_ttm_ratio.value), metric: fundamentals.pe_ttm_ratio },
+    { label: '市净率（PB）', display: fundamentals.pb_ratio.value === null ? '暂无' : formatNumber(fundamentals.pb_ratio.value), metric: fundamentals.pb_ratio },
+    { label: '股息率（TTM）', display: percentage(fundamentals.dividend_ratio_ttm.value), metric: fundamentals.dividend_ratio_ttm },
+    { label: '市值', display: cap.value === null ? '暂无' : `${formatNumber(cap.value / 1e8)} 亿 ${currency}`, metric: cap },
+  ]
+
+  return <AppShell title={stock.name ?? code} subtitle={code}>
     <div className="flex items-center justify-between gap-3 border-b pb-3">
       <Button asChild variant="ghost" size="sm"><Link to="/"><ArrowLeft />选股结果</Link></Button>
-      <div className="flex items-center gap-2"><WatchButton code={code} name={security?.name ?? code} /><Button variant="ghost" size="icon" aria-label="刷新个股数据" title="刷新个股数据" onClick={retry} disabled={loading}><RefreshCw /></Button></div>
+      <div className="flex items-center gap-2">
+        <WatchButton code={code} name={stock.name ?? code} />
+        <Button variant="ghost" size="icon" aria-label="刷新个股数据" title="刷新个股数据" onClick={() => { tracking.retry(); scan.retry() }} disabled={loading}><RefreshCw /></Button>
+      </div>
     </div>
-    {error && <p role="alert" className="py-4 text-sm text-destructive">{error}</p>}
-    {loading && !data && <p role="status" className="py-8 text-sm text-muted-foreground">读取个股数据...</p>}
-    {data && !security && <><p className="py-8 text-sm text-muted-foreground">当前档案没有该标的的行情或入选记录。</p><Suspense fallback={<p role="status">载入日K图表…</p>}><StockCandles key={code} code={code} evaluations={data.evaluations} /></Suspense></>}
-    {security && <div className="space-y-6 pt-5">
-      <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">{metrics.map(([label, value]) => <div key={label} className="min-w-0 border-b pb-3"><dt className="text-xs leading-relaxed text-muted-foreground">{label}</dt><dd className="mt-2 break-words text-base font-semibold tnum">{value}</dd></div>)}</dl>
-      <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground"><span>行业：{security.industry || security.sector || '暂无分类'}</span><span>财报日期：{security.earnings_date || '暂无可靠数据'}</span><span>风险数据截至：{security.risk_as_of || '暂无'}</span><span className="break-all">行情时间：{security.quote_time || '源未提供'}</span></div>
-      <p className="text-xs leading-relaxed text-muted-foreground">成交额中位数以日收盘价 × 成交股数估算；复权与成交量口径可能影响数值。风险数据仅采用已完成日线。</p>
-      <Suspense fallback={<p role="status" className="py-8 text-sm">载入日K图表…</p>}><StockCandles key={code} code={code} evaluations={data.evaluations} /></Suspense>
-      <section className="space-y-3"><h2 className="text-sm font-semibold">入选原因</h2><p className="text-sm leading-relaxed">{security.reason}</p>{security.factor_note && <p className="break-words text-xs leading-relaxed text-muted-foreground">{security.factor_note}</p>}<p className="text-xs text-muted-foreground">最近入选：{security.last_seen ? scanTimeInfo(security.last_seen).display : '-'}</p></section>
-      <section className="space-y-3"><h2 className="text-sm font-semibold">历次入选（{observations.length}）</h2><div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead className="border-b text-muted-foreground"><tr>{['扫描时间', '策略', '原排序', '最终排序', '因子分', '来源'].map(label => <th key={label} className="whitespace-nowrap p-2 font-normal">{label}</th>)}</tr></thead><tbody>{[...observations].reverse().map((row, index) => <tr key={`${row.snapshot_id}-${index}`} className="border-b"><td className="whitespace-nowrap p-2">{scanTimeInfo(row.generated_at).display}</td><td className="min-w-28 p-2">{row.strategy_name}</td><td className="p-2 tnum">{row.original_market_rank ?? '-'}</td><td className="p-2 tnum">{row.selection_market_rank ?? '-'}</td><td className="p-2 tnum">{formatNumber(row.factor_score)}</td><td className="whitespace-nowrap p-2">{row.provenance === 'prospective' ? '前瞻冻结' : '历史导入'}</td></tr>)}</tbody></table></div></section>
-    </div>}
+    {tracking.error && <p role="alert" className="pt-4 text-sm text-destructive">追踪档案加载失败（{tracking.error}）</p>}
+    {scan.error && <p role="alert" className="pt-4 text-sm text-destructive">扫描结果加载失败（{scan.error}）</p>}
+    {loading && <p role="status" className="pt-4 text-sm text-muted-foreground">正在读取个股数据…</p>}
+    {!loading && !stock.name && <p className="pt-5 text-sm text-muted-foreground">当前数据源暂无该标的的行情快照。</p>}
+
+    <div className="space-y-6 pt-5">
+      <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {baseMetrics.map(([label, value]) => <div key={label} className="min-w-0 border-b pb-3">
+          <dt className="text-xs leading-relaxed text-muted-foreground">{label}</dt>
+          <dd className="mt-2 break-words text-base font-semibold tnum">{value}</dd>
+        </div>)}
+      </dl>
+      <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
+        <div className="flex flex-wrap gap-x-6 gap-y-1">
+          <span>行业 · {security?.industry || security?.sector || '暂无分类'}</span>
+          <span>财报日期 · {security?.earnings_date || '暂无可靠数据'}</span>
+          <span>档案风险数据截至 · {security?.risk_as_of || '暂无'}</span>
+          <span className="break-all">行情时间 · {stock.quote_time || '源未提供'}</span>
+        </div>
+        <p>成交额中位数以日收盘价 × 成交股数估算。风险指标使用已完成日线。</p>
+      </div>
+
+      <section className="space-y-3" aria-labelledby="stock-valuation">
+        <h2 id="stock-valuation" className="font-display text-lg font-semibold">估值与基本面快照</h2>
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
+          {valuation.map(({ label, display, metric }) => <div key={label} className="min-w-0 bg-card p-3 sm:p-4">
+            <dt className="text-xs text-muted-foreground">{label}</dt>
+            <dd className="mt-2 break-words font-semibold tnum">{display}</dd>
+            {label === '市值' && <dd className="mt-1 text-xs text-muted-foreground">口径 · {cap.basis ? CAP_LABELS[cap.basis] : '暂无'}</dd>}
+            {metric.value !== null && <dd className="mt-1 break-words text-xs leading-relaxed text-muted-foreground">
+              来源 · {metric.source ?? '暂无'}{metric.reportDate && <><br />报告期 · {metric.reportDate}</>}
+            </dd>}
+          </div>)}
+        </dl>
+        <p className="text-xs leading-relaxed text-muted-foreground">市值以当地货币计。港股挂牌市值按港股挂牌股本口径，流通市值按流通股本口径。</p>
+      </section>
+
+      <section className="space-y-3" aria-labelledby="stock-settlement">
+        <h2 id="stock-settlement" className="font-display text-lg font-semibold">历史前瞻追踪结算表现</h2>
+        {data ? <>
+          <div className="grid gap-3 sm:grid-cols-2">{stock.periods.map(period => <SettlementCard key={period.horizon} period={period} />)}</div>
+          <p className="text-xs leading-relaxed text-muted-foreground">同一策略、开仓日和持有期取最早冻结名单。胜率按单次净收益大于 0 计算，收益统计仅含已结算且有价格的持仓。{isFiniteNumber(data.protocol?.cost_bps_per_side) && `追踪档案按每边 ${data.protocol.cost_bps_per_side} 基点计费。`}</p>
+        </> : <p className="text-sm text-muted-foreground">{tracking.loading ? '正在读取追踪档案…' : '暂无可用追踪档案。'}</p>}
+      </section>
+
+      {data && <Suspense fallback={<p role="status" className="py-8 text-sm">载入日K图表…</p>}>
+        <StockCandles key={code} code={code} evaluations={data.evaluations} />
+      </Suspense>}
+      {security && <>
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold">入选原因</h2>
+          <p className="break-words text-sm leading-relaxed">{security.reason}</p>
+          {security.factor_note && <p className="break-words text-xs leading-relaxed text-muted-foreground">{security.factor_note}</p>}
+          <p className="text-xs text-muted-foreground">最近入选 · {security.last_seen ? scanTimeInfo(security.last_seen).display : '暂无'}</p>
+        </section>
+        <section className="space-y-3">
+          <h2 id="stock-appearances" className="text-sm font-semibold">历次入选（{observations.length}）</h2>
+          <div className="max-w-full overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" role="region" aria-labelledby="stock-appearances" tabIndex={0}>
+            <table className="w-full text-left text-xs"><thead className="border-b text-muted-foreground">
+              <tr>{['扫描时间', '策略', '原排序', '最终排序', '因子分', '来源'].map(label => <th scope="col" key={label} className="whitespace-nowrap p-2 font-normal">{label}</th>)}</tr>
+            </thead><tbody>{[...observations].reverse().map((row, index) => <tr key={`${row.snapshot_id}-${index}`} className="border-b">
+              <td className="whitespace-nowrap p-2">{scanTimeInfo(row.generated_at).display}</td><td className="min-w-28 p-2">{row.strategy_name}</td>
+              <td className="p-2 tnum">{row.original_market_rank ?? '-'}</td><td className="p-2 tnum">{row.selection_market_rank ?? '-'}</td>
+              <td className="p-2 tnum">{formatNumber(row.factor_score)}</td><td className="whitespace-nowrap p-2">{row.provenance === 'prospective' ? '前瞻冻结' : '历史导入'}</td>
+            </tr>)}</tbody></table>
+          </div>
+        </section>
+      </>}
+    </div>
   </AppShell>
 }

@@ -57,18 +57,19 @@ function summarize(periods: ValidationPeriod[], requireAllDue = false): PeriodSt
 
 /** Display-only comparison. Reserve windows using schedules BEFORE reading outcomes.
  * This never promotes a strategy, edits a frozen record, or creates a new forward trial. */
-export function validationGroups(data: TrackingData): { groups: ValidationGroup[]; invalid: number } {
+export function validationGroups(data: Pick<TrackingData, 'archives' | 'evaluations'>): { groups: ValidationGroup[]; invalid: number } {
   const archives = new Map<string, ArchiveInfo>(data.archives.filter(a => a && typeof a.id === 'string').map(a => [a.id, a]))
   const grouped = new Map<string, { archive: ArchiveInfo; row: Evaluation; entry: number; exit: number }[]>()
   let invalid = 0
   for (const row of data.evaluations) {
     if (!row || typeof row !== 'object') { invalid++; continue }
     const archive = archives.get(row.snapshot_id)
-    if (!row.prospective || archive?.provenance === 'historical_import') continue
+    if (row.prospective !== true || archive?.provenance === 'historical_import') continue
     const entry = row.scheduled_entry_date ?? row.entry_date
     const exit = row.scheduled_exit_date ?? row.exit_date
     if (!archive || archive.provenance !== 'prospective' || archive.strategy_version !== row.strategy_version ||
-      !Number.isFinite(Date.parse(archive.frozen_at)) || !row.strategy_id || !row.strategy_version ||
+      typeof archive.frozen_at !== 'string' || !Number.isFinite(Date.parse(archive.frozen_at)) ||
+      typeof row.strategy_id !== 'string' || !row.strategy_id || typeof row.strategy_version !== 'string' || !row.strategy_version ||
       !['US', 'HK'].includes(row.market) || ![5, 20, 60].includes(row.horizon) ||
       !validDate(entry) || !validDate(exit) || entry >= exit ||
       (row.entry_date != null && row.entry_date !== entry) || (row.exit_date != null && row.exit_date !== exit)) {
