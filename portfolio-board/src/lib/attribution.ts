@@ -9,7 +9,7 @@ interface AttributionFilter {
   version?: string
 }
 
-export const CAPITAL_AMOUNTS = [10000, 20000, 30000] as const
+export const CAPITAL_AMOUNTS = [10000, 20000, 30000, 100000, 300000] as const
 export const BASKET_SIZES = [3, 5, 10] as const
 export const USD_HKD = 7.80
 export const HK_ROUND_TRIP_MINIMUM = 36
@@ -131,8 +131,18 @@ function affordableShares(price: number, budget: number) {
 }
 
 export function simulateSmallCapital(data: TrackingInput, filter: SmallCapitalFilter) {
-  const { market, capitalHkd, topN } = filter
+  return replayCapital(matchingGroup(data, filter), filter)
+}
+
+export function compareCapitalTiers(data: TrackingInput, filter: Omit<SmallCapitalFilter, 'capitalHkd'>) {
   const group = matchingGroup(data, filter)
+  return CAPITAL_AMOUNTS.map(capitalHkd => ({
+    capitalHkd, ...replayCapital(group, { ...filter, capitalHkd }),
+  }))
+}
+
+function replayCapital(group: ReturnType<typeof matchingGroup>, filter: SmallCapitalFilter) {
+  const { market, capitalHkd, topN } = filter
   const lotSizeUnavailable = market === 'HK'
   const capitalUsd = capitalHkd / USD_HKD
   let maturePeriods = 0

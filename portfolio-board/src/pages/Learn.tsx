@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import AppShell from '@/components/AppShell'
 import { Badge } from '@/components/ui/badge'
 import { CHAPTERS } from '@/content/learn'
+import { INVESTMENT_METHODS } from '@/content/investmentMethods'
 
 const TAG_STYLE: Record<string, string> = {
   方法论: 'border-sky-300 bg-sky-50 text-sky-700',
@@ -19,16 +20,20 @@ export default function Learn() {
       subtitle="理解策略，先于使用策略。本板块逐一拆解站内每个策略的构造原理、数学形式与失效条件，不预设任何金融背景。全部内容仅作方法论说明，不构成投资建议。"
     >
       {/* 目录 */}
-      <p className="mb-5 rounded-md border bg-muted/20 p-4 text-sm leading-7"><Link to="/methods" className="font-medium text-primary underline">投资方法库</Link>：按人物与流派查看六组方法的公开出处、量化差异、数据需求和可用回测入口。</p>
-      <nav className="mb-6 flex flex-wrap gap-2">
+      <p className="mb-5 rounded-md border bg-muted/20 p-4 text-sm leading-7"><Link to="/methods" className="font-medium text-primary underline">投资方法库</Link>收录了 {INVESTMENT_METHODS.length} 组方法，可按人物与流派查看公开出处、量化差异、数据需求和可用回测入口。</p>
+      <nav aria-label="学习章节目录" className="mb-6 flex flex-wrap gap-2">
         {CHAPTERS.map((c) => (
-          <a
+          <button
             key={c.id}
-            href={`#${c.id}`}
+            type="button"
+            onClick={() => document.getElementById(c.id)?.scrollIntoView({
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+              block: 'start',
+            })}
             className="rounded-full border border-border/60 bg-card/60 px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             {c.no.replace(' · ', ' ')}{' '}{c.title}
-          </a>
+          </button>
         ))}
       </nav>
 
@@ -37,7 +42,7 @@ export default function Learn() {
           <article
             key={c.id}
             id={c.id}
-            className="scroll-mt-24 rounded-xl border border-border bg-card p-5 sm:p-7 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_8px_24px_-16px_rgb(16_24_40/0.12)]"
+            className="scroll-mt-32 md:scroll-mt-24 rounded-xl border border-border bg-card p-5 sm:p-7 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_8px_24px_-16px_rgb(16_24_40/0.12)]"
           >
             <header className="mb-4 flex items-center gap-3 flex-wrap">
               <span className="text-xs tracking-widest text-muted-foreground">{c.no}</span>

@@ -13,11 +13,13 @@ export default function ResearchProposal({ data }: { data: ResearchData }) {
   const [name, setName] = useState('')
   const [hypothesis, setHypothesis] = useState('')
   const [card, setCard] = useState<ResearchCard>({ version: 1, evidence: '', failure_condition: '', data_risks: '' })
-  const [factor, setFactor] = useState('relative_volume')
-  const [second, setSecond] = useState('recovery')
+  const features = Object.keys(data.features)
+  const [factor, setFactor] = useState(features.includes('relative_volume') ? 'relative_volume' : features[0] ?? '')
+  const [second, setSecond] = useState(features.includes('recovery') ? 'recovery' : features[1] ?? features[0] ?? '')
   const [op, setOp] = useState('mean')
-  const [mode, setMode] = useState<'form' | 'json'>(() => { try { return localStorage.getItem(STORAGE) ? 'json' : 'form' } catch { return 'form' } })
   const [raw, setRaw] = useState(() => { try { return localStorage.getItem(STORAGE) ?? '' } catch { return '' } })
+  const [hasSavedDraft, setHasSavedDraft] = useState(!!raw)
+  const [mode, setMode] = useState<'form' | 'json'>(raw ? 'json' : 'form')
   const [notice, setNotice] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const parent = data.programs.find(p => p.id === parentId && p.market === market)
@@ -30,6 +32,23 @@ export default function ResearchProposal({ data }: { data: ResearchData }) {
     expected: '仅使用创建后的未来样本，验证五日扣费收益增量及因子重复性', expression,
     filters: parent?.filters ?? [], research_card: card }
   const source = mode === 'json' ? raw : JSON.stringify(draft, null, 2)
+  const saveDraft = () => {
+    try {
+      localStorage.setItem(STORAGE, source)
+      setHasSavedDraft(true)
+      setRaw(source)
+      setNotice('草稿已保存到本机，尚未提交云端')
+    } catch { setNotice('浏览器未允许保存草稿') }
+  }
+  const clearDraft = () => {
+    try {
+      localStorage.removeItem(STORAGE)
+      setHasSavedDraft(false)
+      setRaw('')
+      setMode('form')
+      setNotice('本机草稿已清空')
+    } catch { setNotice('浏览器未允许清空草稿') }
+  }
   let shownCard = card
   if (mode === 'json') {
     try {
@@ -81,7 +100,8 @@ export default function ResearchProposal({ data }: { data: ResearchData }) {
     {error && <p role="status" className="text-xs text-amber-800">{error}</p>}
     {valid && !ready && <p role="status" className="text-xs text-amber-800">旧提案缺少假设卡；补充依据、失败条件和数据限制后才能导出新实验。</p>}
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" disabled={!valid} onClick={() => { try { localStorage.setItem(STORAGE, source); setRaw(source); setNotice('草稿已保存到本机，尚未提交云端') } catch { setNotice('浏览器未允许保存草稿') } }}><Save className="mr-2 h-4 w-4" />保存草稿</Button>
+      <Button variant="outline" disabled={!valid} onClick={saveDraft}><Save className="mr-2 h-4 w-4" />保存草稿</Button>
+      <Button type="button" variant="outline" disabled={!hasSavedDraft && !raw} onClick={clearDraft}>清空本机草稿</Button>
       <Button disabled={!ready} onClick={() => { downloadJson(valid, 'factor-research-proposal.json'); setNotice('提案已导出，实验尚未启动') }}><Download className="mr-2 h-4 w-4" />导出提案</Button>
       <Button variant="outline" onClick={() => input.current?.click()}><Upload className="mr-2 h-4 w-4" />导入提案</Button>
       <input className="hidden" ref={input} aria-label="导入提案文件" type="file" accept="application/json,.json" onChange={async e => {

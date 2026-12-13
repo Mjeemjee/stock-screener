@@ -1,5 +1,14 @@
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
+import { currentDataBase, resetDataBase, usingExternalData } from '@/lib/dataSource'
+
+function restoreDefaultData() {
+  resetDataBase()
+  const url = new URL(window.location.href)
+  url.searchParams.delete('data')
+  window.history.replaceState(window.history.state, '', url)
+  window.location.reload()
+}
 
 const NAV = [
   { to: '/', label: '选股' },
@@ -44,6 +53,19 @@ export default function AppShell({
           })}
         </nav>
       </header>
+      {usingExternalData() && (
+        <div className="border-b border-amber-300 bg-amber-50 text-xs text-amber-950">
+          <div className="desk-mast-row gap-3">
+            <span role="status" className="min-w-0 break-all">
+              <strong>外部数据源</strong> <bdi>{currentDataBase()}</bdi>
+            </span>
+            <button type="button" onClick={restoreDefaultData}
+              className="shrink-0 rounded-md border border-amber-600 px-2 py-1.5 font-medium hover:bg-amber-100">
+              恢复默认数据
+            </button>
+          </div>
+        </div>
+      )}
       {subtitle != null && <div className="desk-subtitle">{subtitle}</div>}
       <main className="desk-content">{children}</main>
       <footer className="border-t border-border mt-6">

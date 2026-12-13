@@ -7,7 +7,7 @@ const ts = require('typescript')
 require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText, filename)
-const { computeRerankAttribution, simulateSmallCapital } = require('./attribution.ts')
+const { computeRerankAttribution, simulateSmallCapital, compareCapitalTiers } = require('./attribution.ts')
 delete require.extensions['.ts']
 
 const filter = { strategyId: 'test', market: 'US', horizon: 5 }
@@ -124,6 +124,8 @@ for (const [capitalHkd, topN, shares, feePerPosition] of [
   [10000, 3, 4, 4.02], [10000, 5, 2, 4.02], [10000, 10, 1, 4.00],
   [20000, 3, 8, 4.05], [20000, 5, 5, 4.04], [20000, 10, 2, 4.02],
   [30000, 3, 12, 4.10], [30000, 5, 7, 4.05], [30000, 10, 3, 4.02],
+  [100000, 3, 42, 4.35], [100000, 5, 25, 4.21], [100000, 10, 12, 4.10],
+  [300000, 3, 128, 5.05], [300000, 5, 76, 4.62], [300000, 10, 38, 4.30],
 ]) {
   test(`HKD ${capitalHkd} Top ${topN}: whole shares, deployment, minimum and total fees`, () => {
     const result = simulateSmallCapital(dataset([row('ten', ten)]), { ...filter, capitalHkd, topN })
@@ -137,6 +139,65 @@ for (const [capitalHkd, topN, shares, feePerPosition] of [
     near(result.netReturnPct, (shares * 10 - feePerPosition) * scale)
   })
 }
+
+test('five fully bought tiers dilute fixed and total fees while matching single-tier replays exactly', () => {
+  const data = dataset([row('ten', ten)])
+  const tiers = compareCapitalTiers(data, { ...filter, topN: 10 })
+  assert.deepEqual(tiers.map(t => t.capitalHkd), [10000, 20000, 30000, 100000, 300000])
+  tiers.forEach(({ capitalHkd, ...metrics }, i) => {
+    assert.deepEqual(metrics, simulateSmallCapital(data, { ...trial, capitalHkd }))
+    if (i) {
+      assert.ok(metrics.fixedFeeDragPp < tiers[i - 1].fixedFeeDragPp)
+      assert.ok(metrics.totalFeeDragPp < tiers[i - 1].totalFeeDragPp)
+    }
+  })
+})
+
+test('five Hong Kong tiers dilute the minimum fee without inventing whole-lot fills', () => {
+  const data = dataset([row('hk', [holding('HK.00005')], undefined, { market: 'HK' })])
+  const tiers = compareCapitalTiers(data, { ...filter, market: 'HK', topN: 10 })
+  tiers.forEach((tier, i) => {
+    near(tier.fixedFeeLowerBoundPp, [3.6, 1.8, 1.2, 0.36, 0.12][i])
+    assert.equal(tier.buyablePct, null)
+    assert.equal(tier.netReturnPct, null)
+  })
+})
+
+test('higher tiers can unlock whole shares and incur fees for previously idle cash', () => {
+  const data = dataset([row('expensive', [holding('US.A', 0, 2000, 2000)])])
+  const tiers = compareCapitalTiers(data, { ...filter, topN: 10 })
+  assert.deepEqual(tiers.map(t => t.buyablePct), [0, 0, 0, 0, 10])
+  assert.equal(tiers[3].netReturnPct, 0)
+  assert.ok(tiers[4].totalFeeDragPp > 0)
+  near(tiers[4].netReturnPct, -tiers[4].totalFeeDragPp)
+})
+
+test('Top 3 and Top 5 use their own Hong Kong fee floors at high capital', () => {
+  for (const topN of [3, 5]) {
+    const tiers = compareCapitalTiers(null, { ...filter, market: 'HK', topN })
+    near(tiers[3].fixedFeeLowerBoundPp, 0.036 * topN)
+    near(tiers[4].fixedFeeLowerBoundPp, 0.012 * topN)
+    assert.ok(tiers.every(tier => tier.replayedPeriods === 0))
+  }
+})
+
+test('five-tier comparison keeps the final Top N cut before testing affordability', () => {
+  const data = dataset([row('ranking', [A, B, C, { ...D, exit_price: null }])])
+  const three = compareCapitalTiers(data, { ...filter, topN: 3 })
+  const five = compareCapitalTiers(data, { ...filter, topN: 5 })
+  assert.ok(three.every(t => t.buyablePct === 100 && t.replayedPeriods === 1))
+  assert.ok(five.every(t => t.buyablePct === null && t.replayedPeriods === 0))
+})
+
+test('comparison respects version, horizon and missing prices at every tier', () => {
+  const data = dataset([row('ten', ten)])
+  for (const override of [{ version: 'other' }, { horizon: 20 }]) {
+    const tiers = compareCapitalTiers(data, { ...filter, ...override, topN: 3 })
+    assert.ok(tiers.every(t => t.maturePeriods === 0 && t.totalFeeDragPp === null))
+  }
+  const missing = dataset([row('missing', [{ ...A, entry_price: null }])])
+  assert.ok(compareCapitalTiers(missing, trial).every(t => t.maturePeriods === 1 && t.netReturnPct === null))
+})
 
 test('buy fee fits inside each ticket budget and skipped slots stay in cash', () => {
   const positions = [holding('US.FITS', 0, 126.21, 130), holding('US.TOO_HIGH', 0, 126.22, 130),

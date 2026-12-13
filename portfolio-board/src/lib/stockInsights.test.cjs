@@ -10,8 +10,44 @@ require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(f
 
 const { buildWatchlistRows, watchlistToCsv, summarizeStockHistory } = require('./stockInsights.ts')
 const { csvCell } = require('./screener.ts')
+const { parseWatchlist } = require('../hooks/useWatchlist.ts')
 
 const watch = (code, name = code) => ({ code, name, added_at: '2026-12-01T00:00:00Z' })
+
+test('parseWatchlist preserves valid US and HK rows in saved order', () => {
+  const rows = [watch('HK.00700', '腾讯'), watch('US.BRK.B'), watch('US.BF-B')]
+  assert.deepEqual(parseWatchlist(JSON.stringify(rows)), rows)
+})
+
+test('parseWatchlist keeps the first occurrence of an exact code', () => {
+  const rows = [watch('US.APP', 'first'), watch('US.APP', 'second')]
+  assert.deepEqual(parseWatchlist(JSON.stringify(rows)), rows.slice(0, 1))
+})
+
+test('parseWatchlist requires uppercase market prefixes and preserves ticker case', () => {
+  const rows = [watch('US.app'), watch('US.APP'), watch('us.APP'), watch('hk.00001')]
+  assert.deepEqual(parseWatchlist(JSON.stringify(rows)), rows.slice(0, 2))
+})
+
+test('parseWatchlist tolerates malformed JSON', () => {
+  for (const raw of ['', '[', '{oops}', '[null,]']) assert.deepEqual(parseWatchlist(raw), [])
+})
+
+test('parseWatchlist discards non-array JSON', () => {
+  for (const raw of ['null', '{}', '42', '"US.APP"']) assert.deepEqual(parseWatchlist(raw), [])
+})
+
+test('parseWatchlist rejects invalid codes', () => {
+  const rows = ['SH.600000', 'US.', 'HK', ' APP', 'US.A/B', 'HK.<b>', 'US.A B', 'US.A_1'].map(code => watch(code))
+  assert.deepEqual(parseWatchlist(JSON.stringify(rows)), [])
+})
+
+test('parseWatchlist ignores malformed rows without consuming the next valid code', () => {
+  const row = watch('HK.00700')
+  const rows = [null, 1, {}, { ...row, code: 7 }, { ...row, name: null }, { ...row, added_at: 1 }, row]
+  assert.deepEqual(parseWatchlist(JSON.stringify(rows)), [row])
+})
+
 const hit = (code, fields) => ({ code, name: code, reason: 'fixture', ...fields })
 const strategy = (id, hits, fields) => ({ meta: { id, name: id, status: 'watch', ...fields }, hits })
 const scan = (...strategies) => ({ generated_at: '2026-12-12T06:37:21Z', strategies })

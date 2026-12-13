@@ -36,6 +36,7 @@ import {
 } from 'recharts'
 import AppShell from '@/components/AppShell'
 import { runBacktestCore } from '@/backtest/engine'
+import { auditPoolHygiene } from '@/backtest/hygiene'
 import { runRotationBacktest, type RotationResult } from '@/backtest/rotation'
 import { STRATEGIES } from '@/backtest/strategies'
 import {
@@ -410,6 +411,14 @@ export default function Backtest() {
   const [startIso, setStartIso] = useState('')
   const [endIso, setEndIso] = useState('')
   const [md, setMd] = useState<MarketData | null>(null)
+  const [excludeSplits, setExcludeSplits] = useState(false)
+  const hygiene = useMemo(() => auditPoolHygiene(md?.stocks ?? []), [md])
+  const pool = useMemo(() => {
+    if (!md) return []
+    if (!excludeSplits || !hygiene.affectedCodes.length) return md.stocks
+    const excluded = new Set(hygiene.affectedCodes)
+    return md.stocks.filter(stock => !excluded.has(stock.code))
+  }, [md, hygiene, excludeSplits])
   const [loading, setLoading] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [running, setRunning] = useState(false)
@@ -429,11 +438,13 @@ export default function Backtest() {
   }, [methodPreset])
   const methodCustom = methodPreset.stack != null && (mode !== 'single' ||
     serializeStack(stack) !== serializeStack(methodPreset.stack) || initialCash !== 1000000 ||
-    maxPositions !== 10 || costPct !== .15 || stopLoss !== 0 || takeProfit !== 0 || maxHold !== 0)
+    maxPositions !== 10 || costPct !== .15 || stopLoss !== 0 || takeProfit !== 0 || maxHold !== 0 ||
+    pool.length !== hygiene.totalStocks)
 
   // 切换市场 → 懒加载该市场数据
   useEffect(() => {
     let cancelled = false
+    setMd(null)
     setLoading(true)
     setLoadError(null)
     setResult(null)
@@ -520,7 +531,7 @@ export default function Backtest() {
       handleRunRotation()
       return
     }
-    if (!md) return
+    if (!pool.length) return
     setRunning(true)
     setLoadError(null)
     const opts = {
@@ -538,13 +549,13 @@ export default function Backtest() {
       void loadBench(market)
         .then(async (bench) => {
           const provider = combineSignals(stack, resolveStrategy)
-          const res = runBacktestCore(md.stocks, provider, opts, bench, comboLabel(stack))
+          const res = runBacktestCore(pool, provider, opts, bench, comboLabel(stack))
           if (costStress) {
             // 成本压力：同一组合在 2×/3× 成本下重跑，检验策略对交易成本的敏感度
             const rows = [{ mult: 1, ret: res.metrics.totalReturnPct, sharpe: res.metrics.sharpe }]
             for (const mult of [2, 3]) {
               const r = runBacktestCore(
-                md.stocks,
+                pool,
                 combineSignals(stack, resolveStrategy),
                 { ...opts, costPct: costPct * mult },
                 bench,
@@ -629,7 +640,7 @@ export default function Backtest() {
       subtitle={
         <>
           像拼图一样组合多个策略模块 → 调参数（或用代码）→ 一键跑历史回测，全部在你的浏览器里完成
-          {md && (
+          {mode === 'single' && md && (
             <>
               <span className="hidden sm:inline">｜</span>
               <br className="sm:hidden" />
@@ -652,6 +663,7 @@ export default function Backtest() {
                   <button
                     key={m}
                     type="button"
+                    disabled={running}
                     onClick={() => {
                       setMode(m)
                       setResult(null)
@@ -924,6 +936,24 @@ export default function Backtest() {
         )}
 
         {/* ② 运行条件 */}
+        {mode === 'single' && hygiene.affectedCodes.length > 0 && (
+          <aside aria-label="历史价格断层提示" className="space-y-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950 tabular-nums dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+            <p><strong>{hygiene.affectedCodes.length} 只标的疑似存在未复权拆合股断层</strong> · {hygiene.affectedCodes.join('、')}</p>
+            <p>价格跳变可能扭曲收益或误触止损。默认保留原股票池，勾选后将整只排除。</p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <label className="flex cursor-pointer items-center gap-2 font-medium">
+                <input type="checkbox" className="size-4 shrink-0 accent-amber-700" checked={excludeSplits} disabled={running}
+                  onChange={event => {
+                    setExcludeSplits(event.target.checked)
+                    setResult(null)
+                    setStress(null)
+                  }} />
+                回测时排除含未复权拆股断层的标的
+              </label>
+              <span aria-live="polite">实际参测 {pool.length} / {hygiene.totalStocks} 只</span>
+            </div>
+          </aside>
+        )}
         <Card>
           <CardHeader className="pb-1">
             <CardTitle className="text-base">运行条件</CardTitle>
@@ -933,7 +963,7 @@ export default function Backtest() {
               <div className="space-y-1.5">
                 <Label>市场</Label>
                 {mode === 'single' ? (
-                  <Select value={market} onValueChange={(v) => setMarket(v as MarketKey)}>
+                  <Select disabled={running} value={market} onValueChange={(v) => setMarket(v as MarketKey)}>
                     <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
@@ -1042,7 +1072,7 @@ export default function Backtest() {
                 onClick={handleRun}
                 disabled={
                   !!methodPreset.error || running ||
-                  (mode === 'single' ? loading || !md || activeCount === 0 : false)
+                  (mode === 'single' ? loading || !pool.length || activeCount === 0 : false)
                 }
                 className="min-w-32 shadow-sm"
               >

@@ -9,12 +9,13 @@ const strategyFiles = [
   'srBounce', 'srBreakout', 'biasMomentum', 'priceEfficiency', 'slopeR2',
 ]
 const previousTsLoader = require.extensions['.ts']
-let engine, sr, factors, combo, rotation, strategies
+let engine, sr, factors, combo, rotation, strategies, hygiene
 try {
   require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText, filename)
   engine = require('../backtest/engine.ts')
+  hygiene = require('../backtest/hygiene.ts')
   sr = require('../backtest/srLevels.ts')
   factors = require('../backtest/threeFactors.ts')
   combo = require('../backtest/combo.ts')
@@ -30,6 +31,71 @@ try {
 const date = i => Number(new Date(Date.UTC(2024, 0, 1 + i)).toISOString().slice(0, 10).replaceAll('-', ''))
 const bar = (i, c, o = c, v = 1000) => ({ d: date(i), o, h: Math.max(o, c), l: Math.min(o, c), c, v })
 const stock = (code, bars) => ({ code, name: code, bars })
+
+const { detectSplitJumps, auditPoolHygiene } = hygiene
+for (const [name, prev, open, close] of [
+  ['HK.01211 0.334x', 396.6, 132.4, 135.6],
+  ['HK.00788 9.917x', 1.21, 12, 11.88],
+  ['inclusive upper threshold', 100, 180, 190],
+  ['inclusive lower threshold', 100, 50, 55],
+]) {
+  test(`M17 flags ${name} on the new session date`, () => {
+    assert.deepEqual(detectSplitJumps([bar(0, prev), bar(1, close, open)]), [date(1)])
+  })
+}
+
+for (const [name, prev, open, close, high, low, volume, priorVolume] of [
+  ['HK.02498 intraday crash', 50.95, 43.35, 16.02, 43.35, 15.28, 21534162, 40300],
+  ['US.MRNA news gap', 62.96, 116.02, 174.38, 176.66, 114.46, 199252300, 4305000],
+  ['US.JBDI news gap', 2.15, 4.08, 4.74, 6, 3.4, 35163000, 2646400],
+  ['opposite endpoints', 100, 200, 40, 200, 40, 100, 100],
+  ['close back inside threshold', 100, 180, 179.99, 180, 179, 100, 100],
+]) {
+  test(`M17 ignores ${name}`, () => {
+    const current = { ...bar(1, close, open, volume), h: high, l: low }
+    assert.deepEqual(detectSplitJumps([bar(0, prev, prev, priorVolume), current]), [])
+  })
+}
+
+test('M17 excludes only a 1.5x or wider range with strictly more than tenfold volume', () => {
+  const jumps = (h, v) => detectSplitJumps([bar(0, 10), { ...bar(1, 20, 20, v), h }])
+  assert.deepEqual(jumps(30, 10000), [date(1)])
+  assert.deepEqual(jumps(29.99, 10001), [date(1)])
+  assert.deepEqual(jumps(30, 10001), [])
+})
+
+test('M17 skips non-positive and non-finite endpoints and never bridges a missing close', () => {
+  for (const bad of [NaN, Infinity, 0, -1]) {
+    assert.deepEqual(detectSplitJumps([bar(0, 10), bar(1, bad, 20), bar(2, 50)]), [])
+    assert.deepEqual(detectSplitJumps([bar(0, 10), bar(1, 20, bad)]), [])
+  }
+})
+
+test('M17 counts multiple jumps once per affected code and sorts samples without changing the pool', () => {
+  const stocks = Object.freeze([stock('US.Z', [bar(0, 1), bar(1, 2), bar(2, 1)]),
+    stock('HK.A', [bar(0, 5), bar(1, 1)]), stock('US.A', [bar(0, 1)])])
+  assert.deepEqual(auditPoolHygiene(stocks), {
+    totalStocks: 3, affectedCodes: ['HK.A', 'US.Z'], jumpCount: 3,
+    samples: [{ code: 'HK.A', date: date(1) }, { code: 'US.Z', date: date(1) }, { code: 'US.Z', date: date(2) }],
+  })
+})
+
+test('M17 handles an unloaded pool and short histories', () => {
+  assert.deepEqual(auditPoolHygiene([]), { totalStocks: 0, affectedCodes: [], jumpCount: 0, samples: [] })
+  assert.deepEqual(detectSplitJumps([]), [])
+  assert.deepEqual(detectSplitJumps([bar(0, 1)]), [])
+})
+
+const hkHistory = path.resolve(__dirname, '../../public/data/history/hk.json')
+test('M17 local HK snapshot has exactly four jumps and no other affected stocks', { skip: !fs.existsSync(hkHistory) }, () => {
+  const { stocks } = JSON.parse(fs.readFileSync(hkHistory, 'utf8'))
+  const report = auditPoolHygiene(stocks.map(s => stock(s.code, s.bars.map(([d, o, h, l, c, v]) => ({ d, o, h, l, c, v })))))
+  assert.equal(report.totalStocks, stocks.length)
+  assert.deepEqual(report.affectedCodes, ['HK.00788', 'HK.01196', 'HK.01211', 'HK.03939'])
+  assert.equal(report.jumpCount, 4)
+  assert.deepEqual(report.samples.map(s => s.date), [20250220, 20260914, 20250610, 20251125])
+})
+
 const defaults = strategy => Object.fromEntries(strategy.params.map(({ key, default: value }) => [key, value]))
 const opts = {
   initialCash: 12000, maxPositions: 1, costPct: 0,

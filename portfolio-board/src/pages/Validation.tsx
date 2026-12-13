@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
 import { useTracking } from '@/hooks/useTracking'
-import { BASKET_SIZES, CAPITAL_AMOUNTS, HK_ROUND_TRIP_MINIMUM, USD_HKD, simulateSmallCapital, type SmallCapitalFilter } from '@/lib/attribution'
+import { BASKET_SIZES, CAPITAL_AMOUNTS, HK_ROUND_TRIP_MINIMUM, USD_HKD, compareCapitalTiers, type SmallCapitalFilter } from '@/lib/attribution'
 import { scanTimeInfo } from '@/lib/screener'
 import { dateLabel, fundingSlots, validationGroups } from '@/lib/validation'
 import type { PeriodStats, ValidationGroup } from '@/lib/validation'
@@ -117,13 +117,35 @@ interface CapitalTrialProps {
 function CapitalTrial({ data, group, choices, onStrategyChange }: CapitalTrialProps) {
   const [capitalHkd, setCapital] = useState<SmallCapitalFilter['capitalHkd']>(10000)
   const [topN, setTopN] = useState<SmallCapitalFilter['topN']>(10)
-  const result = useMemo(() => data && group ? simulateSmallCapital(data, {
+  const tiers = useMemo(() => data && group ? compareCapitalTiers(data, {
     strategyId: group.strategy, market: group.market, horizon: group.horizon,
-    version: group.version, capitalHkd, topN,
-  }) : null, [data, group, capitalHkd, topN])
+    version: group.version, topN,
+  }) : [], [data, group, topN])
+  const result = tiers.find(tier => tier.capitalHkd === capitalHkd)
+  const comparison = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // Keep the selected column visible beside the sticky row labels on phones.
+    const region = comparison.current
+    const selected = region?.querySelector('th[aria-current="true"]')
+    const labels = region?.querySelector('th')
+    if (!region || !selected || !labels) return
+    const cell = selected.getBoundingClientRect()
+    const left = labels.getBoundingClientRect().right
+    const right = region.getBoundingClientRect().right
+    if (cell.left < left) region.scrollLeft += cell.left - left
+    else if (cell.right > right) region.scrollLeft += cell.right - right
+  }, [result])
   const magnitude = (value: number | null, unit: string) => value === null ? '—' : `${value.toFixed(2)}${unit}`
+  const metrics = result?.lotSizeUnavailable
+    ? [['买齐后固定费下界', 'fixedFeeLowerBoundPp', ' pp']] as const
+    : [
+      ['可买率', 'buyablePct', '%'], ['资金利用率', 'deploymentPct', '%'],
+      ['固定费拖累', 'fixedFeeDragPp', ' pp'], ['总费用拖累', 'totalFeeDragPp', ' pp'],
+      ['费后净收益', 'netReturnPct', '%'],
+    ] as const
+  const tierStyle = (amount: number) => amount === capitalHkd ? 'bg-primary/10 font-semibold text-primary' : ''
 
-  return <section aria-labelledby="capital-trial-title" className="space-y-4 border-t pt-7">
+  return <section aria-labelledby="capital-trial-title" className="min-w-0 space-y-4 border-t pt-7 tabular-nums">
     <div className="space-y-2">
       <h2 id="capital-trial-title" className="font-display text-xl font-semibold">小资金整股与固定费摩擦试算</h2>
       <p className="text-sm leading-6 text-muted-foreground">每期用同一笔本金等分给最终排序的前 N 只。买入费用计入配额，剩余资金留现金。</p>
@@ -153,6 +175,26 @@ function CapitalTrial({ data, group, choices, onStrategyChange }: CapitalTrialPr
       </div>
       <div className="space-y-3 border-t pt-4" aria-live="polite">
         {group && <p className="text-xs text-muted-foreground tnum">{group.market === 'US' ? '美股' : '港股'} · {group.horizon} 个交易日 · 版本 {group.version.slice(0, 10)} · {result?.maturePeriods ?? 0} 期成熟</p>}
+        {result && <div ref={comparison} className="overflow-x-auto rounded-md border" tabIndex={0} role="region" aria-label="五档本金费效对比">
+          <table className="w-full min-w-max whitespace-nowrap text-right text-sm tabular-nums">
+            <caption className="sr-only">五档本金费效对比，费用按本金的百分点计算</caption>
+            <thead className="bg-muted/40">
+              <tr>
+                <th scope="col" className="sticky left-0 bg-card px-3 py-2 text-left font-medium">本金（港元）</th>
+                {tiers.map(({ capitalHkd: amount }) => <th key={amount} scope="col" aria-current={amount === capitalHkd}
+                  className={`px-3 py-2 ${tierStyle(amount)}`}>{amount / 10000} 万</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {metrics.map(([label, key, unit]) => <tr key={key} className="border-t">
+                <th scope="row" className="sticky left-0 bg-card px-3 py-2 text-left font-normal text-muted-foreground">{label}</th>
+                {tiers.map(tier => <td key={tier.capitalHkd} className={`px-3 py-2 ${tierStyle(tier.capitalHkd)}`}>
+                  {key === 'netReturnPct' ? percent(tier[key]) : magnitude(tier[key], unit)}
+                </td>)}
+              </tr>)}
+            </tbody>
+          </table>
+        </div>}
         {result?.lotSizeUnavailable ? <div className="rounded-md border-l-4 border-amber-600 bg-amber-50/60 px-4 py-3 text-sm leading-6">
           <p className="font-semibold">港股历史每手股数缺失</p>
           <p>若买齐 Top {topN} 并逐笔卖出，按每只往返最低 {HK_ROUND_TRIP_MINIMUM} 港元计，理论固定费下界为 <strong className="tnum">{magnitude(result.fixedFeeLowerBoundPp, ' pp')}</strong>。</p>

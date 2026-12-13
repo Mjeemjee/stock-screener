@@ -16,33 +16,52 @@
 const STORAGE_KEY = 'pb.dataBase'
 const DEFAULT_BASE = './data'
 
-function normalize(base: string): string {
-  return base.replace(/\/+$/, '')
-}
-
-function readQueryOverride(): string | null {
+/** 查询参数与旧版持久化值共用同一套校验，先拒绝 URL 解析器可能忽略的控制字符。 */
+export function sanitizeDataBase(raw: unknown): string | null {
+  if (typeof raw !== 'string' || /[\p{Cc}\u2028\u2029\\]/u.test(raw)) return null
+  const base = raw.trim()
+  if (base === 'local') return base
   try {
-    const v = new URLSearchParams(window.location.search).get('data')
-    return v && v.trim() ? v.trim() : null
+    if (base.startsWith('./')) {
+      const path = decodeURIComponent(base)
+      if (path.startsWith('.//') || path.includes('..') || /[\p{Cc}\u2028\u2029\\?#]/u.test(path)) return null
+      const normalized = base.replace(/\/+$/, '')
+      return normalized === '.' ? './' : normalized
+    }
+    // 要求显式的主机段，拒绝 URL 构造器会自动修复的空主机和空凭据。
+    if (!/^https?:\/\/[^@/?#]+(?:[/?#]|$)/i.test(base) || /\s|%(?![\da-f]{2})/i.test(base)) return null
+    const url = new URL(base)
+    if (url.username || url.password || !url.hostname) return null
+    return url.origin + url.pathname.replace(/\/+$/, '') + url.search + url.hash
   } catch {
     return null
   }
 }
 
-// 模块加载时应用一次查询参数覆盖（写入/清除持久化）
-const override = readQueryOverride()
-if (override) {
+export function applyDataOverride(search: string, storage: Pick<Storage, 'setItem' | 'removeItem'>): void {
+  const base = sanitizeDataBase(new URLSearchParams(search).get('data'))
+  if (!base) return
   try {
-    if (override === 'local') window.localStorage.removeItem(STORAGE_KEY)
-    else window.localStorage.setItem(STORAGE_KEY, normalize(override))
+    if (base === 'local') storage.removeItem(STORAGE_KEY)
+    else storage.setItem(STORAGE_KEY, base)
   } catch {
-    /* localStorage 不可用时静默降级为默认数据源 */
+    /* 浏览器可能禁止写入 */
   }
+}
+
+// 访问 window.localStorage 本身也可能抛出异常。
+try {
+  if (typeof window !== 'undefined') applyDataOverride(window.location.search, window.localStorage)
+} catch { /* 使用随站数据 */ }
+
+export function resetDataBase(): void {
+  try { window.localStorage.removeItem(STORAGE_KEY) } catch { /* 存储不可用 */ }
 }
 
 export function currentDataBase(): string {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) ?? DEFAULT_BASE
+    const base = sanitizeDataBase(window.localStorage.getItem(STORAGE_KEY))
+    return base && base !== 'local' ? base : DEFAULT_BASE
   } catch {
     return DEFAULT_BASE
   }
@@ -50,7 +69,11 @@ export function currentDataBase(): string {
 
 /** 由数据相对路径（如 'history/us.json'）得到完整取数地址 */
 export function dataUrl(rel: string): string {
-  return `${currentDataBase()}/${rel.replace(/^\/+/, '')}`
+  const base = currentDataBase()
+  const suffix = base.search(/[?#]/)
+  const path = rel.replace(/^\/+/, '')
+  if (base === './') return base + path
+  return suffix < 0 ? `${base}/${path}` : `${base.slice(0, suffix)}/${path}${base.slice(suffix)}`
 }
 
 /** 是否正在使用外部数据源（非随站部署） */
