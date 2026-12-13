@@ -12,6 +12,7 @@ from screener.strategies import value_dividend
 from screener.tests.test_strategy_pipeline import stock
 
 NOW = datetime(2026, 10, 17, 12, tzinfo=timezone.utc)
+P2_INTRADAY = datetime(2026, 12, 11, 6, 39, 5, tzinfo=timezone.utc)
 
 
 def raw(code="00941", **overrides):
@@ -21,8 +22,8 @@ def raw(code="00941", **overrides):
             "HK_COMMON_SHARES": 5e9, **overrides}
 
 
-def snapshot(**overrides):
-    return stock("HK.00941", **{"last_price": 10, "quote_time": "2026/10/16 16:08:22", **overrides})
+def snapshot(code="HK.00941", **overrides):
+    return stock(code, **{"last_price": 10, "quote_time": "2026/10/16 16:08:22", **overrides})
 
 
 def response(rows, count=None, pages=1):
@@ -81,6 +82,7 @@ class EnrichmentTests(unittest.TestCase):
         for snap, row, status in [
             (snapshot(quote_time="2026/10/15 16:08:22"), raw(), "stale_quote"),
             (snapshot(quote_time="2026/10/17 16:08:22"), raw(), "stale_quote"),
+            (snapshot(quote_time=pd.NA), raw(), "stale_quote"),
             (snapshot(), raw(HKSK_MARKET_CAP=80e9), "price_mismatch"),
             (snapshot(), raw(REPORT_DATE="2027-01-01"), "invalid_report_period"),
             (snapshot(), raw(REPORT_DATE="2020-01-01"), "invalid_report_period"),
@@ -89,6 +91,61 @@ class EnrichmentTests(unittest.TestCase):
                 result, _ = self.enrich([row], [snap])
                 self.assertEqual(result.iloc[0]["fundamentals_status"], status)
                 self.assertTrue(pd.isna(result.iloc[0]["pb_ratio"]))
+
+    def test_p2_intraday_separates_reference_from_last_completed_session(self):
+        snaps = [snapshot(quote_time="2026/12/11 14:23:23", pb_ratio=99),
+                 snapshot(code="HK.00005", quote_time="2026/12/10 16:08:22"),
+                 snapshot(code="HK.00700", quote_time="2026/12/11 14:39:06")]
+        result, summary = hk.enrich(pd.DataFrame(snaps), [s["code"] for s in snaps], now=P2_INTRADAY,
+                                    fetch=lambda: [raw(), raw("00005"), raw("00700")])
+        self.assertEqual(result["fundamentals_status"].tolist(), ["intraday_reference", "verified", "stale_quote"])
+        self.assertEqual(result.iloc[0]["fundamentals_quote_date"], "2026-12-11")
+        self.assertTrue(result.iloc[0][list(hk.NUMERIC)].isna().all())
+        self.assertEqual(result.iloc[1]["dividend_ratio_ttm"], 6)
+        self.assertEqual(summary["completed_session"], "2026-12-10")
+        self.assertEqual(summary["quote_mode"], "intraday_reference")
+        self.assertEqual(summary["verified_count"], 1)
+        self.assertEqual(summary["intraday_reference_count"], 1)
+        self.assertEqual(summary["failure_reason_counts"], {"intraday_reference": 1, "stale_quote": 1})
+
+    def test_after_close_uses_same_day_close_and_rejects_cached_intraday_quote(self):
+        snaps = [snapshot(quote_time="2026/12/11 16:08:22"),
+                 snapshot(code="HK.00005", quote_time="2026/12/11 14:23:23"),
+                 snapshot(code="HK.00700", quote_time="2026/12/10 16:08:22")]
+        result, summary = hk.enrich(pd.DataFrame(snaps), [s["code"] for s in snaps],
+                                    now=P2_INTRADAY.replace(hour=9),
+                                    fetch=lambda: [raw(), raw("00005"), raw("00700")])
+        self.assertEqual(result["fundamentals_status"].tolist(), ["verified", "stale_quote", "stale_quote"])
+        self.assertEqual(summary["completed_session"], "2026-12-11")
+        self.assertEqual(summary["quote_mode"], "completed_session")
+        self.assertEqual(summary["verified_count"], 1)
+        self.assertEqual(summary["failure_reason_counts"], {"stale_quote": 2})
+
+    def test_invalid_report_period_still_fails_on_intraday_clock(self):
+        snaps = pd.DataFrame([snapshot(quote_time="2026/12/11 14:23:33")])
+        for period in ("not a period", "2026-12-12", "2020-01-01", ["2026-06-30"]):
+            with self.subTest(period=period):
+                result, summary = hk.enrich(snaps, ["HK.00941"], now=P2_INTRADAY,
+                                            fetch=lambda: [raw(REPORT_DATE=period)])
+                self.assertEqual(result.iloc[0]["fundamentals_status"], "invalid_report_period")
+                self.assertEqual(summary["failure_reason_counts"], {"invalid_report_period": 1})
+                self.assertEqual(summary["intraday_reference_count"], 0)
+
+    def test_failure_reason_counts_reconcile_with_verification_not_dividend_coverage(self):
+        codes = ["00941", "00005", "00700", "09988", "01211", "01088", "02318"]
+        snaps = [snapshot(code="HK." + code) for code in codes]
+        snaps[2]["quote_time"] = "2026/10/15 16:08:22"
+        rows = [raw(), raw("00005", DIVIDEND_RATE=None), raw("00700"), raw("09988", REPORT_DATE=None),
+                raw("01211", HK_COMMON_SHARES=0), raw("01088", HKSK_MARKET_CAP=80e9)]
+        result, summary = hk.enrich(pd.DataFrame(snaps + [stock("US.AAPL")]), [s["code"] for s in snaps],
+                                    now=NOW, fetch=lambda: rows)
+        self.assertEqual(summary["failure_reason_counts"], {"stale_quote": 1, "invalid_report_period": 1,
+                         "missing_price_basis": 1, "price_mismatch": 1, "not_covered": 1})
+        self.assertEqual(sum(summary["failure_reason_counts"].values()),
+                         summary["requested_count"] - summary["verified_count"])
+        self.assertEqual((summary["requested_count"], summary["verified_count"],
+                          summary["dividend_available_count"]), (7, 2, 1))
+        self.assertEqual(result.iloc[1]["fundamentals_status"], "dividend_unknown_or_mismatch")
 
     def test_missing_yield_is_unknown_and_mismatch_is_not_scaled_into_a_hit(self):
         for row in [raw(DIVIDEND_RATE=None), raw(DIVIDEND_RATE=.06),
@@ -123,12 +180,14 @@ class EnrichmentTests(unittest.TestCase):
         self.assertEqual(result.iloc[1]["pe_ttm_ratio"], 22)
         self.assertEqual(result.iloc[0]["last_price"], 10)
         self.assertEqual(result.iloc[0]["fundamentals_status"], "source_error")
+        self.assertEqual(summary["failure_reason_counts"], {"source_error": 1})
 
     def test_no_hk_does_not_request_network(self):
         fetch = Mock()
         _, summary = hk.enrich(pd.DataFrame([stock()]), [], now=NOW, fetch=fetch)
         fetch.assert_not_called()
         self.assertEqual(summary["status"], "not_applicable")
+        self.assertEqual(summary["failure_reason_counts"], {})
 
     def test_future_time_on_same_completed_session_is_rejected(self):
         friday = datetime(2026, 10, 16, 12, tzinfo=timezone.utc)

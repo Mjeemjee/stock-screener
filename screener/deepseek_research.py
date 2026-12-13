@@ -17,6 +17,9 @@ MODEL = "deepseek-flash"
 MAX_CALLS = 6
 MAX_OUTPUT = 4096
 MAX_INPUT_BYTES = 24000
+PROVIDER_STATES = ("incomplete", "failed", "cancelled", "queued", "in_progress")
+ABORT_REASONS = ("max_output_tokens", "content_filter", "server_error",
+                 "rate_limit_exceeded", "invalid_prompt", "timeout")
 BASE_FIELDS = {"name", "op_type", "hypothesis", "change", "expected", "expression", "filters"}
 FIELDS = BASE_FIELDS | {"research_card"}
 PROMPT = """You are a quantitative research proposal assistant, not a trader.
@@ -59,6 +62,27 @@ def connection(key):
         return "unavailable"
 
 
+def token_usage(usage):
+    return {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
+            if type(usage.get(k)) is int and usage[k] >= 0}
+
+
+def abort_diagnostics(body, attempt, max_output_tokens):
+    status = body.get("status")
+    details, error, usage = (body.get(k) for k in ("incomplete_details", "error", "usage"))
+    reason = details.get("reason") if isinstance(details, dict) else None
+    if reason is None and isinstance(error, dict):
+        reason = error.get("code")
+    # Echo only known codes, since even a short provider string can contain a credential.
+    safe_details = {}
+    if reason is not None:
+        safe_details["reason"] = reason if reason in ABORT_REASONS else "unknown"
+    return {"status": "incomplete", "attempts": attempt, "max_output_tokens": max_output_tokens,
+            "provider_status": status if status in PROVIDER_STATES else "unknown",
+            "incomplete_details": safe_details,
+            "usage": token_usage(usage) if isinstance(usage, dict) else {}}
+
+
 def infer(key, context):
     payload = {"model": MODEL, "instructions": PROMPT, "input": json.dumps(context, ensure_ascii=False, allow_nan=False),
                "reasoning": {"effort": "high"}, "max_output_tokens": MAX_OUTPUT,
@@ -83,16 +107,14 @@ def infer(key, context):
                     chunks.append(chunk)
                 body = json.loads(b"".join(chunks))
                 if body.get("status") != "completed":
-                    return {"status": "incomplete", "attempts": attempt}
+                    return abort_diagnostics(body, attempt, payload["max_output_tokens"])
                 # Never persist or publish provider reasoning text or raw error bodies.
                 content = "".join(part.get("text", "") for item in body.get("output", [])
                                   if item.get("type") == "message" and item.get("role") == "assistant"
                                   for part in item.get("content", []) if part.get("type") == "output_text")
-                usage = body.get("usage") or {}
                 return {"status": "completed", "attempts": attempt, "value": json.loads(content),
                         "response_model": str(body.get("model", MODEL))[:100],
-                        "usage": {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
-                                  if type(usage.get(k)) is int and usage[k] >= 0}}
+                        "usage": token_usage(body.get("usage") or {})}
         except (requests.Timeout, requests.ConnectionError):
             if attempt == 1:
                 time.sleep(1)
@@ -197,7 +219,7 @@ def run(directory=research.ARCHIVE_DIR, output=research.PUBLIC_OUT, *, allow_gen
             proposals.append({"proposal": proposal, "started_program_id": started})
         calls.append({"id": stem.removesuffix(".request"), "at": request["at"], "parent_id": request["parent_id"],
                       "status": result["status"], "proposals": proposals, "rejected_count": len(result.get("rejected", [])),
-                      "usage": result.get("usage", {})})
+                      "usage": {} if result["status"] == "incomplete" else result.get("usage", {})})
     report = json.loads(Path(output).read_text(encoding="utf-8"))
     report["model_connected"] = status == "verified"
     report["model_research"] = {"provider": "DeepSeek", "model": MODEL, "connection": status,

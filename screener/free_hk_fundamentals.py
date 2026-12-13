@@ -1,4 +1,5 @@
 """Public HK financial snapshots; no OpenD, API key or persistent fallback cache."""
+from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timezone
 import math
@@ -13,6 +14,7 @@ import requests
 URL = "https://datacenter.eastmoney.com/securities/api/data/v1/get"
 REPORT = "RPT_CUSTOM_HKF10_FN_MAININDICATORMAX"
 SOURCE = "Eastmoney HK F10"
+HK_ZONE = ZoneInfo("Asia/Hong_Kong")
 PAGE_SIZE = 500
 REQUIRED = {"SECURITY_CODE", "SECUCODE", "IS_CNY_CODE", "REPORT_DATE", "PE_TTM",
             "PB_TTM", "DIVIDEND_TTM", "DIVIDEND_RATE", "HKSK_MARKET_CAP", "HK_COMMON_SHARES"}
@@ -76,20 +78,27 @@ def fetch_rows(*, get=None, sleep=time.sleep):
     return rows
 
 
-def latest_completed_session(now):
+def _quote_clock(now):
     from screener.risk import exchange_calendar
     schedule = exchange_calendar("HK").schedule
     closed = schedule.loc[schedule["close"] <= pd.Timestamp(now)]
-    if closed.empty or now.date() > schedule.index[-1].date():
+    today = now.astimezone(HK_ZONE).date()
+    if closed.empty or today > schedule.index[-1].date():
         raise ValueError("港股交易日历未覆盖当前时间")
-    return closed.index[-1].date()
+    session = closed.index[-1].date()
+    intraday = today if today > session and pd.Timestamp(today) in schedule.index else None
+    return session, closed["close"].iloc[-1], intraday
+
+
+def latest_completed_session(now):
+    return _quote_clock(now)[0]
 
 
 def quote_instant(value):
-    value = str(value or "")
+    value = str(value)
     for fmt in ("%Y/%m/%d %H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y%m%d%H%M%S"):
         try:
-            return datetime.strptime(value, fmt).replace(tzinfo=ZoneInfo("Asia/Hong_Kong"))
+            return datetime.strptime(value, fmt).replace(tzinfo=HK_ZONE)
         except ValueError:
             continue
     return None
@@ -107,20 +116,27 @@ def enrich(snap, official_codes, *, now=None, fetch=None):
         if field not in out:
             out[field] = float("nan")
         out.loc[hk, field] = float("nan")
-    for field in ("fundamentals_source", "fundamentals_fetched_at", "fundamentals_report_date",
-                  "fundamentals_quote_date", "fundamentals_status"):
+    metadata = ("fundamentals_source", "fundamentals_fetched_at", "fundamentals_report_date",
+                "fundamentals_quote_date")
+    for field in (*metadata, "fundamentals_status"):
         if field not in out:
             out[field] = pd.Series(None, index=out.index, dtype=object)
+    out.loc[hk, list(metadata)] = None
     out.loc[hk, "fundamentals_status"] = "unavailable"
     summary = {"source": SOURCE, "status": "unavailable", "fetched_at": now.isoformat(timespec="seconds"),
                "requested_count": int(hk.sum()), "source_count": 0, "matched_count": 0,
                "verified_count": 0, "dividend_available_count": 0,
+               "completed_session": None, "quote_mode": None, "intraday_reference_count": 0,
+               "failure_reason_counts": {},
                "note": "仅港股；空股息为未知；港股市值与流通市值不同，美股未覆盖。"}
     if not hk.any():
         summary["status"] = "not_applicable"
         return out, summary
     try:
-        session = latest_completed_session(now)
+        session, close, intraday = _quote_clock(now)
+        today = now.astimezone(HK_ZONE).date()
+        summary.update(completed_session=session.isoformat(),
+                       quote_mode="intraday_reference" if intraday else "completed_session")
         rows = (fetch or fetch_rows)()
         by_code = {"HK." + row["SECURITY_CODE"]: row for row in rows
                    if str(row.get("IS_CNY_CODE")) == "0" and not row["SECURITY_CODE"].startswith("8")
@@ -132,15 +148,16 @@ def enrich(snap, official_codes, *, now=None, fetch=None):
                 out.at[index, "fundamentals_status"] = "not_covered"
                 continue
             summary["matched_count"] += 1
-            period = pd.to_datetime(row.get("REPORT_DATE"), errors="coerce")
+            period = pd.to_datetime(str(row.get("REPORT_DATE")), errors="coerce")
             qinstant = quote_instant(out.at[index, "quote_time"] if "quote_time" in out else None)
             qdate = qinstant.date() if qinstant else None
             price = number(out.at[index, "last_price"])
             cap, shares = number(row.get("HKSK_MARKET_CAP")), number(row.get("HK_COMMON_SHARES"))
             status = None
-            if pd.isna(period) or period.date() > now.date() or (now.date() - period.date()).days > 550:
+            if pd.isna(period) or period.date() > today or (today - period.date()).days > 550:
                 status = "invalid_report_period"
-            elif qdate != session or qinstant > now:
+            elif (qinstant is None or qinstant > now or
+                  (qdate != intraday and (qdate != session or qinstant < close))):
                 status = "stale_quote"
             elif not price or price <= 0 or not cap or cap <= 0 or not shares or shares <= 0:
                 status = "missing_price_basis"
@@ -149,13 +166,16 @@ def enrich(snap, official_codes, *, now=None, fetch=None):
             if status:
                 out.at[index, "fundamentals_status"] = status
                 continue
+            out.at[index, "fundamentals_report_date"] = period.date().isoformat()
+            out.at[index, "fundamentals_quote_date"] = qdate.isoformat()
+            if qdate == intraday:
+                out.at[index, "fundamentals_status"] = "intraday_reference"
+                continue
             out.at[index, "pe_ttm_ratio"] = number(row.get("PE_TTM"))
             out.at[index, "pb_ratio"] = number(row.get("PB_TTM"))
             out.at[index, "hk_market_val"] = cap
             out.at[index, "fundamentals_source"] = SOURCE
             out.at[index, "fundamentals_fetched_at"] = summary["fetched_at"]
-            out.at[index, "fundamentals_report_date"] = period.date().isoformat()
-            out.at[index, "fundamentals_quote_date"] = qdate.isoformat()
             out.at[index, "fundamentals_status"] = "verified"
             summary["verified_count"] += 1
             dps, dy = number(row.get("DIVIDEND_TTM")), number(row.get("DIVIDEND_RATE"))
@@ -169,9 +189,16 @@ def enrich(snap, official_codes, *, now=None, fetch=None):
     except Exception as exc:
         # No partial or cached values may escape a failed fetch/normalization.
         out.loc[hk, list(NUMERIC)] = float("nan")
+        out.loc[hk, list(metadata)] = None
         out.loc[hk, "fundamentals_status"] = "source_error"
         summary.update(status="error", verified_count=0, dividend_available_count=0,
                        error=f"{type(exc).__name__}: {str(exc)[:200]}")
+    counts = Counter(out.loc[hk, "fundamentals_status"])
+    # Dividend availability is a second gate after quote and financial verification.
+    counts.pop("verified", None)
+    counts.pop("dividend_unknown_or_mismatch", None)
+    summary["failure_reason_counts"] = dict(sorted(counts.items()))
+    summary["intraday_reference_count"] = counts["intraday_reference"]
     return out, summary
 
 

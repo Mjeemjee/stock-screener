@@ -107,6 +107,60 @@ class DeepSeekTests(unittest.TestCase):
             self.assertEqual(model.infer('secret', {'text': 'x' * 24001})['status'], 'input_too_large')
             post.assert_not_called()
 
+    def test_incomplete_response_seals_only_safe_local_diagnostics(self):
+        self.mature()
+        secret = 'sk-OFFLINE-TEST-KEY'
+        body = {**self.body(), 'status': 'incomplete',
+                'incomplete_details': {'reason': 'max_output_tokens', 'detail': secret * 60},
+                'error': {'message': secret}, 'credential': secret}
+        body['usage']['extra'] = secret
+        body['usage']['output_tokens_details'] = {'reasoning_text': 'PRIVATE_REASONING'}
+        with (patch.object(research, 'assess', return_value=({}, {})),
+              patch.object(model.time, 'sleep'),
+              patch.object(model.requests, 'post', side_effect=[response({}, 429), response(body)]) as post,
+              patch.object(model, 'validate_proposals') as validate):
+            model.generate(self.directory, self.state, self.now, secret)
+            self.assertEqual(post.call_count, 2)
+            validate.assert_not_called()
+        calls = self.directory / 'research/ai_requests'
+        request_file, = calls.glob('*.request.json')
+        result_file, = calls.glob('*.result.json')
+        self.assertEqual(research.read_sealed(result_file), {
+            'status': 'incomplete', 'provider_status': 'incomplete',
+            'incomplete_details': {'reason': 'max_output_tokens'},
+            'attempts': 2, 'max_output_tokens': post.call_args.kwargs['json']['max_output_tokens'],
+            'usage': {'input_tokens': 10, 'output_tokens': 20, 'total_tokens': 30},
+            'request_hash': request_file.name.removesuffix('.request.json')})
+        for file in calls.iterdir():
+            stored = file.read_text(encoding='utf-8')
+            self.assertNotIn(secret, stored)
+            self.assertNotIn('PRIVATE_REASONING', stored)
+        output = self.directory / 'report.json'
+        write_json(output, {})
+        with patch.object(model, 'connection', return_value='verified'), patch.object(research, 'load_state', return_value=self.state):
+            displayed, = model.run(self.directory, output, now=self.now)['model_research']['calls']
+        self.assertEqual(displayed['status'], 'incomplete')
+        self.assertEqual(displayed['usage'], {})
+        self.assertTrue({'provider_status', 'incomplete_details', 'attempts', 'max_output_tokens'}.isdisjoint(displayed))
+
+    def test_failed_and_unknown_provider_diagnostics_use_only_allowed_codes(self):
+        secret = 'sk-short'
+        failed = {'status': 'failed', 'error': {'code': 'server_error', 'message': secret},
+                  'usage': {'input_tokens': True, 'output_tokens': -1, 'total_tokens': '42'}}
+        for body, provider_status, details in [
+            (failed, 'failed', {'reason': 'server_error'}),
+            ({'status': secret, 'incomplete_details': {'reason': secret}}, 'unknown', {'reason': 'unknown'}),
+            ({'status': ['failed'], 'incomplete_details': 'PRIVATE_REASONING', 'usage': secret}, 'unknown', {}),
+        ]:
+            with self.subTest(provider_status=provider_status), patch.object(model.requests, 'post', return_value=response(body)) as post:
+                result = model.infer(secret, {})
+                post.assert_called_once()
+                self.assertEqual(result['status'], 'incomplete')
+                self.assertEqual(result['provider_status'], provider_status)
+                self.assertEqual(result['incomplete_details'], details)
+                self.assertEqual(result['usage'], {})
+                self.assertNotIn(secret, json.dumps(result))
+
     def test_proposals_are_bound_to_parent_and_reject_injection_and_duplicates(self):
         valid, rejected = model.validate_proposals(self.value, self.parent, self.state)
         self.assertFalse(rejected)
