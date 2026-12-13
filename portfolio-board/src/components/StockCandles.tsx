@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { CandlestickSeries, ColorType, createChart, createSeriesMarkers, HistogramSeries } from 'lightweight-charts'
-import type { IChartApi, Time } from 'lightweight-charts'
+import type { IChartApi, ISeriesMarkersPluginApi, Time } from 'lightweight-charts'
 import { useCandles } from '@/hooks/useCandles'
 import { chartPeriods, dayLabel, tradeMarkers } from '@/lib/candles'
 import type { Bar, TradeMarker } from '@/lib/candles'
@@ -17,9 +17,13 @@ const statusLabel: Record<string, string> = { pending: '持有中或等待开盘
 function CandleCanvas({ code, bars, markers, sessions }: { code: string; bars: Bar[]; markers: TradeMarker[]; sessions: number }) {
   const container = useRef<HTMLDivElement>(null)
   const chartRef = useRef<IChartApi | null>(null)
+  const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null)
   const [hovered, setHovered] = useState<Bar | null>(null)
   const [chartError, setChartError] = useState(false)
   const active = hovered ?? bars.at(-1)
+  const change = active && active[1] > 0 && Number.isFinite(active[1]) && Number.isFinite(active[4])
+    ? (active[4] / active[1] - 1) * 100 : NaN
+  const changeLabel = Number.isFinite(change) ? `${change.toFixed(2)}%` : '暂无'
   useEffect(() => {
     if (!container.current || bars.length === 0) return
     setChartError(false)
@@ -43,25 +47,39 @@ function CandleCanvas({ code, bars, markers, sessions }: { code: string; bars: B
       chart.panes()[1].setHeight(80)
       candle.setData(bars.map(([day, open, high, low, close]) => ({ time: dayLabel(day), open, high, low, close })))
       volume.setData(bars.map(([day, open, , , close, value]) => ({ time: dayLabel(day), value, color: close >= open ? '#b82c3a77' : '#13806477' })))
-      createSeriesMarkers(candle, markers.map(m => ({ time: m.time as Time, position: m.kind === 'buy' ? 'belowBar' : 'aboveBar', color: m.kind === 'buy' ? '#1959a6' : '#a85610',
-        shape: m.kind === 'buy' ? 'arrowUp' : 'arrowDown', text: m.kind === 'buy' ? '模拟买入' : '模拟卖出' })))
+      markersRef.current = createSeriesMarkers(candle)
       const byDay = new Map(bars.map(b => [dayLabel(b[0]), b]))
       chart.subscribeCrosshairMove(event => {
         const time = event.time
         const key = typeof time === 'string' ? time : time && typeof time === 'object' ? `${time.year}-${String(time.month).padStart(2, '0')}-${String(time.day).padStart(2, '0')}` : ''
         setHovered(byDay.get(key) ?? null)
       })
-      chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, bars.length - sessions), to: bars.length + 3 })
     } catch {
       chart?.remove()
       chartRef.current = null
+      markersRef.current = null
       setChartError(true)
     }
-    return () => { if (chartRef.current === chart) { chart?.remove(); chartRef.current = null } }
-  }, [bars, markers, sessions])
+    return () => {
+      markersRef.current = null
+      chartRef.current?.remove()
+      chartRef.current = null
+    }
+  }, [bars])
+
+  useEffect(() => {
+    markersRef.current?.setMarkers(markers.map(m => ({
+      time: m.time, position: m.kind === 'buy' ? 'belowBar' : 'aboveBar', color: m.kind === 'buy' ? '#1959a6' : '#a85610',
+      shape: m.kind === 'buy' ? 'arrowUp' : 'arrowDown', text: m.kind === 'buy' ? '模拟买入' : '模拟卖出',
+    })))
+  }, [bars, markers])
+
+  useEffect(() => {
+    chartRef.current?.timeScale().setVisibleLogicalRange({ from: Math.max(0, bars.length - sessions), to: bars.length + 3 })
+  }, [bars, sessions])
   return <div className="min-w-0 rounded-md border bg-white">
     <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 text-xs"><span className="tnum">{active ? dayLabel(active[0]) : '—'} · {currencyOf(code)}</span><span className="text-muted-foreground">红涨绿跌（收盘对比开盘）</span></div>
-    {active && <dl aria-label="日K价格明细" className="grid grid-cols-3 gap-x-3 gap-y-2 px-3 py-3 text-xs sm:grid-cols-6">{[['开盘', price(active[1])], ['最高', price(active[2])], ['最低', price(active[3])], ['收盘', price(active[4])], ['开盘至收盘涨跌', `${((active[4] / active[1] - 1) * 100).toFixed(2)}%`], ['成交量（源单位）', formatNumber(active[5], 0)]].map(([label, value]) => <div key={label}><dt className="text-muted-foreground">{label}</dt><dd className="mt-1 break-all font-medium tnum">{value}</dd></div>)}</dl>}
+    {active && <dl aria-label="日K价格明细" className="grid grid-cols-3 gap-x-3 gap-y-2 px-3 py-3 text-xs sm:grid-cols-6">{[['开盘', price(active[1])], ['最高', price(active[2])], ['最低', price(active[3])], ['收盘', price(active[4])], ['开盘至收盘涨跌', changeLabel], ['成交量（源单位）', formatNumber(active[5], 0)]].map(([label, value]) => <div key={label}><dt className="text-muted-foreground">{label}</dt><dd className="mt-1 break-all font-medium tnum">{value}</dd></div>)}</dl>}
     {chartError && <p role="alert" className="px-3 py-8 text-sm text-destructive">图表暂时无法显示，可展开下方日线表格查看价格。</p>}
     <div ref={container} className={`h-[360px] min-w-0 w-full ${chartError ? 'hidden' : ''}`} role="img" aria-label={`${code} 日K线与成交量，蓝色为模拟买入，棕色为模拟卖出`} />
     <div className="flex flex-wrap items-center gap-2 border-t px-3 py-2">

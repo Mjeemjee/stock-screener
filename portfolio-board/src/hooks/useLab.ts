@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { dataUrl } from '@/lib/dataSource'
+import { formatFetchError } from '@/lib/tracking'
 import type { LabData } from '@/types/lab'
 import { isLabData } from '@/lib/lab'
 
@@ -21,7 +22,9 @@ export function useLab() {
         if (!isLabData(value)) throw new Error('实验室数据格式不完整')
         if (!disposed) setData(value)
       })
-      .catch(reason => { if (!disposed) setError(reason instanceof Error ? reason.message : '读取失败') })
+      .catch(reason => {
+        if (!disposed) setError(formatFetchError(reason, { timedOut: controller.signal.aborted, fallback: '读取失败' }))
+      })
       .finally(() => { clearTimeout(timer); if (!disposed) setLoading(false) })
     return () => { disposed = true; clearTimeout(timer); controller.abort() }
   }, [attempt])

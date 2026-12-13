@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { dataUrl } from '@/lib/dataSource'
+import { formatFetchError } from '@/lib/tracking'
 import { isResearchData } from '@/lib/research'
 import type { ResearchData } from '@/types/research'
 
@@ -20,7 +21,9 @@ export function useResearch() {
         if (!isResearchData(report)) throw new Error('因子研究数据不完整')
         if (!disposed) setData(report)
       })
-      .catch(reason => { if (!disposed) setError(reason instanceof Error ? reason.message : '研究数据读取失败') })
+      .catch(reason => {
+        if (!disposed) setError(formatFetchError(reason, { timedOut: controller.signal.aborted, fallback: '研究数据读取失败' }))
+      })
       .finally(() => { clearTimeout(timer); if (!disposed) setLoading(false) })
     return () => { disposed = true; clearTimeout(timer); controller.abort() }
   }, [attempt])

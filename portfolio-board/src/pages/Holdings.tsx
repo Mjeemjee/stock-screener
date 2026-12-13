@@ -26,7 +26,7 @@ function PnlText({ value, suffix = '' }: { value: number; suffix?: string }) {
 }
 
 export default function Holdings() {
-  const { loading, error, positions, rows } = usePortfolio()
+  const { loading, error, positions, rows, retry } = usePortfolio()
 
   if (loading || error || !positions)
     return (
@@ -39,6 +39,7 @@ export default function Holdings() {
               云端部署的网页不含持仓数据——这是刻意的：持仓是隐私，不该上公网。
             </p>
           </>}
+          {!loading && <Button className="mt-5 mr-2" onClick={retry}>重试加载持仓</Button>}
           <Button asChild variant="outline" className="mt-5"><Link to="/">返回选股首页</Link></Button>
         </div>
       </AppShell>

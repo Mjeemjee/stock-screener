@@ -1,4 +1,4 @@
-import type { Expression, Proposal, ResearchData, ResearchCard } from '../types/research'
+import type { CallDiagnostics, Expression, Proposal, ResearchData, ResearchCard } from '../types/research'
 
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const text = (v: unknown): v is string => typeof v === 'string' && v.length > 0
@@ -50,6 +50,48 @@ export function formula(expr: Expression, features: ResearchData['features']): s
   return `${expr.op === 'mean' ? '均值' : '交互'}(${expr.args.map(a => formula(a, features)).join('，')})`
 }
 
+const providerLabels = new Map([
+  ['incomplete', '未完成'], ['failed', '失败'], ['cancelled', '已取消'],
+  ['queued', '排队中'], ['in_progress', '处理中'], ['unknown', '未知'],
+])
+const reasonLabels = new Map([
+  ['max_output_tokens', '已达输出上限'], ['content_filter', '内容过滤'], ['server_error', '服务端错误'],
+  ['rate_limit_exceeded', '请求限流'], ['invalid_prompt', '提示词无效'], ['timeout', '服务超时'], ['unknown', '未知'],
+])
+const count = (v: unknown): v is number => number(v) && Number.isSafeInteger(v) && v >= 0
+const httpStatus = (v: unknown) => count(v) && v >= 100 && v <= 599
+const code = (v: unknown) => text(v) && /^[a-z_]{1,48}$/.test(v)
+
+function validDiagnostics(v: unknown) {
+  return object(v) && (v.provider_status === undefined || code(v.provider_status))
+    && (v.incomplete_reason === undefined || code(v.incomplete_reason))
+    && (v.incomplete_details === undefined || (object(v.incomplete_details)
+      && (v.incomplete_details.reason === undefined || code(v.incomplete_details.reason))))
+    && (v.attempts === undefined || count(v.attempts))
+    && (v.http_status === undefined || httpStatus(v.http_status))
+    && (v.max_output_tokens === undefined || (count(v.max_output_tokens) && v.max_output_tokens > 0))
+    && (v.usage === undefined || (object(v.usage) && Object.values(v.usage).every(count)))
+}
+
+// T-017 本地结果为平铺字段。兼容封装后的 diagnostics，始终只显示固定译文和经校验的数字。
+export function formatCallDiagnostics(call: CallDiagnostics & { diagnostics?: CallDiagnostics }): string {
+  const nested = call.diagnostics
+  const http = call.http_status ?? nested?.http_status
+  const provider = call.provider_status ?? nested?.provider_status
+  const reason = call.incomplete_details?.reason ?? call.incomplete_reason
+    ?? nested?.incomplete_details?.reason ?? nested?.incomplete_reason
+  const attempts = call.attempts ?? nested?.attempts
+  const limit = call.max_output_tokens ?? nested?.max_output_tokens
+  const output = call.usage?.output_tokens ?? nested?.usage?.output_tokens
+  const parts: string[] = []
+  if (httpStatus(http)) parts.push(`HTTP ${http}`)
+  if (provider) parts.push(`服务状态：${providerLabels.get(provider) ?? '未知'}`)
+  if (reason) parts.push(`中断原因：${reasonLabels.get(reason) ?? '未知'}`)
+  if (count(limit) && limit > 0) parts.push(count(output) ? `输出 ${output}/${limit} token` : `输出上限 ${limit} token`)
+  if (count(attempts)) parts.push(`尝试 ${attempts} 次` + (attempts > 1 ? `（含重试 ${attempts - 1} 次）` : ''))
+  return parts.join(' · ')
+}
+
 export function isResearchData(v: unknown): v is ResearchData {
   if (!object(v) || v.schema_version !== 1 || !['generated_at', 'policy_hash', 'engine_version', 'review_workflow', 'generator'].every(k => text(v[k]))
       || typeof v.model_connected !== 'boolean' || !object(v.policy) || !object(v.features) || !Object.keys(v.features).length) return false
@@ -79,7 +121,6 @@ export function isResearchData(v: unknown): v is ResearchData {
   if (!array(v.events, e => object(e) && text(e.action) && text(e.at))) return false
   if (v.research_review !== undefined) {
     const review = v.research_review
-    const count = (x: unknown) => number(x) && Number.isInteger(x) && x >= 0
     if (!object(review) || review.version !== 'research-review-v1' || review.mode !== 'read_only'
         || review.source_generated_at !== v.generated_at || review.source_engine_version !== v.engine_version
         || review.source_policy_hash !== v.policy_hash
@@ -101,7 +142,8 @@ export function isResearchData(v: unknown): v is ResearchData {
     if (!object(m) || !['provider', 'model', 'connection', 'checked_at'].every(k => text(m[k]))
         || m.mode !== 'owner_review' || !number(m.max_calls) || !number(m.min_cohorts)
         || !array(m.calls, c => object(c) && ['id', 'at', 'parent_id', 'status'].every(k => text(c[k]))
-          && number(c.rejected_count) && object(c.usage) && Object.values(c.usage).every(number)
+          && count(c.rejected_count) && object(c.usage) && validDiagnostics(c)
+          && (c.diagnostics === undefined || validDiagnostics(c.diagnostics))
           && array(c.proposals, p => object(p) && spec(p.proposal, names) && object(p.proposal)
             && text(p.proposal.market) && text(p.proposal.parent_id)
             && (p.started_program_id === null || text(p.started_program_id))))) return false

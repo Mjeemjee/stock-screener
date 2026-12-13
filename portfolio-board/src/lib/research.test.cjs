@@ -10,7 +10,7 @@ const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
 }).outputText
 const loaded = new Module(filename, module)
 loaded._compile(compiled, filename)
-const { isResearchData, parseProposal, formula, validExpression, validResearchCard } = loaded.exports
+const { isResearchData, parseProposal, formula, validExpression, validResearchCard, formatCallDiagnostics } = loaded.exports
 const actual = JSON.parse(fs.readFileSync(path.join(__dirname, '../../public/data/research.json'), 'utf8'))
 const proposal = { name: 'Gap hypothesis', market: actual.universes[0].market, parent_id: null,
   op_type: 'new_factor_family', hypothesis: 'Test forward gap information', change: 'gap input',
@@ -66,6 +66,93 @@ test('model status and proposals are optional for old reports and validated when
     rejected_count: 0, usage: { output_tokens: 10 }, proposals: [{ proposal: { ...proposal, parent_id: actual.programs[0].id }, started_program_id: null }] }
   assert.ok(isResearchData({ ...actual, model_research: { ...model, calls: [call] } }))
   assert.equal(isResearchData({ ...actual, model_research: { ...model, calls: [{ ...call, proposals: [{}] }] } }), false)
+})
+
+const legacyCall = { id: 'fixture', at: actual.generated_at, parent_id: 'parent', status: 'incomplete',
+  rejected_count: 0, usage: {}, proposals: [] }
+function reportWith(fields) {
+  return { ...actual, model_research: {
+    provider: 'DeepSeek', model: 'deepseek-flash', connection: 'verified', checked_at: actual.generated_at,
+    max_calls: 6, min_cohorts: 20, mode: 'owner_review', calls: [{ ...legacyCall, ...fields }],
+  } }
+}
+const interrupted = { provider_status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' },
+  attempts: 2, max_output_tokens: 4096, usage: { input_tokens: 100, output_tokens: 4096, total_tokens: 4196 } }
+
+test('legacy calls without diagnostics retain the old layout even with token usage', () => {
+  for (const call of [legacyCall, { ...legacyCall, status: 'completed', usage: { output_tokens: 8 } }]) {
+    assert.ok(isResearchData(reportWith(call)))
+    assert.equal(formatCallDiagnostics(call), '')
+  }
+})
+test('flat T-017 incomplete results distinguish total attempts from retries', () => {
+  assert.ok(isResearchData(reportWith(interrupted)))
+  assert.equal(formatCallDiagnostics(interrupted), '服务状态：未完成 · 中断原因：已达输出上限 · 输出 4096/4096 token · 尝试 2 次（含重试 1 次）')
+})
+test('wrapped diagnostics retain the same safe output and token counts', () => {
+  const call = { ...legacyCall, diagnostics: interrupted }
+  assert.ok(isResearchData(reportWith(call)))
+  assert.equal(formatCallDiagnostics(call), formatCallDiagnostics(interrupted))
+})
+test('HTTP failure renders status and attempts without inventing a provider reason', () => {
+  const call = { status: 'http_error', http_status: 429, attempts: 1 }
+  assert.ok(isResearchData(reportWith(call)))
+  assert.equal(formatCallDiagnostics(call), 'HTTP 429 · 尝试 1 次')
+})
+test('no network request was made for an oversized input', () => {
+  const call = { status: 'input_too_large', attempts: 0 }
+  assert.ok(isResearchData(reportWith(call)))
+  assert.equal(formatCallDiagnostics(call), '尝试 0 次')
+})
+test('missing usage is never presented as zero tokens', () => {
+  assert.equal(formatCallDiagnostics({ incomplete_details: {}, max_output_tokens: 500 }), '输出上限 500 token')
+  assert.equal(formatCallDiagnostics({ incomplete_details: {} }), '')
+})
+test('provider states are translated using only T-017 codes', () => {
+  for (const [provider_status, label] of Object.entries({
+    incomplete: '未完成', failed: '失败', cancelled: '已取消', queued: '排队中', in_progress: '处理中', unknown: '未知',
+  })) assert.equal(formatCallDiagnostics({ provider_status }), '服务状态：' + label)
+})
+test('all T-017 reason codes and the compatibility alias have identical explanations', () => {
+  for (const [reason, label] of Object.entries({ max_output_tokens: '已达输出上限', content_filter: '内容过滤',
+    server_error: '服务端错误', rate_limit_exceeded: '请求限流', invalid_prompt: '提示词无效', timeout: '服务超时', unknown: '未知' })) {
+    assert.equal(formatCallDiagnostics({ incomplete_details: { reason } }), '中断原因：' + label)
+    assert.equal(formatCallDiagnostics({ diagnostics: { incomplete_reason: reason } }), '中断原因：' + label)
+  }
+})
+test('flat fields override duplicate nested values while missing fields fall back', () => {
+  const call = { attempts: 1, incomplete_reason: 'timeout', diagnostics: { attempts: 2, http_status: 504, incomplete_reason: 'unknown' } }
+  assert.ok(isResearchData(reportWith(call)))
+  assert.equal(formatCallDiagnostics(call), 'HTTP 504 · 中断原因：服务超时 · 尝试 1 次')
+})
+test('unknown codes, secrets, raw response and arbitrary text cannot enter the summary', () => {
+  for (const secret of ['sk-private', 'secret', 'constructor', '__proto__', 'x'.repeat(5000)]) {
+    const call = { provider_status: secret, incomplete_details: { reason: secret, detail: secret },
+      diagnostics: { raw_response: secret, http_status: secret, attempts: secret }, usage: { output_tokens: secret } }
+    assert.equal(formatCallDiagnostics(call), '服务状态：未知 · 中断原因：未知')
+  }
+})
+test('malformed flat or nested diagnostic records fail validation', () => {
+  for (const fields of [{ provider_status: [] }, { incomplete_reason: false }, { incomplete_details: [] },
+    { incomplete_details: { reason: 42 } }, { provider_status: 'x'.repeat(300) }, { usage: { output_tokens: '42' } }]) {
+    assert.equal(isResearchData(reportWith(fields)), false)
+    assert.equal(isResearchData(reportWith({ diagnostics: fields })), false)
+  }
+  for (const diagnostics of [null, 'private', []]) assert.equal(isResearchData(reportWith({ diagnostics })), false)
+})
+test('diagnostic counters, token limits and HTTP statuses reject invalid numbers', () => {
+  for (const fields of [{ attempts: -1 }, { attempts: 1.5 }, { attempts: Infinity }, { attempts: '2' },
+    { http_status: 99 }, { http_status: 600 }, { http_status: 200.5 }, { max_output_tokens: 0 }, { max_output_tokens: NaN }]) {
+    assert.equal(isResearchData(reportWith(fields)), false)
+    assert.equal(formatCallDiagnostics(fields), '')
+  }
+})
+const auditResearch = path.resolve(__dirname, '../../../tmp/live_audit_20261214/research.json')
+test('real audit research snapshot accepts published calls without private result fields', { skip: !fs.existsSync(auditResearch) }, () => {
+  const report = JSON.parse(fs.readFileSync(auditResearch, 'utf8'))
+  assert.ok(isResearchData(report))
+  assert.ok(report.model_research.calls.some(c => c.status === 'incomplete'))
+  for (const call of report.model_research.calls) assert.equal(formatCallDiagnostics(call), '')
 })
 
 test('hypothesis cards accept bounded text and reject executable fields, blanks and unsupported versions', () => {

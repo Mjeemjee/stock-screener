@@ -1,8 +1,8 @@
 import { Download, ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { downloadJson, formula } from '@/lib/research'
+import { downloadJson, formatCallDiagnostics, formula } from '@/lib/research'
 import { scanTimeInfo } from '@/lib/screener'
-import type { ResearchData } from '@/types/research'
+import type { ResearchCall, ResearchData } from '@/types/research'
 
 const CONNECTION: Record<string, string> = {
   missing_key: '待配置密钥', verified: '连接已验证', authentication_failed: '认证失败',
@@ -19,6 +19,14 @@ export function modelConnection(data: ResearchData) {
   return m ? `DeepSeek Flash：${CONNECTION[m.connection] ?? '状态未知'}` : '模型研究尚未配置'
 }
 
+function CallSummary({ call }: { call: ResearchCall }) {
+  const diagnostics = formatCallDiagnostics(call)
+  return <>
+    <p className="text-xs text-muted-foreground">{scanTimeInfo(call.at).display} · {RESULT[call.status] ?? '状态未知'} · 拦截 {call.rejected_count} 项</p>
+    {diagnostics && <p className="text-xs leading-relaxed text-muted-foreground">{diagnostics}</p>}
+  </>
+}
+
 export default function ModelResearch({ data }: { data: ResearchData }) {
   const m = data.model_research
   if (!m) return null
@@ -28,7 +36,7 @@ export default function ModelResearch({ data }: { data: ResearchData }) {
     <p className="text-xs text-muted-foreground">{modelConnection(data)} · {scanTimeInfo(m.checked_at).display}</p>
     {!m.calls.length && <p className="py-3 text-sm text-muted-foreground">尚无模型提案 · 研究触发条件：{m.min_cohorts} 期完整前瞻结果</p>}
     {m.calls.slice().reverse().map(call => <div key={call.id} className="space-y-3 border-t pt-3">
-      <p className="text-xs text-muted-foreground">{scanTimeInfo(call.at).display} · {RESULT[call.status] ?? '状态未知'} · 拦截 {call.rejected_count} 项</p>
+      <CallSummary call={call} />
       {call.proposals.map((item, i) => <div key={i} className="space-y-2 border-l-2 pl-3">
         <h3 className="break-words text-sm font-semibold">{item.proposal.name} · {item.proposal.market}</h3>
         <p className="text-xs leading-relaxed">{item.proposal.hypothesis}</p>

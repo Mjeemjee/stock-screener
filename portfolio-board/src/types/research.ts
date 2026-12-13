@@ -39,6 +39,22 @@ export interface ResearchRow {
   branch: { count: number; complete: boolean; return_pct: number | null; holdings: { code: string; status: string; return_pct: number | null }[] }
   parent: { complete: boolean; return_pct: number | null }; pool: { complete: boolean; return_pct: number | null }; benchmark_pct: number | null
 }
+export interface CallDiagnostics {
+  provider_status?: string
+  incomplete_details?: { reason?: string }
+  incomplete_reason?: string
+  attempts?: number
+  http_status?: number
+  max_output_tokens?: number
+  usage?: Record<string, number>
+}
+
+export interface ResearchCall extends CallDiagnostics {
+  id: string; at: string; parent_id: string; status: string; rejected_count: number; usage: Record<string, number>
+  proposals: { proposal: Proposal; started_program_id: string | null }[]
+  diagnostics?: CallDiagnostics
+}
+
 export interface ResearchData {
   schema_version: number; generated_at: string; policy_hash: string; engine_version: string; review_workflow: string
   generator: string; model_connected: boolean
@@ -46,8 +62,7 @@ export interface ResearchData {
     source_engine_version: string; source_policy_hash: string; programs: ProgramReview[] }
   model_research?: {
     provider: string; model: string; connection: string; checked_at: string; max_calls: number; min_cohorts: number; mode: 'owner_review'
-    calls: { id: string; at: string; parent_id: string; status: string; rejected_count: number; usage: Record<string, number>
-      proposals: { proposal: Proposal; started_program_id: string | null }[] }[]
+    calls: ResearchCall[]
   }
   policy: { version: string; pool_size: number; horizon: number; max_programs: number; max_searches: number
     max_active: number; comparison_budget: number; discovery_after: number; checkpoints: number[]

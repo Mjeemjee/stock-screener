@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { dataUrl } from '@/lib/dataSource'
+import { formatFetchError } from '@/lib/tracking'
 import { isCandleData, validCode } from '@/lib/candles'
 import type { CandleData } from '@/lib/candles'
 
@@ -20,7 +21,9 @@ export function useCandles(code: string) {
       if (!disposed) setState({ code, data: value, error: null, loading: false })
     }
     fetchData().catch(reason => {
-      if (!disposed) setState({ code, data: null, error: reason?.name === 'AbortError' ? '日K线读取超时，请重试。' : reason instanceof Error ? reason.message : '日K线读取失败', loading: false })
+      if (disposed) return
+      const error = formatFetchError(reason, { timedOut: controller.signal.aborted, fallback: '日K线读取失败' })
+      setState({ code, data: null, error, loading: false })
     }).finally(() => window.clearTimeout(timer))
     return () => { disposed = true; window.clearTimeout(timer); controller.abort() }
   }, [code, attempt])
