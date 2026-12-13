@@ -6,7 +6,7 @@ import unittest
 
 from scripts.export_chart_history import export
 from scripts.prepare_public_build import prepare
-from scripts.verify_public_build import verify
+from scripts.verify_public_build import verify, verify_candles
 
 
 class CandleExportTests(unittest.TestCase):
@@ -73,6 +73,76 @@ class CandleExportTests(unittest.TestCase):
         self.assertEqual(self.read("HK.00700")["source"], "chart_history")
         self.run_export()
         self.assertTrue(self.read("HK.00700")["bars"])
+
+    def refresh(self, rows):
+        calls = []
+
+        def fetch(code):
+            calls.append(code)
+            return rows
+
+        counts = export(self.data, self.cache, as_of=self.now, fetch_missing=True, max_fetch=1, fetcher=fetch)
+        for path in (self.data / "candles").glob("*.json"):
+            verify_candles(path)
+        return calls, counts["fetched"]
+
+    def test_split_in_tracking_takes_priority_and_repair_survives_same_date(self):
+        dirty = [[20261021, 33, 36, 30, 33, 100], *self.rows[1:]]
+        history = self.data / "history/us.json"
+        self.write(history, {"stocks": [{"code": "US.TEST", "bars": dirty}]})
+        before = history.read_bytes()
+        self.assertEqual(self.refresh(self.rows), (["US.TEST"], 1))
+        self.assertEqual(self.read()["bars"], self.rows)
+        self.run_export()
+        self.assertEqual(self.read()["source"], "chart_history")
+        self.assertEqual(self.read()["bars"], self.rows)
+        self.assertEqual(history.read_bytes(), before)
+        verify(self.root)
+
+    def test_stale_clean_cache_rejects_newer_split(self):
+        self.write(self.data / "tracking.json", {"securities": {"HK.00700": {}}, "evaluations": [
+            {"horizon": 5, "strategy_id": "s", "market": "HK",
+             "baskets": {"selected": {"holdings": [{"code": "HK.00700"}]}}}]})
+        cache = self.root / "chart_prices/HK.00700.json"
+        cache.parent.mkdir()
+        self.write(cache, {"code": "HK.00700", "bars": self.rows[:2]})
+        before = cache.read_bytes()
+        self.assertEqual(self.refresh([*self.rows[:2], [20261023, 120, 140, 110, 130, 200]]),
+                         (["HK.00700"], 0))
+        self.assertEqual(cache.read_bytes(), before)
+        self.assertEqual(self.read("HK.00700")["bars"], self.rows[:2])
+        self.assertEqual(self.refresh(self.rows), (["HK.00700"], 1))
+        self.assertEqual(self.read("HK.00700")["bars"], self.rows)
+
+    def test_older_repair_is_refreshed_without_reverting_to_dirty_tracking(self):
+        dirty = [[20261021, 33, 36, 30, 33, 100], *self.rows[1:]]
+        self.write(self.data / "history/us.json", {"stocks": [{"code": "US.TEST", "bars": dirty}]})
+        self.write(self.data / "tracking.json", {"securities": {"US.TEST": {}}})
+        cache = self.root / "chart_prices/US.TEST.json"
+        cache.parent.mkdir()
+        self.write(cache, {"code": "US.TEST", "bars": self.rows[:2]})
+        self.assertEqual(self.refresh(dirty), (["US.TEST"], 0))
+        self.assertEqual(self.read()["bars"], self.rows[:2])
+        self.assertEqual(self.refresh(self.rows), (["US.TEST"], 1))
+        self.assertEqual(self.read()["bars"], self.rows)
+
+    def test_future_jump_never_enters_display_cache(self):
+        self.refresh([*self.rows, [20261026, 130, 140, 120, 130, 100]])
+        cache = self.root / "chart_prices/HK.00700.json"
+        self.assertEqual(json.loads(cache.read_text(encoding="utf-8"))["bars"], self.rows)
+
+    def test_empty_series_rejects_dirty_fetch(self):
+        self.assertEqual(self.refresh([self.rows[0], [20261022, 1, 2, 1, 1, 100]]), (["HK.00700"], 0))
+        self.assertEqual(self.read("HK.00700")["bars"], [])
+        self.assertFalse((self.root / "chart_prices/HK.00700.json").exists())
+
+    def test_equal_jump_count_rejected_but_strict_improvement_accepted(self):
+        dirty = [self.rows[0], [20261022, 1, 2, 1, 1, 100], self.rows[2]]
+        self.write(self.data / "history/us.json", {"stocks": [{"code": "US.TEST", "bars": dirty}]})
+        self.assertEqual(self.refresh(dirty), (["US.TEST"], 0))
+        fewer = [*self.rows[:2], [20261023, 1, 2, 1, 1, 100]]
+        self.assertEqual(self.refresh(fewer), (["US.TEST"], 1))
+        self.assertEqual(self.read()["bars"], fewer)
 
     def test_fetch_failure_keeps_unknown_instead_of_filling(self):
         count = export(self.data, self.cache, as_of=self.now, fetch_missing=True, fetcher=lambda code: None)

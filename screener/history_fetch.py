@@ -2,11 +2,11 @@
 """历史K线数据管道：为网页回测预取流动性股票池的日K数据。
 
 数据源（全部免费、无需密钥；2026-10-03 实测，见 reports/research.md）：
-  - 港股：腾讯 fqkline 前复权（640 根 ≈ 2.5 年）；兜底 东财 push2his（116 前缀）→ 雅虎（0700.HK 格式）
+  - 港股：腾讯 hkfqkline 前复权（640 根 ≈ 2.5 年）；兜底 东财 push2his（116 前缀）→ 雅虎（0700.HK 格式）
   - 美股：东财 push2his 前复权（105/106/107 前缀自动探测）；兜底 Yahoo chart
     指定日期仍缺价时，可用通过尺度校验的新浪未复权日K补齐所需日期。
   - 基准指数：东财 100.SPX / 100.HSI；兜底 Yahoo ^GSPC / ^HSI
-  - 腾讯美股历史已失效（任何复权参数均只返回 2 根），不可用作美股来源
+  - 腾讯美股代码使用 usfqkline，保留交易所后缀
 
 输出（紧凑 JSON，放 vite public 目录随构建自动部署；文件大不入 git）：
   portfolio-board/public/data/history/hk.json     港股池
@@ -35,7 +35,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import pandas as pd
 import requests
 
-from screener.daily_bars import merge_bars, price_rows, usable_open
+from screener.daily_bars import (detect_single_day_spikes, detect_split_jumps, merge_bars,
+                                 price_rows, reconcile_bars, usable_open)
 from screener.risk import ZONES
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,6 +48,8 @@ EM_HEADERS = {**UA, "Referer": "https://quote.eastmoney.com/"}
 SINA_HEADERS = {**UA, "Referer": "https://stock.finance.sina.com.cn/usstock/"}
 
 TX_KLINE_URL = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,,,{count},qfq"
+TX_HK_KLINE_URL = TX_KLINE_URL.replace("/fqkline/", "/hkfqkline/")
+TX_US_KLINE_URL = TX_KLINE_URL.replace("/fqkline/", "/usfqkline/")
 EM_KLINE_URL = (
     "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={secid}"
     "&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56"
@@ -158,13 +161,13 @@ def _series(raw, count, min_bars, required=()):
 def fetch_tx_kline(tx_code: str, count: int = BAR_COUNT, *, min_bars=10, deadline=None) -> list | None:
     """腾讯前复权日K（港股主用）。返回 [date,o,h,l,c,v] 升序，失败 None。
     响应行格式：[date, open, close, high, low, volume, ...] → 重排为 o,h,l,c,v"""
-    r, _ = _get(TX_KLINE_URL.format(code=tx_code, count=count), headers=TX_HEADERS, deadline=deadline)
+    template = {"hk": TX_HK_KLINE_URL, "us": TX_US_KLINE_URL}.get(tx_code[:2].lower(), TX_KLINE_URL)
+    r, _ = _get(template.format(code=tx_code, count=count), headers=TX_HEADERS, deadline=deadline)
     if r is None:
         return None
     try:
         node = r.json()["data"][tx_code]
-        key = "qfqday" if "qfqday" in node else "day"
-        raw = node.get(key, [])
+        raw = node.get("qfqday") or node.get("day", [])
         bars = [_bar(b[0], b[1], b[3], b[4], b[2], b[5]) for b in raw if len(b) >= 6]
         return _series(bars, count, min_bars)
     except Exception:
@@ -205,18 +208,22 @@ def _dot_symbol(symbol):
 
 
 def _select_series(sources, required, min_bars):
-    """Try the next source when the response lacks an exact requested session."""
+    """Only combine clean sources. An exact settlement can use a short series."""
+    def sufficient(series):
+        if not required:
+            return len(series) >= min_bars
+        rows = price_rows(series)
+        return all(usable_open(rows.get(day), traded=traded) for day, traded in required.items())
+
     merged = []
     for bars in sources:
-        if not bars:
+        if not bars or detect_split_jumps(bars):
             continue
-        merged = merge_bars(merged, bars)
-        if required:
-            rows = price_rows(merged)
-            if all(usable_open(rows.get(day), traded=traded) for day, traded in required.items()):
-                return merged
-        elif len(merged) >= min_bars:
+        merged = reconcile_bars(merged, bars)
+        if sufficient(merged):
             return merged
+        if sufficient(bars):
+            return bars
     return merged or None
 
 
@@ -256,7 +263,11 @@ def fetch_yahoo_kline(symbol: str, count: int = BAR_COUNT, *, min_bars=10, requi
             except (TypeError, ValueError, OverflowError, OSError):
                 continue
             bars.append(_bar(d, o * ratio, h * ratio, l * ratio, c * ratio, v))
-        return _series(bars, count, min_bars, required)
+        # Inspect actual neighbours before truncating or retaining isolated
+        # required dates. Never fill an invalid session by interpolation.
+        ordered = _series(bars, len(bars), 0)
+        spikes = set(detect_single_day_spikes(ordered))
+        return _series((row for row in ordered if row[0] not in spikes), count, min_bars, required)
     except Exception:
         return None
 

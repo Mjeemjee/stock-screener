@@ -213,6 +213,45 @@ class LongStudyTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in fetch.call_args_list], codes)
         self.assertTrue(all(call.kwargs['required'] == {entry: False} for call in fetch.call_args_list))
 
+    def test_dirty_full_cache_is_due_ahead_of_ordinary_short_history(self):
+        code = 'US.T01'
+        universe = self.path / 'universe.json'
+        write_json(universe, {'US': self.members[:2]})
+        clean = self.prices[code][:351]
+        dirty = [[b[0], *(x * 4 for x in b[1:5]), b[5]] for b in clean[:100]] + clean[100:]
+        cache = self.path / 'long_study/prices' / (code + '.json')
+        write_json(cache, {'bars': dirty})
+        fetch = Mock(return_value=clean)
+        with patch.object(long_history_refresh, 'UNIVERSE', universe), \
+             patch.object(long_history_refresh, 'load_histories', side_effect=lambda _: ({}, {})):
+            long_history_refresh.refresh(self.path, self.history, now=self.now, budget=1, fetch=fetch)
+        fetch.assert_called_once_with(code)
+        self.assertEqual(json.loads(cache.read_bytes())['bars'], clean)
+
+    def test_required_dirty_cache_preserves_entry_then_repairs_both_opens(self):
+        cohort = self.run_study()['cohorts'][0]
+        code = cohort['baskets']['combined']['holdings'][0]['code']
+        entry, exit_day = cohort['entry_date'], cohort['exit_date']
+        now = self.cal.session_close(str(exit_day)).to_pydatetime() + timedelta(minutes=1)
+        clean = [b for b in self.prices[code] if b[0] <= exit_day]
+        dirty = [[b[0], *(x * 4 for x in b[1:5]), b[5]] if b[0] <= entry else b for b in clean[:-1]]
+        cache = self.path / 'long_study/prices' / (code + '.json')
+        write_json(cache, {'bars': dirty})
+        universe = self.path / 'universe.json'
+        other = next(m['code'] for m in self.members if m['code'] != code)
+        write_json(universe, {'US': self.members})
+        prices = {**self.prices, code: dirty}
+        prices[other] = [[20230101, 400, 400, 400, 400, 200]] + self.prices[other]
+        halted = [b if b[0] != entry else [*b[:5], 0] for b in clean]
+        with patch.object(long_history_refresh, 'UNIVERSE', universe), \
+             patch.object(long_history_refresh, 'load_histories', side_effect=lambda _: (prices.copy(), {})), \
+             patch('screener.history_fetch.us_bars', side_effect=[[clean[-1]], dirty, halted, clean]) as fetch:
+            for expected in (dirty, dirty, dirty, clean):
+                long_history_refresh.refresh(self.path, self.history, now=now, budget=1)
+                self.assertEqual(fetch.call_args.args, (code,))
+                self.assertEqual(fetch.call_args.kwargs['required'], {entry: True, exit_day: True})
+                self.assertEqual(json.loads(cache.read_bytes())['bars'], expected)
+
     def test_regular_refresh_rejects_short_series_even_with_a_fresh_bar(self):
         member = self.members[0]
         code = member['code']

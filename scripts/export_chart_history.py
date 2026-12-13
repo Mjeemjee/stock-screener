@@ -12,7 +12,9 @@ from pathlib import Path
 import re
 import time
 
+from screener.daily_bars import detect_split_jumps
 from screener.risk import completed_bars, load_histories, session_closes
+from screener.tracking import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE = re.compile(r"(?:HK\.[0-9]{5}|US\.[A-Z0-9][A-Z0-9.\-]{0,29})\Z")
@@ -41,6 +43,16 @@ def display_bars(raw, market, now):
     return completed_bars(clean, market, now), rejected
 
 
+def improves_series(old, old_gaps, fresh):
+    """Never move the latest completed session backwards or add a split to clean data."""
+    if not fresh or (old and fresh[-1][0] < old[-1][0]):
+        return False
+    new_gaps = detect_split_jumps(fresh)
+    if old_gaps:
+        return len(new_gaps) < len(old_gaps)
+    return not new_gaps and (not old or fresh[-1][0] > old[-1][0])
+
+
 def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, max_fetch=4, fetcher=None):
     if not 1 <= limit <= 260 or not 0 <= max_fetch <= 20:
         raise ValueError("Chart export requires 1..260 bars and 0..20 fetches")
@@ -59,20 +71,29 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
             stocks[node["code"]] = node["bars"]
     # Separate display cache: these prices must never feed ranking or evaluation.
     chart_cache = cache_dir.parent / "chart_prices"
-    sources = {}
+    sources, series, jumps = {}, {}, {}
+    lagging_repairs = set()
     for code in tracking["securities"]:
         if not CODE.fullmatch(code):
             raise ValueError(f"Invalid public security code: {code}")
         market = code.split(".")[0]
-        available, _ = display_bars(stocks.get(code, []), market, now)
+        available, rejected = display_bars(stocks.get(code, []), market, now)
+        gaps = detect_split_jumps(available)
         file = chart_cache / f"{code}.json"
         if file.is_file():
             node = json.loads(file.read_text(encoding="utf-8"))
             if node.get("code") == code:
-                extra, _ = display_bars(node["bars"], market, now)
-                if extra and (not available or extra[-1][0] > available[-1][0]):
-                    stocks[code] = node["bars"]
+                extra, bad = display_bars(node["bars"], market, now)
+                extra_gaps = detect_split_jumps(extra)
+                # Keep a repaired series across exports, including equal end dates.
+                if extra and (not available or len(extra_gaps) < len(gaps) or
+                              (extra[-1][0] > available[-1][0] and set(extra_gaps) <= set(gaps))):
+                    if available and extra[-1][0] < available[-1][0]:
+                        lagging_repairs.add(code)
+                    available, rejected, gaps = extra, bad, extra_gaps
                     sources[code] = "chart_history"
+        series[code] = available, rejected
+        jumps[code] = gaps
     fetched = 0
     if fetch_missing:
         if fetcher is None:
@@ -89,19 +110,22 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
         needed = []
         for code in tracking["securities"]:
             market = code.split(".")[0]
-            available, _ = display_bars(stocks.get(code, []), market, now)
-            if not available or (code in priority and sources.get(code) == "chart_history" and available[-1][0] < expected[market]):
+            available, _ = series[code]
+            if (jumps[code] or not available or code in lagging_repairs or
+                    (code in priority and available[-1][0] < expected[market])):
                 needed.append(code)
         needed.sort(key=lambda c: (tracking["securities"][c].get("last_seen", ""), c), reverse=True)
-        needed.sort(key=lambda c: c not in priority)
+        needed.sort(key=lambda c: (not jumps[c], c not in priority))
         for code in needed[:max_fetch]:
             try:
                 raw = fetcher(code) or []
-                if display_bars(raw, code.split(".")[0], now)[0]:
-                    stocks[code] = raw
+                fresh, rejected = display_bars(raw, code.split(".")[0], now)
+                old, _ = series[code]
+                if improves_series(old, jumps[code], fresh):
+                    # Cache only the validated, closed candles that passed the split check.
+                    write_json(chart_cache / f"{code}.json", {"code": code, "bars": fresh})
+                    series[code] = fresh, rejected
                     sources[code] = "chart_history"
-                    chart_cache.mkdir(parents=True, exist_ok=True)
-                    (chart_cache / f"{code}.json").write_text(json.dumps({"code": code, "bars": raw}, allow_nan=False), encoding="utf-8")
                     fetched += 1
             except Exception as exc:
                 print(f"Chart fetch unavailable: {code} ({type(exc).__name__})")
@@ -112,7 +136,7 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
     for code in sorted(tracking["securities"]):
         if not CODE.fullmatch(code):
             raise ValueError(f"Invalid public security code: {code}")
-        bars, rejected = display_bars(stocks.get(code, []), code.split(".")[0], now)
+        bars, rejected = series[code]
         bars = bars[-limit:]
         payload = {
             "schema_version": 1, "code": code, "generated_at": now.isoformat(timespec="seconds"),

@@ -30,7 +30,7 @@ const cohort = (v: unknown) => object(v) && ['id', 'market', 'frozen_at'].every(
 export function isLongReport(v: unknown): v is LongReport {
   if (!object(v) || v.schema_version !== 1 || !str(v.generated_at) || !str(v.definition_hash) || !object(v.policy)) return false
   if (!['horizon', 'lookback', 'cost_bps', 'stress_cost_bps'].every(k => num((v.policy as Record<string, unknown>)[k]))
-      || !array(v.policy.checkpoints, num) || !array(v.cohorts, cohort)) return false
+      || !array(v.policy.checkpoints, n => num(n) && Number.isInteger(n) && n > 0) || !array(v.cohorts, cohort)) return false
   if (!array(v.markets, m => object(m) && str(m.market) && object(m.quality) && str(m.quality.status)
     && ['valid', 'total', 'session'].every(k => num((m.quality as Record<string, unknown>)[k]))
     && object(m.metrics) && str(m.metrics.stage) && ['due', 'paired', 'coverage'].every(k => num((m.metrics as Record<string, unknown>)[k]))
@@ -39,4 +39,39 @@ export function isLongReport(v: unknown): v is LongReport {
   return v.historical === null || object(v.historical) && str(v.historical.kind) && str(v.historical.note)
     && array(v.historical.summary, h => object(h) && str(h.market) && str(h.variant)
       && ['due', 'complete', 'coverage'].every(k => num(h[k])) && nullable(h.mean_net_pct) && nullable(h.mean_combo_improvement_pp))
+}
+
+const variants = ['combined', 'momentum', 'liquidity'] as const
+
+// Older reports sometimes include only basket totals for the controls.
+export function missingHoldingsByBasket(due: boolean, baskets: Record<string, unknown>) {
+  const codes = new Map<string, Set<string>>()
+  if (due) {
+    for (const [name, basket] of Object.entries(baskets)) {
+      if (!object(basket) || !Array.isArray(basket.holdings)) continue
+      for (const h of basket.holdings) {
+        if (!object(h) || typeof h.code !== 'string' || !h.code ||
+            (h.status !== 'missing_entry' && h.status !== 'missing_exit')) continue
+        const affected = codes.get(h.code) ?? new Set<string>()
+        affected.add(name)
+        codes.set(h.code, affected)
+      }
+    }
+  }
+  return [...codes.keys()].sort().map(code => ({ code, baskets: [...codes.get(code)!] }))
+}
+
+export function missingHoldingsOf(cohort: LongCohort) {
+  return missingHoldingsByBasket(cohort.due, Object.fromEntries(variants.map(k => [k, cohort.baskets[k]])))
+}
+
+export function longHorizonCountdown(metrics: { paired: number }, checkpoints: readonly number[]) {
+  const paired = Number.isFinite(metrics.paired) ? Math.max(0, Math.floor(metrics.paired)) : 0
+  const targets = checkpoints.filter(n => Number.isInteger(n) && n > 0).sort((a, b) => a - b)
+  const nextCheckpoint = targets.find(n => n > paired) ?? null
+  return {
+    nextCheckpoint,
+    remaining: nextCheckpoint === null ? 0 : nextCheckpoint - paired,
+    progressPct: nextCheckpoint === null ? (targets.length ? 100 : 0) : paired / nextCheckpoint * 100,
+  }
 }

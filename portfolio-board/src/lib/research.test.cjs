@@ -106,3 +106,39 @@ test('read-only reviews are optional, version-bound and reject malformed nested 
     assert.equal(isResearchData(changed), false)
   }
 })
+
+// Load the same pure helpers as the experiment list and observation details.
+require.extensions['.ts'] = (mod, file) => mod._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText, file)
+const { labCountdown } = require('./ops.ts')
+const { missingHoldingsByBasket } = require('./longResearch.ts')
+delete require.extensions['.ts']
+
+test('factor progress counts due periods including unpaired observations', () => {
+  const progress = labCountdown({ metrics: { due: 15, paired: 12 }, assessments: [] }, actual.policy)
+  assert.equal(progress.nextCheckpoint, 20)
+  assert.equal(progress.remaining, 5)
+  assert.equal(progress.progressPct, 75)
+})
+test('a reached factor checkpoint advances only after an assessment', () => {
+  const program = { metrics: { due: 26, paired: 24 }, assessments: [] }
+  assert.equal(labCountdown(program, actual.policy).remaining, 0)
+  program.assessments.push({ checkpoint: 20 })
+  const progress = labCountdown(program, actual.policy)
+  assert.equal(progress.nextCheckpoint, 40)
+  assert.equal(progress.remaining, 14)
+  assert.equal(progress.progressPct, 65)
+})
+test('factor missing codes combine strategy and control evidence without counting pending rows', () => {
+  const h = { code: 'US.TEST', status: 'missing_entry', return_pct: null }
+  const baskets = { branch: { holdings: [h, h] }, parent: { holdings: [{ ...h, status: 'missing_exit' }] },
+    pool: { complete: false, return_pct: null } }
+  assert.deepEqual(missingHoldingsByBasket(false, baskets), [])
+  assert.deepEqual(missingHoldingsByBasket(true, baskets), [{ code: h.code, baskets: ['branch', 'parent'] }])
+})
+test('control totals alone and cash observations cannot invent a missing stock', () => {
+  assert.deepEqual(missingHoldingsByBasket(true, {
+    branch: { complete: true, holdings: [] }, parent: { complete: false }, pool: { holdings: [null, {}] },
+  }), [])
+})

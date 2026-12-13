@@ -7,6 +7,96 @@ from urllib.parse import parse_qs, urlsplit
 import requests
 
 from screener import history_fetch as history
+from screener.daily_bars import (detect_single_day_spikes, detect_split_jumps, merge_bars,
+                                 merge_latest, reconcile_bars)
+
+
+def candle(day, close, opening=None, volume=100):
+    opening = close if opening is None else opening
+    return [day, opening, max(opening, close), min(opening, close), close, volume]
+
+
+class DailyBarsTests(unittest.TestCase):
+    def test_overnight_requires_both_endpoints_on_same_side(self):
+        for prev, opening, close, split in ((396.6, 132.4, 135.6, True), (1.21, 12, 11.88, True),
+                                            (31.84, 8.25, 8.05, True), (10.85, 2.70, 2.88, True),
+                                            (50.95, 43.35, 16.02, False), (52.9, 54.02, 4.26, False),
+                                            (10, 20, 4, False), (10, 11, 25, False)):
+            with self.subTest(prev=prev):
+                self.assertEqual(detect_split_jumps([candle(1, prev), candle(2, close, opening)]),
+                                 [2] if split else [])
+
+    def test_spike_requires_isolated_range_and_overnight_reversal(self):
+        for middle in (10.85, 0.5):
+            bars = [candle(1, 2.608), candle(2, middle), candle(3, 3.085)]
+            self.assertEqual(detect_single_day_spikes(bars), [2])
+            self.assertFalse(detect_single_day_spikes(bars, neighbor_tol=.05))
+            self.assertFalse(detect_single_day_spikes(bars[:2]))
+            bars[2] = candle(3, 3.085, middle)
+            self.assertFalse(detect_single_day_spikes(bars))
+
+    def test_aligned_union_keeps_traded_rows_and_preferred_overlap(self):
+        old = [candle(1, 10), candle(2, 11), candle(3, 12), candle(4, 13)]
+        new = [candle(2, 11, volume=0), candle(3, 12.1), candle(5, 14)]
+        expected = [old[0], old[1], new[1], old[3], new[2]]
+        self.assertEqual(merge_bars(new, old), expected)
+        self.assertEqual(merge_latest(old, new), expected)
+        self.assertEqual(merge_latest(new, old), expected)
+        with self.assertRaises(ValueError):
+            reconcile_bars(new, old[::-1])
+
+    def test_scale_uses_boundary_and_keeps_ohlc_volume_and_input(self):
+        for k in (.25, 10):
+            old = [[1, 9, 11, 8, 10, 987]] + [candle(d, 10) for d in (2, 3, 4)]
+            new = [candle(d, p * k) for d, p in ((2, 10), (3, 10.1), (4, 10.1), (5, 11))]
+            result = reconcile_bars(new, old)
+            self.assertEqual(result, [[1, 9*k, 11*k, 8*k, 10*k, 987]] + new)
+            self.assertEqual(old[0], [1, 9, 11, 8, 10, 987])
+            self.assertFalse(detect_split_jumps(result))
+            self.assertEqual(reconcile_bars(new, old[:-1]), new)
+            self.assertEqual(reconcile_bars(new, old, min_overlap=4), new)
+
+    def test_mixed_ratios_dirty_prefix_and_disjoint_scale_cannot_join(self):
+        new = [candle(d, 10) for d in (3, 4, 5)]
+        for old in ([candle(1, 100), candle(2, 10)] + new,
+                    [candle(d, p) for d, p in enumerate([20, 20, 20, 21, 23], 1)],
+                    [candle(1, 100), candle(2, 99)]):
+            self.assertEqual(reconcile_bars(new, old), new)
+        self.assertEqual(history._select_series([new, [candle(6, 100)]], {6: True}, 3), [candle(6, 100)])
+
+    def test_clean_standby_and_refresh_replace_dirty_rows(self):
+        dirty = [candle(1, 100), candle(2, 10), candle(3, 11)]
+        clean = [candle(d, 10) for d in (1, 2, 3)]
+        self.assertEqual(history._select_series([dirty, clean], None, 3), clean)
+        self.assertEqual(history._select_series([dirty, clean], {2: True}, 10), clean)
+        self.assertEqual(merge_latest(dirty, clean), clean)
+        self.assertEqual(merge_bars(dirty, clean), clean)
+        self.assertEqual(merge_latest(clean, dirty), clean)
+        self.assertEqual(merge_latest(dirty, clean[-1:]), dirty)
+
+    def test_dirty_prefix_cannot_displace_preferred_but_anchored_tail_can_fill(self):
+        dirty = [candle(1, 100)] + [candle(d, 10) for d in range(2, 8)]
+        clean = [candle(d, 10, opening=9.9) for d in (3, 4, 6, 7)]
+        self.assertEqual(reconcile_bars(clean, dirty), clean[:2] + [dirty[4]] + clean[2:])
+        self.assertEqual(reconcile_bars(clean, dirty[:5]), clean)
+
+    def test_scaling_rejects_underflow_instead_of_writing_zero_price(self):
+        old = [[1, 10, 10, 5e-324, 10, 987]] + [candle(d, 10) for d in (2, 3, 4)]
+        new = [candle(d, 1) for d in (2, 3, 4)]
+        self.assertEqual(reconcile_bars(new, old), new)
+
+    def test_wide_volume_surge_is_not_evidence_for_joining_disjoint_scales(self):
+        primary = [candle(1, 1)]
+        secondary = [[2, 2, 9.5, 1.98, 3.43, 92018300]]
+        self.assertFalse(detect_split_jumps(primary + secondary))
+        self.assertEqual(reconcile_bars(primary, secondary), primary)
+
+    def test_cross_source_fill_is_rebased_and_conflicting_ratio_is_rejected(self):
+        first = [candle(d, 10) for d in (2, 3, 4)]
+        second = [candle(d, 40) for d in (1, 2, 3, 4)]
+        self.assertEqual(history._select_series([first, second], {1: True}, 3), [candle(1, 10)] + first)
+        second[-1] = candle(4, 45)
+        self.assertEqual(history._select_series([first, second], None, 5), first)
 
 
 def response(status=200, payload=None, **headers):
@@ -43,6 +133,33 @@ def sina(*rows):
 
 
 class HistoryFetchTests(unittest.TestCase):
+    def test_tencent_routes_by_prefix_and_prefers_nonempty_qfqday(self):
+        for code, route, adjusted in (("hk01211", "hkfqkline", True), ("usNVDA.OQ", "usfqkline", True),
+                                      ("usCMG.N", "usfqkline", True), ("sh600000", "fqkline", True),
+                                      ("hkHSI", "hkfqkline", False), ("us.INX", "usfqkline", False),
+                                      ("hk01810", "hkfqkline", False)):
+            node = {"day": [["2025-06-09", 400, 396, 410, 390, 100]]}
+            if adjusted:
+                node["qfqday"] = [["2025-06-09", 130, 132, 135, 129, 100]]
+            elif code == "hk01810":
+                node["qfqday"] = []
+            with self.subTest(code=code), patch.object(history.requests, "get", return_value=response(
+                    payload={"data": {code: node}})) as get:
+                bars = history.fetch_tx_kline(code, count=22, min_bars=1)
+                self.assertIn(f"/{route}/get?param={code},day,,,22,qfq", get.call_args.args[0])
+                self.assertEqual(bars[0][4], 132 if adjusted else 396)
+
+    def test_yahoo_filters_before_truncation_keeps_real_intraday_and_enforces_minimum(self):
+        for opening, expected in ((10.85, [20260911, 20260915]), (2.65, [20260914, 20260915])):
+            data = yahoo([f"2026-09-{d}T01:30:00+00:00" for d in (11, 14, 15)]).json()
+            q = data["chart"]["result"][0]["indicators"]["quote"][0]
+            q.update(open=[2.6, opening, 3], high=[2.7, 11, 3.1], low=[2.5, opening, 2.9],
+                     close=[2.608, 10.85, 3.085])
+            with patch.object(history.requests, "get", return_value=response(payload=data)):
+                result = history.fetch_yahoo_kline("1196.HK", count=2, min_bars=2, required={20260914})
+                self.assertEqual([r[0] for r in result], expected)
+                self.assertEqual(history.fetch_yahoo_kline("1196.HK", min_bars=3) is None, opening == 10.85)
+
     def setUp(self):
         circuit = patch.dict(history._EM, {"consec_fails": 0, "down": False}, clear=True)
         cooldown = patch.dict(history._RETRY_AFTER, clear=True)

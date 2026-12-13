@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+import { Button } from '@/components/ui/button'
 import AppShell from '@/components/AppShell'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -26,16 +28,20 @@ function PnlText({ value, suffix = '' }: { value: number; suffix?: string }) {
 export default function Holdings() {
   const { loading, error, positions, rows } = usePortfolio()
 
-  if (loading) return <div className="p-10 text-center text-muted-foreground">数据加载中…</div>
-  if (error || !positions)
+  if (loading || error || !positions)
     return (
-      <div className="p-10 text-center">
-        <p className="text-red-600 mb-2">持仓数据加载失败：{error}</p>
-        <p className="text-muted-foreground text-sm max-w-md mx-auto">
-          持仓页只在本机版可用（需富途 OpenD 运行并在项目根目录执行 <code>refresh_data.py</code>）。
-          云端部署的网页不含持仓数据——这是刻意的：持仓是隐私，不该上公网。
-        </p>
-      </div>
+      <AppShell title="我的持仓">
+        <div className="px-4 py-10 text-center">
+          {loading ? <p role="status" className="text-muted-foreground">数据加载中…</p> : <>
+            <p role="alert" className="text-red-600 mb-2">持仓数据加载失败：{error}</p>
+            <p className="text-muted-foreground text-sm max-w-md mx-auto">
+              持仓页只在本机版可用（需富途 OpenD 运行并在项目根目录执行 <code>refresh_data.py</code>）。
+              云端部署的网页不含持仓数据——这是刻意的：持仓是隐私，不该上公网。
+            </p>
+          </>}
+          <Button asChild variant="outline" className="mt-5"><Link to="/">返回选股首页</Link></Button>
+        </div>
+      </AppShell>
     )
 
   const funds = positions.funds?.[0]
@@ -50,7 +56,7 @@ export default function Holdings() {
       title="我的持仓"
       subtitle={`数据更新于 ${positions.fetched_at}（本地数据，刷新请运行 refresh_data.py）`}
     >
-      <div className="space-y-6">
+      <div className="space-y-6 tabular-nums">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">总资产</CardTitle></CardHeader>
@@ -93,7 +99,7 @@ export default function Holdings() {
         <Card>
           <CardHeader><CardTitle className="text-base">持仓明细</CardTitle></CardHeader>
           <CardContent>
-            <Table>
+            <Table className="tabular-nums">
               <TableHeader>
                 <TableRow>
                   <TableHead>标的</TableHead>
