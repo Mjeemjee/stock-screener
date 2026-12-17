@@ -49,12 +49,8 @@ jobs:
         with:
           ref: gh-pages
           path: .published
+          fetch-depth: 2
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /data/*.json
-            /data/history/
-            /research-progress/
 
       - name: 恢复累计选股档案
         id: restore
@@ -89,7 +85,14 @@ jobs:
         run: python scripts/verify_tracking_delivery.py
 
       - name: 导出跟踪股票日K（仅展示）
-        run: python -m scripts.export_chart_history --fetch-missing --max-fetch 20
+        run: |
+          set -euo pipefail
+          previous=$(mktemp -d)
+          if git -C .published cat-file -e HEAD^:data/candles 2>/dev/null; then
+            git -C .published archive HEAD^ data/candles | tar -x -C "$previous"
+          fi
+          python -m scripts.export_chart_history --fetch-missing --max-fetch 20 \
+            --published .published/data/candles --published "$previous/data/candles"
 
       - name: 保存累计选股档案
         id: screening_archive

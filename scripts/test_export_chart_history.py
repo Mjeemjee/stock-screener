@@ -43,6 +43,34 @@ class CandleExportTests(unittest.TestCase):
         self.assertEqual((self.data / "tracking.json").read_bytes(), before)
         verify(self.root)
 
+    def test_previous_published_series_survives_rotation_without_entering_tracking(self):
+        published = self.root / "published"
+        published.mkdir()
+        self.run_export()
+        self.write(published/"US.TEST.json", self.read())
+        for bars in (self.rows[:1],[]):
+            self.write(self.data / "history/us.json", {"stocks": [{"code": "US.TEST", "bars": bars}]})
+            before = (self.data/"tracking.json").read_bytes()
+            export(self.data, self.cache, as_of=self.now, published=[published])
+            self.assertEqual(self.read()["bars"], self.rows)
+            self.assertEqual(self.read()["source"], "chart_history")
+            self.assertFalse((self.cache/"US.TEST.json").exists())
+            self.assertEqual((self.data/"tracking.json").read_bytes(), before)
+        self.run_export()
+        self.assertEqual(self.read()["bars"], self.rows)
+
+    def test_previous_published_candle_checks_identity_and_corporate_action_scale(self):
+        self.run_export()
+        original = self.read()
+        published = self.root / "published"
+        published.mkdir()
+        self.write(self.data / "history/us.json", {"stocks": []})
+        for invalid in ({"code":"US.X"}, {"as_of":20261024}, {"price_basis":"other"},
+                        {"bars":[self.rows[0], [20261023, 121, 140, 113, 126, 100]]}):
+            self.write(published/"US.TEST.json", {**original,**invalid})
+            export(self.data, self.cache, as_of=self.now, published=[published])
+            self.assertEqual(self.read()["bars"], [])
+
     def test_unclosed_session_and_future_bars_excluded(self):
         self.now = datetime(2026, 10, 23, 18, tzinfo=timezone.utc)
         self.run_export()

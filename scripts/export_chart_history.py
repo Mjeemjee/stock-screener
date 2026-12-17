@@ -53,7 +53,7 @@ def improves_series(old, old_gaps, fresh):
     return not new_gaps and (not old or fresh[-1][0] > old[-1][0])
 
 
-def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, max_fetch=4, fetcher=None):
+def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, max_fetch=4, fetcher=None, published=()):
     if not 1 <= limit <= 260 or not 0 <= max_fetch <= 20:
         raise ValueError("Chart export requires 1..260 bars and 0..20 fetches")
     data_dir, cache_dir = Path(data_dir), Path(cache_dir)
@@ -92,6 +92,23 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                         lagging_repairs.add(code)
                     available, rejected, gaps = extra, bad, extra_gaps
                     sources[code] = "chart_history"
+        # A change of liquidity pool can drop a ticker from the market file.
+        # Recover only whole, clean public series. Never copy them into settlement prices.
+        for directory in published:
+            old = Path(directory) / f"{code}.json"
+            if not old.is_file() or old.is_symlink():
+                continue
+            node = json.loads(old.read_text(encoding="utf-8"))
+            if (node.get("code") != code or node.get("schema_version") != 1 or
+                    node.get("price_basis") != "source_adjusted" or not node.get("bars")):
+                continue
+            fresh, bad = display_bars(node["bars"], market, now)
+            if (bad or not fresh or node.get("as_of") != fresh[-1][0] or detect_split_jumps(fresh)
+                    or (available and available[-1][0] >= fresh[-1][0])):
+                continue
+            available, rejected, gaps = fresh, 0, []
+            sources[code] = "chart_history"
+            write_json(file, {"code": code, "bars": available})
         series[code] = available, rejected
         jumps[code] = gaps
     fetched = 0
@@ -165,6 +182,8 @@ if __name__ == "__main__":
     parser.add_argument("--data-dir", type=Path, default=ROOT / "portfolio-board/public/data")
     parser.add_argument("--cache-dir", type=Path, default=ROOT / "data/screening_archive/prices")
     parser.add_argument("--fetch-missing", action="store_true", help="Free data; separate display cache only")
+    parser.add_argument("--published", type=Path, action="append", default=[], help="Previous public candle folder for display only")
     parser.add_argument("--max-fetch", type=int, default=4)
     args = parser.parse_args()
-    print("Display-only candles:", export(args.data_dir, args.cache_dir, fetch_missing=args.fetch_missing, max_fetch=args.max_fetch))
+    print("Display-only candles:", export(args.data_dir, args.cache_dir, fetch_missing=args.fetch_missing,
+                                        max_fetch=args.max_fetch, published=args.published))
