@@ -143,6 +143,42 @@ def required_prices(rows, stocks):
     return needs
 
 
+def closed_only(bars, market, now):
+    # Some providers stamp a partial candle with today's date and yesterday's open.
+    # Discard it before caching. A later run must request the final candle again.
+    closes = session_closes(market)
+    return [b for b in bars if b[0] in closes and closes[b[0]] <= now]
+
+
+def check_pool(history, previous, market, now):
+    path = history / (market.lower() + ".json")
+    prior = previous / "history" / path.name
+    if not path.exists() and not prior.exists():
+        return
+    def trimmed(file):
+        pool = load(file)
+        for stock in pool["stocks"]:
+            stock["bars"] = closed_only(stock["bars"], market, now)
+        pool["stocks"] = [s for s in pool["stocks"] if s["bars"]]
+        pool["stock_count"] = len(pool["stocks"])
+        return pool
+    def latest(pool):
+        return max((s["bars"][-1][0] for s in pool["stocks"]), default=0)
+    prior_pool = trimmed(prior) if prior.is_file() else {"stocks": []}
+    try:
+        pool = trimmed(path)
+        if not latest(pool) or latest(pool) < latest(prior_pool):
+            raise ValueError("Empty or stale history")
+    except (KeyError, TypeError, ValueError, OSError, IndexError):
+        if not latest(prior_pool):
+            raise
+        print(f"::warning::{market} retaining previous market pool")
+        pool = prior_pool
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(pool,ensure_ascii=False,allow_nan=False,separators=(",",":")),encoding="utf-8")
+    temporary.replace(path)
+
+
 def refresh(needs, stocks, archive, now, fetch, limit):
     attempts_file = archive / "fetch_attempts.json"
     attempts = load(attempts_file) if attempts_file.exists() else {}
@@ -150,7 +186,8 @@ def refresh(needs, stocks, archive, now, fetch, limit):
 
     def download(code):
         try:
-            bars = fetch(code, required=needs[code], deadline=time.monotonic()+55)
+            raw = fetch(code, required=needs[code], deadline=time.monotonic()+55)
+            bars = closed_only(raw or [], code.split(".")[0], now)
             return merge_latest(stocks.get(code, []), bars) if bars else None
         except Exception as exc:
             print("Price unavailable", code, type(exc).__name__)
@@ -172,21 +209,26 @@ def fetch_bars(code, **kwargs):
     return fn(code, **kwargs)
 
 
-def update_indexes(history, indexes, now):
+def update_indexes(history, indexes, now, previous=None):
     path = history / "index.json"
     payload = load(path)
     changed = False
     for market, symbol in (("US", "SPX"), ("HK", "HSI")):
         last = max(day for day, close in session_closes(market).items() if close <= now)
-        bars = indexes.get(symbol, [])
+        raw = indexes.get(symbol, [])
+        old = closed_only((previous or {}).get(symbol, []), market, now)
+        bars = merge_latest(old, closed_only(raw, market, now))
         if not bars or bars[-1][0] < last:
-            fresh = history_fetch.fetch_index_bars(symbol)
+            fresh = closed_only(history_fetch.fetch_index_bars(symbol) or [], market, now)
             if not fresh or fresh[-1][0] < last:
-                fresh = history_fetch.fetch_yahoo_kline(history_fetch.YAHOO_INDEX[symbol]) or fresh
-            indexes[symbol] = merge_latest(bars, fresh) or []
-            if not indexes[symbol] or indexes[symbol][-1][0] < last:
+                fallback = history_fetch.fetch_yahoo_kline(history_fetch.YAHOO_INDEX[symbol])
+                fresh = merge_latest(fresh, closed_only(fallback or [], market, now))
+            bars = merge_latest(bars, fresh) or []
+            if not bars or bars[-1][0] < last:
                 print(f"::warning::{symbol} missing latest completed session {last}")
-            payload["indexes"].setdefault(symbol, {"name": symbol})["bars"] = indexes[symbol]
+        indexes[symbol] = bars
+        if bars != raw:
+            payload["indexes"].setdefault(symbol, {"name": symbol})["bars"] = bars
             changed = True
     if changed:
         payload["generated_at"] = now.strftime("%Y-%m-%d %H:%M:%S")
@@ -208,11 +250,21 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
     finalize_results(current["strategies"], limit=50)
     write_json(data / "screener_results.json", current)
     history = data / "history"
+    for market in ("US","HK"):
+        check_pool(history, previous, market, now)
     stocks, indexes = load_histories(history)
-    update_indexes(history, indexes, now)
+    prior = load(previous / "history/index.json")["indexes"]
+    update_indexes(history, indexes, now, {s:n["bars"] for s,n in prior.items()})
+    attempts_path = archive / "fetch_attempts.json"
+    attempts = load(attempts_path) if attempts_path.is_file() else {}
     for path in sorted((archive / "prices").glob("*.json")):
         node = load(path)
         code = node["code"]
+        fetched = min(now, instant(attempts[code])) if code in attempts else now
+        bars = closed_only(node["bars"], code.split(".")[0], fetched)
+        if len(bars) < len(node["bars"]):
+            node["bars"] = bars
+            write_json(path, node)
         stocks[code] = merge_latest(stocks.get(code, []), node["bars"])
 
     closed = {m:max((c, d) for d,c in session_closes(m).items() if c<=now) for m in ("US","HK")}

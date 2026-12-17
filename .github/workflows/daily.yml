@@ -10,6 +10,10 @@ on:
         description: "只对存量名单补结算并重新发布，不重复选股"
         type: boolean
         default: false
+      refresh_history:
+        description: "仅补结算时，一并刷新回测行情池和 ETF，不产生选股名单"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -50,6 +54,7 @@ jobs:
           sparse-checkout: |
             /data/*.json
             /data/history/
+            /research-progress/
 
       - name: 恢复累计选股档案
         id: restore
@@ -70,6 +75,13 @@ jobs:
         continue-on-error: true
         run: python -m screener.cloud_engine --site-only
 
+      - name: 按需恢复行情池，不生成策略或选股档案
+        if: inputs.settlement_only && inputs.refresh_history
+        continue-on-error: true
+        run: |
+          python -m screener.history_fetch
+          python -m screener.etf_fetch
+
       - name: 按原定交易日补结算，扫描失败仍结算已有名单
         run: python -m scripts.site_tracking ${{ steps.scan.outcome == 'success' && '--new-scan' || '' }}
 
@@ -77,7 +89,7 @@ jobs:
         run: python scripts/verify_tracking_delivery.py
 
       - name: 导出跟踪股票日K（仅展示）
-        run: python -m scripts.export_chart_history --fetch-missing
+        run: python -m scripts.export_chart_history --fetch-missing --max-fetch 20
 
       - name: 保存累计选股档案
         id: screening_archive
@@ -112,6 +124,10 @@ jobs:
           npm install --no-audit --no-fund
           node --test src/lib/*.test.cjs
           npm run build
+          # Only the separate research publisher owns the live study and its UI.
+          test -s ../.published/research-progress/progress.json
+          rsync -a --delete ../.published/research-progress/ dist/research-progress/
+          diff -qr ../.published/research-progress/ dist/research-progress/
 
       - name: 阻止私人持仓和非公开数据发布
         run: python scripts/verify_public_build.py

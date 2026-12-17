@@ -93,3 +93,27 @@ class WebsiteSettlement(TestCase):
         self.assertIn("screener.cloud_engine --site-only", workflow)
         self.assertIn("scripts.site_tracking", workflow)
         self.assertNotRegex(workflow, "DEEPSEEK|screener[.](factor_research|long_horizon|research_lab|deepseek_research)")
+
+    def test_incomplete_closes_never_enter_cache_or_index(self):
+        now = datetime(2026,10,8,16,tzinfo=timezone.utc)
+        stored = self.data / "history/us.json"
+        write_json(stored, {"stocks": [{"code":"US.A","bars":history()}]})
+        site.check_pool(stored.parent, self.old, "US", now)
+        self.assertEqual(site.load(stored)["stocks"][0]["bars"][-1][0],20261007)
+        index = {"SPX":history(), "HSI":history()}
+        site.update_indexes(stored.parent,index,now)
+        self.assertEqual(index["SPX"][-1][0],20261007)
+        self.assertEqual(index["HSI"][-1][0],20261008)
+        self.assertEqual(site.load(stored.parent/"index.json")["indexes"]["SPX"]["bars"][-1][0],20261007)
+        prices = {}
+        site.refresh({"US.A":{20261001:True}},prices,self.archive,now,lambda *args,**kw:history(),1)
+        self.assertEqual(prices["US.A"][-1][0],20261007)
+        self.assertEqual(site.load(next((self.archive/"prices").glob("*.json")))["bars"][-1][0],20261007)
+
+    def test_empty_or_older_universe_keeps_previous_history(self):
+        name = "history/us.json"
+        write_json(self.old/name, {"stocks":[{"code":"US.A","bars":history(5)}]})
+        for stale in ([],[{"code":"US.B","bars":history(2)}]):
+            write_json(self.data/name, {"stocks":stale})
+            site.check_pool(self.data/"history",self.old,"US",self.now)
+            self.assertEqual(site.load(self.data/name)["stocks"][0]["code"],"US.A")
