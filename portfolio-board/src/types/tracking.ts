@@ -66,6 +66,7 @@ export interface Appearance {
 export interface TrackingData {
   schema_version: number
   generated_at: string
+  settled_through?: Partial<Record<string, number>>
   protocol: { top_n: number; horizons: number[]; cost_bps_per_side: number }
   archives: ArchiveInfo[]
   evaluations: Evaluation[]

@@ -72,6 +72,22 @@ class WebsiteSettlement(TestCase):
         with self.assertRaisesRegex(ValueError, "No fresh"):
             self.settle(None, new_scan=True)
 
+    def test_same_open_stamp_rolls_forward_without_rewriting_archive(self):
+        r = read_archives(self.archive)[0]
+        r["frozen_at"] = "2026-12-17T14:28:49+00:00"
+        r["payload"]["strategies"][0]["hits"][0]["quote_time"] = "2026-12-17 09:30:00"
+        rows = site.evaluate_site(r, {}, {}, datetime(2026,12,17,21,tzinfo=timezone.utc))
+        self.assertEqual(rows[0]["scheduled_entry_date"], 20261218)
+        self.assertIsNone(rows[0]["entry_date"])
+        self.assertEqual(r["frozen_at"], "2026-12-17T14:28:49+00:00")
+
+    def test_intraday_exit_waits_for_closed_session(self):
+        self.now = datetime(2026,10,8,16,tzinfo=timezone.utc)
+        result = self.settle(lambda code, **kw: history())
+        self.assertEqual(result["settled_through"]["US"],20261007)
+        self.assertIsNone(result["evaluations"][0]["exit_date"])
+        self.assertEqual(result["evaluations"][0]["scheduled_exit_date"],20261008)
+
     def test_daily_no_research_commands_or_keys(self):
         workflow = (Path(__file__).resolve().parents[1]/".github/workflows/daily.yml").read_text(encoding="utf8")
         self.assertIn("screener.cloud_engine --site-only", workflow)

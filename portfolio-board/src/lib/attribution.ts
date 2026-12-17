@@ -50,6 +50,61 @@ function matchingGroup(data: TrackingInput, { strategyId, market, horizon, versi
     group.market === market && group.horizon === horizon && (version === undefined || group.version === version))
 }
 
+/** Equal-weight attribution, including all windfalls. Cash is a sensitivity check only. */
+export function explainOversold(data: TrackingInput, market: string, horizon: number) {
+  const groups = data ? validationGroups(data).groups.filter(group =>
+    group.market === market && group.strategy === 'oversold_watch' && group.horizon === horizon) : []
+  const group = groups.find(g => g.all.complete > 0)
+  if (!group || group.all.net == null || group.all.benchmark == null) return null
+  const contributions = new Map<string, { code: string; count: number; points: number }>()
+  const periods = group.periods.filter(p => p.state === 'complete')
+  for (const p of periods) {
+    const holdings = positions(p.row.baskets.selected)
+    if (!holdings) return null
+    let total = 0
+    for (const h of holdings.values()) {
+      total += h.return_pct / holdings.size
+      const item = contributions.get(h.code) ?? { code: h.code, count: 0, points: 0 }
+      item.points += h.return_pct / holdings.size / periods.length
+      item.count++
+      contributions.set(h.code, item)
+    }
+    if (Math.abs(total - p.row.baskets.selected.return_pct!) > 0.00001) return null
+  }
+  const ranked = [...contributions.values()].sort((a,b) => b.points - a.points || a.code.localeCompare(b.code))
+  const best = ranked.find(r => r.points > 0)
+  return { version: group.version, newer: groups[0] !== group, ranked, best,
+    stats: group.all, separate: group.separated, cash: best ? group.all.net - best.points : null,
+    recent: periods.slice(-4).reverse() }
+}
+
+// These transactions paid fixed cash to ordinary shareholders. Never treat the amount as an open.
+const mergers = new Map<string, { date: number; cash: number; url: string }>([
+  ['US.ITGR', {date: 20261117, cash: 127, url: 'https://www.sec.gov/Archives/edgar/data/1114483/000095010326017597/dp256691_ex9902.htm'}],
+  ['US.TECH', {date: 20261202, cash: 73, url: 'https://www.sec.gov/Archives/edgar/data/842023/000114036126046493/ef20086889_8k.htm'}],
+  ['US.OGN', {date: 20261211, cash: 14, url: 'https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm'}],
+])
+
+export function cashComparison(basket: Basket | undefined, entry: number | null, exit: number | null, bps: number) {
+  if (!basket || basket.complete || !entry || !exit || entry >= exit || !finite(bps) || bps < 0 || bps >= 10000 ||
+    !basket.count || basket.holdings.length !== basket.count || new Set(basket.holdings.map(h=>h.code)).size !== basket.count) return null
+  const events = []
+  let net = 0
+  const fee = bps / 10000
+  for (const h of basket.holdings) {
+    if (finite(h.return_pct) && ['matured','no_trade'].includes(h.status)) {
+      net += h.return_pct
+      continue
+    }
+    const action = mergers.get(h.code)
+    if (!action || h.status !== 'missing_exit' || h.return_pct !== null || !positivePrice(h.entry_price) ||
+        entry >= action.date || exit < action.date || entry < 20261001) return null
+    events.push({code: h.code, ...action})
+    net += 100 * (action.cash / h.entry_price * (1-fee)/(1+fee) - 1)
+  }
+  return events.length ? { events, net: net / basket.count } : null
+}
+
 export function computeRerankAttribution(data: TrackingInput, filter: AttributionFilter) {
   const group = matchingGroup(data, filter)
   const totals = { added: 0, dropped: 0, overlap: 0 }

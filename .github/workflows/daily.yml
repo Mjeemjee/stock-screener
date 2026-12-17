@@ -5,6 +5,11 @@ on:
     # 21:22 HKT Mon-Sat. A delayed run always uses its real freeze time.
     - cron: '22 13 * * 1-6'
   workflow_dispatch:
+    inputs:
+      settlement_only:
+        description: "只对存量名单补结算并重新发布，不重复选股"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -61,6 +66,7 @@ jobs:
 
       - name: 运行云端选股引擎（HKEX + NASDAQ + 腾讯快照）
         id: scan
+        if: ${{ !inputs.settlement_only }}
         continue-on-error: true
         run: python -m screener.cloud_engine --site-only
 
@@ -117,7 +123,7 @@ jobs:
           publish_dir: ./portfolio-board/dist
 
       - name: 报告本次扫描是否缺失
-        if: steps.scan.outcome != 'success'
+        if: steps.scan.outcome == 'failure'
         run: |
           echo "::error::Scan failed. Published settlement of previously frozen lists only."
           exit 1

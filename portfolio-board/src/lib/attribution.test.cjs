@@ -7,7 +7,7 @@ const ts = require('typescript')
 require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText, filename)
-const { computeRerankAttribution, simulateSmallCapital, compareCapitalTiers } = require('./attribution.ts')
+const { computeRerankAttribution, simulateSmallCapital, compareCapitalTiers, explainOversold, cashComparison } = require('./attribution.ts')
 delete require.extensions['.ts']
 
 const filter = { strategyId: 'test', market: 'US', horizon: 5 }
@@ -41,6 +41,36 @@ const B = holding('US.B', -6)
 const C = holding('US.C', -9)
 const D = holding('US.D', 6)
 const ten = Array.from({ length: 10 }, (_, i) => holding(`US.TEST${i}`))
+
+test('oversold contributions keep the first list, include windfalls and never merge versions', () => {
+  const rule = { strategy_id: 'oversold_watch' }
+  const later = { entry_date: 20261103, exit_date: 20261110, scheduled_entry_date: 20261103, scheduled_exit_date: 20261110 }
+  const data = dataset([row('first', [A,B], [A,B], rule), row('duplicate', [C], [C], rule),
+    row('next', [A,D], [A,D], { ...rule, ...later }),
+    row('new', [B], [B], { ...rule, ...later, strategy_version:'v2', benchmark_pct:null })])
+  const report = explainOversold(data, 'US', 5)
+  assert.equal(report.version, 'v1')
+  assert.equal(report.stats.complete, 2)
+  assert.equal(report.separate.complete, 1)
+  near(report.stats.net, 6)
+  assert.deepEqual(report.best, { code:'US.A', count:2, points:6 })
+  near(report.cash, 0)
+  assert.equal(explainOversold(data, 'US', 20), null)
+  data.evaluations[0].baskets.selected.holdings[0] = { ...A, return_pct:100 }
+  assert.equal(explainOversold(data, 'US', 5), null)
+})
+
+test('merger comparison requires a held share and every missing price explained, keeping the official data intact', () => {
+  const missing = { ...holding('US.TECH',null,70,null), status:'missing_exit' }
+  const sample = { ...basket([A,missing]), complete:false, known_count:1, return_pct:null }
+  const result = cashComparison(sample, 20261102, 20261202, 15)
+  near(result.net, (12 + 100*(73/70*0.9985/1.0015-1))/2)
+  assert.equal(sample.return_pct, null)
+  assert.equal(missing.exit_price, null)
+  assert.equal(cashComparison(sample, 20261102, 20261201, 15), null)
+  assert.equal(cashComparison(sample, 20261202, 20261209, 15), null)
+  assert.equal(cashComparison({ ...sample, holdings:[missing,{ ...missing, code:'US.X' }] }, 20261102, 20261204, 15), null)
+})
 
 test('decomposes unequal-weight overlap and reconciles the cross-period paired mean', () => {
   const secondDates = { entry_date: 20261103, exit_date: 20261110, scheduled_entry_date: 20261103, scheduled_exit_date: 20261110 }

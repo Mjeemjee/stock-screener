@@ -4,7 +4,7 @@ import { RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
 import { useTracking } from '@/hooks/useTracking'
-import { computeRerankAttribution, type Contribution } from '@/lib/attribution'
+import { cashComparison, computeRerankAttribution, explainOversold, type Contribution } from '@/lib/attribution'
 import { formatNumber, scanTimeInfo } from '@/lib/screener'
 import { validationGroups } from '@/lib/validation'
 
@@ -42,6 +42,14 @@ export default function Tracking() {
   const [market, setMarket] = useState('US')
   const [horizon, setHorizon] = useState(20)
   const [strategy, setStrategy] = useState('ALL')
+  const review = useMemo(() => strategy === 'ALL' || strategy === 'oversold_watch'
+    ? explainOversold(data, market, horizon) : null, [data, market, horizon, strategy])
+  const exceptions = useMemo(() => data ? validationGroups(data).groups.filter(g => g.market === market &&
+    g.horizon === horizon && (strategy === 'ALL' || g.strategy === strategy)).flatMap(g => g.periods.flatMap(p =>
+    (['selected', 'original'] as const).flatMap(mode => {
+      const alt = cashComparison(p.row.baskets[mode], p.row.entry_date, p.row.exit_date, data.protocol.cost_bps_per_side)
+      return alt ? [{ ...alt, key: p.row.snapshot_id + g.strategy + mode, name: g.name, mode, exit: p.exit }] : []
+    }))) : [], [data, market, horizon, strategy])
   const archives = useMemo(() => new Map(data?.archives.map(record => [record.id, record]) ?? []), [data])
   const rows = data?.evaluations.filter(row => row.market === market && row.horizon === horizon &&
     (strategy === 'ALL' || row.strategy_id === strategy)) ?? []
@@ -81,6 +89,47 @@ export default function Tracking() {
         </select>
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">每市场取前 {data.protocol.top_n} 只等权，冻结后的下一次市场开盘进入，持有期结束开盘退出；每边费用 {data.protocol.cost_bps_per_side} bp。指数为价格基准，不扣交易费。</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        更新于 {scanTimeInfo(data.generated_at).display}（香港时间） · {market === 'US' ? '美股' : '港股'}
+        {data.settled_through?.[market] ? `已核价至 ${dateLabel(data.settled_through[market])}。收盘后核对当日开盘价，缺价另列。行情时间晚于冻结时，入场顺延至行情之后的首次开盘。` : '按最近快照展示。'}
+      </p>
+      {review && <section aria-label="超跌收益拆解" className="space-y-3 rounded-lg border p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-semibold">超跌观察 · 收益从哪里来</h2>
+          <span className="text-xs text-muted-foreground">{horizon} 日 · 版本 {review.version.slice(0,10)}</span>
+        </div>
+        {review.newer && <p className="text-xs text-muted-foreground">新版本尚无完整成绩。下方展示最近有成绩的版本，版本之间分开计算。</p>}
+        <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+          {([['平均单期净收益',percent(review.stats.net)],['同期指数',percent(review.stats.benchmark)],
+            ['完整期数',review.stats.complete + ' 期'],['不重叠期数',review.separate.complete + ' 期']] as const).map(([label,val]) =>
+            <div key={label}><span className="text-muted-foreground">{label}</span><strong className="tnum mt-1 block text-lg">{val}</strong></div>)}
+        </div>
+        {review.best && <p className="rounded-md bg-accent/60 p-3 text-sm leading-relaxed">
+          {review.best.code} 入选 {review.best.count} 期，给平均收益贡献 {review.best.points.toFixed(2)} 个百分点。假设这只股票的资金一直留作现金，平均每期剩 {percent(review.cash)}。原成绩保留所有涨跌。
+        </p>}
+        <div className="space-y-1 text-xs tnum">
+          <h3 className="font-medium">最近到期的完整名单</h3>
+          {review.recent.map(p=><div key={p.entry} className="flex flex-wrap justify-between gap-2 border-b py-2">
+            <span>{dateLabel(p.entry)} 至 {dateLabel(p.exit)}</span>
+            <span>组合 {percent(p.row.baskets.selected.return_pct)}　指数 {percent(p.row.benchmark_pct)}</span>
+          </div>)}
+        </div>
+        <details><summary className="cursor-pointer text-xs font-medium text-primary">查看全部 {review.ranked.length} 只股票的贡献</summary>
+          <table className="mt-3 w-full text-xs tnum"><thead><tr><th className="text-left">股票</th><th>入选</th><th className="text-right">贡献（百分点）</th></tr></thead>
+          <tbody>{review.ranked.map(r=><tr key={r.code} className="border-b"><td className="py-2"><Link className="text-primary underline" to={`/stock/${encodeURIComponent(r.code)}`}>{r.code}</Link></td>
+            <td className="text-center">{r.count} 期</td><td className="text-right">{r.points.toFixed(3)}</td></tr>)}</tbody></table>
+        </details>
+        <p className="text-xs leading-relaxed text-muted-foreground">同一天入场只取最早的名单。若连续入选的股票遇到同一次大涨，多期成绩会一起受益。以上是模拟单期平均，不能相加当作账户收益。</p>
+      </section>}
+      {exceptions.length>0 && <section className="space-y-2 border-t pt-4 text-xs leading-relaxed" aria-label="现金收购对照">
+        <h2 className="text-sm font-semibold">现金收购对照 · 单独估算</h2>
+        <p>收购完成后已无原定开盘价。这里按公告现金对价估值，沿用双边费用，现金不计息，不假定到账日，不并入正式统计。</p>
+        {exceptions.map(e=><div key={e.key} className="flex flex-wrap gap-x-3 gap-y-1 border-b py-2">
+          <span>{dateLabel(e.exit)} · {e.name} · {e.mode === 'selected' ? '最终排序' : '原排序'}</span>
+          {e.events.map(event=><a key={event.code} className="text-primary underline" target="_blank" rel="noopener noreferrer" href={event.url}>{event.code} 每股 {event.cash} 美元</a>)}
+          <strong>整组估算 {percent(e.net)}</strong>
+        </div>)}
+      </section>}
       <section aria-label="前瞻配对统计" className="space-y-3">
         <h2 className="text-sm font-semibold">前瞻配对统计</h2>
         {summary.length === 0 ? <p className="border-y py-6 text-sm text-muted-foreground">暂无前瞻样本。历史导入不参与此统计。</p> : <div className="overflow-x-auto">

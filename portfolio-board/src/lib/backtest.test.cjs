@@ -86,15 +86,38 @@ test('M17 handles an unloaded pool and short histories', () => {
   assert.deepEqual(detectSplitJumps([bar(0, 1)]), [])
 })
 
-const hkHistory = path.resolve(__dirname, '../../public/data/history/hk.json')
-test('M17 local HK snapshot has exactly four jumps and no other affected stocks', { skip: !fs.existsSync(hkHistory) }, () => {
-  const { stocks } = JSON.parse(fs.readFileSync(hkHistory, 'utf8'))
-  const report = auditPoolHygiene(stocks.map(s => stock(s.code, s.bars.map(([d, o, h, l, c, v]) => ({ d, o, h, l, c, v })))))
+const fromBars = ([d, o, h, l, c, v]) => ({ d, o, h, l, c, v })
+test('M17 fixed HK snapshot examples have exactly four jumps and no other affected stocks', () => {
+  // Freeze the actual two-session inputs. The published daily liquidity pool changes.
+  const stocks = [
+    stock('HK.00788', [[20250219,1.21,1.23,1.19,1.21,264742649],[20250220,12,12,11.56,11.88,13094575]].map(fromBars)),
+    stock('HK.01196', [[20260911,10.35,11.19,9.555,10.85,10699620],[20260914,2.7,3.19,2.56,2.88,34538000]].map(fromBars)),
+    stock('HK.01211', [[20250609,406.8,406.8,388,396.6,20175445],[20250610,132.4,136.2,130.1,135.6,39625855]].map(fromBars)),
+    stock('HK.03939', [[20251124,31.42,31.84,29.78,31.84,3731892],[20251125,8.25,8.34,7.9,8.05,5102939]].map(fromBars)),
+    stock('HK.OTHER', [bar(0,10),bar(1,11)]),
+  ]
+  const report = auditPoolHygiene(stocks)
   assert.equal(report.totalStocks, stocks.length)
   assert.deepEqual(report.affectedCodes, ['HK.00788', 'HK.01196', 'HK.01211', 'HK.03939'])
   assert.equal(report.jumpCount, 4)
   assert.deepEqual(report.samples.map(s => s.date), [20250220, 20260914, 20250610, 20251125])
 })
+
+for (const market of ['hk','us']) {
+  const file = path.resolve(__dirname, '../../public/data/history', market + '.json')
+  test('M17 daily ' + market + ' audit covers all supplied codes and jump dates', { skip: !fs.existsSync(file) }, () => {
+    const { stocks } = JSON.parse(fs.readFileSync(file, 'utf8'))
+    assert.ok(stocks.length > 0)
+    assert.equal(new Set(stocks.map(s => s.code)).size, stocks.length)
+    const pool = stocks.map(s => stock(s.code, s.bars.map(fromBars)))
+    const expected = pool.flatMap(s => detectSplitJumps(s.bars).map(date => ({ code:s.code, date })))
+      .sort((a,b) => a.code.localeCompare(b.code) || a.date-b.date)
+    assert.deepEqual(auditPoolHygiene(pool), {
+      totalStocks:stocks.length, affectedCodes:[...new Set(expected.map(e=>e.code))],
+      jumpCount:expected.length, samples:expected,
+    })
+  })
+}
 
 const defaults = strategy => Object.fromEntries(strategy.params.map(({ key, default: value }) => [key, value]))
 const opts = {

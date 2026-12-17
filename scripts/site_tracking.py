@@ -9,11 +9,12 @@ import json
 from pathlib import Path
 import shutil
 import time
+from zoneinfo import ZoneInfo
 
 from screener import history_fetch
 from screener.common import finalize_results
 from screener.daily_bars import merge_latest, missing_opens, price_rows
-from screener.risk import completed_bars, load_histories, risk_metrics, session_closes
+from screener.risk import completed_bars, load_histories, risk_metrics, session_closes, ZONES
 from screener.tracking import (ARCHIVE_DIR, COST_BPS, HORIZONS, TOP_N, TRACKING_OUT,
                                evaluate_record, instant, read_archives, summarize, write_json)
 from scripts.verify_tracking_delivery import verify_tracking, verify_delivery
@@ -67,6 +68,36 @@ def restore(source, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA):
 
 def key(row):
     return tuple(row[k] for k in ("snapshot_id", "market", "strategy_id", "horizon"))
+
+
+def evaluate_site(record, stocks, indexes, through):
+    # Never let a vendor stamp at the opening count as a pre-open decision.
+    # The source archive and its actual frozen_at stay immutable. Older calendars stay fixed.
+    frozen = instant(record["frozen_at"])
+    if frozen < datetime(2026, 12, 17, tzinfo=timezone.utc):
+        return evaluate_record(record, stocks, indexes, as_of=through)
+    clocks = {m: frozen for m in ZONES}
+    for strategy in record["payload"]["strategies"]:
+        for hit in strategy["hits"]:
+            market = hit["code"].split(".")[0]
+            if market not in clocks or not hit.get("quote_time"):
+                continue
+            try:
+                stamp = datetime.fromisoformat(str(hit["quote_time"]).replace("/", "-"))
+            except ValueError:
+                continue
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=ZoneInfo(ZONES[market]))
+            clocks[market] = max(clocks[market], stamp.astimezone(timezone.utc))
+    rows = []
+    for market, cutoff in clocks.items():
+        view = {**record, "frozen_at": cutoff.isoformat()}
+        for row in evaluate_record(view, stocks, indexes, as_of=through):
+            if row["market"] == market:
+                if cutoff > frozen:
+                    row["quote_cutoff"] = cutoff.isoformat()
+                rows.append(row)
+    return rows
 
 
 def fixed_results(rows, old):
@@ -144,6 +175,7 @@ def fetch_bars(code, **kwargs):
 def update_indexes(history, indexes, now):
     path = history / "index.json"
     payload = load(path)
+    changed = False
     for market, symbol in (("US", "SPX"), ("HK", "HSI")):
         last = max(day for day, close in session_closes(market).items() if close <= now)
         bars = indexes.get(symbol, [])
@@ -151,11 +183,14 @@ def update_indexes(history, indexes, now):
             fresh = history_fetch.fetch_index_bars(symbol)
             if not fresh or fresh[-1][0] < last:
                 fresh = history_fetch.fetch_yahoo_kline(history_fetch.YAHOO_INDEX[symbol]) or fresh
-            indexes[symbol] = merge_latest(bars, fresh)
+            indexes[symbol] = merge_latest(bars, fresh) or []
             if not indexes[symbol] or indexes[symbol][-1][0] < last:
                 print(f"::warning::{symbol} missing latest completed session {last}")
             payload["indexes"].setdefault(symbol, {"name": symbol})["bars"] = indexes[symbol]
-            write_json(path, payload)
+            changed = True
+    if changed:
+        payload["generated_at"] = now.strftime("%Y-%m-%d %H:%M:%S")
+        write_json(path, payload)
 
 
 def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
@@ -180,8 +215,11 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
         code = node["code"]
         stocks[code] = merge_latest(stocks.get(code, []), node["bars"])
 
+    closed = {m:max((c, d) for d,c in session_closes(m).items() if c<=now) for m in ("US","HK")}
+    # XHKG and XNYS regular sessions do not overlap. Suppress provisional intraday OHLC.
+    through = max(c for c,d in closed.values())
     def evaluate():
-        rows = [row for r in records for row in evaluate_record(r, stocks, indexes, as_of=now)]
+        rows = [row for r in records for row in evaluate_site(r, stocks, indexes, through)]
         return fixed_results(rows, old)
 
     rows = evaluate()
@@ -210,6 +248,7 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
     if (protocol["top_n"], protocol["horizons"], protocol["cost_bps_per_side"]) != (TOP_N, list(HORIZONS), COST_BPS):
         raise ValueError("Tracking protocol changed")
     result = dict(schema_version=1, generated_at=now.isoformat(timespec="seconds"), protocol=protocol,
+        settled_through={m: d for m,(c,d) in closed.items()},
         archives=[dict(id=r["id"], generated_at=r["payload"]["generated_at"], frozen_at=r["frozen_at"],
             provenance=r["provenance"], strategy_version=r["strategy_version"], complete_candidates=r["complete_candidates"],
             candidate_count=sum(len(s["hits"]) for s in r["payload"]["strategies"])) for r in records],
