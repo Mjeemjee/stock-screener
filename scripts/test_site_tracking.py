@@ -1,0 +1,79 @@
+from copy import deepcopy
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+from screener.tests.test_tracking import fixture, history
+from screener.tracking import freeze_snapshot, update_tracking, write_json, read_archives
+from scripts import site_tracking as site
+
+
+class WebsiteSettlement(TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        self.seed = root / "seed"
+        self.old = root / "published"
+        self.data = root / "data"
+        self.archive = root / "archive"
+        moment = datetime(2026, 10, 1, 12, 10, tzinfo=timezone.utc)
+        freeze_snapshot(fixture(), self.seed, frozen_at=moment)
+        write_json(self.old / "history/index.json", {"indexes": {"SPX": {"bars": history()}}})
+        update_tracking(self.seed, self.old / "history", self.old / "tracking.json", as_of=moment)
+        for name in site.REPORTS:
+            write_json(self.old / name, {"sentinel": name})
+        write_json(self.seed / "research/dormant.json", {"frozen": 1})
+        site.restore(self.seed, self.archive, self.old, self.data)
+        self.now = datetime(2026, 10, 12, 20, tzinfo=timezone.utc)
+
+    def settle(self, fetch, **kwargs):
+        with patch.object(site, "update_indexes"), \
+                patch("screener.research_lab.prepare", side_effect=AssertionError), \
+                patch("screener.research_lab.update_lab", side_effect=AssertionError):
+            return site.settle(self.archive, self.old, self.data, now=self.now, fetch=fetch, **kwargs)
+
+    def test_exact_open_and_repeated_run_without_research(self):
+        def download(code, **kw):
+            self.assertEqual(kw["required"], {20261001: False, 20261008: True})
+            return history()
+        first = self.settle(download)
+        self.assertEqual(first["history_refresh"]["fetched"], 2)
+        self.assertAlmostEqual(first["evaluations"][0]["baskets"]["selected"]["return_pct"],
+                               100*(1.05*.9985/1.0015-1), places=5)
+        self.assertIsNone(first["evaluations"][1]["exit_date"])
+        self.assertEqual(len(read_archives(self.archive)), 1)
+        self.assertEqual(site.load(self.archive / "research/dormant.json"), {"frozen": 1})
+        again = self.settle(lambda *a, **kw: self.fail("Already paid"))
+        self.assertEqual(first["evaluations"], again["evaluations"])
+        self.assertEqual(again["history_refresh"]["needed"], 0)
+        revised = deepcopy(first["evaluations"])
+        revised[0]["baskets"]["selected"]["holdings"][0]["return_pct"] = 999
+        self.assertEqual(site.fixed_results(revised, first), first["evaluations"])
+
+    def test_missing_or_wrong_price_never_reweights(self):
+        for result in (None, [bar for bar in history() if bar[0] != 20261008]):
+            out = self.settle(lambda code, **kw: history() if code == "US.B" else result)
+            basket = out["evaluations"][0]["baskets"]["selected"]
+            self.assertEqual(basket["known_count"], 1)
+            self.assertIsNone(basket["return_pct"])
+            self.assertEqual(out["history_refresh"]["failed"], ["US.A"])
+
+    def test_existing_lost_snapshot_stops_restore(self):
+        bad = site.load(self.old / "tracking.json")
+        bad["archives"][0]["id"] = "unavailable"
+        write_json(self.old / "tracking.json", bad)
+        with self.assertRaisesRegex(ValueError, "Missing or changed"):
+            site.restore(self.seed, self.archive, self.old, self.data)
+
+    def test_scan_requires_new_frozen_id(self):
+        with self.assertRaisesRegex(ValueError, "No fresh"):
+            self.settle(None, new_scan=True)
+
+    def test_daily_no_research_commands_or_keys(self):
+        workflow = (Path(__file__).resolve().parents[1]/".github/workflows/daily.yml").read_text(encoding="utf8")
+        self.assertIn("screener.cloud_engine --site-only", workflow)
+        self.assertIn("scripts.site_tracking", workflow)
+        self.assertNotRegex(workflow, "DEEPSEEK|screener[.](factor_research|long_horizon|research_lab|deepseek_research)")

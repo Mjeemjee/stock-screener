@@ -2,6 +2,11 @@ name: publish-verified-site
 
 on:
   workflow_dispatch:
+    inputs:
+      run_research:
+        description: "手动执行原因子研究、DeepSeek 新提案与长周期行情刷新"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,13 +49,16 @@ jobs:
         run: |
           python scripts/fetch_public_data.py
           python -m screener.research_lab --report-only
-          python -m screener.factor_research
+          python -m screener.factor_research ${{ inputs.run_research && '--fetch-missing' || '' }}
       - name: Verify DeepSeek connection and publish proposal status
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
-          python -m screener.deepseek_research
+          python -m screener.deepseek_research ${{ inputs.run_research && '--generate' || '' }}
           python -m screener.research_review
+      - name: Manually refresh long study prices
+        if: inputs.run_research
+        run: python -m screener.long_history_refresh
       - name: Long-horizon fixed forward study
         run: python -m screener.long_horizon
       - name: Export display-only tracked stock candles

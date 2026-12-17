@@ -19,7 +19,7 @@ NASDAQ screener API ──┼→ 腾讯 qt.gtimg.cn 批量快照 → 策略引�
 
 - **取数**：`screener/cloud_engine.py`，全部免费公开数据源，无需任何密钥
 - **策略**：`screener/strategies/`，每个策略一个文件（META 元数据 + run 函数），引擎自动发现
-- **定时**：`.github/workflows/daily.yml`，每个交易日北京时间 21:22 自动扫描并重新部署
+- **定时**　原 `daily-screener` 每周一至六香港时间 21:22 排队。实际运行时才冻结名单。每日仅选股、跟踪、更新行情及发布，保留最近发布的实验室、因子及长周期报告。
 - **前端**：`portfolio-board/`，React + Vite + Tailwind + shadcn/ui
 
 ## 内置策略
@@ -52,7 +52,8 @@ cd portfolio-board && npm install && npm run dev
 ## 公网发布
 
 在 GitHub Actions 手动运行 `daily-screener`，测试通过后扫描、构建并更新既有 GitHub Pages。
-初始两份公开选股档案随源码保留，后续累计档案通过 workflow artifact 恢复并备份。
+初始两份公开选股档案随源码保留，后续累计档案通过 workflow artifact 恢复并备份。启动时核对已发布名单，档案不完整就停止。补算只处理已有名单的实际开盘价，停更期间不回填选股信号。扫描失败时继续结算原名单，并在发布后标记异常。
+因子研究单独在 `publish-verified-site` 手动选择 `run_research`，会调用模型生成提案。日常扫描不加载模型密钥，也不生成或晋级实验。
 构建后会检查公开数据白名单；持仓、账户行情及本地密钥不允许进入发布目录。
 
 ## 免责声明

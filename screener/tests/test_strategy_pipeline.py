@@ -175,9 +175,10 @@ class CloudSnapshotTests(unittest.TestCase):
                 patch("screener.research_lab.apply_promotions", side_effect=promote_after_ranking) as promote, \
                 patch.object(cloud_engine, "save_payload") as save, \
                 patch("screener.tracking.freeze_snapshot", return_value={"id": "fixture", "strategy_version": "fixture"}), \
-                patch("screener.tracking.update_tracking"), \
+                patch("screener.tracking.update_tracking") as update, \
                 patch("screener.history_fetch.main") as history:
-            cloud_engine.main(output_path="isolated.json", include_history=False)
+            cloud_engine.main(output_path="isolated.json", include_history=False, site_only=True)
+            update.assert_not_called()
         payload = save.call_args.args[0]
         self.assertEqual(save.call_args.kwargs["path"], "isolated.json")
         self.assertEqual(len(payload["strategies"][0]["hits"]), 50)

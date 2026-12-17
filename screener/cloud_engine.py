@@ -181,7 +181,7 @@ def fetch_tx_snapshots(codes: list) -> pd.DataFrame:
     return df
 
 
-def main(*, output_path=None, include_history=True, archive_dir=None) -> None:
+def main(*, output_path=None, include_history=True, archive_dir=None, site_only=False) -> None:
     t0 = time.time()
 
     hk = fetch_hk_universe()
@@ -260,7 +260,8 @@ def main(*, output_path=None, include_history=True, archive_dir=None) -> None:
         save_payload(payload, path=output_path)
 
     if not include_history:
-        update_tracking(archive_dir, output_path=tracking_output)
+        if not site_only:
+            update_tracking(archive_dir, output_path=tracking_output)
         return
 
     # 网页回测历史数据管道：复用当日快照选股池，失败不影响选股结果部署
@@ -270,7 +271,9 @@ def main(*, output_path=None, include_history=True, archive_dir=None) -> None:
     except Exception as e:
         print(f"[history] 历史数据管道失败（不影响选股结果）：{e}", flush=True)
 
-    update_tracking(archive_dir, output_path=tracking_output, fetch_missing=True)
+    # The website workflow settles the frozen lists separately, without running the lab.
+    if not site_only:
+        update_tracking(archive_dir, output_path=tracking_output, fetch_missing=True)
 
     # ETF 轮动池数据管道（横截面轮动回测用，固定 4 只 A 股 ETF，无需快照）
     try:
@@ -287,5 +290,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", help="Write screening results to a separate JSON file")
     parser.add_argument("--skip-history", action="store_true", help="Skip rebuilding the backtest and ETF history pools")
     parser.add_argument("--archive-dir", help="Directory for immutable screening archives")
+    parser.add_argument("--site-only", action="store_true", help="Leave settlement to scripts.site_tracking and skip lab research")
     args = parser.parse_args()
-    main(output_path=args.output, include_history=not args.skip_history, archive_dir=args.archive_dir)
+    main(output_path=args.output, include_history=not args.skip_history, archive_dir=args.archive_dir,
+         site_only=args.site_only)

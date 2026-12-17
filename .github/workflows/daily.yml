@@ -2,7 +2,7 @@ name: daily-screener
 
 on:
   schedule:
-    # UTC 13:22 = 北京时间 21:22，港股与美股（前一交易日）均已收盘
+    # 21:22 HKT Mon-Sat. A delayed run always uses its real freeze time.
     - cron: '22 13 * * 1-6'
   workflow_dispatch:
 
@@ -17,6 +17,7 @@ concurrency:
 jobs:
   scan-build-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -27,58 +28,60 @@ jobs:
       - name: 安装取数依赖
         run: pip install -r requirements-cloud.txt
 
-      - name: 策略与发布回归测试
+      - name: 选股、结算与发布检查
         run: |
-          python -m unittest discover -s screener/tests -v
-          python -m unittest discover -s scripts -p test_validate_factor_optimization.py -v
-          python -m unittest discover -s scripts -p test_verify_public_build.py -v
-          python -m unittest scripts.test_prepare_public_build -v
-          python -m unittest scripts.test_export_chart_history -v
-          python -m unittest discover -s scripts -p test_restore_screening_archive.py -v
+          python -m unittest screener.tests.test_strategy_pipeline screener.tests.test_history_fetch \
+            scripts.test_site_tracking scripts.test_verify_tracking_delivery \
+            scripts.test_export_chart_history
+          python -m unittest discover -s scripts -p test_verify_public_build.py
+
+      - name: 读取上次发布的数据，保留研究结果
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/*.json
+            /data/history/
 
       - name: 恢复累计选股档案
+        id: restore
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           archive_run_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=screening-archive&per_page=100" --jq '[.artifacts[] | select(.name == "screening-archive" and .expired == false)] | sort_by(.created_at) | reverse | .[0].workflow_run.id // empty')
-          if [ -n "$archive_run_id" ]; then
-            restored_archive=$(mktemp -d)
-            gh run download "$archive_run_id" --name screening-archive --dir "$restored_archive"
-            python scripts/restore_screening_archive.py "$restored_archive" data/screening_archive
-          fi
+          test -n "$archive_run_id"
+          restored_archive=$(mktemp -d)
+          gh run download "$archive_run_id" --name screening-archive --dir "$restored_archive"
+          python -m scripts.site_tracking --restore "$restored_archive"
 
       - name: 运行云端选股引擎（HKEX + NASDAQ + 腾讯快照）
-        run: python -m screener.cloud_engine
+        id: scan
+        continue-on-error: true
+        run: python -m screener.cloud_engine --site-only
 
-      - name: 固定股票池因子研究与前瞻跟踪
-        run: python -m screener.factor_research --fetch-missing
+      - name: 按原定交易日补结算，扫描失败仍结算已有名单
+        run: python -m scripts.site_tracking ${{ steps.scan.outcome == 'success' && '--new-scan' || '' }}
 
-      - name: DeepSeek Flash research proposals
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: |
-          python -m screener.deepseek_research --generate
-          python -m screener.research_review
-
-      - name: Long-horizon fixed forward study
-        run: |
-          python -m screener.long_history_refresh
-          python -m screener.long_horizon
+      - name: 验证完整归档与公开追踪一致
+        run: python scripts/verify_tracking_delivery.py
 
       - name: 导出跟踪股票日K（仅展示）
         run: python -m scripts.export_chart_history --fetch-missing
 
       - name: 保存累计选股档案
         id: screening_archive
-        if: always()
+        if: success() && steps.restore.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: screening-archive
           path: data/screening_archive/
           retention-days: 90
-          if-no-files-found: ignore
+          if-no-files-found: error
           compression-level: 9
 
       - name: 保留最近三份累计备份
@@ -92,12 +95,6 @@ jobs:
           while read -r artifact_id; do
             gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
           done < old-screening-artifacts.txt
-
-      - name: 同步筛选结果到前端数据目录
-        run: cp data/screener_results.json portfolio-board/public/data/screener_results.json
-
-      - name: 验证完整归档与公开追踪一致
-        run: python scripts/verify_tracking_delivery.py
 
       - uses: actions/setup-node@v4
         with:
@@ -118,3 +115,9 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./portfolio-board/dist
+
+      - name: 报告本次扫描是否缺失
+        if: steps.scan.outcome != 'success'
+        run: |
+          echo "::error::Scan failed. Published settlement of previously frozen lists only."
+          exit 1
