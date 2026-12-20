@@ -17,6 +17,7 @@ const cash = (n: Amount) => n === null ? '—' : usd.format(n)
 const px = (n: Amount) => n === null ? '—' : n.toFixed(3)
 const when = (s: string) => time.format(new Date(s))
 const code = (s: string) => s.slice(3)
+const chart = (s: string) => '/stock/' + encodeURIComponent(s) + '?from=oversold'
 const states = { planned: '等待开盘', holding: '持有中 · 估算', missing: '缺价待核', closed: '已到期' }
 function Gain({ value, points }: { value: Amount; points?: boolean }) {
   return <span className={value === null || Math.abs(value) < 0.005 ? '' : value > 0 ? 'of-positive' : 'of-negative'}>
@@ -25,7 +26,7 @@ function Gain({ value, points }: { value: Amount; points?: boolean }) {
 
 function Names({ items, none = '没有符合条件的股票' }: { items: string[] | null; none?: string }) {
   if (!items?.length) return <span className="of-note">{items === null ? '缺资料，无法确定前十名' : none}</span>
-  return <div className="of-names">{items.map(s => <Link key={s} to={'/stock/' + encodeURIComponent(s)}>{code(s)}</Link>)}</div>
+  return <div className="of-names">{items.map(s => <Link key={s} to={chart(s)}>{code(s)}</Link>)}</div>
 }
 
 function why(s: Signal, key: Candidate) {
@@ -73,7 +74,7 @@ function TradeTable({ rows, title, p }: { rows: Leg[]; title: string; p: Period 
       <thead><tr><th>代码</th><th>初始占比</th><th>买入开盘</th><th>{done ? '卖出开盘' : '估值开盘'}</th>
         <th>费前涨跌</th><th>价格来源</th></tr></thead>
       <tbody>{rows.map(row => <tr key={row.code}>
-        <th scope="row">{row.code === 'US.SPY' ? 'SPY' : <Link to={'/stock/' + encodeURIComponent(row.code)}>{code(row.code)}</Link>}</th>
+        <th scope="row">{row.code === 'US.SPY' ? 'SPY' : <Link to={chart(row.code)}>{code(row.code)}</Link>}</th>
         <td>{Number(row.weight_pct.toFixed(2))}%</td>
         <td>{px(row.entry)}{row.raw_entry !== null && row.entry !== row.raw_entry && <small>原价 {px(row.raw_entry)}</small>}</td>
         <td>{px(row.exit)}</td><td><Gain value={row.gross_pct} /></td>

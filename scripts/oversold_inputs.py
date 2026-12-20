@@ -42,7 +42,7 @@ def _day(s):
     return int(date.fromisoformat(s).strftime("%Y%m%d"))
 
 
-def yahoo_series(code, raw, through):
+def yahoo_series(code, raw, through, *, chart=None):
     result, = raw["chart"]["result"]
     meta = result["meta"]
     if (meta["symbol"].upper() != code[3:].replace(".", "-") or meta["currency"] != "USD"
@@ -65,10 +65,12 @@ def yahoo_series(code, raw, through):
             continue
         if low <= min(o, c) and max(o, c) <= high:
             values[day] = (o * a / c, a, o)
+            if chart is not None:
+                chart.append([day, round(o*a/c, 3), round(high*a/c, 3), round(low*a/c, 3), round(a, 3), v])
     return values
 
 
-def tx_series(code, key, raw, through):
+def tx_series(code, key, raw, through, *, chart=None):
     node = raw["data"][key]
     if not key.startswith("us" + code[3:] + ".") or node["qt"][key][2] != key[2:]:
         raise ValueError("Ticker identity mismatch")
@@ -86,6 +88,8 @@ def tx_series(code, key, raw, through):
             continue
         if low <= min(o, c) and max(o, c) <= high:
             values[day] = (o, c, None)
+            if chart is not None:
+                chart.append([day, o, high, low, c, v])
     return values
 
 
@@ -151,6 +155,7 @@ class Quotes:
         self.unavailable = set()
         self.names = {}
         self.series = {}
+        self.charts = {}
         self.issuers = None
         self.use_public_copy = use_public_copy
         self.public_copy = None
@@ -200,6 +205,7 @@ class Quotes:
             return
         for source in ("yahoo_adjusted", "tencent_qfq"):
             try:
+                chart = []
                 if source == "yahoo_adjusted":
                     oldest = datetime.strptime(str(min(needed)), "%Y%m%d").replace(tzinfo=NY)
                     span = (datetime.now(NY) - oldest).days
@@ -207,18 +213,19 @@ class Quotes:
                                     if span <= limit), "max")
                     raw = self._request("yahoo", YAHOO.format(code[3:].replace(".", "-")), headers=UA,
                                         params={"range": history, "interval": "1d", "events": "div,splits"})
-                    rows = yahoo_series(code, raw, self.through)
+                    rows = yahoo_series(code, raw, self.through, chart=chart)
                 else:
                     key = self.names.get(code)
                     if not key:
                         continue
                     raw = self._request("tx", TX_US_KLINE_URL.format(code=key, count=320), headers=TX_HEADERS)
-                    rows = tx_series(code, key, raw, self.through)
+                    rows = tx_series(code, key, raw, self.through, chart=chart)
                 if not rows:
                     continue
                 existing = self.series.get(code, ("", {}))[1]
                 if len(needed & rows.keys()) > len(needed & existing.keys()):
                     self.series[code] = (source, rows)
+                    self.charts[code] = chart
                 if needed <= rows.keys():
                     break
             except (requests.RequestException, KeyError, IndexError, ValueError, TypeError, AttributeError, OverflowError, TimeoutError):

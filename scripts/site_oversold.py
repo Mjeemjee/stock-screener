@@ -58,6 +58,14 @@ def run(mode, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *,
     write_json(archive/study.STATE,study.seal(state))
     write_json(data/study.FILE,report)
     verify(study.read(data/study.FILE))
+    # This cache is one-way. No chart can add a quote or trade to either ledger.
+    if getattr(quotes, "charts", None):
+        try:
+            from scripts.export_chart_history import cache_forward_charts
+            count = cache_forward_charts(archive, report, tracking["securities"], quotes.charts)
+            print("Reused closed chart series from paper quotes:", count)
+        except (KeyError, OSError, ValueError, TypeError, IndexError) as exc:
+            print("::warning::Optional paper chart cache unavailable:", type(exc).__name__)
     last = report["signals"][-1] if report["signals"] else None
     warning = report["attempts"][-1]["status"] in ("rejected","stale")
     if last and mode=="scan":

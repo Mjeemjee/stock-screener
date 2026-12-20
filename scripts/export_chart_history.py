@@ -53,6 +53,40 @@ def improves_series(old, old_gaps, fresh):
     return not new_gaps and (not old or fresh[-1][0] > old[-1][0])
 
 
+def forward_positions(report, tracked):
+    """Current and planned trades only. A daily candidate is not necessarily held."""
+    return {
+        leg["code"]
+        for book in report["accounts"].values()
+        for period in book["periods"]
+        if period["state"] in ("planned", "holding", "missing") and period["exit"] > report["through"]
+        for side in ("portfolio", "original")
+        for leg in period[side]["legs"]
+        if leg["code"] != "US.SPY" and leg["code"] in tracked and leg["code"].startswith("US.")
+        and CODE.fullmatch(leg["code"])
+    }
+
+
+def cache_forward_charts(archive, report, tracked, charts):
+    """Reuse the same closed bars after the ledger is sealed, saving the site's fetch budget."""
+    now = datetime.fromisoformat(report["generated_at"])
+    saved = 0
+    for code in sorted(forward_positions(report, tracked)):
+        fresh, bad = display_bars(charts.get(code, []), "US", now)
+        if bad or len(fresh) < 10 or fresh[-1][0] != report["through"] or detect_split_jumps(fresh):
+            continue
+        file = archive / "chart_prices" / f"{code}.json"
+        if file.is_symlink():
+            continue
+        if file.is_file():
+            old = json.loads(file.read_text(encoding="utf-8"))
+            if old.get("code") != code or (old["bars"] and old["bars"][-1][0] >= fresh[-1][0]):
+                continue
+        write_json(file, {"code": code, "bars": fresh[-260:]})
+        saved += 1
+    return saved
+
+
 def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, max_fetch=4, fetcher=None, published=()):
     if not 1 <= limit <= 260 or not 0 <= max_fetch <= 20:
         raise ValueError("Chart export requires 1..260 bars and 0..20 fetches")
@@ -113,9 +147,11 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
         jumps[code] = gaps
     fetched = 0
     if fetch_missing:
-        if fetcher is None:
-            from screener.history_fetch import hk_bars, us_bars
-            fetcher = lambda code: (hk_bars if code.startswith("HK.") else us_bars)(code)
+        path = data_dir / "oversold_forward.json"
+        forward = set()
+        if path.is_file() and not path.is_symlink():
+            forward = forward_positions(json.loads(path.read_text(encoding="utf-8-sig")), tracking["securities"])
+        expected = {market: max((day for day, close in session_closes(market).items() if close <= now), default=0) for market in ("US", "HK")}
         latest = {}
         for row in tracking.get("evaluations", []):
             if row["horizon"] == 5:
@@ -123,7 +159,7 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                 if key not in latest or (row.get("scheduled_entry_date") or 0) >= (latest[key].get("scheduled_entry_date") or 0):
                     latest[key] = row
         priority = {h["code"] for row in latest.values() for h in row["baskets"]["selected"]["holdings"]}
-        expected = {market: max((day for day, close in session_closes(market).items() if close <= now), default=0) for market in ("US", "HK")}
+        priority.update(forward)
         needed = []
         for code in tracking["securities"]:
             market = code.split(".")[0]
@@ -132,7 +168,31 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                     (code in priority and available[-1][0] < expected[market])):
                 needed.append(code)
         needed.sort(key=lambda c: (tracking["securities"][c].get("last_seen", ""), c), reverse=True)
-        needed.sort(key=lambda c: (not jumps[c], c not in priority))
+        # Revisit the oldest displayed positions first, even after a change of screening pool.
+        needed.sort(key=lambda c: (c not in forward, not jumps[c], c not in priority,
+                                   series[c][0][-1][0] if c in forward and series[c][0] else 0))
+        if fetcher is None:
+            from screener.history_fetch import hk_bars, us_bars
+            repairs = set(needed[:max_fetch]) & forward
+            charts = {}
+            if repairs:
+                # A settlement-only run before entry has no marks yet. Use the same verified
+                # adjusted-price adapter as the ledger. Do not feed these bars back to it.
+                from scripts.oversold_inputs import Quotes
+                try:
+                    quotes = Quotes(expected["US"], seconds=45)
+                    quotes.load({code: {expected["US"]} for code in sorted(repairs)})
+                    charts = quotes.charts
+                except Exception as exc:
+                    print("Optional chart feed unavailable:", type(exc).__name__)
+
+            def fetcher(code):
+                if code in repairs:
+                    bars = charts.get(code, [])
+                    if len(bars) >= 10 and not detect_split_jumps(bars):
+                        return bars
+                    return us_bars(code, deadline=time.monotonic()+10)
+                return (hk_bars if code.startswith("HK.") else us_bars)(code)
         for code in needed[:max_fetch]:
             try:
                 raw = fetcher(code) or []
@@ -147,6 +207,9 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
             except Exception as exc:
                 print(f"Chart fetch unavailable: {code} ({type(exc).__name__})")
             time.sleep(.1)
+        lagging = sorted(c for c in forward if not series[c][0] or series[c][0][-1][0] < expected["US"])
+        if lagging:
+            print("::warning::Forward charts pending (display only):", ", ".join(lagging))
     out = data_dir / "candles"
     out.mkdir(parents=True, exist_ok=True)
     counts = {"securities": 0, "available": 0, "unavailable": 0}

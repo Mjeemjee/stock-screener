@@ -489,15 +489,33 @@ class Providers(unittest.TestCase):
                 "timestamp":[session(k).timestamp()for k in (20261218,20261221)],
                 "indicators":{"quote":[q],"adjclose":[{"adjclose":[95,96]}]}}
         raw={"chart":{"result":[result]}}
-        self.assertEqual(feeds.yahoo_series(f.SPY,raw,20261218),{20261218:(104.5,95,110)})
+        series=[]
+        self.assertEqual(feeds.yahoo_series(f.SPY,raw,20261218,chart=series),{20261218:(104.5,95,110)})
+        self.assertEqual(series,[[20261218,104.5,109.25,94.05,95,50]])
         with self.assertRaises(ValueError):feeds.yahoo_series("US.DIA",raw,20261218)
         key="usSPY.P"
         row={"day":[["2026-12-18",110,100,115,99,50]],"qt":{key:["","SPY","SPY.P"]}}
         tx={"data":{key:row}}
         with self.assertRaises(KeyError):feeds.tx_series(f.SPY,key,tx,20261218)
         row["qfqday"]=[["2026-12-18",104.5,95,109,92,50]]
-        self.assertEqual(feeds.tx_series(f.SPY,key,tx,20261218),{20261218:(104.5,95,None)})
+        series=[]
+        self.assertEqual(feeds.tx_series(f.SPY,key,tx,20261218,chart=series),{20261218:(104.5,95,None)})
+        self.assertEqual(series,[[20261218,104.5,109,92,95,50]])
         with self.assertRaises(ValueError):feeds.tx_series("US.DIA",key,tx,20261218)
+
+    def test_quote_cache_keeps_same_provider_as_selected_adjusted_prices(self):
+        q=feeds.Quotes(20261218)
+        q.names[f.SPY]="usSPY.P"
+        def earlier(code, raw, through, *, chart):
+            chart.append([20261217,110,115,99,100,50])
+            return {20261217:(110,100,110)}
+        def complete(code, key, raw, through, *, chart):
+            chart.extend([[20261217,104,109,95,99,50],[20261218,100,110,90,98,50]])
+            return {20261217:(104,99,None),20261218:(100,98,None)}
+        with patch.object(q,"_request",return_value={}), patch.object(feeds,"yahoo_series",earlier), patch.object(feeds,"tx_series",complete):
+            q.load({f.SPY:{20261217,20261218}})
+        self.assertEqual(q.series[f.SPY][0],"tencent_qfq")
+        self.assertEqual([bar[1] for bar in q.charts[f.SPY]],[104,100])
 
     def test_rejected_download_incomplete_directory_and_truncated_fallback(self):
         primary=Mock(side_effect=RuntimeError())

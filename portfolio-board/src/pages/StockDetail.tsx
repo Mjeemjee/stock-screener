@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import WatchButton from '@/components/WatchButton'
@@ -34,6 +34,8 @@ function SettlementCard({ period }: { period: HoldingHistory }) {
 
 export default function StockDetail() {
   const code = (useParams().code ?? '').toUpperCase()
+  const [params] = useSearchParams()
+  const fromOversold = params.get('from') === 'oversold'
   const tracking = useTracking()
   const scan = useScreenerResults()
   const { data } = tracking
@@ -43,6 +45,10 @@ export default function StockDetail() {
   const stock = useMemo(() => summarizeStockHistory(code, data, scan.data), [code, data, scan.data])
   const { fundamentals, currency } = stock
   const cap = fundamentals.marketCap
+  const chart = data && <Suspense fallback={<p role="status" className="py-8 text-sm">载入日K图表…</p>}>
+    <StockCandles key={code} code={code} evaluations={data.evaluations} chartOnly={fromOversold}
+      settledThrough={data.settled_through?.[code.split('.')[0]]} />
+  </Suspense>
   const baseMetrics = [
     ['最新价', stock.last_price === null ? '暂无' : `${formatNumber(stock.last_price)} ${currency}`],
     ['20 日年化波动', percentage(stock.volatility_20d_pct)],
@@ -58,7 +64,7 @@ export default function StockDetail() {
 
   return <AppShell title={stock.name ?? code} subtitle={code}>
     <div className="flex items-center justify-between gap-3 border-b pb-3">
-      <Button asChild variant="ghost" size="sm"><Link to="/"><ArrowLeft />选股结果</Link></Button>
+      <Button asChild variant="ghost" size="sm"><Link to={fromOversold ? '/tracking/oversold' : '/'}><ArrowLeft />{fromOversold ? '超跌模拟跟踪' : '选股结果'}</Link></Button>
       <div className="flex items-center gap-2">
         <WatchButton code={code} name={stock.name ?? code} />
         <Button variant="ghost" size="icon" aria-label="刷新个股数据" title="刷新个股数据" onClick={() => { tracking.retry(); scan.retry() }} disabled={loading}><RefreshCw /></Button>
@@ -86,6 +92,7 @@ export default function StockDetail() {
         <p>成交额中位数以日收盘价 × 成交股数估算。风险指标使用已完成日线。</p>
       </div>
 
+      {fromOversold && chart}
       <section className="space-y-3" aria-labelledby="stock-valuation">
         <h2 id="stock-valuation" className="font-display text-lg font-semibold">估值与基本面快照</h2>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
@@ -102,16 +109,15 @@ export default function StockDetail() {
       </section>
 
       <section className="space-y-3" aria-labelledby="stock-settlement">
-        <h2 id="stock-settlement" className="font-display text-lg font-semibold">历史前瞻追踪结算表现</h2>
+        <h2 id="stock-settlement" className="font-display text-lg font-semibold">{fromOversold ? '网站常规追踪记录' : '历史前瞻追踪结算表现'}</h2>
+        {fromOversold && <p className="text-sm text-muted-foreground">以下是这只股票在常规选股里的历史记录。超跌模拟的成绩在独立账本里计算。</p>}
         {data ? <>
           <div className="grid gap-3 sm:grid-cols-2">{stock.periods.map(period => <SettlementCard key={period.horizon} period={period} />)}</div>
           <p className="text-xs leading-relaxed text-muted-foreground">同一策略、开仓日和持有期取最早冻结名单。胜率按单次净收益大于 0 计算，收益统计仅含已结算且有价格的持仓。{isFiniteNumber(data.protocol?.cost_bps_per_side) && `追踪档案按每边 ${data.protocol.cost_bps_per_side} 基点计费。`}</p>
         </> : <p className="text-sm text-muted-foreground">{tracking.loading ? '正在读取追踪档案…' : '暂无可用追踪档案。'}</p>}
       </section>
 
-      {data && <Suspense fallback={<p role="status" className="py-8 text-sm">载入日K图表…</p>}>
-        <StockCandles key={code} code={code} evaluations={data.evaluations} />
-      </Suspense>}
+      {!fromOversold && chart}
       {security && <>
         <section className="space-y-3">
           <h2 className="text-sm font-semibold">入选原因</h2>

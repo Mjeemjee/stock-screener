@@ -3,8 +3,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from scripts.export_chart_history import export
+from scripts.export_chart_history import cache_forward_charts, export
 from scripts.prepare_public_build import prepare
 from scripts.verify_public_build import verify, verify_candles
 
@@ -42,6 +43,83 @@ class CandleExportTests(unittest.TestCase):
         self.assertEqual(self.read("HK.00700")["bars"], [])
         self.assertEqual((self.data / "tracking.json").read_bytes(), before)
         verify(self.root)
+
+    @patch("builtins.print")
+    def test_active_paper_positions_and_matched_controls_refresh_before_unrelated_gaps(self, _log):
+        track = self.data / "tracking.json"
+        self.write(track, {"securities": {"US.TEST": {}, "US.ORIG": {}, "HK.00700": {"last_seen": "2026-10-23"}}})
+        history = self.data / "history/us.json"
+        self.write(history, {"stocks": [{"code": "US.TEST", "bars": self.rows[:2]},
+                                       {"code": "US.ORIG", "bars": self.rows[:1]}]})
+        path = self.data / "oversold_forward.json"
+        period = {"state": "planned", "exit": 20261123, "portfolio": {"legs": [
+            {"code": "US.TEST"}, {"code": "US.SPY"}, {"code": "US.UNTRACKED"}]},
+            "original": {"legs": [{"code": "US.ORIG"}]}}
+        self.write(path, {"through": 20261023, "accounts": {"S20": {"periods": [period]}}})
+        before = [p.read_bytes() for p in (track, history, path)]
+        self.assertEqual(self.refresh(self.rows), (["US.ORIG"], 1))
+        self.assertEqual(self.refresh(self.rows), (["US.TEST"], 1))
+        self.assertEqual(self.refresh(self.rows), (["HK.00700"], 1))
+        self.assertEqual([p.read_bytes() for p in (track, history, path)], before)
+        self.assertEqual(list(self.cache.glob("*.json")), [])
+        self.assertEqual({p.stem for p in (self.data / "candles").glob("*.json")}, {"US.ORIG","US.TEST","HK.00700"})
+
+    @patch("builtins.print")
+    def test_paper_charts_ignore_closed_and_expired_gaps_and_keep_pending_gaps_visible(self, log):
+        history = self.data / "history/us.json"
+        self.write(history, {"stocks": [{"code": "US.TEST", "bars": self.rows[:1]}]})
+        for state, due, expected in (("closed", 20261023, "HK.00700"), ("missing", 20261023, "HK.00700"),
+                                     ("missing", 20261123, "US.TEST"), ("holding", 20261123, "US.TEST")):
+            period = {"state": state, "exit": due, "portfolio": {"legs": [{"code":"US.TEST"}]},
+                      "original": {"legs":[]}}
+            self.write(self.data / "oversold_forward.json", {"through": 20261023, "accounts": {"S20": {"periods": [period]}}})
+            self.assertEqual(self.refresh([]), ([expected], 0))
+            self.assertEqual(self.read()["bars"], self.rows[:1])
+        self.assertEqual(log.call_count, 2)
+
+    def test_limited_refresh_handles_live_holdings_before_unrelated_old_gap(self):
+        self.write(self.data / "history/us.json", {"stocks":[{"code":"US.TEST","bars":self.rows[:1]}]})
+        self.write(self.data / "history/hk.json", {"stocks":[{"code":"HK.00700","bars":[[20261021,33,36,30,33,100],*self.rows[1:]]}]})
+        period = {"state":"holding", "exit":20261123, "portfolio":{"legs":[{"code":"US.TEST"}]}, "original":{"legs":[]}}
+        self.write(self.data / "oversold_forward.json", {"through":20261023, "accounts":{"S20":{"periods":[period]}}})
+        self.assertEqual(self.refresh(self.rows), (["US.TEST"], 1))
+        self.assertEqual(self.refresh(self.rows), (["HK.00700"], 1))
+
+    def test_reuse_paper_bars_only_for_current_tracked_positions_and_only_in_display_cache(self):
+        period = {"state": "holding", "exit": 20261123, "portfolio": {"legs": [
+            {"code":"US.TEST"}, {"code":"US.SPY"}, {"code":"US.OTHER"}]}, "original":{"legs":[]}}
+        report = {"generated_at": self.now.isoformat(), "through": 20261023, "accounts": {"S20":{"periods":[period]}}}
+        tracked = {"US.TEST", "US.SPY", "US.Z"}
+        def cache(rows):
+            return cache_forward_charts(self.root, report, tracked, {k:rows for k in (*tracked, "US.OTHER")})
+        earlier = [[d,10,12,9,11,100] for d in (20261012,20261013,20261014,20261015,20261016,20261019,20261020)]
+        for invalid in ([], self.rows, earlier+self.rows[:2], [*earlier,*self.rows[:2], [20261023,120,140,110,130,200]], self.rows[::-1]):
+            self.assertEqual(cache(invalid),0)
+        self.assertEqual(cache([*earlier, *self.rows, [20261026,99,120,90,110,5]]),1)
+        self.assertEqual(cache(earlier+self.rows),0)
+        self.assertEqual([f.name for f in (self.root / "chart_prices").iterdir()], ["US.TEST.json"])
+        self.assertEqual(json.loads((self.root / "chart_prices/US.TEST.json").read_bytes())["bars"], earlier+self.rows)
+        self.assertEqual(list(self.cache.glob("*.json")), [])
+
+    @patch("screener.history_fetch.us_bars")
+    @patch("scripts.oversold_inputs.Quotes")
+    def test_paper_chart_prefers_verified_series_and_recovers_from_provider_error(self, feed, fallback):
+        self.write(self.data / "history/us.json", {"stocks": [{"code": "US.TEST", "bars": self.rows[:1]}]})
+        period = {"state":"planned", "exit":20261123, "portfolio":{"legs":[{"code":"US.TEST"}]}, "original":{"legs":[]}}
+        self.write(self.data / "oversold_forward.json", {"through":20261023, "accounts":{"S20":{"periods":[period]}}})
+        earlier = [[d,10,12,9,11,100] for d in (20261012,20261013,20261014,20261015,20261016,20261019,20261020)]
+        feed.return_value.charts = {"US.TEST":earlier+self.rows}
+        args = dict(as_of=self.now, fetch_missing=True, max_fetch=1)
+        export(self.data,self.cache,**args)
+        feed.return_value.load.assert_called_once_with({"US.TEST":{20261023}})
+        fallback.assert_not_called()
+        self.assertEqual(self.read()["bars"], earlier+self.rows)
+        feed.return_value.load.side_effect = TimeoutError()
+        fallback.return_value = self.rows
+        with patch("builtins.print"):
+            export(self.data,self.root/"backup"/"prices",**args)
+        fallback.assert_called_once()
+        self.assertEqual(self.read()["bars"], self.rows)
 
     def test_previous_published_series_survives_rotation_without_entering_tracking(self):
         published = self.root / "published"
