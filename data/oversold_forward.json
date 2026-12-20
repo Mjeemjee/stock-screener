@@ -1,0 +1,1169 @@
+{
+  "schema": 1,
+  "version": "oversold-forward-v1",
+  "definition": "9d2a7fd2d275d5d40946ebba12873fdd9a4934db9578088c77582ade865b0122",
+  "chain": "ec0ff79118b1564fa612ec6016baf4acf1bef83ffffb0a59f91569d72471211e",
+  "generated_at": "2026-12-20T10:32:37.297632+00:00",
+  "through": 20261218,
+  "start": 20261221,
+  "rules": {
+    "version": "oversold-forward-v1",
+    "start": "2026-12-20T09:00:10+00:00",
+    "capital": 10000,
+    "cost_bps": 15,
+    "stress_bps": 30,
+    "calendar": "XNYS",
+    "limit": 10,
+    "base": {
+      "near_low_pct": 12.0,
+      "min_market_val": 10000000000.0,
+      "require_profitable": true
+    },
+    "stability": [
+      5,
+      2,
+      3,
+      10
+    ],
+    "market": [
+      21,
+      3,
+      2
+    ],
+    "risk": [
+      "1.03",
+      "2.04",
+      "2.05",
+      "2.06",
+      "3.01",
+      "4.02",
+      "2.02@-3"
+    ],
+    "max_weight_60": 0.1,
+    "idle_60": "SPY",
+    "idle_20": "cash",
+    "paired_min": 30
+  },
+  "signals": [
+    {
+      "snapshot": "f6f9a9fb953ffdc0ed2ce44b",
+      "payload": "a3fd4830b7e17ee2b423c8e037528cd9df314d6a4d0ee263631659dc9d0f1d66",
+      "version": "ed1bd67192532d280276344c54dbcdf7a81d6551c07f4792a95b78887f00cb93",
+      "frozen_at": "2026-12-20T10:23:26+00:00",
+      "decided_at": "2026-12-20T10:32:37.291762+00:00",
+      "signal": 20261218,
+      "spy_source": "yahoo_adjusted",
+      "entry": 20261221,
+      "base": [
+        "US.NKE",
+        "US.LEN",
+        "US.DHI",
+        "US.L",
+        "US.PUK",
+        "US.MTB",
+        "US.VYLR",
+        "US.BABA",
+        "US.BIDU",
+        "US.SRE"
+      ],
+      "source": "nasdaq_directory",
+      "steady": [
+        "US.SRE",
+        "US.ALLY",
+        "US.PPL",
+        "US.MLI",
+        "US.PNC",
+        "US.FE",
+        "US.SYF",
+        "US.PLD",
+        "US.HBAN",
+        "US.BAC"
+      ],
+      "combo": [],
+      "peak": 20261203,
+      "draw_pct": 1.2741803,
+      "candidate_count": 121,
+      "counts": {
+        "not_steady": 85,
+        "market_above_limit": 36
+      },
+      "missing_quotes": 0,
+      "steady_count": 36,
+      "combo_count": 0,
+      "gaps": [],
+      "digest": "c8c674b3f837af7ad2e14dbfca1abe9745e05d9e64dcabf68ce6db757efeddbf"
+    }
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-20T10:32:37.293787+00:00",
+      "status": "recorded",
+      "id": "f6f9a9fb953ffdc0ed2ce44b",
+      "through": 20261218
+    }
+  ],
+  "closed_hashes": {},
+  "observations": [],
+  "risk": {
+    "SPY": {
+      "missing_days": 0,
+      "observed": 0,
+      "drawdown_pct": null
+    },
+    "B20": {
+      "missing_days": 0,
+      "observed": 0,
+      "drawdown_pct": null
+    },
+    "S20": {
+      "missing_days": 0,
+      "observed": 0,
+      "drawdown_pct": null
+    },
+    "B60": {
+      "missing_days": 0,
+      "observed": 0,
+      "drawdown_pct": null
+    },
+    "SM60": {
+      "missing_days": 0,
+      "observed": 0,
+      "drawdown_pct": null
+    },
+    "B60W": {
+      "missing_days": 0,
+      "observed": 0,
+      "drawdown_pct": null
+    },
+    "SM60W": {
+      "missing_days": 0,
+      "observed": 0,
+      "drawdown_pct": null
+    }
+  },
+  "accounts": {
+    "B20": {
+      "horizon": 20,
+      "wait": 0,
+      "periods": [
+        {
+          "snapshot": "f6f9a9fb953ffdc0ed2ce44b",
+          "entry": 20261221,
+          "exit": 20270121,
+          "eligible": 20270121,
+          "as_of": null,
+          "state": "planned",
+          "portfolio": {
+            "legs": [
+              {
+                "code": "US.NKE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.LEN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.DHI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.L",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PUK",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MTB",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.VYLR",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BABA",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BIDU",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "original": {
+            "legs": [
+              {
+                "code": "US.NKE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.LEN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.DHI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.L",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PUK",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MTB",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.VYLR",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BABA",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BIDU",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "spy_pct": null,
+          "missing": [],
+          "spy_entry": null,
+          "spy_exit": null,
+          "gap_base": null,
+          "gap_spy": null
+        }
+      ],
+      "log": [
+        "planned"
+      ],
+      "normal": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "stress": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "matched": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "completed": 0,
+      "unknown": 0,
+      "beat_original": 0,
+      "beat_spy": 0,
+      "beat_both": 0
+    },
+    "S20": {
+      "horizon": 20,
+      "wait": 0,
+      "periods": [
+        {
+          "snapshot": "f6f9a9fb953ffdc0ed2ce44b",
+          "entry": 20261221,
+          "exit": 20270121,
+          "eligible": 20270121,
+          "as_of": null,
+          "state": "planned",
+          "portfolio": {
+            "legs": [
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.ALLY",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PPL",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MLI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PNC",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.FE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SYF",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PLD",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.HBAN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BAC",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "original": {
+            "legs": [
+              {
+                "code": "US.NKE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.LEN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.DHI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.L",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PUK",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MTB",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.VYLR",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BABA",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BIDU",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "spy_pct": null,
+          "missing": [],
+          "spy_entry": null,
+          "spy_exit": null,
+          "gap_base": null,
+          "gap_spy": null
+        }
+      ],
+      "log": [
+        "planned"
+      ],
+      "normal": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "stress": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "matched": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "completed": 0,
+      "unknown": 0,
+      "beat_original": 0,
+      "beat_spy": 0,
+      "beat_both": 0
+    },
+    "B60": {
+      "horizon": 60,
+      "wait": 0,
+      "periods": [
+        {
+          "snapshot": "f6f9a9fb953ffdc0ed2ce44b",
+          "entry": 20261221,
+          "exit": 20270319,
+          "eligible": 20270319,
+          "as_of": null,
+          "state": "planned",
+          "portfolio": {
+            "legs": [
+              {
+                "code": "US.NKE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.LEN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.DHI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.L",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PUK",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MTB",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.VYLR",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BABA",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BIDU",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "original": {
+            "legs": [
+              {
+                "code": "US.NKE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.LEN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.DHI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.L",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PUK",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MTB",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.VYLR",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BABA",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BIDU",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "spy_pct": null,
+          "missing": [],
+          "spy_entry": null,
+          "spy_exit": null,
+          "gap_base": null,
+          "gap_spy": null
+        }
+      ],
+      "log": [
+        "planned"
+      ],
+      "normal": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "stress": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "matched": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "completed": 0,
+      "unknown": 0,
+      "beat_original": 0,
+      "beat_spy": 0,
+      "beat_both": 0
+    },
+    "SM60": {
+      "horizon": 60,
+      "wait": 0,
+      "periods": [],
+      "log": [
+        "no_signal"
+      ],
+      "normal": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "stress": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "matched": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "completed": 0,
+      "unknown": 0,
+      "beat_original": 0,
+      "beat_spy": 0,
+      "beat_both": 0
+    },
+    "B60W": {
+      "horizon": 60,
+      "wait": 5,
+      "periods": [
+        {
+          "snapshot": "f6f9a9fb953ffdc0ed2ce44b",
+          "entry": 20261221,
+          "exit": 20270319,
+          "eligible": 20270329,
+          "as_of": null,
+          "state": "planned",
+          "portfolio": {
+            "legs": [
+              {
+                "code": "US.NKE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.LEN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.DHI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.L",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PUK",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MTB",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.VYLR",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BABA",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BIDU",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "original": {
+            "legs": [
+              {
+                "code": "US.NKE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.LEN",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.DHI",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.L",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.PUK",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.MTB",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.VYLR",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BABA",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.BIDU",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              },
+              {
+                "code": "US.SRE",
+                "weight_pct": 10.0,
+                "raw_entry": null,
+                "entry": null,
+                "exit": null,
+                "source": null,
+                "gross_pct": null
+              }
+            ],
+            "return_pct": null,
+            "fees": null,
+            "missing": []
+          },
+          "spy_pct": null,
+          "missing": [],
+          "spy_entry": null,
+          "spy_exit": null,
+          "gap_base": null,
+          "gap_spy": null
+        }
+      ],
+      "log": [
+        "planned"
+      ],
+      "normal": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "stress": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "matched": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "completed": 0,
+      "unknown": 0,
+      "beat_original": 0,
+      "beat_spy": 0,
+      "beat_both": 0
+    },
+    "SM60W": {
+      "horizon": 60,
+      "wait": 5,
+      "periods": [],
+      "log": [
+        "no_signal"
+      ],
+      "normal": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "stress": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "matched": {
+        "balance": null,
+        "return_pct": null,
+        "fees": null,
+        "missing": []
+      },
+      "completed": 0,
+      "unknown": 0,
+      "beat_original": 0,
+      "beat_spy": 0,
+      "beat_both": 0
+    }
+  },
+  "spy_pct": null
+}
