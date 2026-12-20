@@ -246,6 +246,7 @@ export default function Validation() {
   const periods = group ? (showAll ? group.periods : group.periods.slice(0, 20)) : []
   return <AppShell title="策略验证" subtitle="看懂期数重叠 · 用真实跟踪记录检查证据">
     <div className="space-y-8">
+      <Link to="/tracking/oversold" className="inline-flex rounded-md border border-primary/20 bg-accent/50 px-4 py-3 text-sm font-medium text-primary hover:underline">超跌模拟跟踪 · 查看每笔到期后才接下一笔的账户 →</Link>
       <OverlapLesson />
       <section aria-labelledby="actual-title" className="space-y-4 border-t pt-7">
         <div className="flex flex-wrap items-start justify-between gap-3">

@@ -1,0 +1,108 @@
+"""Daily stage for the two prospective accounts. Retain the last verified publication on failure."""
+import argparse
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import shutil
+
+from screener.tracking import ARCHIVE_DIR, TRACKING_OUT, read_archives, instant, write_json
+from scripts import oversold_forward as study
+from scripts.oversold_inputs import Quotes
+from scripts.verify_oversold import verify
+
+PREVIOUS = Path(".published/data")
+DATA = TRACKING_OUT.parent
+
+
+def note(message):
+    print(message, flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a",encoding="utf-8") as stream:
+            stream.write(message+"\n\n")
+
+
+def carry(previous=PREVIOUS, data=DATA):
+    old = previous / study.FILE
+    if old.is_file():
+        verify(study.read(old))
+        data.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(old, data / study.FILE)
+        note("沿用上次验过的超跌模拟表，未填入新成绩。")
+
+
+def run(mode, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *,
+        factory=Quotes, clock=lambda:datetime.now(timezone.utc)):
+    records = read_archives(archive)
+    state = study.load_state(archive, previous, records)
+    tracking = study.read(data / "tracking.json")
+    previous_ids = {t["id"] for t in study.read(previous/"tracking.json")["archives"]}
+    through = tracking["settled_through"]["US"]
+    if through != study.closed_at(instant(tracking["generated_at"])) or through > study.closed_at(clock()):
+        raise ValueError("Forward date mismatch")
+    if state["attempts"] and state["attempts"][-1]["through"] > through:
+        raise ValueError("Backward calendar")
+    if mode == "scan":
+        fresh = [r for r in records if r["provenance"] == "prospective" and r["id"] not in previous_ids]
+        if not fresh or fresh[-1]["id"] != tracking["archives"][-1]["id"]:
+            raise ValueError("No new validated source")
+    quotes = factory(through)
+    report = study.update(state,records,previous_ids,mode,quotes,clock,through)
+    verify(report)
+    if (previous / study.FILE).is_file():
+        old = study.read(previous / study.FILE)
+        for key,v in old["accounts"].items():
+            for before,after in zip(v["periods"], report["accounts"][key]["periods"]):
+                if before["state"]=="closed" and before!=after:
+                    raise ValueError("Settled forward period would be revised")
+    write_json(archive/study.STATE,study.seal(state))
+    write_json(data/study.FILE,report)
+    verify(study.read(data/study.FILE))
+    last = report["signals"][-1] if report["signals"] else None
+    warning = report["attempts"][-1]["status"] in ("rejected","stale")
+    if last and mode=="scan":
+        counts = [len(last[k]) if last[k] is not None else "资料待核" for k in ("base","steady","combo")]
+        note(f"美股超跌模拟 · 参考收盘 {last['signal']}，最早开盘 {last['entry']}。"
+             f"完整候选 {last['candidate_count']} 只，原版、企稳、组合分别为 {counts[0]}、{counts[1]}、{counts[2]}。"
+             f" 股票列表来源 {last['source']}。")
+        warning |= any(last[k] is None for k in ("steady","combo"))
+    note(f"本次模拟状态 {report['attempts'][-1]['status']}。累计 {len(state['signals'])} 份真实名单。"
+         f" 已结算的独立价格区间 {len(state['prices'])} 个。正式选股和研究报告未改动。")
+    if warning or any(z["unknown"] for z in report["accounts"].values()):
+        print("::warning::Some forward decisions or price comparisons are unavailable. See the shadow page.")
+    return report
+
+
+def check_feed():
+    # A single read-only filing check when first installing, even if no stock passed the 3% drawdown test.
+    from scripts.oversold_inputs import SEC_MAP, SEC_SUBMISSIONS, verify_filings
+    now = datetime.now(timezone.utc)
+    end = study.closed_at(now)
+    q = Quotes(end, seconds=24)
+    try:
+        data = q._sec(SEC_MAP)
+        ix, sym = data["fields"].index("cik"), data["fields"].index("ticker")
+        cik, = {int(v[ix]) for v in data["data"] if v[sym]=="AAPL"}
+        if cik != 320193 or len(data["data"]) < 4000:
+            raise ValueError("Wrong mapping")
+        doc = q._sec(SEC_SUBMISSIONS.format(cik))
+        days = [study.offset(end, -j) for j in range(20,-1,-1)]
+        flat = {d:(1.,1.) for d in [study.offset(end,-21),*days]}
+        status = verify_filings("AAPL",cik,doc,days,flat,flat)
+        if status not in ("pass","warning_filing"):
+            raise ValueError("Incomplete disclosure data")
+        note("独立数据检查通过。已核对 SEC 代码表、公告格式和披露日期，未将测试股票加入选股。")
+    except Exception as exc:
+        print("::warning::Filing feed verification unavailable:", type(exc).__name__)
+        note("本次 SEC 资料检查未通过。需要风险公告且无法核实时，组合版停止判定。")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode",choices=("scan","settle","failed","carry","probe"))
+    args = parser.parse_args()
+    if args.mode=="carry":
+        carry()
+    elif args.mode=="probe":
+        check_feed()
+    else:
+        run(args.mode)

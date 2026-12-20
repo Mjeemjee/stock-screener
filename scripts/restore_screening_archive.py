@@ -122,6 +122,8 @@ def restore(source, destination):
             target_file.parent.mkdir(parents=True, exist_ok=True)
             if not target_file.exists() or file.parent.name == 'prices':
                 shutil.copy2(file, target_file)
+    from scripts.oversold_forward import preserve
+    preserve(source, destination)
     return len(read_archives(destination))
 
 

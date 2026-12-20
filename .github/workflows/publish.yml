@@ -45,9 +45,16 @@ jobs:
           restored_archive=$(mktemp -d)
           gh run download "$archive_run_id" --name screening-archive --dir "$restored_archive"
           python scripts/restore_screening_archive.py "$restored_archive" data/screening_archive
+      - name: Retain verified paper portfolios and independent research publication
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .published
+          persist-credentials: false
       - name: Reuse published market data and update laboratory
         run: |
           python scripts/fetch_public_data.py
+          python -m scripts.site_oversold carry
           python -m screener.research_lab --report-only
           python -m screener.factor_research ${{ inputs.run_research && '--fetch-missing' || '' }}
       - name: Verify DeepSeek connection and publish proposal status
@@ -77,6 +84,9 @@ jobs:
           npm install --no-audit --no-fund
           node --test src/lib/*.test.cjs
           npm run build
+          test -s ../.published/research-progress/progress.json
+          rsync -a --delete ../.published/research-progress/ dist/research-progress/
+          diff -qr ../.published/research-progress/ dist/research-progress/
           python ../scripts/verify_public_build.py dist
       - uses: peaceiris/actions-gh-pages@v4
         with:

@@ -69,7 +69,7 @@ jobs:
         id: scan
         if: ${{ !inputs.settlement_only }}
         continue-on-error: true
-        run: python -m screener.cloud_engine --site-only
+        run: python -m scripts.site_scan
 
       - name: 按需恢复行情池，不生成策略或选股档案
         if: inputs.settlement_only && inputs.refresh_history
@@ -83,6 +83,31 @@ jobs:
 
       - name: 验证完整归档与公开追踪一致
         run: python scripts/verify_tracking_delivery.py
+
+      - name: 用真实名单单独记录超跌模拟，不修改选股
+        id: forward
+        continue-on-error: true
+        timeout-minutes: 9
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          MODE: ${{ steps.scan.outcome == 'success' && 'scan' || (inputs.settlement_only && 'settle' || 'failed') }}
+        run: |
+          python -m unittest scripts.test_oversold_forward
+          python -m scripts.site_oversold "$MODE"
+
+      - name: 模拟失败时沿用已发布成绩，保留原站结算
+        if: steps.forward.outcome == 'failure'
+        run: |
+          echo "::warning::Forward study unavailable. No new paper result."
+          python -m scripts.site_oversold carry
+
+      - name: 手动试跑时检查公告数据可用性
+        if: github.event_name == 'workflow_dispatch' && !inputs.settlement_only
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python -m scripts.site_oversold probe
 
       - name: 导出跟踪股票日K（仅展示）
         run: |

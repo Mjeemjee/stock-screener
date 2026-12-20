@@ -4,9 +4,11 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 
 
 PUBLIC_DATA = {
+    "oversold_forward.json",
     "screener_results.json", "tracking.json", "lab.json", "research.json", "long_research.json", "history/hk.json",
     "history/us.json", "history/index.json", "history/etf.json",
 }
@@ -67,6 +69,16 @@ def verify(directory):
         if not isinstance(payload, dict):
             raise ValueError(f"Expected a JSON object: {name}")
     tracked = json.loads((data / "tracking.json").read_text(encoding="utf-8-sig")).get("securities", {})
+    if "oversold_forward.json" in actual:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.verify_oversold import verify as verify_forward
+        report = data / "oversold_forward.json"
+        if report.is_symlink():
+            raise ValueError("Unexpected linked file")
+        try:
+            verify_forward(json.loads(report.read_text(encoding="utf-8")))
+        except (TypeError, IndexError, KeyError, AttributeError) as exc:
+            raise ValueError("Malformed prospective comparison") from exc
     for name in actual:
         if CANDLE_FILE.fullmatch(name):
             file = data / name

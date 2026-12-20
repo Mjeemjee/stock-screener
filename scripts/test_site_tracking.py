@@ -90,7 +90,8 @@ class WebsiteSettlement(TestCase):
 
     def test_daily_no_research_commands_or_keys(self):
         workflow = (Path(__file__).resolve().parents[1]/".github/workflows/daily.yml").read_text(encoding="utf8")
-        self.assertIn("screener.cloud_engine --site-only", workflow)
+        self.assertIn("python -m scripts.site_scan", workflow)
+        self.assertIn("python -m scripts.site_oversold", workflow)
         self.assertIn("scripts.site_tracking", workflow)
         self.assertNotRegex(workflow, "DEEPSEEK|screener[.](factor_research|long_horizon|research_lab|deepseek_research)")
 
