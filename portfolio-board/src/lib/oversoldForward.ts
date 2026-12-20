@@ -30,7 +30,7 @@ export type Leg = {
   gross_pct: Amount; source: 'yahoo_adjusted' | 'tencent_qfq' | null
 }
 type Trade = { return_pct: Amount; fees: Amount; legs: Leg[]; missing: string[] }
-type Account = Omit<Trade, 'legs'> & { balance: Amount }
+type Account = Omit<Trade, 'legs'> & { balance: Amount; paid_fees?: number; estimated_sale_fee?: number }
 export type Period = {
   snapshot: string; entry: number; exit: number; eligible: number; state: 'planned' | 'holding' | 'closed' | 'missing'
   as_of: Amount; portfolio: Trade; original: Trade; spy_pct: Amount; spy_entry: Amount; spy_exit: Amount
@@ -46,6 +46,7 @@ export type Study = {
   signals: Signal[]; attempts: { at: string; status: Attempt; through: number }[]
   rules: { cost_bps: number; stress_bps: number; capital: number; paired_min: number }
   accounts: Record<Key, Book>; spy_pct: Amount
+  index_prices?: { entry: number; mark: number; source: 'yahoo_adjusted' | 'tencent_qfq' }
   observations: ({ day: number } & Record<Key | 'SPY', Amount>)[]
   risk: Record<Key | 'SPY', { drawdown_pct: Amount; observed: number; missing_days: number }>
 }
@@ -75,6 +76,9 @@ export function isStudy(value: unknown): value is Study {
         r.rules.paired_min !== 30 || !date(r.through) || !amount(r.spy_pct) ||
         !Array.isArray(r.attempts) || !r.attempts.every(a => stamp(a.at) && known(a.status, attempts) && date(a.through)) ||
         !Array.isArray(r.signals) || r.start !== (r.signals[0]?.entry ?? null) || !Array.isArray(r.observations)) return false
+    if (r.spy_pct !== null && (!r.index_prices || !Number.isFinite(r.index_prices.entry) ||
+      r.index_prices.entry <= 0 || !Number.isFinite(r.index_prices.mark) || r.index_prices.mark <= 0 ||
+      !['yahoo_adjusted', 'tencent_qfq'].includes(r.index_prices.source))) return false
     const ids = new Set(r.signals.map(s => s.snapshot))
     if (ids.size !== r.signals.length || !r.signals.every(s => /^[a-f0-9]{24}$/.test(s.snapshot) &&
         date(s.signal) && date(s.entry) && s.entry > s.signal && stamp(s.decided_at) && stamp(s.frozen_at) &&
@@ -94,7 +98,8 @@ export function isStudy(value: unknown): value is Study {
       return b.horizon === (key.endsWith('20') ? 20 : 60) && b.wait === (key.endsWith('W') ? 5 : 0) &&
         Array.isArray(b.log) && b.log.length === r.signals.length && b.log.every(x => known(x, reasons)) &&
         counts(b.completed, b.unknown, b.beat_original, b.beat_spy, b.beat_both) &&
-        [b.normal, b.stress, b.matched].every(a => money(a) && amount(a.balance)) &&
+        [b.normal, b.stress, b.matched].every(a => money(a) && amount(a.balance) &&
+          (a.balance === null || (Number.isFinite(a.paid_fees) && Number.isFinite(a.estimated_sale_fee)))) &&
         Array.isArray(b.periods) && b.completed === b.periods.filter(p => p.state === 'closed').length &&
         b.unknown === b.periods.filter(p => p.state === 'missing').length &&
         b.periods.length === b.log.filter(x => x === 'planned').length &&

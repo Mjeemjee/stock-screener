@@ -45,13 +45,20 @@ def verify(value):
     from screener.tracking import instant
 
     fields(value, "schema version definition chain generated_at through start rules signals attempts closed_hashes "
-                  "accounts spy_pct observations risk")
+                  "accounts spy_pct observations risk" + (" index_prices" if value["spy_pct"] is not None else ""))
     require(value["schema"]==1 and value["version"]==VERSION and value["rules"]==RULES and value["definition"]==sha(RULES))
     digest(value["chain"])
     timestamp(value["generated_at"])
     date_id(value["through"])
     date_id(value["start"], True)
     number(value["spy_pct"])
+    if value["spy_pct"] is not None:
+        prices = value["index_prices"]
+        fields(prices, "entry mark source")
+        for item in ("entry","mark"):
+            number(prices[item],True)
+            require(prices[item]>0)
+        require(prices["source"] in PRICE_SOURCES and abs(100*(prices["mark"]/prices["entry"]-1)-value["spy_pct"])<.0005)
     allowed = {"not_steady","market_above_limit","relative_move","warning_filing","no_issuer",
                "no_us_report","earnings_drop","pass","missing_spy","missing_quote","filing_unknown"}
     events = value["signals"]
@@ -115,13 +122,17 @@ def verify(value):
         require(book["horizon"]==h and book["wait"]==w and book["log"]==plan[key]["log"])
         for name in ("normal","stress","matched"):
             obj = book[name]
-            fields(obj, "balance return_pct fees missing")
+            fields(obj, "balance return_pct fees missing"+(" paid_fees estimated_sale_fee" if obj["balance"] is not None else ""))
             codes(obj["missing"])
             for k in ("balance","return_pct","fees"):
                 number(obj[k])
             if obj["missing"]:
                 require(obj["return_pct"] is None and obj["balance"] is None)
             if obj["balance"] is not None:
+                for item in ("fees","paid_fees","estimated_sale_fee"):
+                    number(obj[item],True)
+                    require(obj[item]>=0)
+                require(abs(obj["fees"]-obj["paid_fees"]-obj["estimated_sale_fee"])<.000003)
                 require(abs(obj["balance"]/100-100-obj["return_pct"])<.00002)
         periods = book["periods"]
         require(type(periods) is list)

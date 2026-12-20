@@ -31,7 +31,8 @@ def carry(previous=PREVIOUS, data=DATA):
 
 
 def run(mode, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *,
-        factory=Quotes, clock=lambda:datetime.now(timezone.utc)):
+        factory=lambda through:Quotes(through,seconds=380,use_public_copy=True),
+        clock=lambda:datetime.now(timezone.utc)):
     records = read_archives(archive)
     state = study.load_state(archive, previous, records)
     tracking = study.read(data / "tracking.json")
@@ -73,27 +74,25 @@ def run(mode, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *,
 
 
 def check_feed():
-    # A single read-only filing check when first installing, even if no stock passed the 3% drawdown test.
-    from scripts.oversold_inputs import SEC_MAP, SEC_SUBMISSIONS, verify_filings
+    # Exercise the exact production data path without placing test tickers in the ledger.
     now = datetime.now(timezone.utc)
     end = study.closed_at(now)
-    q = Quotes(end, seconds=24)
+    q = Quotes(end, seconds=240, use_public_copy=True)
     try:
-        data = q._sec(SEC_MAP)
-        ix, sym = data["fields"].index("cik"), data["fields"].index("ticker")
-        cik, = {int(v[ix]) for v in data["data"] if v[sym]=="AAPL"}
-        if cik != 320193 or len(data["data"]) < 4000:
-            raise ValueError("Wrong mapping")
-        doc = q._sec(SEC_SUBMISSIONS.format(cik))
         days = [study.offset(end, -j) for j in range(20,-1,-1)]
         flat = {d:(1.,1.) for d in [study.offset(end,-21),*days]}
-        status = verify_filings("AAPL",cik,doc,days,flat,flat)
-        if status not in ("pass","warning_filing"):
-            raise ValueError("Incomplete disclosure data")
-        note("独立数据检查通过。已核对 SEC 代码表、公告格式和披露日期，未将测试股票加入选股。")
+        for code,expected in (("US.AAPL","0000320193"),("US.GOOG","0001652044")):
+            status = q.filing(code,days,flat,flat)
+            evidence = q.filing_evidence.get(code,{})
+            if status not in ("pass","warning_filing") or evidence.get("cik")!=expected:
+                raise ValueError("Incomplete disclosure data")
+            print("Disclosure check", code, status, evidence["source"], evidence.get("coverage","direct"))
+        note("公告数据检查通过。已独立核对公司代码、定期财报和近期公告，未将测试股票加入选股。")
+        return True
     except Exception as exc:
         print("::warning::Filing feed verification unavailable:", type(exc).__name__)
-        note("本次 SEC 资料检查未通过。需要风险公告且无法核实时，组合版停止判定。")
+        note("本次公告数据检查未通过。需要风险公告且无法核实时，组合版停止判定。")
+        return False
 
 
 if __name__ == "__main__":
@@ -103,6 +102,6 @@ if __name__ == "__main__":
     if args.mode=="carry":
         carry()
     elif args.mode=="probe":
-        check_feed()
+        raise SystemExit(0 if check_feed() else 1)
     else:
         run(args.mode)

@@ -182,6 +182,10 @@ def decide(record, quotes, moment):
     data = [(code, *quotes.series.get(code, (None, {}))) for code in codes]
     ref, index = quotes.series.get(SPY, (None, {}))
     result = classify(days, data, index, quotes.filing)
+    for row in result["evidence"]:
+        trace = getattr(quotes, "filing_evidence", {}).get(row["code"])
+        if trace:
+            row["filing"] = trace
     # No selection based on a future day's close, even when a job crosses a session boundary.
     decision = moment()
     require(frozen <= decision and source_clock(record) <= decision, "Decision would precede a source")
@@ -331,8 +335,8 @@ def trading(allocation, capped, start, last, prices, fee, matched=False):
         return dict(balance=None, return_pct=None, fees=None, missing=[])
     balance = RULES["capital"]
     s, p, friction, first = balance, 0., 0., True
-    missing = []
-    for a,b,names,_ in paths(allocation,capped,start,last,matched):
+    missing, estimate = [], 0.
+    for a,b,names,expired in paths(allocation,capped,start,last,matched):
         weight = len(names) / 10 if capped else 1.
         stock = [prices.get(ref_key(code,a,b)) for code in names]
         spy = prices.get(ref_key(SPY,a,b))
@@ -347,17 +351,22 @@ def trading(allocation, capped, start, last, prices, fee, matched=False):
             s = after * sum(r["ratio"] for r in stock) / 10
             p = after * (1-weight) * spy["ratio"] if weight < 1 else 0.
             friction += cost
+            # At expiry the stock sale belongs to the round. Selling retained
+            # SPY is only an estimate for the as-if-liquidated display.
+            estimate = (p if expired and names else s+p) * fee
         else:
             cash = balance / (1+fee)
             before = cash * sum(r["ratio"] for r in stock) / len(names)
             balance = before * (1-fee)
             friction += (cash + before)*fee
+            estimate = 0. if expired else before*fee
     if missing:
         return dict(balance=None, return_pct=None, fees=None, missing=sorted(set(missing)))
     if capped:
         balance = (s+p)*(1-fee)
         friction += (s+p)*fee
-    return dict(balance=money(balance), return_pct=net(balance/RULES["capital"]), fees=money(friction), missing=[])
+    return dict(balance=money(balance), return_pct=net(balance/RULES["capital"]), fees=money(friction),
+                paid_fees=money(friction-estimate), estimated_sale_fee=money(estimate), missing=[])
 
 
 def single(names, cap, a, b, prices, openings, fee):
@@ -436,7 +445,10 @@ def overview(books, state, start, through, prices):
                              beat_spy=sum(r["gap_spy"] > 0 for r in settled),
                              beat_both=sum(min(r["gap_base"], r["gap_spy"]) > 0 for r in settled))
     spy = prices.get(ref_key(SPY,start,through))
-    return dict(accounts=accounts, spy_pct=net(spy["ratio"]) if spy else None)
+    result = dict(accounts=accounts, spy_pct=net(spy["ratio"]) if spy else None)
+    if spy:
+        result["index_prices"] = dict(entry=money(spy["entry"]),mark=money(spy["exit"]),source=spy["source"])
+    return result
 
 
 def visible(signal):

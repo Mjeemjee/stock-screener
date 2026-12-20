@@ -142,7 +142,7 @@ def verify_filings(ticker, cik, doc, days, stock, spy):
 class Quotes:
     """Bounded reads, no broker credentials, no API keys, no provider fallback to raw prices."""
 
-    def __init__(self, through, get=requests.get, seconds=300):
+    def __init__(self, through, get=requests.get, seconds=300, *, use_public_copy=False):
         self.through = through
         self.stop = time.monotonic() + seconds
         self.get = get
@@ -152,6 +152,9 @@ class Quotes:
         self.names = {}
         self.series = {}
         self.issuers = None
+        self.use_public_copy = use_public_copy
+        self.public_copy = None
+        self.filing_evidence = {}
 
     def _request(self, family, url, *, headers, params=None, content=False):
         delay = {"sec": .6, "yahoo": .30, "tx": .18}[family]
@@ -236,8 +239,36 @@ class Quotes:
         return self._request("sec", url, headers={"User-Agent": contact, "Accept": "application/json"})
 
     def filing(self, code, days, stock, spy):
+        ticker = code[3:].replace(".", "-")
+        if not self.use_public_copy or os.environ.get("SEC_USER_AGENT","").strip():
+            direct = self._direct(ticker, days, stock, spy)
+            if not self.use_public_copy or direct not in ("no_issuer","filing_unknown"):
+                if direct not in ("no_issuer","filing_unknown"):
+                    self.filing_evidence[code] = {"source":"sec", "cik":str(next(iter(self.issuers[ticker]))).zfill(10)}
+                return direct
+        # A valid published copy can provide positive evidence. An absent report
+        # in a quarterly release can never establish that the filer is ineligible.
+        if self.public_copy is False:
+            return "filing_unknown"
+        if self.public_copy is None:
+            try:
+                from scripts.oversold_disclosures import PublicFilings
+                self.public_copy = PublicFilings(days, self.stop)
+                print("Public filing releases",self.public_copy.revisions,flush=True)
+            except Exception as exc:
+                self.public_copy = False
+                print("::warning::No complete disclosure release:",type(exc).__name__)
+                return "filing_unknown"
         try:
-            ticker = code[3:].replace(".", "-")
+            official = self.issuers.get(ticker) if self.issuers else None
+            answer,evidence = self.public_copy.check(code, days, stock, spy, official)
+            self.filing_evidence[code] = evidence
+            return answer
+        except (KeyError, IndexError, ValueError, TypeError, AttributeError):
+            return "filing_unknown"
+
+    def _direct(self, ticker, days, stock, spy):
+        try:
             if self.issuers is None:
                 data = self._sec(SEC_MAP)
                 ix, sym = data["fields"].index("cik"), data["fields"].index("ticker")

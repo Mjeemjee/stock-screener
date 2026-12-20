@@ -33,6 +33,9 @@
   color: var(--copy);
 }
 .of-head .of-tag { color: var(--teal); font-size: 13px; font-weight: 700; }
+.of-dates { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.of-origin { color: var(--copy); font-size: 13px; margin: -6px 0 15px; }
+.of-history details p a { min-height: 0; display: inline; text-decoration: underline; text-underline-offset: 3px; }
 .of-clock { text-align: right; font-size: 12px; }
 .of-clock b { display: block; font: 600 17px/1.6 Consolas, monospace; }
 .of-clock span { display: block; }
@@ -104,6 +107,8 @@
 .of-page .of-warn { padding: 10px 14px; margin: 12px 0; color: var(--loss); background: white; border-left: 3px solid currentColor; }
 @media(max-width: 840px) {
   .of-lanes,.of-grid,.of-flow { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .of-ledger { scroll-margin-top: 128px; }
+  .of-dates { font-size: 13px; }
   .of-head { padding-bottom: 16px; }
   .of-clock { text-align: left; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
   .of-clock b { font-size: 14px; }

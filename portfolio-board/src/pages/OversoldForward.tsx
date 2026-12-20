@@ -174,16 +174,18 @@ function Balances({ r, id, baseline }: { r: Study; id: Candidate; baseline: Book
       : '从 ' + day(r.start) + ' 到 ' + day(r.through) + '，按开盘价估算全部卖出，含未到期持仓和空档。'}
       每个账户单独计算，金额单位为美元。</p>
     <div className="of-scroll" role="region" aria-label="各账户累计表现" tabIndex={0}>
-      <table><thead><tr><th>账户</th><th>余额</th><th>累计收益</th><th>累计费用</th><th>已观察最大回撤</th></tr></thead><tbody>
+      <table><thead><tr><th>账户</th><th>估算余额</th><th>累计收益</th><th>已扣费用</th><th>预计卖出费</th><th>已观察最大回撤</th></tr></thead><tbody>
         {lines.map(([name, a, key]) => <tr key={name}><th scope="row">{name}</th>
-          <td>{cash(a.balance)}</td><td><Gain value={a.return_pct} /></td><td>{cash(a.fees)}</td>
+          <td>{cash(a.balance)}</td><td><Gain value={a.return_pct} /></td><td>{cash(a.paid_fees ?? null)}</td><td>{cash(a.estimated_sale_fee ?? null)}</td>
           <td>{key ? signed(r.risk[key].drawdown_pct) : '—'}</td></tr>)}
         <tr><th>持有 SPY</th><td>{cash(r.spy_pct === null ? null : r.rules.capital * (1 + r.spy_pct / 100))}</td>
-          <td><Gain value={r.spy_pct} /></td><td>不扣费</td><td>{signed(r.risk.SPY.drawdown_pct)}</td></tr>
+          <td><Gain value={r.spy_pct} /></td><td>不扣费</td><td>不扣费</td><td>{signed(r.risk.SPY.drawdown_pct)}</td></tr>
       </tbody></table>
     </div>
     {started && (missing.length > 0 || r.spy_pct === null) && <p className="of-warn">缺少 {[...new Set([...missing, ...(r.spy_pct === null ? ['US.SPY'] : [])])].map(code).join('、')} 的价格，相关数字留空。</p>}
     {started && <p className="of-note">新版相对同日原版 <Gain value={relative(normal, b.matched.return_pct)} points />，相对 SPY <Gain value={relative(normal, r.spy_pct)} points />。1 点就是 1 个百分点。</p>}
+    {r.index_prices && <p className="of-note">SPY 复权开盘价　{day(r.start)} 为 {px(r.index_prices.entry)} 美元，{day(r.through)} 为 {px(r.index_prices.mark)} 美元。数据来自 {r.index_prices.source === 'yahoo_adjusted' ? 'Yahoo' : '腾讯'}。</p>}
+    <p className="of-note">估算余额已减去预计卖出费。预估金额随价格变化，只有真正模拟卖出时才记入已扣费用。</p>
     <p className="of-note">同日原版只替换名单，买入日、卖出日、只数和初始比例相同。自行轮换的原版按自己的名单接续，已经完整到期 {baseline.completed} 期。</p>
     <p className="of-note">模拟买卖每边扣 {(r.rules.cost_bps / 100).toFixed(2)}%，费用翻倍时每边扣 {(r.rules.stress_bps / 100).toFixed(2)}%。{id !== 'S20' && '连续持有的 SPY 只对增减部分收费。'}大盘对照使用含分红的 SPY，不另扣交易费。</p>
     <p className="of-note">回撤是从此前最高余额跌下来的幅度。只用网站实际记录的开盘估值，可能低估中途跌幅。新版记录 {r.risk[id].observed} 天，缺 {r.risk[id].missing_days} 天。原版缺 {r.risk[v.base].missing_days} 天，SPY 缺 {r.risk.SPY.missing_days} 天。</p>
@@ -220,6 +222,10 @@ function History({ r }: { r: Study }) {
     <details><summary>查看筛选依据和这份名单的编号</summary>
       <p>SPY 近 21 日收盘高点日期为 {day(s.peak)}，回落 {s.draw_pct === null ? '未知' : s.draw_pct.toFixed(2) + '%'}。原版名单锁定于香港时间 {when(s.frozen_at)}，两套规则确认于 {when(s.decided_at)}。</p>
       <p>原版从靠近一年低点、满足市值和盈利条件的美股中筛选。组合还要求近期有可用的美国季报或年报，排除指定风险公告，以及业绩公告附近单日落后大盘至少 3 个百分点的股票。</p>
+      <p>公告核查使用 SEC 披露数据。公开副本由 ZipLime 整理，分别核对
+        <a href="https://huggingface.co/datasets/ZipLime/security-master">公司编号</a>、
+        <a href="https://huggingface.co/datasets/ZipLime/company-fundamentals">定期财报</a>和
+        <a href="https://huggingface.co/datasets/ZipLime/sec-8k-events">近期公告</a>。资料有发布时差，无法核实时会标出缺口。</p>
       <p>缺股价 {s.missing_quotes} 只，缺 SPY 行情影响 {s.counts.missing_spy ?? 0} 只，无法核实发行人或公告 {(s.counts.no_issuer ?? 0) + (s.counts.filing_unknown ?? 0)} 只，风险公告或业绩跌幅触发 {(s.counts.warning_filing ?? 0) + (s.counts.earnings_drop ?? 0)} 只。</p>
       <p>档案编号 <code>{s.snapshot}</code></p>
     </details>
@@ -241,10 +247,11 @@ function Dashboard({ r }: { r: Study }) {
       <div><p className="of-tag">美股 · 仅模拟 · 每个账户单独计时</p>
         <h2>{!s ? '等待第一份新名单' : waiting ? '名单已锁定，等待下次开盘' :
           !r.accounts.S20.completed && !r.accounts.SM60.completed ? '跟踪中，尚无完整到期对照' : '按到期成绩比较两套策略'}</h2>
-        <p>{r.signals.length} 份新名单　{r.start && '起算日 ' + day(r.start) + '　'}已核对到 {day(r.through)} 收盘</p>
+        <p className="of-dates"><span>{r.signals.length} 份新名单</span>{r.start && <span>起算日 {day(r.start)}</span>}<span>已核对到 {day(r.through)} 收盘</span></p>
       </div>
       <div className="of-clock"><b>{when(r.generated_at)}</b><span>最近更新 · 香港时间</span></div>
     </div>
+    {s?.source === 'nasdaq_directory' && <p className="of-origin">这份名单使用 Nasdaq 备用交易目录，覆盖范围较主表小。比较本期成绩时，两边使用同一批股票。</p>}
     <div className="of-lanes"><Allocation r={r} id="S20" onSelect={() => selectBook('S20')} />
       <Allocation r={r} id="SM60" onSelect={() => selectBook('SM60')} /></div>
     <p className="of-hint">每格代表起始资金的 10%。两套策略都用网站实际选出的新名单，交易日按美东日期显示。60 日组合另记到期后多等 5 个交易日的对照。</p>

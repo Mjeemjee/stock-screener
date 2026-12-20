@@ -264,9 +264,14 @@ class Accounting(unittest.TestCase):
                 self.assertAlmostEqual(row["normal"]["balance"],expected,5)
                 for name in ("normal","stress","matched"):
                     self.assertAlmostEqual(row[name]["balance"]+row[name]["fees"],10000.,places=4)
+                    self.assertAlmostEqual(row[name]["paid_fees"]+row[name]["estimated_sale_fee"],
+                                           row[name]["fees"],places=5)
                 if key!="S20":
                     self.assertLess(row["stress"]["balance"],row["normal"]["balance"])
             self.assertEqual(accounts["SM60"]["periods"],[])
+            self.assertAlmostEqual(accounts["SM60"]["normal"]["paid_fees"],10000*.0015/1.0015,places=5)
+            self.assertAlmostEqual(accounts["SM60"]["normal"]["estimated_sale_fee"],10000*.0015/1.0015,places=5)
+            self.assertEqual(accounts["B20"]["normal"]["estimated_sale_fee"]==0,n>=20)
 
     def test_one_bad_price_cannot_be_dropped_and_measured_against_smaller_basket(self):
         plan=f.schedules([signal()])
@@ -291,6 +296,7 @@ class Accounting(unittest.TestCase):
         r=f.overview(plan,f.empty(),self.a,b,prices)["accounts"]["SM60"]
         v=r["periods"][0]
         self.assertEqual((r["completed"],r["beat_original"],r["beat_spy"],r["beat_both"]),(1,1,1,1))
+        self.assertAlmostEqual(r["normal"]["estimated_sale_fee"],10000*.9*1.06*.0015/1.0015,5)
         self.assertEqual([x["weight_pct"]for x in v["portfolio"]["legs"]],[10.,90.])
         self.assertEqual([x["code"]for x in v["original"]["legs"]],["US.T00",f.SPY])
         self.assertAlmostEqual(r["normal"]["balance"],10000*1.075*.9985/1.0015,5)
@@ -532,6 +538,85 @@ class Providers(unittest.TestCase):
             main.assert_called_once_with(site_only=True)
         self.assertIs(site_scan.engine.fetch_tx_snapshots,original)
         self.assertIs(site_scan.engine.fetch_us_universe,old)
+
+
+class PublicDisclosures(unittest.TestCase):
+    def setUp(self):
+        from scripts import oversold_disclosures as m
+        self.mod=m
+        self.days,self.stock,self.spy=bars()
+        f=m.PublicFilings.__new__(m.PublicFilings)
+        f.days=tuple(self.days)
+        f.lookup={"ALT":{"0000123456"}}
+        f.reports={"0000123456":[("a",dict(form="10-Q",filed_date=session(20260805).date(),
+                                            accepted_at=session(20260805),period_end=session(20260630).date()))]}
+        f.events={}
+        f.revisions={"events":"e"*40}
+        f.disclosure_through="2026-12-18T03:04:05+00:00"
+        self.reader=f
+
+    def test_issuer_periodic_and_event_checks_on_public_copy(self):
+        def answer():return self.reader.check("US.ALT",self.days,self.stock,self.spy)
+        first,e=answer()
+        self.assertEqual((first,e["cik"],e["filings"]),("pass","0000123456",["a"]))
+        self.reader.events={"0000123456":[("z",dict(form="8-K/A",filing_date=session(20261216).date(),
+                                              accepted_at=session(20261216),items_raw="4.02,9.01"))]}
+        self.assertEqual(answer()[0],"warning_filing")
+        self.reader.reports={}
+        self.reader.events={}
+        self.assertEqual(answer()[0],"filing_unknown")
+        self.reader.lookup["ALT"].add("0000123457")
+        with self.assertRaises(ValueError):answer()
+
+    def test_conflicting_or_missing_issuer_does_not_become_pass(self):
+        with self.assertRaises(ValueError):
+            self.reader.check("US.ALT",self.days,self.stock,self.spy,{12345})
+        q=feeds.Quotes(20261218,get=Mock(side_effect=AssertionError),use_public_copy=True)
+        q.public_copy=self.reader
+        with patch.dict("os.environ",{"SEC_USER_AGENT":""}):
+            self.assertEqual(q.filing("US.ALT",self.days,self.stock,self.spy),"pass")
+            self.assertEqual(q.filing("US.BAD",self.days,self.stock,self.spy),"filing_unknown")
+            self.assertEqual(q.filing_evidence["US.ALT"]["source"],"public_edgar_copy")
+
+    def test_generation_limits_and_stale_disclosures(self):
+        m=self.mod
+        data={"quality_ok":True,"generated_at":"2026-12-19T09:15:00Z",
+              "coverage":{"max_knowledge":"2026-12-19T01:12:23Z","min_knowledge":"2004-01-01T12:00:00Z",
+                          "max_observation":"2026-12-14"}}
+        for key in m.DATASETS:m.validate_publication(key,data,self.days,MON)
+        for key,field,bad in ((m.EVENTS,"max_knowledge","2026-12-16T23:00:00Z"),
+                              (m.EVENTS,"min_knowledge","2026-12-14T12:00:00Z"),
+                              (m.SYMBOLS,"max_observation","2026-10-15"),
+                              (m.COMPANY,"max_knowledge","2024-12-09T12:00:00Z")):
+            changed=deepcopy(data)
+            changed["coverage"][field]=bad
+            with self.assertRaises(ValueError):m.validate_publication(key,changed,self.days,MON)
+        with self.assertRaises(ValueError):m.validate_publication(m.EVENTS,{**data,"quality_ok":False},self.days,MON)
+        with self.assertRaises(ValueError):m.validate_publication(m.EVENTS,data,self.days,session(20261217))
+
+    def test_broken_release_stops_after_one_attempt(self):
+        q=feeds.Quotes(20261218,get=Mock(side_effect=AssertionError),use_public_copy=True)
+        with patch.dict("os.environ",{"SEC_USER_AGENT":""}),patch("builtins.print"), \
+                patch.object(self.mod,"PublicFilings",side_effect=TimeoutError) as reader:
+            for code in ("US.ALT","US.DEF"):
+                self.assertEqual(q.filing(code,self.days,self.stock,self.spy),"filing_unknown")
+            reader.assert_called_once()
+        self.assertEqual(q.filing_evidence,{})
+
+    def test_co_registrants_and_partial_files(self):
+        self.assertEqual(self.mod.filers(dict(cik="345",co_registrant_ciks="0000000345,0000000012 88")),
+                         {"0000000345","0000000012","0000000088"})
+        with self.assertRaises(ValueError):self.mod.filers(dict(cik="345",co_registrant_ciks="unknown"))
+        import json
+        m=self.mod
+        sample={"id":"ZipLime/"+m.EVENTS,"_id":m.DATASETS[m.EVENTS],"private":False,"gated":False,
+                "sha":"b"*40,"cardData":{"license":"apache-2.0"},
+                "siblings":[{"rfilename":"data/filings/part-00000.parquet"},{"rfilename":"data/filings/part-00001.parquet"}]}
+        meta={"quality_ok":True,"generated_at":"2026-12-19T09:15:00Z",
+              "coverage":{"max_knowledge":"2026-12-19T01:12:23Z","min_knowledge":"2004-01-01T12:00:00Z"}}
+        seen=[dict(type="file",size=234,path="data/filings/part-00000.parquet",lfs=dict(oid="3"*64,size=234))]
+        get=Mock(side_effect=[json.dumps(d)for d in (sample,meta,seen)])
+        with self.assertRaises(ValueError):m.Snapshot(m.EVENTS,"filings",self.days,MON,get)
 
 
 if __name__=="__main__":
