@@ -2,9 +2,9 @@
   "schema": 1,
   "version": "oversold-forward-v1",
   "definition": "9d2a7fd2d275d5d40946ebba12873fdd9a4934db9578088c77582ade865b0122",
-  "chain": "ec0ff79118b1564fa612ec6016baf4acf1bef83ffffb0a59f91569d72471211e",
-  "generated_at": "2026-12-20T11:35:37.789575+00:00",
-  "through": 20261218,
+  "chain": "7c929b4957368a85e2aa2000d1fd47fcaeacb46af8f6458d49602bab8802859c",
+  "generated_at": "2026-12-21T21:59:32.271717+00:00",
+  "through": 20261221,
   "start": 20261221,
   "rules": {
     "version": "oversold-forward-v1",
@@ -92,6 +92,54 @@
       "combo_count": 0,
       "gaps": [],
       "digest": "c8c674b3f837af7ad2e14dbfca1abe9745e05d9e64dcabf68ce6db757efeddbf"
+    },
+    {
+      "snapshot": "a34aba96b30b2bed3b1ebefe",
+      "payload": "27c6f9ae966a52cae22197ff2df7d02a7413cd26135732e9e2c393a966ab6419",
+      "version": "ed1bd67192532d280276344c54dbcdf7a81d6551c07f4792a95b78887f00cb93",
+      "frozen_at": "2026-12-21T21:50:23+00:00",
+      "decided_at": "2026-12-21T21:59:32.258675+00:00",
+      "signal": 20261221,
+      "spy_source": "yahoo_adjusted",
+      "entry": 20261222,
+      "base": [
+        "US.DHI",
+        "US.EQT",
+        "US.MTB",
+        "US.LEN",
+        "US.EXE",
+        "US.L",
+        "US.SGI",
+        "US.NKE",
+        "US.WY",
+        "US.SRE"
+      ],
+      "source": "nasdaq_directory",
+      "steady": [
+        "US.MTB",
+        "US.EXE",
+        "US.L",
+        "US.SRE",
+        "US.RF",
+        "US.PUK",
+        "US.CFG",
+        "US.BG",
+        "US.KEY",
+        "US.HIG"
+      ],
+      "combo": [],
+      "peak": 20261203,
+      "draw_pct": 0.7190651,
+      "candidate_count": 111,
+      "counts": {
+        "not_steady": 42,
+        "market_above_limit": 69
+      },
+      "missing_quotes": 0,
+      "steady_count": 69,
+      "combo_count": 0,
+      "gaps": [],
+      "digest": "6bf2581f494e07b09210a579871f8f52b0ca5c01485c5e79f56862eaf6c98e00"
     }
   ],
   "attempts": [
@@ -112,45 +160,62 @@
       "status": "settle",
       "id": null,
       "through": 20261218
+    },
+    {
+      "at": "2026-12-21T21:59:32.261338+00:00",
+      "status": "recorded",
+      "id": "a34aba96b30b2bed3b1ebefe",
+      "through": 20261221
     }
   ],
   "closed_hashes": {},
-  "observations": [],
+  "observations": [
+    {
+      "day": 20261221,
+      "SPY": 0.0,
+      "B20": -0.299551,
+      "S20": -0.299551,
+      "B60": -0.299551,
+      "SM60": -0.299551,
+      "B60W": -0.299551,
+      "SM60W": -0.299551
+    }
+  ],
   "risk": {
     "SPY": {
       "missing_days": 0,
-      "observed": 0,
-      "drawdown_pct": null
+      "observed": 1,
+      "drawdown_pct": 0.0
     },
     "B20": {
       "missing_days": 0,
-      "observed": 0,
-      "drawdown_pct": null
+      "observed": 1,
+      "drawdown_pct": -0.299551
     },
     "S20": {
       "missing_days": 0,
-      "observed": 0,
-      "drawdown_pct": null
+      "observed": 1,
+      "drawdown_pct": -0.299551
     },
     "B60": {
       "missing_days": 0,
-      "observed": 0,
-      "drawdown_pct": null
+      "observed": 1,
+      "drawdown_pct": -0.299551
     },
     "SM60": {
       "missing_days": 0,
-      "observed": 0,
-      "drawdown_pct": null
+      "observed": 1,
+      "drawdown_pct": -0.299551
     },
     "B60W": {
       "missing_days": 0,
-      "observed": 0,
-      "drawdown_pct": null
+      "observed": 1,
+      "drawdown_pct": -0.299551
     },
     "SM60W": {
       "missing_days": 0,
-      "observed": 0,
-      "drawdown_pct": null
+      "observed": 1,
+      "drawdown_pct": -0.299551
     }
   },
   "accounts": {
@@ -163,103 +228,103 @@
           "entry": 20261221,
           "exit": 20270121,
           "eligible": 20270121,
-          "as_of": null,
-          "state": "planned",
+          "as_of": 20261221,
+          "state": "holding",
           "portfolio": {
             "legs": [
               {
                 "code": "US.NKE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 31.629999,
+                "entry": 31.629999,
+                "exit": 31.629999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 63.669998,
+                "entry": 63.669998,
+                "exit": 63.669998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 129.580002,
+                "entry": 129.580002,
+                "exit": 129.580002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 103.25,
+                "entry": 103.25,
+                "exit": 103.25,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 23.82,
+                "entry": 23.82,
+                "exit": 23.82,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 188.889999,
+                "entry": 188.889999,
+                "exit": 188.889999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 67.375,
+                "entry": 67.375,
+                "exit": 67.375,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 85.650002,
+                "entry": 85.650002,
+                "exit": 85.650002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 64.050003,
+                "entry": 64.050003,
+                "exit": 64.050003,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
           "original": {
@@ -267,125 +332,132 @@
               {
                 "code": "US.NKE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 31.629999,
+                "entry": 31.629999,
+                "exit": 31.629999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 63.669998,
+                "entry": 63.669998,
+                "exit": 63.669998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 129.580002,
+                "entry": 129.580002,
+                "exit": 129.580002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 103.25,
+                "entry": 103.25,
+                "exit": 103.25,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 23.82,
+                "entry": 23.82,
+                "exit": 23.82,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 188.889999,
+                "entry": 188.889999,
+                "exit": 188.889999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 67.375,
+                "entry": 67.375,
+                "exit": 67.375,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 85.650002,
+                "entry": 85.650002,
+                "exit": 85.650002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 64.050003,
+                "entry": 64.050003,
+                "exit": 64.050003,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
-          "spy_pct": null,
+          "spy_pct": 0.0,
           "missing": [],
-          "spy_entry": null,
-          "spy_exit": null,
-          "gap_base": null,
-          "gap_spy": null
+          "spy_entry": 731.340027,
+          "spy_exit": 731.340027,
+          "gap_base": 0.0,
+          "gap_spy": -0.299551
         }
       ],
       "log": [
-        "planned"
+        "planned",
+        "holding"
       ],
       "normal": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "stress": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9940.179462,
+        "return_pct": -0.598205,
+        "fees": 59.820538,
+        "paid_fees": 29.910269,
+        "estimated_sale_fee": 29.910269,
         "missing": []
       },
       "matched": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "completed": 0,
@@ -403,103 +475,103 @@
           "entry": 20261221,
           "exit": 20270121,
           "eligible": 20270121,
-          "as_of": null,
-          "state": "planned",
+          "as_of": 20261221,
+          "state": "holding",
           "portfolio": {
             "legs": [
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.ALLY",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 36.529999,
+                "entry": 36.529999,
+                "exit": 36.529999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PPL",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 32.790001,
+                "entry": 32.790001,
+                "exit": 32.790001,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MLI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 52.490002,
+                "entry": 52.490002,
+                "exit": 52.490002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PNC",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 199.449997,
+                "entry": 199.449997,
+                "exit": 199.449997,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.FE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 44.529999,
+                "entry": 44.529999,
+                "exit": 44.529999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SYF",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 62.720001,
+                "entry": 62.720001,
+                "exit": 62.720001,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PLD",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 128.490005,
+                "entry": 128.490005,
+                "exit": 128.490005,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.HBAN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 13.23,
+                "entry": 13.23,
+                "exit": 13.23,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BAC",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 46.599998,
+                "entry": 46.599998,
+                "exit": 46.599998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
           "original": {
@@ -507,125 +579,132 @@
               {
                 "code": "US.NKE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 31.629999,
+                "entry": 31.629999,
+                "exit": 31.629999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 63.669998,
+                "entry": 63.669998,
+                "exit": 63.669998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 129.580002,
+                "entry": 129.580002,
+                "exit": 129.580002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 103.25,
+                "entry": 103.25,
+                "exit": 103.25,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 23.82,
+                "entry": 23.82,
+                "exit": 23.82,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 188.889999,
+                "entry": 188.889999,
+                "exit": 188.889999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 67.375,
+                "entry": 67.375,
+                "exit": 67.375,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 85.650002,
+                "entry": 85.650002,
+                "exit": 85.650002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 64.050003,
+                "entry": 64.050003,
+                "exit": 64.050003,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
-          "spy_pct": null,
+          "spy_pct": 0.0,
           "missing": [],
-          "spy_entry": null,
-          "spy_exit": null,
-          "gap_base": null,
-          "gap_spy": null
+          "spy_entry": 731.340027,
+          "spy_exit": 731.340027,
+          "gap_base": 0.0,
+          "gap_spy": -0.299551
         }
       ],
       "log": [
-        "planned"
+        "planned",
+        "holding"
       ],
       "normal": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "stress": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9940.179462,
+        "return_pct": -0.598205,
+        "fees": 59.820538,
+        "paid_fees": 29.910269,
+        "estimated_sale_fee": 29.910269,
         "missing": []
       },
       "matched": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "completed": 0,
@@ -643,103 +722,103 @@
           "entry": 20261221,
           "exit": 20270319,
           "eligible": 20270319,
-          "as_of": null,
-          "state": "planned",
+          "as_of": 20261221,
+          "state": "holding",
           "portfolio": {
             "legs": [
               {
                 "code": "US.NKE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 31.629999,
+                "entry": 31.629999,
+                "exit": 31.629999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 63.669998,
+                "entry": 63.669998,
+                "exit": 63.669998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 129.580002,
+                "entry": 129.580002,
+                "exit": 129.580002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 103.25,
+                "entry": 103.25,
+                "exit": 103.25,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 23.82,
+                "entry": 23.82,
+                "exit": 23.82,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 188.889999,
+                "entry": 188.889999,
+                "exit": 188.889999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 67.375,
+                "entry": 67.375,
+                "exit": 67.375,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 85.650002,
+                "entry": 85.650002,
+                "exit": 85.650002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 64.050003,
+                "entry": 64.050003,
+                "exit": 64.050003,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
           "original": {
@@ -747,125 +826,132 @@
               {
                 "code": "US.NKE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 31.629999,
+                "entry": 31.629999,
+                "exit": 31.629999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 63.669998,
+                "entry": 63.669998,
+                "exit": 63.669998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 129.580002,
+                "entry": 129.580002,
+                "exit": 129.580002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 103.25,
+                "entry": 103.25,
+                "exit": 103.25,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 23.82,
+                "entry": 23.82,
+                "exit": 23.82,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 188.889999,
+                "entry": 188.889999,
+                "exit": 188.889999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 67.375,
+                "entry": 67.375,
+                "exit": 67.375,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 85.650002,
+                "entry": 85.650002,
+                "exit": 85.650002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 64.050003,
+                "entry": 64.050003,
+                "exit": 64.050003,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
-          "spy_pct": null,
+          "spy_pct": 0.0,
           "missing": [],
-          "spy_entry": null,
-          "spy_exit": null,
-          "gap_base": null,
-          "gap_spy": null
+          "spy_entry": 731.340027,
+          "spy_exit": 731.340027,
+          "gap_base": 0.0,
+          "gap_spy": -0.299551
         }
       ],
       "log": [
-        "planned"
+        "planned",
+        "holding"
       ],
       "normal": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "stress": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9940.179462,
+        "return_pct": -0.598205,
+        "fees": 59.820538,
+        "paid_fees": 29.910269,
+        "estimated_sale_fee": 29.910269,
         "missing": []
       },
       "matched": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "completed": 0,
@@ -879,24 +965,31 @@
       "wait": 0,
       "periods": [],
       "log": [
+        "no_signal",
         "no_signal"
       ],
       "normal": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "stress": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9940.179462,
+        "return_pct": -0.598205,
+        "fees": 59.820538,
+        "paid_fees": 29.910269,
+        "estimated_sale_fee": 29.910269,
         "missing": []
       },
       "matched": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "completed": 0,
@@ -914,103 +1007,103 @@
           "entry": 20261221,
           "exit": 20270319,
           "eligible": 20270329,
-          "as_of": null,
-          "state": "planned",
+          "as_of": 20261221,
+          "state": "holding",
           "portfolio": {
             "legs": [
               {
                 "code": "US.NKE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 31.629999,
+                "entry": 31.629999,
+                "exit": 31.629999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 63.669998,
+                "entry": 63.669998,
+                "exit": 63.669998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 129.580002,
+                "entry": 129.580002,
+                "exit": 129.580002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 103.25,
+                "entry": 103.25,
+                "exit": 103.25,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 23.82,
+                "entry": 23.82,
+                "exit": 23.82,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 188.889999,
+                "entry": 188.889999,
+                "exit": 188.889999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 67.375,
+                "entry": 67.375,
+                "exit": 67.375,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 85.650002,
+                "entry": 85.650002,
+                "exit": 85.650002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 64.050003,
+                "entry": 64.050003,
+                "exit": 64.050003,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
           "original": {
@@ -1018,125 +1111,132 @@
               {
                 "code": "US.NKE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 31.629999,
+                "entry": 31.629999,
+                "exit": 31.629999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 63.669998,
+                "entry": 63.669998,
+                "exit": 63.669998,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 129.580002,
+                "entry": 129.580002,
+                "exit": 129.580002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 103.25,
+                "entry": 103.25,
+                "exit": 103.25,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 23.82,
+                "entry": 23.82,
+                "exit": 23.82,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 188.889999,
+                "entry": 188.889999,
+                "exit": 188.889999,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 67.375,
+                "entry": 67.375,
+                "exit": 67.375,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 85.650002,
+                "entry": 85.650002,
+                "exit": 85.650002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 64.050003,
+                "entry": 64.050003,
+                "exit": 64.050003,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
-                "raw_entry": null,
-                "entry": null,
-                "exit": null,
-                "source": null,
-                "gross_pct": null
+                "raw_entry": 77.900002,
+                "entry": 77.900002,
+                "exit": 77.900002,
+                "source": "yahoo_adjusted",
+                "gross_pct": 0.0
               }
             ],
-            "return_pct": null,
-            "fees": null,
+            "return_pct": -0.299551,
+            "fees": 29.955067,
             "missing": []
           },
-          "spy_pct": null,
+          "spy_pct": 0.0,
           "missing": [],
-          "spy_entry": null,
-          "spy_exit": null,
-          "gap_base": null,
-          "gap_spy": null
+          "spy_entry": 731.340027,
+          "spy_exit": 731.340027,
+          "gap_base": 0.0,
+          "gap_spy": -0.299551
         }
       ],
       "log": [
-        "planned"
+        "planned",
+        "holding"
       ],
       "normal": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "stress": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9940.179462,
+        "return_pct": -0.598205,
+        "fees": 59.820538,
+        "paid_fees": 29.910269,
+        "estimated_sale_fee": 29.910269,
         "missing": []
       },
       "matched": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "completed": 0,
@@ -1150,24 +1250,31 @@
       "wait": 5,
       "periods": [],
       "log": [
+        "no_signal",
         "no_signal"
       ],
       "normal": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "stress": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9940.179462,
+        "return_pct": -0.598205,
+        "fees": 59.820538,
+        "paid_fees": 29.910269,
+        "estimated_sale_fee": 29.910269,
         "missing": []
       },
       "matched": {
-        "balance": null,
-        "return_pct": null,
-        "fees": null,
+        "balance": 9970.044933,
+        "return_pct": -0.299551,
+        "fees": 29.955067,
+        "paid_fees": 14.977534,
+        "estimated_sale_fee": 14.977534,
         "missing": []
       },
       "completed": 0,
@@ -1177,5 +1284,10 @@
       "beat_both": 0
     }
   },
-  "spy_pct": null
+  "spy_pct": 0.0,
+  "index_prices": {
+    "entry": 731.340027,
+    "mark": 731.340027,
+    "source": "yahoo_adjusted"
+  }
 }
