@@ -2,8 +2,8 @@
   "schema": 1,
   "version": "oversold-forward-v1",
   "definition": "9d2a7fd2d275d5d40946ebba12873fdd9a4934db9578088c77582ade865b0122",
-  "chain": "7c929b4957368a85e2aa2000d1fd47fcaeacb46af8f6458d49602bab8802859c",
-  "generated_at": "2026-12-21T21:59:32.271717+00:00",
+  "chain": "8a7188ca9f82609ef549317d931c982d407e619c78bf4c45f904177bd296aaa2",
+  "generated_at": "2026-12-22T20:12:18.494333+00:00",
   "through": 20261221,
   "start": 20261221,
   "rules": {
@@ -140,6 +140,54 @@
       "combo_count": 0,
       "gaps": [],
       "digest": "6bf2581f494e07b09210a579871f8f52b0ca5c01485c5e79f56862eaf6c98e00"
+    },
+    {
+      "snapshot": "684c2f96773b79e84bfb3bc0",
+      "payload": "39c96ad65db3d4aa2fa72f05dfcad1ea6f16431a0414d755d6cc36a2490515b2",
+      "version": "ed1bd67192532d280276344c54dbcdf7a81d6551c07f4792a95b78887f00cb93",
+      "frozen_at": "2026-12-22T20:02:55+00:00",
+      "decided_at": "2026-12-22T20:12:18.474089+00:00",
+      "signal": 20261221,
+      "spy_source": "yahoo_adjusted",
+      "entry": 20261223,
+      "base": [
+        "US.DHI",
+        "US.SGI",
+        "US.LEN",
+        "US.MTB",
+        "US.NKE",
+        "US.VYLR",
+        "US.CFG",
+        "US.RF",
+        "US.L",
+        "US.KEY"
+      ],
+      "source": "nasdaq_directory",
+      "steady": [
+        "US.MTB",
+        "US.CFG",
+        "US.RF",
+        "US.L",
+        "US.KEY",
+        "US.COF",
+        "US.SRE",
+        "US.MLI",
+        "US.VALE",
+        "US.PUK"
+      ],
+      "combo": [],
+      "peak": 20261203,
+      "draw_pct": 0.7190651,
+      "candidate_count": 113,
+      "counts": {
+        "not_steady": 40,
+        "market_above_limit": 73
+      },
+      "missing_quotes": 0,
+      "steady_count": 73,
+      "combo_count": 0,
+      "gaps": [],
+      "digest": "5ac6ea86a513ab812f06e580c83e45f9359015698273dc2a6d50ea15766ce4ac"
     }
   ],
   "attempts": [
@@ -165,6 +213,12 @@
       "at": "2026-12-21T21:59:32.261338+00:00",
       "status": "recorded",
       "id": "a34aba96b30b2bed3b1ebefe",
+      "through": 20261221
+    },
+    {
+      "at": "2026-12-22T20:12:18.477100+00:00",
+      "status": "recorded",
+      "id": "684c2f96773b79e84bfb3bc0",
       "through": 20261221
     }
   ],
@@ -290,8 +344,8 @@
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
-                "entry": 67.375,
-                "exit": 67.375,
+                "entry": 67.379997,
+                "exit": 67.379997,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -308,8 +362,8 @@
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
-                "entry": 64.050003,
-                "exit": 64.050003,
+                "entry": 64.309998,
+                "exit": 64.309998,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -387,8 +441,8 @@
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
-                "entry": 67.375,
-                "exit": 67.375,
+                "entry": 67.379997,
+                "exit": 67.379997,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -405,8 +459,8 @@
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
-                "entry": 64.050003,
-                "exit": 64.050003,
+                "entry": 64.309998,
+                "exit": 64.309998,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -434,6 +488,7 @@
       ],
       "log": [
         "planned",
+        "holding",
         "holding"
       ],
       "normal": {
@@ -634,8 +689,8 @@
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
-                "entry": 67.375,
-                "exit": 67.375,
+                "entry": 67.379997,
+                "exit": 67.379997,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -652,8 +707,8 @@
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
-                "entry": 64.050003,
-                "exit": 64.050003,
+                "entry": 64.309998,
+                "exit": 64.309998,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -681,6 +736,7 @@
       ],
       "log": [
         "planned",
+        "holding",
         "holding"
       ],
       "normal": {
@@ -784,8 +840,8 @@
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
-                "entry": 67.375,
-                "exit": 67.375,
+                "entry": 67.379997,
+                "exit": 67.379997,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -802,8 +858,8 @@
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
-                "entry": 64.050003,
-                "exit": 64.050003,
+                "entry": 64.309998,
+                "exit": 64.309998,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -881,8 +937,8 @@
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
-                "entry": 67.375,
-                "exit": 67.375,
+                "entry": 67.379997,
+                "exit": 67.379997,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -899,8 +955,8 @@
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
-                "entry": 64.050003,
-                "exit": 64.050003,
+                "entry": 64.309998,
+                "exit": 64.309998,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -928,6 +984,7 @@
       ],
       "log": [
         "planned",
+        "holding",
         "holding"
       ],
       "normal": {
@@ -965,6 +1022,7 @@
       "wait": 0,
       "periods": [],
       "log": [
+        "no_signal",
         "no_signal",
         "no_signal"
       ],
@@ -1069,8 +1127,8 @@
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
-                "entry": 67.375,
-                "exit": 67.375,
+                "entry": 67.379997,
+                "exit": 67.379997,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -1087,8 +1145,8 @@
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
-                "entry": 64.050003,
-                "exit": 64.050003,
+                "entry": 64.309998,
+                "exit": 64.309998,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -1166,8 +1224,8 @@
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
-                "entry": 67.375,
-                "exit": 67.375,
+                "entry": 67.379997,
+                "exit": 67.379997,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -1184,8 +1242,8 @@
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
-                "entry": 64.050003,
-                "exit": 64.050003,
+                "entry": 64.309998,
+                "exit": 64.309998,
                 "source": "yahoo_adjusted",
                 "gross_pct": 0.0
               },
@@ -1213,6 +1271,7 @@
       ],
       "log": [
         "planned",
+        "holding",
         "holding"
       ],
       "normal": {
@@ -1250,6 +1309,7 @@
       "wait": 5,
       "periods": [],
       "log": [
+        "no_signal",
         "no_signal",
         "no_signal"
       ],
