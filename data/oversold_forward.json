@@ -2,8 +2,8 @@
   "schema": 1,
   "version": "oversold-forward-v1",
   "definition": "9d2a7fd2d275d5d40946ebba12873fdd9a4934db9578088c77582ade865b0122",
-  "chain": "c5ab86c433286e3fa60c785aa240958c26793c002ea5e074742e89f7fbb4d0b9",
-  "generated_at": "2026-12-24T19:50:57.871869+00:00",
+  "chain": "3a28755552aaa06991e5303658c78625e424fbb279f892a07858c4c2ade49139",
+  "generated_at": "2026-12-25T19:36:56.737952+00:00",
   "through": 20261224,
   "start": 20261221,
   "rules": {
@@ -289,6 +289,54 @@
       "combo_count": 0,
       "gaps": [],
       "digest": "c6b77fdef706a98a351e3606298c3c0e47aa3586b39e7f181521eea190547d77"
+    },
+    {
+      "snapshot": "e8cbb917385c2bc5d4605d5f",
+      "payload": "dcaba0c80b695747e7d5bdae14cf82e62079a515fa6347a51bcacdc2862759c3",
+      "version": "ed1bd67192532d280276344c54dbcdf7a81d6551c07f4792a95b78887f00cb93",
+      "frozen_at": "2026-12-25T19:28:29+00:00",
+      "decided_at": "2026-12-25T19:36:56.717252+00:00",
+      "signal": 20261224,
+      "spy_source": "yahoo_adjusted",
+      "entry": 20261228,
+      "base": [
+        "US.DHI",
+        "US.LEN",
+        "US.SGI",
+        "US.VYLR",
+        "US.MTB",
+        "US.VALE",
+        "US.BG",
+        "US.SRE",
+        "US.LRCX",
+        "US.BABA"
+      ],
+      "source": "nasdaq_directory",
+      "steady": [
+        "US.VYLR",
+        "US.MTB",
+        "US.SRE",
+        "US.BABA",
+        "US.BIDU",
+        "US.L",
+        "US.KEY",
+        "US.COF",
+        "US.RF",
+        "US.MLI"
+      ],
+      "combo": [],
+      "peak": 20261224,
+      "draw_pct": 0.0,
+      "candidate_count": 84,
+      "counts": {
+        "not_steady": 21,
+        "market_above_limit": 63
+      },
+      "missing_quotes": 0,
+      "steady_count": 63,
+      "combo_count": 0,
+      "gaps": [],
+      "digest": "b372c71239dc67cd69495787f847988d0280376ef1a28c0bda773d8c5ec8aa72"
     }
   ],
   "attempts": [
@@ -332,6 +380,12 @@
       "at": "2026-12-24T19:50:57.857463+00:00",
       "status": "recorded",
       "id": "e5afd748869b0b603ea13764",
+      "through": 20261224
+    },
+    {
+      "at": "2026-12-25T19:36:56.718862+00:00",
+      "status": "recorded",
+      "id": "e8cbb917385c2bc5d4605d5f",
       "through": 20261224
     }
   ],
@@ -496,9 +550,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.200001,
+                "exit": 63.220001,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.72601
+                "gross_pct": -1.69491
               },
               {
                 "code": "US.SRE",
@@ -510,8 +564,8 @@
                 "gross_pct": 1.399225
               }
             ],
-            "return_pct": 0.892942,
-            "fees": 30.13421,
+            "return_pct": 0.896042,
+            "fees": 30.134676,
             "missing": []
           },
           "original": {
@@ -593,9 +647,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.200001,
+                "exit": 63.220001,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.72601
+                "gross_pct": -1.69491
               },
               {
                 "code": "US.SRE",
@@ -607,8 +661,8 @@
                 "gross_pct": 1.399225
               }
             ],
-            "return_pct": 0.892942,
-            "fees": 30.13421,
+            "return_pct": 0.896042,
+            "fees": 30.134676,
             "missing": []
           },
           "spy_pct": 0.721958,
@@ -616,7 +670,7 @@
           "spy_entry": 731.340027,
           "spy_exit": 736.619995,
           "gap_base": 0.0,
-          "gap_spy": 0.170984
+          "gap_spy": 0.174084
         }
       ],
       "log": [
@@ -624,30 +678,31 @@
         "holding",
         "holding",
         "holding",
-        "holding"
+        "holding",
+        "same_open"
       ],
       "normal": {
-        "balance": 10089.294164,
-        "return_pct": 0.892942,
-        "fees": 30.13421,
+        "balance": 10089.604233,
+        "return_pct": 0.896042,
+        "fees": 30.134676,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.156676,
+        "estimated_sale_fee": 15.157142,
         "missing": []
       },
       "stress": {
-        "balance": 10059.07148,
-        "return_pct": 0.590715,
-        "fees": 60.178288,
+        "balance": 10059.38062,
+        "return_pct": 0.593806,
+        "fees": 60.179218,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.268018,
+        "estimated_sale_fee": 30.268949,
         "missing": []
       },
       "matched": {
-        "balance": 10089.294164,
-        "return_pct": 0.892942,
-        "fees": 30.13421,
+        "balance": 10089.604233,
+        "return_pct": 0.896042,
+        "fees": 30.134676,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.156676,
+        "estimated_sale_fee": 15.157142,
         "missing": []
       },
       "completed": 0,
@@ -746,9 +801,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 13.23,
                 "entry": 13.23,
-                "exit": 13.44,
+                "exit": 13.45,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.587302
+                "gross_pct": 1.662889
               },
               {
                 "code": "US.BAC",
@@ -760,8 +815,8 @@
                 "gross_pct": 1.223175
               }
             ],
-            "return_pct": 1.491886,
-            "fees": 30.224187,
+            "return_pct": 1.499422,
+            "fees": 30.225319,
             "missing": []
           },
           "original": {
@@ -843,9 +898,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.200001,
+                "exit": 63.220001,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.72601
+                "gross_pct": -1.69491
               },
               {
                 "code": "US.SRE",
@@ -857,16 +912,16 @@
                 "gross_pct": 1.399225
               }
             ],
-            "return_pct": 0.892942,
-            "fees": 30.13421,
+            "return_pct": 0.896042,
+            "fees": 30.134676,
             "missing": []
           },
           "spy_pct": 0.721958,
           "missing": [],
           "spy_entry": 731.340027,
           "spy_exit": 736.619995,
-          "gap_base": 0.598944,
-          "gap_spy": 0.769928
+          "gap_base": 0.60338,
+          "gap_spy": 0.777464
         }
       ],
       "log": [
@@ -874,30 +929,31 @@
         "holding",
         "holding",
         "holding",
-        "holding"
+        "holding",
+        "same_open"
       ],
       "normal": {
-        "balance": 10149.188617,
-        "return_pct": 1.491886,
-        "fees": 30.224187,
+        "balance": 10149.942228,
+        "return_pct": 1.499422,
+        "fees": 30.225319,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.246653,
+        "estimated_sale_fee": 15.247785,
         "missing": []
       },
       "stress": {
-        "balance": 10118.786517,
-        "return_pct": 1.187865,
-        "fees": 60.357972,
+        "balance": 10119.537871,
+        "return_pct": 1.195379,
+        "fees": 60.360233,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.447703,
+        "estimated_sale_fee": 30.449964,
         "missing": []
       },
       "matched": {
-        "balance": 10089.294164,
-        "return_pct": 0.892942,
-        "fees": 30.13421,
+        "balance": 10089.604233,
+        "return_pct": 0.896042,
+        "fees": 30.134676,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.156676,
+        "estimated_sale_fee": 15.157142,
         "missing": []
       },
       "completed": 0,
@@ -996,9 +1052,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.200001,
+                "exit": 63.220001,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.72601
+                "gross_pct": -1.69491
               },
               {
                 "code": "US.SRE",
@@ -1010,8 +1066,8 @@
                 "gross_pct": 1.399225
               }
             ],
-            "return_pct": 0.892942,
-            "fees": 30.13421,
+            "return_pct": 0.896042,
+            "fees": 30.134676,
             "missing": []
           },
           "original": {
@@ -1093,9 +1149,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.200001,
+                "exit": 63.220001,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.72601
+                "gross_pct": -1.69491
               },
               {
                 "code": "US.SRE",
@@ -1107,8 +1163,8 @@
                 "gross_pct": 1.399225
               }
             ],
-            "return_pct": 0.892942,
-            "fees": 30.13421,
+            "return_pct": 0.896042,
+            "fees": 30.134676,
             "missing": []
           },
           "spy_pct": 0.721958,
@@ -1116,7 +1172,7 @@
           "spy_entry": 731.340027,
           "spy_exit": 736.619995,
           "gap_base": 0.0,
-          "gap_spy": 0.170984
+          "gap_spy": 0.174084
         }
       ],
       "log": [
@@ -1124,30 +1180,31 @@
         "holding",
         "holding",
         "holding",
-        "holding"
+        "holding",
+        "same_open"
       ],
       "normal": {
-        "balance": 10089.294164,
-        "return_pct": 0.892942,
-        "fees": 30.13421,
+        "balance": 10089.604233,
+        "return_pct": 0.896042,
+        "fees": 30.134676,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.156676,
+        "estimated_sale_fee": 15.157142,
         "missing": []
       },
       "stress": {
-        "balance": 10059.07148,
-        "return_pct": 0.590715,
-        "fees": 60.178288,
+        "balance": 10059.38062,
+        "return_pct": 0.593806,
+        "fees": 60.179218,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.268018,
+        "estimated_sale_fee": 30.268949,
         "missing": []
       },
       "matched": {
-        "balance": 10089.294164,
-        "return_pct": 0.892942,
-        "fees": 30.13421,
+        "balance": 10089.604233,
+        "return_pct": 0.896042,
+        "fees": 30.134676,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.156676,
+        "estimated_sale_fee": 15.157142,
         "missing": []
       },
       "completed": 0,
@@ -1165,7 +1222,8 @@
         "no_signal",
         "no_signal",
         "no_signal",
-        "no_signal"
+        "no_signal",
+        "same_open"
       ],
       "normal": {
         "balance": 10042.024475,
@@ -1287,9 +1345,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.200001,
+                "exit": 63.220001,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.72601
+                "gross_pct": -1.69491
               },
               {
                 "code": "US.SRE",
@@ -1301,8 +1359,8 @@
                 "gross_pct": 1.399225
               }
             ],
-            "return_pct": 0.892942,
-            "fees": 30.13421,
+            "return_pct": 0.896042,
+            "fees": 30.134676,
             "missing": []
           },
           "original": {
@@ -1384,9 +1442,9 @@
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.200001,
+                "exit": 63.220001,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.72601
+                "gross_pct": -1.69491
               },
               {
                 "code": "US.SRE",
@@ -1398,8 +1456,8 @@
                 "gross_pct": 1.399225
               }
             ],
-            "return_pct": 0.892942,
-            "fees": 30.13421,
+            "return_pct": 0.896042,
+            "fees": 30.134676,
             "missing": []
           },
           "spy_pct": 0.721958,
@@ -1407,7 +1465,7 @@
           "spy_entry": 731.340027,
           "spy_exit": 736.619995,
           "gap_base": 0.0,
-          "gap_spy": 0.170984
+          "gap_spy": 0.174084
         }
       ],
       "log": [
@@ -1415,30 +1473,31 @@
         "holding",
         "holding",
         "holding",
-        "holding"
+        "holding",
+        "same_open"
       ],
       "normal": {
-        "balance": 10089.294164,
-        "return_pct": 0.892942,
-        "fees": 30.13421,
+        "balance": 10089.604233,
+        "return_pct": 0.896042,
+        "fees": 30.134676,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.156676,
+        "estimated_sale_fee": 15.157142,
         "missing": []
       },
       "stress": {
-        "balance": 10059.07148,
-        "return_pct": 0.590715,
-        "fees": 60.178288,
+        "balance": 10059.38062,
+        "return_pct": 0.593806,
+        "fees": 60.179218,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.268018,
+        "estimated_sale_fee": 30.268949,
         "missing": []
       },
       "matched": {
-        "balance": 10089.294164,
-        "return_pct": 0.892942,
-        "fees": 30.13421,
+        "balance": 10089.604233,
+        "return_pct": 0.896042,
+        "fees": 30.134676,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.156676,
+        "estimated_sale_fee": 15.157142,
         "missing": []
       },
       "completed": 0,
@@ -1456,7 +1515,8 @@
         "no_signal",
         "no_signal",
         "no_signal",
-        "no_signal"
+        "no_signal",
+        "same_open"
       ],
       "normal": {
         "balance": 10042.024475,
