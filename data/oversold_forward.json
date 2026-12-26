@@ -2,8 +2,8 @@
   "schema": 1,
   "version": "oversold-forward-v1",
   "definition": "9d2a7fd2d275d5d40946ebba12873fdd9a4934db9578088c77582ade865b0122",
-  "chain": "3a28755552aaa06991e5303658c78625e424fbb279f892a07858c4c2ade49139",
-  "generated_at": "2026-12-25T19:36:56.737952+00:00",
+  "chain": "992372eb649f99442b2b849313cc1c885c08567f267ffc79c2076dac6ba86b75",
+  "generated_at": "2026-12-26T18:28:03.266531+00:00",
   "through": 20261224,
   "start": 20261221,
   "rules": {
@@ -337,6 +337,54 @@
       "combo_count": 0,
       "gaps": [],
       "digest": "b372c71239dc67cd69495787f847988d0280376ef1a28c0bda773d8c5ec8aa72"
+    },
+    {
+      "snapshot": "70ba7fc55d5dee47814065f2",
+      "payload": "7c9dc04c52783334d005573105b75c512add0ea80092520c41849b27e045bcbc",
+      "version": "ed1bd67192532d280276344c54dbcdf7a81d6551c07f4792a95b78887f00cb93",
+      "frozen_at": "2026-12-26T18:18:42+00:00",
+      "decided_at": "2026-12-26T18:28:03.224965+00:00",
+      "signal": 20261224,
+      "spy_source": "yahoo_adjusted",
+      "entry": 20261228,
+      "base": [
+        "US.DHI",
+        "US.LEN",
+        "US.SGI",
+        "US.VYLR",
+        "US.MTB",
+        "US.VALE",
+        "US.BG",
+        "US.SRE",
+        "US.LRCX",
+        "US.BABA"
+      ],
+      "source": "nasdaq_directory",
+      "steady": [
+        "US.VYLR",
+        "US.MTB",
+        "US.SRE",
+        "US.BABA",
+        "US.BIDU",
+        "US.L",
+        "US.KEY",
+        "US.COF",
+        "US.RF",
+        "US.MLI"
+      ],
+      "combo": [],
+      "peak": 20261224,
+      "draw_pct": 0.0,
+      "candidate_count": 84,
+      "counts": {
+        "not_steady": 21,
+        "market_above_limit": 63
+      },
+      "missing_quotes": 0,
+      "steady_count": 63,
+      "combo_count": 0,
+      "gaps": [],
+      "digest": "56e21b3e7c4e7c1d31b0d949a47563297228876668eaf28942279ff419b5c795"
     }
   ],
   "attempts": [
@@ -386,6 +434,12 @@
       "at": "2026-12-25T19:36:56.718862+00:00",
       "status": "recorded",
       "id": "e8cbb917385c2bc5d4605d5f",
+      "through": 20261224
+    },
+    {
+      "at": "2026-12-26T18:28:03.227983+00:00",
+      "status": "recorded",
+      "id": "70ba7fc55d5dee47814065f2",
       "through": 20261224
     }
   ],
@@ -679,6 +733,7 @@
         "holding",
         "holding",
         "holding",
+        "same_open",
         "same_open"
       ],
       "normal": {
@@ -930,6 +985,7 @@
         "holding",
         "holding",
         "holding",
+        "same_open",
         "same_open"
       ],
       "normal": {
@@ -1181,6 +1237,7 @@
         "holding",
         "holding",
         "holding",
+        "same_open",
         "same_open"
       ],
       "normal": {
@@ -1223,6 +1280,7 @@
         "no_signal",
         "no_signal",
         "no_signal",
+        "same_open",
         "same_open"
       ],
       "normal": {
@@ -1474,6 +1532,7 @@
         "holding",
         "holding",
         "holding",
+        "same_open",
         "same_open"
       ],
       "normal": {
@@ -1516,6 +1575,7 @@
         "no_signal",
         "no_signal",
         "no_signal",
+        "same_open",
         "same_open"
       ],
       "normal": {
