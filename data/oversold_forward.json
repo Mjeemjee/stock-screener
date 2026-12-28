@@ -2,9 +2,9 @@
   "schema": 1,
   "version": "oversold-forward-v1",
   "definition": "9d2a7fd2d275d5d40946ebba12873fdd9a4934db9578088c77582ade865b0122",
-  "chain": "992372eb649f99442b2b849313cc1c885c08567f267ffc79c2076dac6ba86b75",
-  "generated_at": "2026-12-26T18:28:03.266531+00:00",
-  "through": 20261224,
+  "chain": "fcc00a6459155c21440fce8936ba402fba7d75b6775f4285c217e052c4aae369",
+  "generated_at": "2026-12-28T23:41:04.555506+00:00",
+  "through": 20261228,
   "start": 20261221,
   "rules": {
     "version": "oversold-forward-v1",
@@ -385,6 +385,54 @@
       "combo_count": 0,
       "gaps": [],
       "digest": "56e21b3e7c4e7c1d31b0d949a47563297228876668eaf28942279ff419b5c795"
+    },
+    {
+      "snapshot": "92a3b0ffba221a1c13cb5805",
+      "payload": "26f0ffc7da4eeaa1317306151a2a88c0b2ce5eeb483fc9a924d8561c38cbab3c",
+      "version": "ed1bd67192532d280276344c54dbcdf7a81d6551c07f4792a95b78887f00cb93",
+      "frozen_at": "2026-12-28T23:31:49+00:00",
+      "decided_at": "2026-12-28T23:41:04.531037+00:00",
+      "signal": 20261228,
+      "spy_source": "yahoo_adjusted",
+      "entry": 20261229,
+      "base": [
+        "US.BIDU",
+        "US.SGI",
+        "US.DHI",
+        "US.BABA",
+        "US.EXE",
+        "US.EQT",
+        "US.VYLR",
+        "US.LEN",
+        "US.MTB",
+        "US.VALE"
+      ],
+      "source": "nasdaq_directory",
+      "steady": [
+        "US.DHI",
+        "US.VYLR",
+        "US.MTB",
+        "US.SRE",
+        "US.L",
+        "US.COF",
+        "US.KEY",
+        "US.RF",
+        "US.CFG",
+        "US.AU"
+      ],
+      "combo": [],
+      "peak": 20261224,
+      "draw_pct": 0.2228988,
+      "candidate_count": 83,
+      "counts": {
+        "not_steady": 28,
+        "market_above_limit": 55
+      },
+      "missing_quotes": 0,
+      "steady_count": 55,
+      "combo_count": 0,
+      "gaps": [],
+      "digest": "676067712a16859fe30fcb8605fc7705032e60425813edfb81d5bf0db1756846"
     }
   ],
   "attempts": [
@@ -441,6 +489,12 @@
       "status": "recorded",
       "id": "70ba7fc55d5dee47814065f2",
       "through": 20261224
+    },
+    {
+      "at": "2026-12-28T23:41:04.532565+00:00",
+      "status": "recorded",
+      "id": "92a3b0ffba221a1c13cb5805",
+      "through": 20261228
     }
   ],
   "closed_hashes": {},
@@ -474,42 +528,52 @@
       "SM60": 0.420245,
       "B60W": 0.892942,
       "SM60W": 0.420245
+    },
+    {
+      "day": 20261228,
+      "SPY": 0.712386,
+      "B20": 0.27563,
+      "S20": 2.004682,
+      "B60": 0.27563,
+      "SM60": 0.410701,
+      "B60W": 0.27563,
+      "SM60W": 0.410701
     }
   ],
   "risk": {
     "SPY": {
       "missing_days": 1,
-      "observed": 3,
+      "observed": 4,
       "drawdown_pct": -0.333634
     },
     "B20": {
       "missing_days": 1,
-      "observed": 3,
-      "drawdown_pct": -0.438697
+      "observed": 4,
+      "drawdown_pct": -0.611849
     },
     "S20": {
       "missing_days": 1,
-      "observed": 3,
+      "observed": 4,
       "drawdown_pct": -0.299551
     },
     "B60": {
       "missing_days": 1,
-      "observed": 3,
-      "drawdown_pct": -0.438697
+      "observed": 4,
+      "drawdown_pct": -0.611849
     },
     "SM60": {
       "missing_days": 1,
-      "observed": 3,
+      "observed": 4,
       "drawdown_pct": -0.632185
     },
     "B60W": {
       "missing_days": 1,
-      "observed": 3,
-      "drawdown_pct": -0.438697
+      "observed": 4,
+      "drawdown_pct": -0.611849
     },
     "SM60W": {
       "missing_days": 1,
-      "observed": 3,
+      "observed": 4,
       "drawdown_pct": -0.632185
     }
   },
@@ -523,7 +587,7 @@
           "entry": 20261221,
           "exit": 20270121,
           "eligible": 20270121,
-          "as_of": 20261224,
+          "as_of": 20261228,
           "state": "holding",
           "portfolio": {
             "legs": [
@@ -531,95 +595,95 @@
                 "code": "US.NKE",
                 "weight_pct": 10.0,
                 "raw_entry": 31.629999,
-                "entry": 31.629999,
-                "exit": 32.98,
-                "source": "yahoo_adjusted",
-                "gross_pct": 4.268101
+                "entry": 31.63,
+                "exit": 32.89,
+                "source": "tencent_qfq",
+                "gross_pct": 3.98356
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
                 "raw_entry": 63.669998,
                 "entry": 63.669998,
-                "exit": 63.32,
+                "exit": 62.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": -0.549707
+                "gross_pct": -1.444948
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
                 "raw_entry": 129.580002,
                 "entry": 129.580002,
-                "exit": 131.240005,
+                "exit": 131.020004,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.281065
+                "gross_pct": 1.111284
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
                 "raw_entry": 103.25,
                 "entry": 103.25,
-                "exit": 105.739998,
+                "exit": 106.650002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.41162
+                "gross_pct": 3.29298
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
                 "raw_entry": 23.82,
                 "entry": 23.82,
-                "exit": 24.559999,
+                "exit": 24.459999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 3.106632
+                "gross_pct": 2.686815
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
                 "raw_entry": 188.889999,
                 "entry": 188.889999,
-                "exit": 191.580002,
+                "exit": 192.149994,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.424111
+                "gross_pct": 1.725869
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
                 "entry": 67.379997,
-                "exit": 67.550003,
+                "exit": 67.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.252309
+                "gross_pct": 0.549128
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
                 "raw_entry": 85.650002,
                 "entry": 85.650002,
-                "exit": 85.730003,
+                "exit": 83.110001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.093406
+                "gross_pct": -2.965559
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.220001,
+                "exit": 61.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.69491
+                "gross_pct": -5.146941
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               }
             ],
-            "return_pct": 0.896042,
-            "fees": 30.134676,
+            "return_pct": 0.27563,
+            "fees": 30.041474,
             "missing": []
           },
           "original": {
@@ -628,103 +692,103 @@
                 "code": "US.NKE",
                 "weight_pct": 10.0,
                 "raw_entry": 31.629999,
-                "entry": 31.629999,
-                "exit": 32.98,
-                "source": "yahoo_adjusted",
-                "gross_pct": 4.268101
+                "entry": 31.63,
+                "exit": 32.89,
+                "source": "tencent_qfq",
+                "gross_pct": 3.98356
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
                 "raw_entry": 63.669998,
                 "entry": 63.669998,
-                "exit": 63.32,
+                "exit": 62.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": -0.549707
+                "gross_pct": -1.444948
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
                 "raw_entry": 129.580002,
                 "entry": 129.580002,
-                "exit": 131.240005,
+                "exit": 131.020004,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.281065
+                "gross_pct": 1.111284
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
                 "raw_entry": 103.25,
                 "entry": 103.25,
-                "exit": 105.739998,
+                "exit": 106.650002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.41162
+                "gross_pct": 3.29298
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
                 "raw_entry": 23.82,
                 "entry": 23.82,
-                "exit": 24.559999,
+                "exit": 24.459999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 3.106632
+                "gross_pct": 2.686815
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
                 "raw_entry": 188.889999,
                 "entry": 188.889999,
-                "exit": 191.580002,
+                "exit": 192.149994,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.424111
+                "gross_pct": 1.725869
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
                 "entry": 67.379997,
-                "exit": 67.550003,
+                "exit": 67.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.252309
+                "gross_pct": 0.549128
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
                 "raw_entry": 85.650002,
                 "entry": 85.650002,
-                "exit": 85.730003,
+                "exit": 83.110001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.093406
+                "gross_pct": -2.965559
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.220001,
+                "exit": 61.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.69491
+                "gross_pct": -5.146941
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               }
             ],
-            "return_pct": 0.896042,
-            "fees": 30.134676,
+            "return_pct": 0.27563,
+            "fees": 30.041474,
             "missing": []
           },
-          "spy_pct": 0.721958,
+          "spy_pct": 0.712386,
           "missing": [],
           "spy_entry": 731.340027,
-          "spy_exit": 736.619995,
+          "spy_exit": 736.549988,
           "gap_base": 0.0,
-          "gap_spy": 0.174084
+          "gap_spy": -0.436756
         }
       ],
       "log": [
@@ -734,30 +798,31 @@
         "holding",
         "holding",
         "same_open",
-        "same_open"
+        "same_open",
+        "holding"
       ],
       "normal": {
-        "balance": 10089.604233,
-        "return_pct": 0.896042,
-        "fees": 30.134676,
+        "balance": 10027.562965,
+        "return_pct": 0.27563,
+        "fees": 30.041474,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.157142,
+        "estimated_sale_fee": 15.06394,
         "missing": []
       },
       "stress": {
-        "balance": 10059.38062,
-        "return_pct": 0.593806,
-        "fees": 60.179218,
+        "balance": 9997.525198,
+        "return_pct": -0.024748,
+        "fees": 59.993093,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.268949,
+        "estimated_sale_fee": 30.082824,
         "missing": []
       },
       "matched": {
-        "balance": 10089.604233,
-        "return_pct": 0.896042,
-        "fees": 30.134676,
+        "balance": 10027.562965,
+        "return_pct": 0.27563,
+        "fees": 30.041474,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.157142,
+        "estimated_sale_fee": 15.06394,
         "missing": []
       },
       "completed": 0,
@@ -775,7 +840,7 @@
           "entry": 20261221,
           "exit": 20270121,
           "eligible": 20270121,
-          "as_of": 20261224,
+          "as_of": 20261228,
           "state": "holding",
           "portfolio": {
             "legs": [
@@ -784,94 +849,94 @@
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               },
               {
                 "code": "US.ALLY",
                 "weight_pct": 10.0,
                 "raw_entry": 36.529999,
                 "entry": 36.529999,
-                "exit": 38.0,
+                "exit": 38.200001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 4.024093
+                "gross_pct": 4.571591
               },
               {
                 "code": "US.PPL",
                 "weight_pct": 10.0,
                 "raw_entry": 32.790001,
                 "entry": 32.790001,
-                "exit": 33.259998,
+                "exit": 33.529999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.433356
+                "gross_pct": 2.256779
               },
               {
                 "code": "US.MLI",
                 "weight_pct": 10.0,
                 "raw_entry": 52.490002,
                 "entry": 52.490002,
-                "exit": 52.709999,
+                "exit": 52.759998,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.419122
+                "gross_pct": 0.514377
               },
               {
                 "code": "US.PNC",
                 "weight_pct": 10.0,
                 "raw_entry": 199.449997,
                 "entry": 199.449997,
-                "exit": 202.389999,
+                "exit": 202.490005,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.474055
+                "gross_pct": 1.524196
               },
               {
                 "code": "US.FE",
                 "weight_pct": 10.0,
                 "raw_entry": 44.529999,
                 "entry": 44.529999,
-                "exit": 45.509998,
+                "exit": 45.889999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.200763
+                "gross_pct": 3.054122
               },
               {
                 "code": "US.SYF",
                 "weight_pct": 10.0,
                 "raw_entry": 62.720001,
                 "entry": 62.720001,
-                "exit": 63.66,
+                "exit": 64.040001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.498722
+                "gross_pct": 2.104591
               },
               {
                 "code": "US.PLD",
                 "weight_pct": 10.0,
                 "raw_entry": 128.490005,
                 "entry": 128.490005,
-                "exit": 131.970001,
+                "exit": 133.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.708379
+                "gross_pct": 3.509996
               },
               {
                 "code": "US.HBAN",
                 "weight_pct": 10.0,
                 "raw_entry": 13.23,
                 "entry": 13.23,
-                "exit": 13.45,
+                "exit": 13.55,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.662889
+                "gross_pct": 2.41875
               },
               {
                 "code": "US.BAC",
                 "weight_pct": 10.0,
                 "raw_entry": 46.599998,
                 "entry": 46.599998,
-                "exit": 47.169998,
+                "exit": 47.150002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.223175
+                "gross_pct": 1.180264
               }
             ],
-            "return_pct": 1.499422,
-            "fees": 30.225319,
+            "return_pct": 2.004682,
+            "fees": 30.301222,
             "missing": []
           },
           "original": {
@@ -880,103 +945,103 @@
                 "code": "US.NKE",
                 "weight_pct": 10.0,
                 "raw_entry": 31.629999,
-                "entry": 31.629999,
-                "exit": 32.98,
-                "source": "yahoo_adjusted",
-                "gross_pct": 4.268101
+                "entry": 31.63,
+                "exit": 32.89,
+                "source": "tencent_qfq",
+                "gross_pct": 3.98356
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
                 "raw_entry": 63.669998,
                 "entry": 63.669998,
-                "exit": 63.32,
+                "exit": 62.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": -0.549707
+                "gross_pct": -1.444948
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
                 "raw_entry": 129.580002,
                 "entry": 129.580002,
-                "exit": 131.240005,
+                "exit": 131.020004,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.281065
+                "gross_pct": 1.111284
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
                 "raw_entry": 103.25,
                 "entry": 103.25,
-                "exit": 105.739998,
+                "exit": 106.650002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.41162
+                "gross_pct": 3.29298
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
                 "raw_entry": 23.82,
                 "entry": 23.82,
-                "exit": 24.559999,
+                "exit": 24.459999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 3.106632
+                "gross_pct": 2.686815
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
                 "raw_entry": 188.889999,
                 "entry": 188.889999,
-                "exit": 191.580002,
+                "exit": 192.149994,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.424111
+                "gross_pct": 1.725869
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
                 "entry": 67.379997,
-                "exit": 67.550003,
+                "exit": 67.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.252309
+                "gross_pct": 0.549128
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
                 "raw_entry": 85.650002,
                 "entry": 85.650002,
-                "exit": 85.730003,
+                "exit": 83.110001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.093406
+                "gross_pct": -2.965559
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.220001,
+                "exit": 61.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.69491
+                "gross_pct": -5.146941
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               }
             ],
-            "return_pct": 0.896042,
-            "fees": 30.134676,
+            "return_pct": 0.27563,
+            "fees": 30.041474,
             "missing": []
           },
-          "spy_pct": 0.721958,
+          "spy_pct": 0.712386,
           "missing": [],
           "spy_entry": 731.340027,
-          "spy_exit": 736.619995,
-          "gap_base": 0.60338,
-          "gap_spy": 0.777464
+          "spy_exit": 736.549988,
+          "gap_base": 1.729052,
+          "gap_spy": 1.292296
         }
       ],
       "log": [
@@ -986,30 +1051,31 @@
         "holding",
         "holding",
         "same_open",
-        "same_open"
+        "same_open",
+        "holding"
       ],
       "normal": {
-        "balance": 10149.942228,
-        "return_pct": 1.499422,
-        "fees": 30.225319,
+        "balance": 10200.46824,
+        "return_pct": 2.004682,
+        "fees": 30.301222,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.247785,
+        "estimated_sale_fee": 15.323688,
         "missing": []
       },
       "stress": {
-        "balance": 10119.537871,
-        "return_pct": 1.195379,
-        "fees": 60.360233,
+        "balance": 10169.912532,
+        "return_pct": 1.699125,
+        "fees": 60.511811,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.449964,
+        "estimated_sale_fee": 30.601542,
         "missing": []
       },
       "matched": {
-        "balance": 10089.604233,
-        "return_pct": 0.896042,
-        "fees": 30.134676,
+        "balance": 10027.562965,
+        "return_pct": 0.27563,
+        "fees": 30.041474,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.157142,
+        "estimated_sale_fee": 15.06394,
         "missing": []
       },
       "completed": 0,
@@ -1027,7 +1093,7 @@
           "entry": 20261221,
           "exit": 20270319,
           "eligible": 20270319,
-          "as_of": 20261224,
+          "as_of": 20261228,
           "state": "holding",
           "portfolio": {
             "legs": [
@@ -1035,95 +1101,95 @@
                 "code": "US.NKE",
                 "weight_pct": 10.0,
                 "raw_entry": 31.629999,
-                "entry": 31.629999,
-                "exit": 32.98,
-                "source": "yahoo_adjusted",
-                "gross_pct": 4.268101
+                "entry": 31.63,
+                "exit": 32.89,
+                "source": "tencent_qfq",
+                "gross_pct": 3.98356
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
                 "raw_entry": 63.669998,
                 "entry": 63.669998,
-                "exit": 63.32,
+                "exit": 62.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": -0.549707
+                "gross_pct": -1.444948
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
                 "raw_entry": 129.580002,
                 "entry": 129.580002,
-                "exit": 131.240005,
+                "exit": 131.020004,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.281065
+                "gross_pct": 1.111284
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
                 "raw_entry": 103.25,
                 "entry": 103.25,
-                "exit": 105.739998,
+                "exit": 106.650002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.41162
+                "gross_pct": 3.29298
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
                 "raw_entry": 23.82,
                 "entry": 23.82,
-                "exit": 24.559999,
+                "exit": 24.459999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 3.106632
+                "gross_pct": 2.686815
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
                 "raw_entry": 188.889999,
                 "entry": 188.889999,
-                "exit": 191.580002,
+                "exit": 192.149994,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.424111
+                "gross_pct": 1.725869
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
                 "entry": 67.379997,
-                "exit": 67.550003,
+                "exit": 67.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.252309
+                "gross_pct": 0.549128
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
                 "raw_entry": 85.650002,
                 "entry": 85.650002,
-                "exit": 85.730003,
+                "exit": 83.110001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.093406
+                "gross_pct": -2.965559
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.220001,
+                "exit": 61.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.69491
+                "gross_pct": -5.146941
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               }
             ],
-            "return_pct": 0.896042,
-            "fees": 30.134676,
+            "return_pct": 0.27563,
+            "fees": 30.041474,
             "missing": []
           },
           "original": {
@@ -1132,103 +1198,103 @@
                 "code": "US.NKE",
                 "weight_pct": 10.0,
                 "raw_entry": 31.629999,
-                "entry": 31.629999,
-                "exit": 32.98,
-                "source": "yahoo_adjusted",
-                "gross_pct": 4.268101
+                "entry": 31.63,
+                "exit": 32.89,
+                "source": "tencent_qfq",
+                "gross_pct": 3.98356
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
                 "raw_entry": 63.669998,
                 "entry": 63.669998,
-                "exit": 63.32,
+                "exit": 62.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": -0.549707
+                "gross_pct": -1.444948
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
                 "raw_entry": 129.580002,
                 "entry": 129.580002,
-                "exit": 131.240005,
+                "exit": 131.020004,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.281065
+                "gross_pct": 1.111284
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
                 "raw_entry": 103.25,
                 "entry": 103.25,
-                "exit": 105.739998,
+                "exit": 106.650002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.41162
+                "gross_pct": 3.29298
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
                 "raw_entry": 23.82,
                 "entry": 23.82,
-                "exit": 24.559999,
+                "exit": 24.459999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 3.106632
+                "gross_pct": 2.686815
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
                 "raw_entry": 188.889999,
                 "entry": 188.889999,
-                "exit": 191.580002,
+                "exit": 192.149994,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.424111
+                "gross_pct": 1.725869
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
                 "entry": 67.379997,
-                "exit": 67.550003,
+                "exit": 67.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.252309
+                "gross_pct": 0.549128
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
                 "raw_entry": 85.650002,
                 "entry": 85.650002,
-                "exit": 85.730003,
+                "exit": 83.110001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.093406
+                "gross_pct": -2.965559
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.220001,
+                "exit": 61.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.69491
+                "gross_pct": -5.146941
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               }
             ],
-            "return_pct": 0.896042,
-            "fees": 30.134676,
+            "return_pct": 0.27563,
+            "fees": 30.041474,
             "missing": []
           },
-          "spy_pct": 0.721958,
+          "spy_pct": 0.712386,
           "missing": [],
           "spy_entry": 731.340027,
-          "spy_exit": 736.619995,
+          "spy_exit": 736.549988,
           "gap_base": 0.0,
-          "gap_spy": 0.174084
+          "gap_spy": -0.436756
         }
       ],
       "log": [
@@ -1238,30 +1304,31 @@
         "holding",
         "holding",
         "same_open",
-        "same_open"
+        "same_open",
+        "holding"
       ],
       "normal": {
-        "balance": 10089.604233,
-        "return_pct": 0.896042,
-        "fees": 30.134676,
+        "balance": 10027.562965,
+        "return_pct": 0.27563,
+        "fees": 30.041474,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.157142,
+        "estimated_sale_fee": 15.06394,
         "missing": []
       },
       "stress": {
-        "balance": 10059.38062,
-        "return_pct": 0.593806,
-        "fees": 60.179218,
+        "balance": 9997.525198,
+        "return_pct": -0.024748,
+        "fees": 59.993093,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.268949,
+        "estimated_sale_fee": 30.082824,
         "missing": []
       },
       "matched": {
-        "balance": 10089.604233,
-        "return_pct": 0.896042,
-        "fees": 30.134676,
+        "balance": 10027.562965,
+        "return_pct": 0.27563,
+        "fees": 30.041474,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.157142,
+        "estimated_sale_fee": 15.06394,
         "missing": []
       },
       "completed": 0,
@@ -1281,30 +1348,31 @@
         "no_signal",
         "no_signal",
         "same_open",
-        "same_open"
+        "same_open",
+        "no_signal"
       ],
       "normal": {
-        "balance": 10042.024475,
-        "return_pct": 0.420245,
-        "fees": 30.063199,
+        "balance": 10041.070096,
+        "return_pct": 0.410701,
+        "fees": 30.061765,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.085665,
+        "estimated_sale_fee": 15.084231,
         "missing": []
       },
       "stress": {
-        "balance": 10011.943388,
-        "return_pct": 0.119434,
-        "fees": 60.036478,
+        "balance": 10010.991867,
+        "return_pct": 0.109919,
+        "fees": 60.033615,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.126209,
+        "estimated_sale_fee": 30.123346,
         "missing": []
       },
       "matched": {
-        "balance": 10042.024475,
-        "return_pct": 0.420245,
-        "fees": 30.063199,
+        "balance": 10041.070096,
+        "return_pct": 0.410701,
+        "fees": 30.061765,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.085665,
+        "estimated_sale_fee": 15.084231,
         "missing": []
       },
       "completed": 0,
@@ -1322,7 +1390,7 @@
           "entry": 20261221,
           "exit": 20270319,
           "eligible": 20270329,
-          "as_of": 20261224,
+          "as_of": 20261228,
           "state": "holding",
           "portfolio": {
             "legs": [
@@ -1330,95 +1398,95 @@
                 "code": "US.NKE",
                 "weight_pct": 10.0,
                 "raw_entry": 31.629999,
-                "entry": 31.629999,
-                "exit": 32.98,
-                "source": "yahoo_adjusted",
-                "gross_pct": 4.268101
+                "entry": 31.63,
+                "exit": 32.89,
+                "source": "tencent_qfq",
+                "gross_pct": 3.98356
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
                 "raw_entry": 63.669998,
                 "entry": 63.669998,
-                "exit": 63.32,
+                "exit": 62.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": -0.549707
+                "gross_pct": -1.444948
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
                 "raw_entry": 129.580002,
                 "entry": 129.580002,
-                "exit": 131.240005,
+                "exit": 131.020004,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.281065
+                "gross_pct": 1.111284
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
                 "raw_entry": 103.25,
                 "entry": 103.25,
-                "exit": 105.739998,
+                "exit": 106.650002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.41162
+                "gross_pct": 3.29298
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
                 "raw_entry": 23.82,
                 "entry": 23.82,
-                "exit": 24.559999,
+                "exit": 24.459999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 3.106632
+                "gross_pct": 2.686815
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
                 "raw_entry": 188.889999,
                 "entry": 188.889999,
-                "exit": 191.580002,
+                "exit": 192.149994,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.424111
+                "gross_pct": 1.725869
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
                 "entry": 67.379997,
-                "exit": 67.550003,
+                "exit": 67.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.252309
+                "gross_pct": 0.549128
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
                 "raw_entry": 85.650002,
                 "entry": 85.650002,
-                "exit": 85.730003,
+                "exit": 83.110001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.093406
+                "gross_pct": -2.965559
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.220001,
+                "exit": 61.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.69491
+                "gross_pct": -5.146941
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               }
             ],
-            "return_pct": 0.896042,
-            "fees": 30.134676,
+            "return_pct": 0.27563,
+            "fees": 30.041474,
             "missing": []
           },
           "original": {
@@ -1427,103 +1495,103 @@
                 "code": "US.NKE",
                 "weight_pct": 10.0,
                 "raw_entry": 31.629999,
-                "entry": 31.629999,
-                "exit": 32.98,
-                "source": "yahoo_adjusted",
-                "gross_pct": 4.268101
+                "entry": 31.63,
+                "exit": 32.89,
+                "source": "tencent_qfq",
+                "gross_pct": 3.98356
               },
               {
                 "code": "US.LEN",
                 "weight_pct": 10.0,
                 "raw_entry": 63.669998,
                 "entry": 63.669998,
-                "exit": 63.32,
+                "exit": 62.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": -0.549707
+                "gross_pct": -1.444948
               },
               {
                 "code": "US.DHI",
                 "weight_pct": 10.0,
                 "raw_entry": 129.580002,
                 "entry": 129.580002,
-                "exit": 131.240005,
+                "exit": 131.020004,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.281065
+                "gross_pct": 1.111284
               },
               {
                 "code": "US.L",
                 "weight_pct": 10.0,
                 "raw_entry": 103.25,
                 "entry": 103.25,
-                "exit": 105.739998,
+                "exit": 106.650002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 2.41162
+                "gross_pct": 3.29298
               },
               {
                 "code": "US.PUK",
                 "weight_pct": 10.0,
                 "raw_entry": 23.82,
                 "entry": 23.82,
-                "exit": 24.559999,
+                "exit": 24.459999,
                 "source": "yahoo_adjusted",
-                "gross_pct": 3.106632
+                "gross_pct": 2.686815
               },
               {
                 "code": "US.MTB",
                 "weight_pct": 10.0,
                 "raw_entry": 188.889999,
                 "entry": 188.889999,
-                "exit": 191.580002,
+                "exit": 192.149994,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.424111
+                "gross_pct": 1.725869
               },
               {
                 "code": "US.VYLR",
                 "weight_pct": 10.0,
                 "raw_entry": 67.375,
                 "entry": 67.379997,
-                "exit": 67.550003,
+                "exit": 67.75,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.252309
+                "gross_pct": 0.549128
               },
               {
                 "code": "US.BABA",
                 "weight_pct": 10.0,
                 "raw_entry": 85.650002,
                 "entry": 85.650002,
-                "exit": 85.730003,
+                "exit": 83.110001,
                 "source": "yahoo_adjusted",
-                "gross_pct": 0.093406
+                "gross_pct": -2.965559
               },
               {
                 "code": "US.BIDU",
                 "weight_pct": 10.0,
                 "raw_entry": 64.050003,
                 "entry": 64.309998,
-                "exit": 63.220001,
+                "exit": 61.0,
                 "source": "yahoo_adjusted",
-                "gross_pct": -1.69491
+                "gross_pct": -5.146941
               },
               {
                 "code": "US.SRE",
                 "weight_pct": 10.0,
                 "raw_entry": 77.900002,
                 "entry": 77.900002,
-                "exit": 78.989998,
+                "exit": 79.440002,
                 "source": "yahoo_adjusted",
-                "gross_pct": 1.399225
+                "gross_pct": 1.976895
               }
             ],
-            "return_pct": 0.896042,
-            "fees": 30.134676,
+            "return_pct": 0.27563,
+            "fees": 30.041474,
             "missing": []
           },
-          "spy_pct": 0.721958,
+          "spy_pct": 0.712386,
           "missing": [],
           "spy_entry": 731.340027,
-          "spy_exit": 736.619995,
+          "spy_exit": 736.549988,
           "gap_base": 0.0,
-          "gap_spy": 0.174084
+          "gap_spy": -0.436756
         }
       ],
       "log": [
@@ -1533,30 +1601,31 @@
         "holding",
         "holding",
         "same_open",
-        "same_open"
+        "same_open",
+        "holding"
       ],
       "normal": {
-        "balance": 10089.604233,
-        "return_pct": 0.896042,
-        "fees": 30.134676,
+        "balance": 10027.562965,
+        "return_pct": 0.27563,
+        "fees": 30.041474,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.157142,
+        "estimated_sale_fee": 15.06394,
         "missing": []
       },
       "stress": {
-        "balance": 10059.38062,
-        "return_pct": 0.593806,
-        "fees": 60.179218,
+        "balance": 9997.525198,
+        "return_pct": -0.024748,
+        "fees": 59.993093,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.268949,
+        "estimated_sale_fee": 30.082824,
         "missing": []
       },
       "matched": {
-        "balance": 10089.604233,
-        "return_pct": 0.896042,
-        "fees": 30.134676,
+        "balance": 10027.562965,
+        "return_pct": 0.27563,
+        "fees": 30.041474,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.157142,
+        "estimated_sale_fee": 15.06394,
         "missing": []
       },
       "completed": 0,
@@ -1576,30 +1645,31 @@
         "no_signal",
         "no_signal",
         "same_open",
-        "same_open"
+        "same_open",
+        "no_signal"
       ],
       "normal": {
-        "balance": 10042.024475,
-        "return_pct": 0.420245,
-        "fees": 30.063199,
+        "balance": 10041.070096,
+        "return_pct": 0.410701,
+        "fees": 30.061765,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.085665,
+        "estimated_sale_fee": 15.084231,
         "missing": []
       },
       "stress": {
-        "balance": 10011.943388,
-        "return_pct": 0.119434,
-        "fees": 60.036478,
+        "balance": 10010.991867,
+        "return_pct": 0.109919,
+        "fees": 60.033615,
         "paid_fees": 29.910269,
-        "estimated_sale_fee": 30.126209,
+        "estimated_sale_fee": 30.123346,
         "missing": []
       },
       "matched": {
-        "balance": 10042.024475,
-        "return_pct": 0.420245,
-        "fees": 30.063199,
+        "balance": 10041.070096,
+        "return_pct": 0.410701,
+        "fees": 30.061765,
         "paid_fees": 14.977534,
-        "estimated_sale_fee": 15.085665,
+        "estimated_sale_fee": 15.084231,
         "missing": []
       },
       "completed": 0,
@@ -1609,10 +1679,10 @@
       "beat_both": 0
     }
   },
-  "spy_pct": 0.721958,
+  "spy_pct": 0.712386,
   "index_prices": {
     "entry": 731.340027,
-    "mark": 736.619995,
+    "mark": 736.549988,
     "source": "yahoo_adjusted"
   }
 }
