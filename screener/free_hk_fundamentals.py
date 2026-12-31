@@ -1,7 +1,7 @@
 """Public HK financial snapshots; no OpenD, API key or persistent fallback cache."""
 from collections import Counter
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, time as wall_time, timedelta, timezone
 import math
 import re
 import time
@@ -94,6 +94,16 @@ def latest_completed_session(now):
     return _quote_clock(now)[0]
 
 
+def _completed_quote_floor(session, close):
+    """Tencent may stamp the final HK half-day snapshot at 11:59:59 HKT."""
+    from screener.risk import exchange_calendar
+    # Apply only after _quote_clock has selected a genuinely completed session.
+    if (close.astimezone(HK_ZONE).time() == wall_time(12)
+            and pd.Timestamp(session) in exchange_calendar("HK").early_closes):
+        return close - timedelta(seconds=1)
+    return close
+
+
 def quote_instant(value):
     value = str(value)
     for fmt in ("%Y/%m/%d %H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y%m%d%H%M%S"):
@@ -134,6 +144,7 @@ def enrich(snap, official_codes, *, now=None, fetch=None):
         return out, summary
     try:
         session, close, intraday = _quote_clock(now)
+        quote_floor = _completed_quote_floor(session, close)
         today = now.astimezone(HK_ZONE).date()
         summary.update(completed_session=session.isoformat(),
                        quote_mode="intraday_reference" if intraday else "completed_session")
@@ -157,7 +168,7 @@ def enrich(snap, official_codes, *, now=None, fetch=None):
             if pd.isna(period) or period.date() > today or (today - period.date()).days > 550:
                 status = "invalid_report_period"
             elif (qinstant is None or qinstant > now or
-                  (qdate != intraday and (qdate != session or qinstant < close))):
+                  (qdate != intraday and (qdate != session or qinstant < quote_floor))):
                 status = "stale_quote"
             elif not price or price <= 0 or not cap or cap <= 0 or not shares or shares <= 0:
                 status = "missing_price_basis"

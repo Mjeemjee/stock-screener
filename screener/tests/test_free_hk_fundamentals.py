@@ -121,6 +121,54 @@ class EnrichmentTests(unittest.TestCase):
         self.assertEqual(summary["verified_count"], 1)
         self.assertEqual(summary["failure_reason_counts"], {"stale_quote": 2})
 
+    def test_hk_half_day_last_second_is_valid_only_after_close(self):
+        for day in (24, 31):
+            quote = f"2026/12/{day} 11:59:59"
+            for now in (datetime(2026, 12, day, 4, tzinfo=timezone.utc),
+                        datetime(2026, 12, day, 18, tzinfo=timezone.utc)):
+                with self.subTest(now=now):
+                    result, summary = hk.enrich(pd.DataFrame([snapshot(quote_time=quote)]),
+                                                ["HK.00941"], now=now, fetch=lambda: [raw()])
+                    self.assertEqual(summary["completed_session"], f"2026-12-{day}")
+                    self.assertEqual(summary["verified_count"], 1)
+                    self.assertEqual(summary["dividend_available_count"], 1)
+                    self.assertEqual(result.iloc[0]["quote_time"], quote)
+                    self.assertEqual(result.iloc[0]["fundamentals_status"], "verified")
+                    output = run_strategies(clean(result), [hk.cloud_strategy(summary)])[0]
+                    self.assertEqual(output["meta"]["hit_count"], 1)
+
+    def test_hk_half_day_does_not_advance_the_session_or_widen_other_checks(self):
+        noon = datetime(2026, 12, 31, 4, tzinfo=timezone.utc)
+        before = datetime(2026, 12, 31, 3, 59, 59, tzinfo=timezone.utc)
+        self.assertEqual(hk.latest_completed_session(before).isoformat(), "2026-12-30")
+        for now, quote, row, status in [
+            (before, "2026/12/31 11:59:59", raw(), "intraday_reference"),
+            (noon, "2026/12/31 11:59:58", raw(), "stale_quote"),
+            (noon, "2026/12/31 12:00:01", raw(), "stale_quote"),
+            (noon, "2026/12/30 16:08:10", raw(), "stale_quote"),
+            (noon, "2026/12/31 11:59:59", raw(REPORT_DATE=None), "invalid_report_period"),
+            (noon, "2026/12/31 11:59:59", raw(HKSK_MARKET_CAP=80e9), "price_mismatch"),
+        ]:
+            with self.subTest(quote=quote, status=status):
+                result, summary = hk.enrich(pd.DataFrame([snapshot(quote_time=quote)]),
+                                            ["HK.00941"], now=now, fetch=lambda: [row])
+                self.assertEqual(summary["verified_count"], 0)
+                self.assertEqual(summary["failure_reason_counts"], {status: 1})
+                self.assertTrue(result.iloc[0][list(hk.NUMERIC)].isna().all())
+
+    def test_hk_full_day_close_stays_strict_after_half_day(self):
+        now = datetime(2026, 12, 28, 9, tzinfo=timezone.utc)
+        quotes = ["2026/12/24 11:59:59", "2026/12/28 11:59:59", "2026/12/28 15:59:59",
+                  "2026/12/28 16:00:00", "2026/12/28 16:08:10"]
+        codes = ["00941", "00005", "00700", "00002", "00267"]
+        snaps = pd.DataFrame([snapshot("HK." + c, quote_time=q) for c, q in zip(codes, quotes)])
+        result, summary = hk.enrich(snaps, snaps.code.tolist(), now=now,
+                                    fetch=lambda: [raw(c) for c in codes])
+        self.assertEqual(summary["completed_session"], "2026-12-28")
+        self.assertEqual(result["fundamentals_status"].tolist(),
+                         ["stale_quote"] * 3 + ["verified"] * 2)
+        self.assertEqual(summary["failure_reason_counts"], {"stale_quote": 3})
+
     def test_invalid_report_period_still_fails_on_intraday_clock(self):
         snaps = pd.DataFrame([snapshot(quote_time="2026/12/11 14:23:33")])
         for period in ("not a period", "2026-12-12", "2020-01-01", ["2026-06-30"]):
