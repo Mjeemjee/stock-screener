@@ -81,6 +81,14 @@ test('malformed feed is rejected before rendering and shipped legacy data remain
   assert.equal(isScreenerResults(null), false)
   assert.equal(isScreenerResults({ ...legacy, strategies: [{}] }), false)
   const broken = structuredClone(legacy)
+  // A valid scan can have zero hits, including for every strategy in
+  // a market whose independent quote feed was unavailable.
+  broken.strategies[0].hits = []
+  broken.strategies[0].meta.hit_count = 0
+  assert.equal(isScreenerResults(broken), true)
+  broken.strategies[0].hits = [hit('US.A',1)]
+  broken.strategies[0].meta.hit_count = 1
+  assert.equal(isScreenerResults(broken), true)
   broken.strategies[0].hits[0].code = null
   assert.equal(isScreenerResults(broken), false)
 })

@@ -15,7 +15,7 @@ export interface Basket {
   complete: boolean
   known_count: number
   return_pct: number | null
-  holdings: { code: string; status: string; return_pct: number | null; entry_price?: number; exit_price?: number }[]
+  holdings: { code: string; status: string; return_pct: number | null; entry_price?: number; exit_price?: number; entry_conflict?: { recorded:number; observed:number[] }; price_evidence?: { symbol: string; original_entry_price: number } }[]
 }
 
 export interface Evaluation {
@@ -73,5 +73,5 @@ export interface TrackingData {
   summary: TrackingSummary[]
   securities: Record<string, Security>
   appearances: Record<string, Appearance[]>
-  history_refresh: { needed: number; fetched: number; failed: string[]; budget_excluded: number }
+  history_refresh: { entry_conflicts?: number; needed: number; fetched: number; failed: string[]; budget_excluded: number }
 }

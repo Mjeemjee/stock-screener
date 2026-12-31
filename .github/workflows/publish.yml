@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       run_research:
-        description: "手动执行原因子研究、DeepSeek 新提案与长周期行情刷新"
+        description: "额外刷新模拟行情并允许一次已有预算内的 DeepSeek 提案尝试"
         type: boolean
         default: false
 
@@ -18,8 +18,9 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main' && (!inputs.run_research || (github.actor == github.repository_owner && github.triggering_actor == github.actor))
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,63 +33,78 @@ jobs:
           python -m unittest discover -s scripts -p test_restore_screening_archive.py -v
           python -m unittest discover -s scripts -p test_verify_public_build.py -v
           python -m unittest scripts.test_prepare_public_build -v
-          python -m unittest scripts.test_export_chart_history -v
+          python -m unittest scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_formal_openings -v
           python -m unittest scripts.test_fetch_public_data -v
           python -m unittest discover -s scripts -p test_validate_factor_optimization.py -v
-      - name: Restore cumulative archive
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          archive_run_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=screening-archive&per_page=100" --jq '[.artifacts[] | select(.name == "screening-archive" and .expired == false)] | sort_by(.created_at) | reverse | .[0].workflow_run.id // empty')
-          test -n "$archive_run_id"
-          restored_archive=$(mktemp -d)
-          gh run download "$archive_run_id" --name screening-archive --dir "$restored_archive"
-          python scripts/restore_screening_archive.py "$restored_archive" data/screening_archive
-      - name: Retain verified paper portfolios and independent research publication
+      - name: 固定上次发布版本，校验全部研究与选股记录
         uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: .published
           persist-credentials: false
-      - name: Reuse published market data and update laboratory
+      - name: 恢复累计选股档案
+        id: restore
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.site_restore
+
+      - name: 保留原选股、成交记录与超跌模拟
         run: |
-          python scripts/fetch_public_data.py
-          python -m scripts.site_oversold carry
-          python -m screener.research_lab --report-only
-          python -m screener.factor_research ${{ inputs.run_research && '--fetch-missing' || '' }}
-      - name: Verify DeepSeek connection and publish proposal status
+          if [ "${{ steps.restore.outputs.snapshots }}" != "${{ steps.restore.outputs.published }}" ] || [ "${{ steps.restore.outputs.settlement_pending }}" = "true" ]; then
+            echo "恢复上一次发布中断时已锁定的名单与成绩，只补结算。" >> "$GITHUB_STEP_SUMMARY"
+            python -m scripts.site_tracking
+            python -m scripts.site_oversold settle || python -m scripts.site_oversold carry
+          else
+            cp .published/data/{screener_results,tracking}.json portfolio-board/public/data/
+            python -m scripts.site_oversold carry
+          fi
+          python scripts/verify_tracking_delivery.py
+      - name: 复核已有研究，禁止补造过去的信号
+        run: |
+          python -m unittest scripts.test_site_restore scripts.test_site_decisions scripts.test_site_studies scripts.test_evolution scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_factor_origins
+          python -m scripts.site_studies settle ${{ !inputs.run_research && '--offline' || '' }}
+      - name: 仅手动勾选才尝试 DeepSeek 提案
+        if: inputs.run_research
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
-          python -m screener.deepseek_research ${{ inputs.run_research && '--generate' || '' }}
+          python -m screener.deepseek_research --generate
           python -m screener.research_review
-      - name: Manually refresh long study prices
-        if: inputs.run_research
-        run: python -m screener.long_history_refresh
-      - name: Long-horizon fixed forward study
-        run: python -m screener.long_horizon
       - name: Export display-only tracked stock candles
-        run: python -m scripts.export_chart_history --fetch-missing
+        run: python -m scripts.export_chart_history --fetch-missing --max-fetch 20 --published .published/data/candles
+      - name: 从本次待发布数据复核下次能否完整恢复
+        run: python -c 'from scripts.site_restore import validate, ARCHIVE_DIR, site; print(validate(ARCHIVE_DIR, site.DATA))'
+
       - uses: actions/upload-artifact@v4
+        id: screening_archive
         with:
           name: screening-archive
           path: data/screening_archive/
           retention-days: 90
+          if-no-files-found: error
+          compression-level: 9
+
+      - name: 重新下载本次备份并核对每个文件
+        timeout-minutes: 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAVED_ID: ${{ steps.screening_archive.outputs.artifact-id }}
+          SAVED_DIGEST: ${{ steps.screening_archive.outputs.artifact-digest }}
+        run: python -m scripts.site_restore --verify-upload
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Build and verify
         working-directory: portfolio-board
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           node --test src/lib/*.test.cjs
           npm run build
+          (cd .. && python -m scripts.compact_public_data && python -m scripts.compact_public_data --check)
           test -s ../.published/research-progress/progress.json
           rsync -a --delete ../.published/research-progress/ dist/research-progress/
           diff -qr ../.published/research-progress/ dist/research-progress/
           python ../scripts/verify_public_build.py dist
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./portfolio-board/dist
+      - name: 部署到 GitHub Pages
+        run: python -m scripts.site_publish

@@ -4,8 +4,9 @@
 
 2026-10-15 新增每日完整名单归档、5/20/60 交易日效果追踪、港美独立门槛、风险详情和浏览器观察名单。使用方式与计算协议见 `screener/README.md`，公网发布验收见 `reports/PUBLIC_DEPLOYMENT_20261016.md`。
 
-一个**零成本、免挂机**的港美股量化选股网站：GitHub Actions 每个交易日定时扫描全市场，
-GitHub Pages 托管前端，打开网页即看最新筛选结果。
+一个无需本机挂机的港美股研究网站。GitHub Actions 负责扫描、复核、备份与发布。GitHub Pages 显示最后核验通过的数据。
+
+[策略进化](https://mjeemjee.github.io/stock-screener/#/lab/evolution) · [运行检查](https://mjeemjee.github.io/stock-screener/#/lab/ops) · [超跌模拟](https://mjeemjee.github.io/stock-screener/#/tracking/oversold) · [数据流程与恢复办法](scripts/SITE_EVOLUTION.md)
 
 **在线地址**：https://mjeemjee.github.io/stock-screener/
 
@@ -19,7 +20,7 @@ NASDAQ screener API ──┼→ 腾讯 qt.gtimg.cn 批量快照 → 策略引�
 
 - **取数**：`screener/cloud_engine.py`，全部免费公开数据源，无需任何密钥
 - **策略**：`screener/strategies/`，每个策略一个文件（META 元数据 + run 函数），引擎自动发现
-- **定时**　原 `daily-screener` 每周一至六香港时间 21:22 排队。实际运行时才冻结名单。每日仅选股、跟踪、更新行情及发布，保留最近发布的实验室、因子及长周期报告。
+- **定时**　`daily-screener` 计划于周一至周六香港时间 21:22 排队，实际运行可能延后。通过检查后才锁定名单，再分别更新跟踪、超跌模拟、参数实验、固定池、长期验证和新公式研究。
 - **前端**：`portfolio-board/`，React + Vite + Tailwind + shadcn/ui
 
 ## 内置策略
@@ -54,7 +55,7 @@ cd portfolio-board && npm install && npm run dev
 在 GitHub Actions 手动运行 `daily-screener`，测试通过后扫描、构建并更新既有 GitHub Pages。
 初始两份公开选股档案随源码保留，后续累计档案通过 workflow artifact 恢复并备份。启动时核对已发布名单，档案不完整就停止。补算只处理已有名单的实际开盘价，停更期间不回填选股信号。扫描失败时继续结算原名单，并在发布后标记异常。
 日线在对应市场收盘后才进入市场历史池和结算缓存，买卖仍按原定开盘。自 2026-12-17 起，若本市场行情时间晚于冻结时间，入场开盘还须晚于该行情时间。冻结记录保留原时间。手动重试可勾选 `settlement_only`，沿用已冻结名单及已发布历史行情池，只补跟踪、指数和图表。如果行情池也过期，同时勾选 `refresh_history`，仅重取回测行情和 ETF。
-因子研究单独在 `publish-verified-site` 手动选择 `run_research`，会调用模型生成提案。日常扫描不加载模型密钥，也不生成或晋级实验。
+日更可独立筛选、生成和验证模拟公式。DeepSeek 提案需仓库所有者手动运行 `publish-verified-site` 并勾选 `run_research`，仍受原预算及规则限制。日更不读取模型密钥，不会自动改正式策略。
 构建后会检查公开数据白名单；持仓、账户行情及本地密钥不允许进入发布目录。
 
 ## 免责声明

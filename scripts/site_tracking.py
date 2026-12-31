@@ -1,6 +1,6 @@
 """Settle the website's frozen portfolios independently of research and AI jobs."""
 import argparse
-from collections import defaultdict
+from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -13,11 +13,13 @@ from zoneinfo import ZoneInfo
 
 from screener import history_fetch
 from screener.common import finalize_results
-from screener.daily_bars import merge_latest, missing_opens, price_rows
+from screener.daily_bars import merge_latest, price_rows
 from screener.risk import completed_bars, load_histories, risk_metrics, session_closes, ZONES
 from screener.tracking import (ARCHIVE_DIR, COST_BPS, HORIZONS, TOP_N, TRACKING_OUT,
                                evaluate_record, instant, read_archives, summarize, write_json)
 from scripts.verify_tracking_delivery import verify_tracking, verify_delivery
+from scripts.site_events import issuer_rules, protect
+from scripts import site_pairs, site_seal
 
 PREVIOUS = Path(".published/data")
 DATA = TRACKING_OUT.parent
@@ -62,6 +64,8 @@ def restore(source, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA):
     data.mkdir(parents=True, exist_ok=True)
     for name in REPORTS:
         shutil.copyfile(previous / name, data / name)
+    if (previous / "evolution.json").is_file():
+        shutil.copyfile(previous / "evolution.json", data / "evolution.json")
     shutil.copytree(previous / "history", data / "history", dirs_exist_ok=True)
     print("Restored", len(records), "archives including", len(public), "published snapshots")
 
@@ -125,22 +129,9 @@ def fixed_results(rows, old):
     return rows
 
 
-def required_prices(rows, stocks):
-    needs = defaultdict(dict)
-    lookup = {}
-    for row in rows:
-        if not row["prospective"] or not row["entry_date"]:
-            continue
-        for basket in row["baskets"].values():
-            for h in basket["holdings"]:
-                if h["status"] not in ("missing_entry", "missing_exit"):
-                    continue
-                code = h["code"]
-                if code not in lookup:
-                    lookup[code] = price_rows(stocks.get(code, []))
-                for day, traded in missing_opens(lookup[code], row["entry_date"], row["exit_date"]).items():
-                    needs[code][day] = traded or needs[code].get(day, False)
-    return needs
+def required_prices(rows, stocks, rules=None, *, windows=None):
+    # Do not infer completeness from the merged chart, which may combine vendors.
+    return site_pairs.required(rows, rules or {}, windows)
 
 
 def closed_only(bars, market, now):
@@ -179,37 +170,126 @@ def check_pool(history, previous, market, now):
     temporary.replace(path)
 
 
-def refresh(needs, stocks, archive, now, fetch, limit):
+def price_queue(needs, attempts, limit):
+    """Fair turns by actual attempt time. Never trade a missing quote for a later price."""
+    if type(limit) is not int or limit < 0:
+        raise ValueError("Invalid price request limit")
+    if not needs or not limit:
+        return []
+    # Preserve order even on a repeated invocation with the same timestamp.
+    order = {code: (instant(stamp), i) for i, (code, stamp) in enumerate(attempts.items())
+             if code in needs}
+    first = (datetime.min.replace(tzinfo=timezone.utc), -1)
+
+    def sequence(codes):
+        # Unseen requests take the next opportunity. Reserve every fourth slot
+        # for retries, so a continuous supply of new names cannot evict them.
+        fresh = deque(sorted((c for c in codes if c not in order),
+                             key=lambda c: (-max(needs[c], default=0), c)))
+        retries = deque(sorted((c for c in codes if c in order), key=order.get))
+        turns = deque()
+        while fresh or retries:
+            retry = retries and (not fresh or len(turns) % 4 == 3)
+            turns.append((retries if retry else fresh).popleft())
+        return turns
+
+    sides = {True: [], False: []}
+    for code, dates in needs.items():
+        sides[any(dates.values())].append(code)
+    exits, entries = sequence(sides[True]), sequence(sides[False])
+    if limit == 1 and exits and entries:
+        return [min((exits[0],entries[0]), key=lambda c: order.get(c,first))]
+    queue = []
+    while (exits or entries) and len(queue) < limit:
+        # One entry opportunity in the first four workers, then one in four.
+        # Whenever either side is empty the other takes every spare slot.
+        opening = entries and (not exits or len(queue) % 4 == 1)
+        queue.append((entries if opening else exits).popleft())
+    return queue
+
+
+def refresh(needs, stocks, archive, now, fetch, limit, *, sources=None, windows=None,
+            seconds=360, recorded=None):
+    until = time.monotonic()+seconds
+    deferred,attempted = object(),[]
     attempts_file = archive / "fetch_attempts.json"
     attempts = load(attempts_file) if attempts_file.exists() else {}
-    queue = sorted(needs, key=lambda c: (not any(needs[c].values()), attempts.get(c, ""), c))[:limit]
+    queue = price_queue(needs, attempts, limit)
 
     def download(code):
+        if time.monotonic() >= until:
+            return deferred
         try:
-            raw = fetch(code, required=needs[code], deadline=time.monotonic()+55)
-            bars = closed_only(raw or [], code.split(".")[0], now)
-            return merge_latest(stocks.get(code, []), bars) if bars else None
+            deadline = min(until, time.monotonic()+55)
+            requested = needs[code]
+            pairs = (windows or {}).get(code, ())
+            # A missing historical exit can otherwise monopolise the same
+            # ticker's future entries. Give its newest independent open a
+            # bounded chance without merging any of the responses.
+            starts = {a for a, _ in pairs}
+            open_day = max((day for day, end in requested.items() if not end and day not in starts),
+                           default=None)
+            mixed = bool(open_day and any(requested.values()))
+            reserve = min(10., max(0., (deadline-time.monotonic()) / 4)) if mixed else 0.
+            bars = site_pairs.retrieve(fetch, code, requested, now, deadline-reserve, pairs)
+            other = []
+            if bars and fetch is fetch_bars and recorded and code in recorded:
+                other = site_pairs.alternate_reply(bars, code, requested, now, deadline-reserve, recorded[code])
+            if not bars and mixed and time.monotonic() < deadline:
+                bars = site_pairs.retrieve(fetch, code, {open_day: False}, now, deadline)
+            if bars:
+                merged = merge_latest(stocks.get(code, []), bars)
+                node = dict(code=code, bars=merged, **(
+                    {"single_source": True} if merged == bars else {"settlement_bars": bars}))
+                if other:
+                    node["settlement_alternate"] = other
+                return node
+            return None
         except Exception as exc:
             print("Price unavailable", code, type(exc).__name__)
             return None
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for code, bars in zip(queue, pool.map(download, queue)):
-            attempts[code] = now.isoformat()
-            if bars:
-                stocks[code] = bars
+        for code, node in zip(queue, pool.map(download, queue)):
+            if node is deferred:
+                continue
+            attempted.append(code)
+            attempts.pop(code, None)
+            attempts[code] = now.astimezone(timezone.utc).isoformat()
+            if node:
+                stocks[code] = node["bars"]
+                if sources is not None:
+                    site_pairs.add_source(sources, node, now)
                 filename = hashlib.sha256(code.encode()).hexdigest()[:20] + ".json"
-                write_json(archive / "prices" / filename, {"code": code, "bars": bars})
+                write_json(archive / "prices" / filename, node)
     write_json(attempts_file, attempts)
-    return queue
+    return attempted
 
 
 def fetch_bars(code, **kwargs):
-    fn = history_fetch.us_bars if code.startswith("US.") else history_fetch.hk_bars
-    return fn(code, **kwargs)
+    from scripts.study_quotes import fetch_bars as checked_bars
+    return checked_bars(code, **kwargs)
 
 
-def update_indexes(history, indexes, now, previous=None):
+def supplement_hsi(bars, wanted, now):
+    """Use exact-session benchmark data only after three prior matching opens AND closes."""
+    from screener.risk import completed_bars
+    current = price_rows(bars)
+    fallback = history_fetch.fetch_tx_kline("hkHSI", count=120, min_bars=4, deadline=time.monotonic()+20)
+    series = price_rows(completed_bars(fallback or [], "HK", now))
+    for day in sorted(wanted):
+        shared = sorted(t for t in current.keys() & series.keys() if t<day)[-3:]
+        if day not in series or day in current or len(shared)<3:
+            continue
+        if all(current[t][i]>0 and abs(series[t][i]/current[t][i]-1)<.0001
+               for t in shared for i in (1,4)):
+            # Last TX field for an index can be turnover, not share volume. Never use it as volume.
+            current[day] = [*series[day][:5],0]
+            print("HSI verified price-only fallback",day)
+    return [current[d] for d in sorted(current)]
+
+
+def update_indexes(history, indexes, now, previous=None, gaps=None):
     path = history / "index.json"
     payload = load(path)
     changed = False
@@ -218,14 +298,27 @@ def update_indexes(history, indexes, now, previous=None):
         raw = indexes.get(symbol, [])
         old = closed_only((previous or {}).get(symbol, []), market, now)
         bars = merge_latest(old, closed_only(raw, market, now))
-        if not bars or bars[-1][0] < last:
-            fresh = closed_only(history_fetch.fetch_index_bars(symbol) or [], market, now)
-            if not fresh or fresh[-1][0] < last:
-                fallback = history_fetch.fetch_yahoo_kline(history_fetch.YAHOO_INDEX[symbol])
-                fresh = merge_latest(fresh, closed_only(fallback or [], market, now))
-            bars = merge_latest(bars, fresh) or []
-            if not bars or bars[-1][0] < last:
-                print(f"::warning::{symbol} missing latest completed session {last}")
+        wanted = {last, *(d for d in (gaps or {}).get(market, ()) if d <= last)}
+        def missing():
+            return wanted - {row[0] for row in bars if 0 < row[1] < float("inf")}
+        # The latest bar can be current while a previous scheduled open is still absent.
+        for getter in (lambda:history_fetch.fetch_em_kline(history_fetch.EM_INDEX[symbol], deadline=time.monotonic()+16),
+                       lambda:history_fetch.fetch_yahoo_kline(history_fetch.YAHOO_INDEX[symbol],
+                                                              required=sorted(missing()), deadline=time.monotonic()+22)):
+            if not missing():
+                break
+            try:
+                fresh = closed_only(getter() or [], market, now)
+                bars = merge_latest(bars, fresh) or []
+            except (ValueError, TypeError, IndexError, KeyError, OSError, RuntimeError) as exc:
+                print(f"::warning::{symbol} unavailable ({type(exc).__name__})")
+        if symbol=="HSI" and missing():
+            try:
+                bars = supplement_hsi(bars, missing(), now)
+            except (OSError, RuntimeError, ValueError, TypeError, IndexError, KeyError) as exc:
+                print(f"::warning::HSI alternative unavailable ({type(exc).__name__})")
+        if missing():
+            print(f"::warning::{symbol} missing scheduled session(s) {sorted(missing())[:10]}")
         indexes[symbol] = bars
         if bars != raw:
             payload["indexes"].setdefault(symbol, {"name": symbol})["bars"] = bars
@@ -236,16 +329,28 @@ def update_indexes(history, indexes, now, previous=None):
 
 
 def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
-           now=None, fetch=fetch_bars, limit=180):
+           now=None, fetch=fetch_bars, limit=180, attempted=False):
     now = now or datetime.now(timezone.utc)
     old = load(previous / "tracking.json")
     if now < instant(old["generated_at"]):
         raise ValueError("Clock precedes last publication")
     records = read_archives(archive)
+    old = site_seal.baseline(archive, old, records, now)
     latest = [r for r in records if r["provenance"] == "prospective"][-1]
     if new_scan and latest["id"] in {r["id"] for r in old["archives"]}:
         raise ValueError("No fresh snapshot after scan")
     current = deepcopy(latest["payload"])
+    from scripts.site_market import health
+    current["market_health"] = health(records, new_scan, attempted)
+    previous_scan = previous / "screener_results.json"
+    if not new_scan and not attempted and previous_scan.is_file():
+        published = load(previous_scan)
+        if published.get("archive_id") == latest["id"]:
+            # A settlement-only run says nothing about a failed scan. Keep
+            # its warning without carrying forward stale dates or holdings.
+            for market, info in current["market_health"].items():
+                if published.get("market_health", {}).get(market, {}).get("status") == "failed":
+                    info["status"] = "failed"
     current.update(archive_id=latest["id"], strategy_version=latest["strategy_version"])
     finalize_results(current["strategies"], limit=50)
     write_json(data / "screener_results.json", current)
@@ -253,8 +358,19 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
     for market in ("US","HK"):
         check_pool(history, previous, market, now)
     stocks, indexes = load_histories(history)
+    sources = {}
+    for market in ("us", "hk"):
+        path = history / (market + ".json")
+        if path.is_file():
+            for stock in load(path)["stocks"]:
+                if stock.get("single_source") is True:
+                    site_pairs.add_source(sources, stock, now)
     prior = load(previous / "history/index.json")["indexes"]
-    update_indexes(history, indexes, now, {s:n["bars"] for s,n in prior.items()})
+    gaps = defaultdict(set)
+    for r in old["evaluations"]:
+        if r["exit_date"] and r["benchmark_pct"] is None:
+            gaps[r["market"]].update((r["entry_date"],r["exit_date"]))
+    update_indexes(history, indexes, now, {s:n["bars"] for s,n in prior.items()}, gaps)
     attempts_path = archive / "fetch_attempts.json"
     attempts = load(attempts_path) if attempts_path.is_file() else {}
     for path in sorted((archive / "prices").glob("*.json")):
@@ -265,21 +381,28 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
         if len(bars) < len(node["bars"]):
             node["bars"] = bars
             write_json(path, node)
+        site_pairs.add_source(sources, node, fetched)
         stocks[code] = merge_latest(stocks.get(code, []), node["bars"])
 
     closed = {m:max((c, d) for d,c in session_closes(m).items() if c<=now) for m in ("US","HK")}
     # XHKG and XNYS regular sessions do not overlap. Suppress provisional intraday OHLC.
     through = max(c for c,d in closed.values())
+    rules = issuer_rules(records)
+    from scripts.site_hzn import for_unresolved
+    hzn = for_unresolved(old,now)
     def evaluate():
         rows = [row for r in records for row in evaluate_site(r, stocks, indexes, through)]
-        return fixed_results(rows, old)
+        site_pairs.reconcile(rows, old, sources, rules)
+        return protect(fixed_results(rows, old), old, rules, hzn=hzn)
 
     rows = evaluate()
-    needs = required_prices(rows, stocks)
-    queue = refresh(needs, stocks, archive, now, fetch, limit)
+    windows = {}
+    needs = required_prices(rows, stocks, rules, windows=windows)
+    queue = refresh(needs, stocks, archive, now, fetch, limit, sources=sources, windows=windows,
+                    recorded=site_pairs.recorded_opens(old))
     if queue:
         rows = evaluate()
-    remaining = required_prices(rows, stocks)
+    remaining = required_prices(rows, stocks, rules)
     failed = sorted(set(queue).intersection(remaining))
     securities, appearances = {}, defaultdict(list)
     for r in records:
@@ -308,11 +431,16 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
         appearances={code: items[-100:] for code, items in appearances.items()},
         history_refresh=dict(needed=len(needs), fetched=len(queue)-len(failed), failed=failed,
                              budget_excluded=len(needs)-len(queue)))
+    conflicts = sum("entry_conflict" in h for row in rows for basket in row["baskets"].values()
+                    for h in basket["holdings"])
+    if conflicts:
+        result["history_refresh"]["entry_conflicts"] = conflicts
     write_json(data / "tracking.json", result)
     verify_delivery(data, archive)
     for name in REPORTS:
         if (data / name).read_bytes() != (previous / name).read_bytes():
             raise ValueError("Public research changed in daily workflow")
+    site_seal.save(archive, old, result, records, now)
     print("Settlement", result["generated_at"], len(records), "archives", len(rows), "evaluations",
           result["history_refresh"])
     return result
@@ -323,8 +451,9 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--restore", type=Path)
     mode.add_argument("--new-scan", action="store_true")
+    mode.add_argument("--failed-scan", action="store_true")
     args = parser.parse_args()
     if args.restore:
         restore(args.restore)
     else:
-        settle(new_scan=args.new_scan)
+        settle(new_scan=args.new_scan, attempted=args.failed_scan)

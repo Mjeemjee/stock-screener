@@ -27,33 +27,37 @@ concurrency:
 
 jobs:
   review:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.actor
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements-cloud.txt
-      - name: Restore cumulative archive
+      - name: 固定上次发布版本，校验全部研究与选股记录
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .published
+          persist-credentials: false
+      - name: 恢复累计选股档案
+        id: restore
+        timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          archive_run_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=screening-archive&per_page=100" --jq '[.artifacts[] | select(.name == "screening-archive" and .expired == false)] | sort_by(.created_at) | reverse | .[0].workflow_run.id // empty')
-          test -n "$archive_run_id"
-          restored_archive=$(mktemp -d)
-          gh run download "$archive_run_id" --name screening-archive --dir "$restored_archive"
-          python scripts/restore_screening_archive.py "$restored_archive" data/screening_archive
+        run: python -m scripts.site_restore
+
+      - name: Check the owner-only approval path
+        run: python -m unittest scripts.test_site_decisions
       - name: Validate owner decision and apply allowlisted policy change
         env:
           TRIAL_ID: ${{ inputs.trial_id }}
           EVIDENCE_HASH: ${{ inputs.evidence_hash }}
           DECISION: ${{ inputs.decision }}
           REVIEW_ACTOR: ${{ github.actor }}
-        run: |
-          python -m screener.research_lab --trial "$TRIAL_ID" --evidence-hash "$EVIDENCE_HASH" --decision "$DECISION" --actor "$REVIEW_ACTOR"
+        run: python -m scripts.site_decisions lab
       - name: Commit approved market policy only
         if: inputs.decision == 'approve'
         run: |
@@ -63,10 +67,21 @@ jobs:
           git commit -m "Approve strategy lab policy after explicit owner review"
           git push origin HEAD:main
       - uses: actions/upload-artifact@v4
+        id: screening_archive
         with:
           name: screening-archive
           path: data/screening_archive/
           retention-days: 90
+          if-no-files-found: error
+          compression-level: 9
+
+      - name: 重新下载本次备份并核对每个文件
+        timeout-minutes: 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAVED_ID: ${{ steps.screening_archive.outputs.artifact-id }}
+          SAVED_DIGEST: ${{ steps.screening_archive.outputs.artifact-digest }}
+        run: python -m scripts.site_restore --verify-upload
       - name: Refresh publication or run approved policy
         env:
           GH_TOKEN: ${{ github.token }}

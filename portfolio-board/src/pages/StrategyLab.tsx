@@ -94,6 +94,9 @@ export default function StrategyLab() {
   const selectedTrial = trials.find(row => row.id === selectedId) ?? trials[0]
   return <AppShell title="策略进化实验室" subtitle="独立前瞻验证 · 有限分支 · 人工晋级">
     <LabTabs />
+    <Link to="/lab/evolution" className="mb-5 flex flex-wrap items-center justify-between gap-2 border-l-4 border-[#0b6c61] bg-[#eff6f8] px-4 py-3 text-sm leading-6 text-[#112b3b] hover:underline">
+      <strong>策略进化 · 查看新因子的模拟进度 →</strong><span>看它换了哪些股票，扣费后能否跑赢对照</span>
+    </Link>
     <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm"><span>累计试验 <strong>{data?.trials.length ?? 0} / {data?.policy.max_trials ?? '-'}</strong></span><span>待审核 <strong>{data?.trials.filter(row => row.status === 'review').length ?? 0}</strong></span><span>正式批准 <strong>{data?.trials.filter(row => row.status === 'approved').length ?? 0}</strong></span></div>
       <Button variant="outline" size="icon" aria-label="刷新实验室数据" title="刷新实验室数据" onClick={retry} disabled={loading}><RefreshCw /></Button>

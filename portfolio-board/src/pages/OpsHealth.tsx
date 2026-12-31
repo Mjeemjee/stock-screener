@@ -6,6 +6,8 @@ import FundamentalsHealth from '@/components/FundamentalsHealth'
 import LabCountdown from '@/components/LabCountdown'
 import LabTabs from '@/components/LabTabs'
 import { Button } from '@/components/ui/button'
+import { isTrackingData } from '@/lib/tracking'
+import { auditTracking } from '@/lib/trackingAudit'
 import { dataUrl } from '@/lib/dataSource'
 import { buildOpsSummary, OPS_SOURCES, type OpsSummary } from '@/lib/ops'
 import { formatNumber, scanTimeInfo } from '@/lib/screener'
@@ -97,7 +99,7 @@ function Signed({ amount }: { amount: number | null }) {
 
 function TrackingSection({ data }: { data: OpsSummary['trackingOverview'] }) {
   const { archiveCount, prospectiveCount, version, overview, missingWindows, missingBenchmark, hotspots } = data
-  return <Section id="tracking-overview" title="实盘追踪归因" action={<nav aria-label="追踪与验证" className="flex gap-4">
+  return <Section id="tracking-overview" title="模拟追踪归因" action={<nav aria-label="追踪与验证" className="flex gap-4">
     <Jump to="/tracking">收益追踪</Jump><Jump to="/validation">验证口径</Jump>
   </nav>}>
     {version ? <p className="break-words text-xs text-muted-foreground tnum">
@@ -151,7 +153,12 @@ export default function OpsHealth() {
     void Promise.allSettled(Object.entries(OPS_SOURCES).map(async ([key, file]) => {
       const response = await fetch(dataUrl(file), { cache: 'no-cache', signal: controller.signal })
       if (!response.ok) throw new Error('Public snapshot unavailable')
-      return [key, await response.json()] as const
+      const value: unknown = await response.json()
+      if (key === 'tracking') {
+        if (!isTrackingData(value)) throw new Error('Malformed tracking report')
+        return [key, auditTracking(value)] as const
+      }
+      return [key, value] as const
     })).then(results => {
       if (!active) return
       setSummary(buildOpsSummary(Object.fromEntries(results.flatMap(result =>
@@ -169,14 +176,14 @@ export default function OpsHealth() {
         <RefreshCw aria-hidden="true" className={loading ? 'motion-safe:animate-spin' : undefined} />{loading ? '正在读取快照' : '刷新公开快照'}
       </Button>
     </div>
-    {loading && !summary && <p role="status" className="py-8 text-sm text-muted-foreground">正在读取五份公开快照…</p>}
+    {loading && !summary && <p role="status" className="py-8 text-sm text-muted-foreground">正在读取七份公开快照…</p>}
     {summary && <div className="space-y-6">
       <Alerts triggers={summary.triggers} />
       <section id="scan-health" aria-labelledby="scan-health-title" className="space-y-3 border-t pt-4">
         <h2 id="scan-health-title" tabIndex={-1} className={`${FOCUS} w-fit text-base font-semibold`}>扫描与基本面</h2>
         <div className="grid gap-3 lg:grid-cols-3">
           <div className="min-w-0 rounded-md border bg-card p-4">
-            <h3 className="text-sm font-semibold">全市场扫描</h3>
+            <h3 className="text-sm font-semibold">本次扫描覆盖</h3>
             <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs tnum">
               <div><dt className="text-muted-foreground">报价覆盖</dt><dd className="mt-1 text-sm font-semibold">{value(summary.scan.coveragePct, '%')}
                 <span className="ml-1 text-xs font-normal text-muted-foreground">({number(summary.scan.received)} / {number(summary.scan.requested)})</span></dd></div>
@@ -186,13 +193,29 @@ export default function OpsHealth() {
           </div>
           {summary.scan.fundamentals.map(health => <FundamentalsHealth key={health.market} health={health} />)}
         </div>
-        <dl aria-label="公开快照状态" className="grid grid-cols-2 gap-3 rounded-md border px-3 py-2 text-xs tnum sm:grid-cols-5">
+        <dl aria-label="公开快照状态" className="grid grid-cols-2 gap-3 rounded-md border px-3 py-2 text-xs tnum sm:grid-cols-4 xl:grid-cols-7">
           {summary.sources.map(source => <div key={source.source}><dt className="font-medium">{source.label}</dt>
             <dd className={source.state === 'current' ? 'text-muted-foreground' : 'text-amber-800'}>
               {time(source.generatedAt)}<span className="block">{SOURCE_STATES[source.state]}</span>
             </dd></div>)}
         </dl>
       </section>
+      <Section id="experimental-progress" title="两地跟踪进度" action={<Jump to="/lab/evolution">查看策略进化</Jump>}>
+        <p className="text-xs text-muted-foreground">选股、结算和研究分开更新。扫描未完成时，旧名单仍会继续跟踪。</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {summary.experiments.marketStatus.map(x=><article className="rounded-md border bg-card p-4 text-xs leading-6 tnum" key={x.m}>
+            <h3 className="font-semibold text-sm">{x.label} <span className={x.missing?'text-amber-800':'text-muted-foreground'}>
+              · {x.missing?'扫描缺失':x.state==='current'?'扫描通过':x.state==='retained'?'沿用已确认的名单':'待核查'}</span></h3>
+            <p>上次成功扫描　{time(x.lastSuccess)}</p>
+            <p>轮换实验　{x.stage??'暂无可信记录'}{x.ready!==null && <> · 已结算 {x.ready} / {x.decisions} 期</>}</p>
+            <p>新公式　{x.generation && <>第 {x.generation} 代 · </>}{x.paid!==null && <>已结算 {x.paid} / 4 期 · </>}{x.formula??'尚未进入测试'}</p>
+          </article>)}
+        </div>
+        <div className="flex flex-wrap justify-between gap-2 text-xs leading-5">
+          <p>{summary.experiments.forward ? <>美股超跌模拟 · 结算至 {dateLabel(summary.experiments.forward.through)} · {summary.experiments.forward.signals} 份名单 · {summary.experiments.forward.last}</>:'美股超跌模拟暂时无法核验'}</p>
+          <Jump to="/tracking/oversold">查看超跌模拟</Jump>
+        </div>
+      </Section>
       <Section id="lab-countdown" title="实验室检查点" action={<Jump to="/lab">查看参数分支</Jump>}>
         <p className="text-xs text-muted-foreground">按到期窗口推进 20／40／60 期检查点。已配对数反映可比较的窗口。</p>
         {summary.labCountdowns.length === 0 ? <p className="text-sm text-muted-foreground">当前快照暂无验证中的分支。</p>

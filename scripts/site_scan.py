@@ -23,7 +23,34 @@ NAMES = ("name", "sector", "industry", "country")
 SOURCES = ("nasdaq", "nasdaq_table", "nasdaq_directory")
 
 
-def checked(frame, source):
+def reported_date(frame, now):
+    """Validate a common stamped reference, not each security's last trade."""
+    if "asOf" not in frame:
+        return None
+    values = frame["asOf"].dropna().astype(str).str.strip()
+    values = values[values.str.len()>0].unique()
+    if len(values)!=1:
+        return None
+    text = re.sub(r"^(?:last price )?as of\s*:?\s*", "", values[0], flags=re.I)
+    for fmt in ("%Y-%m-%d","%b %d, %Y","%B %d, %Y","%m/%d/%Y","%Y%m%d"):
+        try:
+            asof = datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+        break
+    else:
+        try:
+            asof = datetime.fromisoformat(text.replace("Z","+00:00"))
+            asof = (asof.astimezone(NY) if asof.tzinfo else asof).date()
+        except ValueError:
+            return None
+    age = (now.astimezone(NY).date()-asof).days
+    if not 0 <= age < 5:
+        raise ValueError("Stale or future Nasdaq reference date")
+    return asof.isoformat()
+
+
+def checked(frame, source, *, now=None):
     frame = frame.copy()
     if source != SOURCES[0]:
         frame["code"] = frame["code"].str.strip()
@@ -31,11 +58,15 @@ def checked(frame, source):
         frame = frame.drop_duplicates("code", keep="first")
     if not 4500 <= frame.code.nunique() <= 16000 or not {"US.AAPL", "US.MSFT", "US.IBM", "US.BRK.B"} <= set(frame.code):
         raise ValueError("Missing or truncated US directory")
+    if source in SOURCES[:2]:
+        # Nasdaq's table can say "Last price as of …", not a directory
+        # publication time. Only the Trader file has a creation footer.
+        frame.attrs["reference_date"] = reported_date(frame,now or datetime.now(timezone.utc))
     frame.attrs["directory"] = source
     return frame
 
 
-def from_table(data):
+def from_table(data, *, now=None):
     table = data["table"]
     rows = table["rows"]
     if len(rows) != int(str(data["totalrecords"]).replace(",", "")):
@@ -43,11 +74,13 @@ def from_table(data):
     frame = pd.DataFrame(rows)
     frame["code"] = "US." + frame["symbol"].str.strip().str.replace("/", ".", regex=False)
     frame["market"] = "US"
-    frame["asOf"] = table.get("asOf") or data.get("asof")
+    stamp = table.get("asOf") or table.get("asof") or data.get("asof") or data.get("asOf")
+    if stamp or "asOf" not in frame:
+        frame["asOf"] = stamp
     for field in NAMES:
         if field not in frame:
             frame[field] = None
-    return checked(frame[["code", "market", *NAMES, "asOf", "lastsale", "marketCap"]], SOURCES[1])
+    return checked(frame[["code", "market", *NAMES, "asOf", "lastsale", "marketCap"]], SOURCES[1], now=now)
 
 
 def from_directory(raw, now):
@@ -140,4 +173,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    from pathlib import Path
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--regional", type=Path, help="Write private inputs for the independent history step")
+    args = cli.parse_args()
+    if args.regional:
+        from scripts.site_market import run
+        run(inputs=args.regional)
+    else:
+        main()

@@ -8,7 +8,7 @@ import sys
 
 
 PUBLIC_DATA = {
-    "oversold_forward.json",
+    "oversold_forward.json", "evolution.json",
     "screener_results.json", "tracking.json", "lab.json", "research.json", "long_research.json", "history/hk.json",
     "history/us.json", "history/index.json", "history/etf.json",
 }
@@ -69,6 +69,16 @@ def verify(directory):
         if not isinstance(payload, dict):
             raise ValueError(f"Expected a JSON object: {name}")
     tracked = json.loads((data / "tracking.json").read_text(encoding="utf-8-sig")).get("securities", {})
+    if "evolution.json" in actual:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.verify_evolution import verify as verify_evolution
+        report = data / "evolution.json"
+        if report.is_symlink():
+            raise ValueError("Unexpected linked study")
+        try:
+            verify_evolution(json.loads(report.read_text(encoding="utf-8")))
+        except (TypeError, IndexError, KeyError, AttributeError) as exc:
+            raise ValueError("Malformed paper study") from exc
     if "oversold_forward.json" in actual:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from scripts.verify_oversold import verify as verify_forward

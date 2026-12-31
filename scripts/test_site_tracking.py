@@ -35,6 +35,15 @@ class WebsiteSettlement(TestCase):
                 patch("screener.research_lab.update_lab", side_effect=AssertionError):
             return site.settle(self.archive, self.old, self.data, now=self.now, fetch=fetch, **kwargs)
 
+    def test_timeout_retains_the_unattempted_queue_for_next_run(self):
+        def fail(*a,**kw):
+            self.fail("Expired download should not start")
+        needs = {"US.A": {20261001:False}, "US.B": {20261002:False}}
+        before = self.archive/"fetch_attempts.json"
+        prior = site.load(before) if before.exists() else {}
+        self.assertEqual(site.refresh(needs,{},self.archive,datetime.now(timezone.utc),fail,2,seconds=0),[])
+        self.assertEqual(site.load(before),prior)
+
     def test_exact_open_and_repeated_run_without_research(self):
         def download(code, **kw):
             self.assertEqual(kw["required"], {20261001: False, 20261008: True})

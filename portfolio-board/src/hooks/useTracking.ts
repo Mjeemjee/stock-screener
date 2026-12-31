@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { dataUrl } from '@/lib/dataSource'
 import { formatFetchError, isTrackingData } from '@/lib/tracking'
+import { auditTracking } from '@/lib/trackingAudit'
 import type { TrackingData } from '@/types/tracking'
 
 export function useTracking() {
@@ -19,7 +20,7 @@ export function useTracking() {
         if (!response.ok) throw new Error(response.status === 404 ? '暂未提供追踪档案' : `读取失败（HTTP ${response.status}）`)
         const value = await response.json()
         if (!isTrackingData(value)) throw new Error('追踪数据格式不完整')
-        if (!disposed) setData(value)
+        if (!disposed) setData(auditTracking(value))
       })
       .catch(reason => {
         if (!disposed) setError(formatFetchError(reason, { timedOut: controller.signal.aborted, fallback: '读取失败' }))

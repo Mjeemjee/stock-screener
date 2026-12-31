@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
+import { hasNweSuspension, NWE_SUSPENSION } from '@/lib/trackingAudit'
 import { useTracking } from '@/hooks/useTracking'
 import { cashComparison, computeRerankAttribution, explainOversold, type Contribution } from '@/lib/attribution'
 import { formatNumber, scanTimeInfo } from '@/lib/screener'
@@ -73,11 +74,16 @@ export default function Tracking() {
     </div>
     {loading && !data && <p role="status" className="py-8 text-sm text-muted-foreground">读取追踪数据...</p>}
     {error && <p role="alert" className="py-4 text-sm text-destructive">{error}</p>}
-    <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+    <div className="mt-4 grid gap-3 text-sm md:grid-cols-3">
       <Link to="/tracking/oversold" className="rounded-md bg-[#0b6c61] px-4 py-3 text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><strong>超跌模拟跟踪 →</strong><span className="mt-1 block text-xs">20 日企稳、60 日限仓，和原版及 SPY 一起比</span></Link>
+      <Link to="/lab/evolution" className="rounded-md border border-primary/20 bg-accent/50 px-4 py-3 text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><strong>策略进化 →</strong><span className="mt-1 block text-xs">看新因子换了哪些股票，下一轮凭什么入选</span></Link>
       <Link to="/validation" className="rounded-md border border-primary/20 bg-accent/50 px-4 py-3 text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"><strong>重叠时间线与策略验证 →</strong><span className="mt-1 block text-xs">期数很多，证据就充分了吗？</span></Link>
     </div>
     {data && <div className="space-y-6 pt-4">
+        {data.evaluations.some(hasNweSuspension) && <details className="rounded-md border px-3 py-2 text-xs leading-5 text-muted-foreground">
+          <summary className="cursor-pointer">数据核查 · 美股动量策略有 1 个去重窗口因停牌缺少卖出价</summary>
+          {NWE_SUSPENSION.message} <a className="underline" href={NWE_SUSPENSION.source} target="_blank" rel="noreferrer">核对 SEC 公告</a>
+        </details>}
       <div className="flex flex-wrap items-center gap-3">
         <div role="group" aria-label="追踪市场" className="flex rounded-md border p-0.5">
           {['US', 'HK'].map(value => <button key={value} type="button" aria-pressed={market === value} onClick={() => setMarket(value)} className={`rounded-sm px-4 py-1.5 text-sm ${market === value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}>{value === 'US' ? '美股' : '港股'}</button>)}
@@ -175,7 +181,7 @@ export default function Tracking() {
               const selected = row.baskets.selected
               const status = !row.prospective ? '历史导入' : !row.exit_date ? '未到期' :
                 !selected.complete || !row.baskets.original?.complete ? '缺价格' : row.benchmark_pct == null ? '基准缺价' : '已到期'
-              return <tr key={`${row.snapshot_id}-${row.strategy_id}`} className="border-b align-top"><td className="whitespace-nowrap p-2">{archive ? scanTimeInfo(archive.frozen_at).display : '-'}</td><td className="min-w-28 p-2">{row.strategy_name}</td><td className="whitespace-nowrap p-2">{status}<span className="block text-[10px] text-muted-foreground">{status === '未到期' ? `预计 ${dateLabel(row.scheduled_exit_date)}` : `价格 ${selected.known_count}/${selected.count}`}</span></td><td className="p-2 tnum">{percent(selected.return_pct)}</td><td className="p-2 tnum">{percent(row.baskets.original?.return_pct)}</td><td className="p-2 tnum">{percent(row.benchmark_pct)}</td><td className="min-w-48 p-2"><details><summary className="cursor-pointer whitespace-nowrap text-primary">查看股票 / K线</summary><div className="space-y-3 py-3">{(['selected', 'original'] as const).map(mode => row.baskets[mode] && <div key={mode}><p className="mb-1 font-medium">{mode === 'selected' ? '最终排序' : '原排序'}</p><ul className="space-y-2">{row.baskets[mode]!.holdings.map(h => <li key={h.code}><Link className="block text-primary underline underline-offset-2" to={`/stock/${encodeURIComponent(h.code)}?period=${encodeURIComponent(`${row.snapshot_id}:${row.strategy_id}:${row.horizon}:${mode}`)}`}>{data.securities[h.code]?.name ?? h.code} · {h.code}</Link><span className="text-muted-foreground tnum">{h.return_pct == null ? '收益待定' : percent(h.return_pct)}</span></li>)}</ul></div>)}</div></details></td></tr>
+              return <tr key={`${row.snapshot_id}-${row.strategy_id}`} className="border-b align-top"><td className="whitespace-nowrap p-2">{archive ? scanTimeInfo(archive.frozen_at).display : '-'}</td><td className="min-w-28 p-2">{row.strategy_name}</td><td className="whitespace-nowrap p-2">{status}<span className="block text-[10px] text-muted-foreground">{status === '未到期' ? `预计 ${dateLabel(row.scheduled_exit_date)}` : `价格 ${selected.known_count}/${selected.count}`}</span></td><td className="p-2 tnum">{percent(selected.return_pct)}</td><td className="p-2 tnum">{percent(row.baskets.original?.return_pct)}</td><td className="p-2 tnum">{percent(row.benchmark_pct)}</td><td className="min-w-48 p-2"><details><summary className="cursor-pointer whitespace-nowrap text-primary">查看股票 / K线</summary><div className="space-y-3 py-3">{(['selected', 'original'] as const).map(mode => row.baskets[mode] && <div key={mode}><p className="mb-1 font-medium">{mode === 'selected' ? '最终排序' : '原排序'}</p><ul className="space-y-2">{row.baskets[mode]!.holdings.map(h => <li key={h.code}><Link className="block text-primary underline underline-offset-2" to={`/stock/${encodeURIComponent(h.code)}?period=${encodeURIComponent(`${row.snapshot_id}:${row.strategy_id}:${row.horizon}:${mode}`)}`}>{data.securities[h.code]?.name ?? h.code} · {h.code}</Link><span className="text-muted-foreground tnum">{h.return_pct == null ? '收益待定' : percent(h.return_pct)}{h.entry_conflict && ' · 买入价待核对'}{h.price_evidence?.symbol==='US.HZN' && ' · 更名为 HZN，含分红调整'}</span></li>)}</ul></div>)}</div></details></td></tr>
             })}</tbody>
           </table>
         </div>}
@@ -184,6 +190,7 @@ export default function Tracking() {
         <summary className="cursor-pointer font-medium">归档记录（{data.archives.length}）</summary>
         <div className="mt-3 divide-y">{[...data.archives].reverse().map(record => <div key={record.id} className="flex flex-wrap gap-x-4 gap-y-1 py-3 text-muted-foreground"><span>{scanTimeInfo(record.frozen_at).display}</span><span>{record.provenance === 'prospective' ? '前瞻冻结' : '历史导入'}</span><span>{record.candidate_count} 条候选 · {record.complete_candidates ? '完整名单' : '部分名单'}</span><span className="font-mono">{record.strategy_version.slice(0, 10)}</span></div>)}</div>
       </details>
+      {!!data.history_refresh.entry_conflicts && <p className="text-xs leading-5 text-amber-700">有 {data.history_refresh.entry_conflicts} 条记录的原买价与最新行情有差异。保留原买价，核对前不计收益。同一只股票可能出现在多项策略中，展开股票 K 线可查看两种价格。</p>}
       {(data.history_refresh.failed.length > 0 || data.history_refresh.budget_excluded > 0) && <p className="text-xs text-amber-700">待补充历史价格 {data.history_refresh.needed} 只，本轮取数失败 {data.history_refresh.failed.length} 只，未请求 {data.history_refresh.budget_excluded} 只。</p>}
     </div>}
   </AppShell>

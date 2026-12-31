@@ -37,7 +37,7 @@ function history(evaluations) {
 test('reports independently unavailable sources and degrades empty payloads', () => {
   const summary = summarize({ screener: null, tracking: [], lab: { generated_at, trials: [] },
     research: { programs: [] }, longResearch: { generated_at, cohorts: [] } })
-  assert.deepEqual(summary.sources.map(s => s.state), ['unavailable', 'unavailable', 'current', 'unknown', 'current'])
+  assert.deepEqual(summary.sources.map(s => s.state), ['unavailable', 'unavailable', 'current', 'unknown', 'current', 'unavailable', 'unavailable'])
   assert.deepEqual(summary.labCountdowns, [])
   assert.deepEqual(summary.researchStatus.parents, [])
   assert.deepEqual(summary.longHorizon.blockers, [])
@@ -186,4 +186,29 @@ test('ranks five missing-price codes by deduplicated due windows with a stable t
   assert.equal(tracking.missingWindows, 2)
   assert.equal(tracking.missingBenchmark, 1)
   assert.deepEqual(tracking.hotspots.map(h => [h.code, h.periods]), [['US.C', 2], ['US.X', 2], ['US.A', 1], ['US.B', 1], ['US.E', 1]])
+})
+
+
+test('new experiments and partial regional outages cannot masquerade as a complete scan',()=>{
+  const summary=summarize({screener:{generated_at,market_health:{
+    HK:{included:false,status:'missing',last_success:generated_at},US:{included:true,status:'current',last_success:generated_at}}},
+    evolution:{generated_at},oversold:{generated_at}})
+  const hk=summary.experiments.marketStatus.find(x=>x.m==='HK')
+  assert.equal(hk.missing,true)
+  assert.equal(hk.lastSuccess,generated_at)
+  assert.equal(hk.ready,null)
+  assert.equal(summary.experiments.forward,null)
+  for (const id of ['adaptive-invalid','oversold-invalid','scan-HK']) assert.ok(summary.triggers.some(x=>x.id===id))
+  assert.equal(summary.triggers.some(x=>x.id==='scan-US'),false)
+})
+test('the operations panel separately surfaces stale, absent, and misaligned research',()=>{
+  const site=summarize({oversold:{generated_at:'2026-11-30T00:00:00Z'}})
+  assert.equal(site.sources.find(x=>x.source==='oversold').state,'stale')
+  assert.equal(site.sources.find(x=>x.source==='evolution').state,'unavailable')
+  if(process.env.EVOLUTION_SNAPSHOT){
+    const evolution=JSON.parse(fs.readFileSync(process.env.EVOLUTION_SNAPSHOT,'utf8'))
+    const report=summarize({evolution,tracking:{generated_at:'2026-01-01T01:00:00Z'}})
+    assert.ok(report.triggers.some(x=>x.id==='evolution-lag'))
+    assert.ok(report.experiments.marketStatus.every(x=>x.ready!==null))
+  }
 })

@@ -190,7 +190,8 @@ export default function Screener() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1_000)
   }
 
-  return <AppShell title="港美股选股台" subtitle={data ? `全市场 ${data.universe_total.toLocaleString()} 只 · 基础过滤后 ${data.universe_after_filter.toLocaleString()} 只` : '港股与美股策略筛选'}>
+  const incomplete = (['HK','US'] as const).filter(m => data?.market_health?.[m] && !data.market_health[m].included)
+  return <AppShell title="港美股选股台" subtitle={data ? `${incomplete.includes('HK') ? '仅美股' : incomplete.includes('US') ? '仅港股' : '全市场'} ${data.universe_total.toLocaleString()} 只 · 基础过滤后 ${data.universe_after_filter.toLocaleString()} 只` : '港股与美股策略筛选'}>
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-3 border-b pb-4">
         <div className="min-w-0 space-y-1">
@@ -215,6 +216,16 @@ export default function Screener() {
       {loading && !data && <div role="status" className="flex min-h-48 items-center justify-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin motion-reduce:animate-none" />正在读取选股数据</div>}
 
       {data && <>
+        {(['HK','US'] as const).map(m => {
+          const h = data.market_health?.[m]
+          if (!h || h.status==='current' || (h.status==='retained' && h.included)) return null
+          return <p key={m} role="status" className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
+            <strong>{m==='HK'?'港股':'美股'}最近一次未能完成扫描。</strong>
+            {h.included?'当前展示上一次成功的名单。':'本页不含该市场，空白不代表没有股票符合条件。'}
+            {h.last_success && <>上次成功于 {scanTimeInfo(h.last_success).display}（香港时间）。</>}
+            <Link className="underline" to="/tracking">查看旧名单跟踪</Link>
+          </p>
+        })}
         <section aria-label="数据覆盖" className="space-y-2">
           <FactorSummary data={data} />
           {isFiniteNumber(data.data_quality?.coverage_pct) && data.data_quality.coverage_pct < 99.9 && <p className="text-xs leading-relaxed text-amber-700">行情覆盖 {data.data_quality.coverage_pct.toFixed(1)}%，部分请求未返回快照；本期命中范围受限。</p>}

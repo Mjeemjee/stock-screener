@@ -46,6 +46,10 @@ def run(mode, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *,
         fresh = [r for r in records if r["provenance"] == "prospective" and r["id"] not in previous_ids]
         if not fresh or fresh[-1]["id"] != tracking["archives"][-1]["id"]:
             raise ValueError("No new validated source")
+        from scripts.site_market import accepted
+        if "US" not in accepted(fresh[-1]):
+            mode = "failed"
+            note("美股没有通过本次扫描，超跌账户仅跟踪旧名单。")
     quotes = factory(through)
     report = study.update(state,records,previous_ids,mode,quotes,clock,through)
     verify(report)

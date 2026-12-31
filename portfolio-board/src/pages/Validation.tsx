@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { ArrowRight, RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
+import { hasNweSuspension, NWE_SUSPENSION } from '@/lib/trackingAudit'
 import { useTracking } from '@/hooks/useTracking'
 import { BASKET_SIZES, CAPITAL_AMOUNTS, HK_ROUND_TRIP_MINIMUM, USD_HKD, compareCapitalTiers, type SmallCapitalFilter } from '@/lib/attribution'
 import { scanTimeInfo } from '@/lib/screener'
@@ -257,6 +258,10 @@ export default function Validation() {
         {loading && !data && <p role="status" className="rounded-md border p-5 text-sm text-muted-foreground">正在读取真实跟踪记录…</p>}
         {error && <div role="alert" className="rounded-md border border-destructive/30 p-4 text-sm text-destructive">{error}。请点击刷新验证数据重试。{data && '下方保留上次读取的记录，请核对更新时间。'}</div>}
         {data && <>
+        {data.evaluations.some(hasNweSuspension) && <details className="rounded-md border px-3 py-2 text-xs leading-5 text-muted-foreground">
+          <summary className="cursor-pointer">数据核查 · 美股动量策略有 1 个去重窗口因停牌缺少卖出价</summary>
+          {NWE_SUSPENSION.message} <a className="underline" href={NWE_SUSPENSION.source} target="_blank" rel="noreferrer">核对 SEC 公告</a>
+        </details>}
           <p className="text-xs text-muted-foreground">数据更新：{scanTimeInfo(data.generated_at).display}。{loading && '正在刷新…'}</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <label className="flex min-w-0 flex-col gap-1.5 text-xs text-muted-foreground" htmlFor="validation-market">市场<select id="validation-market" aria-label="市场" className={field} value={market} onChange={e => setMarket(e.target.value)}><option value="US">美股</option><option value="HK">港股</option></select></label>

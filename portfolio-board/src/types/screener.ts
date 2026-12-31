@@ -94,6 +94,11 @@ export interface StrategyResult {
 }
 
 export interface ScreenerResults {
+  market_health?: Record<'HK' | 'US', {
+    status: 'current' | 'missing' | 'failed' | 'retained'
+    last_success: string | null
+    included: boolean
+  }>
   generated_at: string
   elapsed_sec: number
   data_source?: string

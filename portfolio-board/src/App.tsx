@@ -13,6 +13,7 @@ const StockDetail = lazy(() => import('./pages/StockDetail'))
 const Watchlist = lazy(() => import('./pages/Watchlist'))
 const InvestmentMethods = lazy(() => import('./pages/InvestmentMethods'))
 const StrategyLab = lazy(() => import('./pages/StrategyLab'))
+const Evolution = lazy(() => import('./pages/Evolution'))
 const FactorResearch = lazy(() => import('./pages/FactorResearch'))
 const LongHorizon = lazy(() => import('./pages/LongHorizon'))
 const OpsHealth = lazy(() => import('./pages/OpsHealth'))
@@ -32,6 +33,7 @@ export default function App() {
       <Route path="/tracking/oversold" element={<OversoldForward />} />
       <Route path="/validation" element={<Validation />} />
       <Route path="/lab" element={<StrategyLab />} />
+      <Route path="/lab/evolution" element={<Evolution />} />
       <Route path="/lab/research" element={<FactorResearch />} />
       <Route path="/lab/long-horizon" element={<LongHorizon />} />
       <Route path="/lab/ops" element={<OpsHealth />} />

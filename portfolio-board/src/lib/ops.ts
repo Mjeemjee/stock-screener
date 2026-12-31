@@ -1,3 +1,5 @@
+import { isEvolution, stages, mineStages } from './evolution'
+import { isStudy, attempts } from './oversoldForward'
 import type { ArchiveInfo, Evaluation } from '../types/tracking'
 import { countOrNull, isFiniteNumber, isRecord, fundamentalsHealth, marketFundamentals, textOrNull } from './screener'
 import { validationGroups, type PeriodStats, type ValidationPeriod } from './validation'
@@ -5,6 +7,7 @@ import { validationGroups, type PeriodStats, type ValidationPeriod } from './val
 export const OPS_SOURCES = {
   screener: 'screener_results.json', tracking: 'tracking.json', lab: 'lab.json',
   research: 'research.json', longResearch: 'long_research.json',
+  oversold: 'oversold_forward.json', evolution: 'evolution.json',
 } as const
 
 type Source = keyof typeof OPS_SOURCES
@@ -18,9 +21,10 @@ interface Trigger {
   target: string
 }
 
-const SOURCES: Source[] = ['screener', 'tracking', 'lab', 'research', 'longResearch']
+const SOURCES: Source[] = ['screener', 'tracking', 'lab', 'research', 'longResearch', 'oversold', 'evolution']
 const SOURCE_NAMES: Record<Source, string> = {
-  screener: '选股扫描', tracking: '实盘追踪', lab: '参数分支', research: '因子研究', longResearch: '长期验证',
+  screener: '选股扫描', tracking: '模拟追踪', lab: '参数分支', research: '因子研究', longResearch: '长期验证',
+  oversold: '超跌模拟', evolution: '策略进化',
 }
 const SEVERITY_ORDER = { blocker: 0, warning: 1, monitor: 2 }
 const CHECKPOINTS = [20, 40, 60]
@@ -207,6 +211,61 @@ function trackingHealth(data: Record<string, unknown>, triggers: Trigger[]) {
     missingWindows: missing.length, missingBenchmark, hotspots, overview }
 }
 
+function experimentStatus(input: Partial<Record<Source,unknown>>, triggers:Trigger[]) {
+  const screener=record(input.screener), tracking=record(input.tracking)
+  const health=record(screener.market_health), report=record(input.evolution)
+  const summary=isEvolution(input.evolution) ? input.evolution:null
+  const forward=isStudy(input.oversold)?input.oversold:null
+  if (isRecord(input.evolution) && !summary) triggers.push({id:'adaptive-invalid',severity:'blocker',
+    title:'进化实验未通过核验',detail:'本次不显示进度，核对原始记录。',target:'/lab/evolution'})
+  if (isRecord(input.oversold) && !forward) triggers.push({id:'oversold-invalid',severity:'blocker',
+    title:'超跌模拟未通过核验',detail:'本次不显示成绩，核对模拟账本。',target:'/tracking/oversold'})
+  const marketStatus=(['US','HK'] as const).map(m=>{
+    const region=record(health[m]), label=m==='US'?'美股':'港股'
+    const market=summary?.markets[m]
+    const missing=['missing','failed'].includes(String(region.status))
+    if (missing) triggers.push({id:'scan-'+m,severity:'warning',title:label+'最近一次扫描未完成',
+      detail:region.included?'仍展示上次名单，只结算旧记录。':'本轮没有新名单，继续结算旧记录。',target:'/'})
+    const rounds=market?.mining?.rounds, current=rounds?.at(-1)
+    const paid=market?.mining?.trials.filter(t=>t.round===current?.id && market.results[t.decision]).length
+    const gaps=market && Object.keys(market.missing).length
+    if (gaps) triggers.push({id:'evolution-gap-'+m,severity:'warning',title:label+'进化实验还有 '+gaps+' 期缺价',
+      detail:'已锁定的名单和时间仍保留，等补齐价格后再复核。',target:'/lab/evolution'})
+    if (market && ['suspect','stale','retained','coverage'].includes(market.stage))
+      triggers.push({id:'evolution-stage-'+m,severity:'warning',title:label+'进化实验暂缓',
+        detail:stages[market.stage]+'。查看固定池覆盖和最近一份名单。',target:'/lab/evolution'})
+    if (market?.mining_status && ['retained','exhausted','late'].includes(market.mining_status))
+      triggers.push({id:'mining-'+m,severity:'warning',title:label+'新公式挖掘需要查看',
+        detail:mineStages[market.mining_status]+'。',target:'/lab/evolution'})
+    const check=market?.checks.at(-1)
+    if (check?.verdict==='review') triggers.push({id:'evolution-review-'+m,severity:'monitor',
+      title:label+'轮换实验达到预设复核条件',detail:'请核对原始成交、风险和近期市场。正式规则未变。',target:'/lab/evolution'})
+    return {m,label,missing,lastSuccess:timestamp(region.last_success),state:textOrNull(region.status),
+      stage:market?stages[market.stage]:null,ready:market?Object.keys(market.results).length:null,
+      decisions:market?.decisions.length, generation:current?.generation, paid:current?.pick?paid:null,
+      formula:market?.mining_status?mineStages[market.mining_status]:null}
+  })
+  if (summary && ((timestamp(tracking.generated_at) && report.tracking_at!==tracking.generated_at) ||
+      (textOrNull(screener.archive_id) && report.source!==screener.archive_id))) {
+    triggers.push({id:'evolution-lag',severity:'warning',title:'进化实验沿用更早的名单或跟踪记录',
+      detail:'网站已更新，研究尚未与本次同步。',target:'/lab/evolution'})
+  }
+  if (summary && Object.values(summary.studies).some(x=>x.status==='retained'))
+    triggers.push({id:'studies-lag',severity:'warning',title:'部分研究沿用了上次记录',
+      detail:'每日选股和研究可以分开更新，检查各报告的日期。',target:'/lab/evolution'})
+  const usDay=countOrNull(record(tracking.settled_through).US)
+  const lastAttempt=forward?.attempts.at(-1)
+  if (forward && ((usDay && forward.through<usDay) ||
+      (lastAttempt && ['failed','rejected','stale'].includes(lastAttempt.status))))
+    triggers.push({id:'oversold-lag',severity:'warning',title:'超跌模拟需要核对',
+      detail:usDay && forward.through<usDay?'结算交易日落后于主站。':attempts[lastAttempt!.status]+'。',target:'/tracking/oversold'})
+  if (forward && Object.values(forward.accounts).some(book=>book.unknown>0))
+    triggers.push({id:'oversold-gap',severity:'monitor',title:'超跌模拟存在未能判定的名单',
+      detail:'证据不齐时跳过相应判定，数值保留未知。',target:'/tracking/oversold'})
+  return {marketStatus, forward:forward?{through:forward.through,signals:forward.signals.length,
+    last:lastAttempt?attempts[lastAttempt.status]:null}:null}
+}
+
 export type OpsSummary = ReturnType<typeof buildOpsSummary>
 
 /** Aggregates only the supplied public snapshots. The reference instant is explicit for reproducibility. */
@@ -249,6 +308,7 @@ export function buildOpsSummary(input: Partial<Record<Source, unknown>>, referen
   const longHorizonStatus = longHorizon(record(input.longResearch), triggers)
   const researchStatus = researchHealth(record(input.research), triggers)
   const trackingOverview = trackingHealth(record(input.tracking), triggers)
-  return { referenceDay, sources, scan, labCountdowns, longHorizon: longHorizonStatus, researchStatus, trackingOverview,
+  const experiments=experimentStatus(input,triggers)
+  return { referenceDay, sources, scan, experiments, labCountdowns, longHorizon: longHorizonStatus, researchStatus, trackingOverview,
     triggers: triggers.sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]) }
 }

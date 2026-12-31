@@ -87,6 +87,63 @@ def cache_forward_charts(archive, report, tracked, charts):
     return saved
 
 
+def chart_attempts(file, tracked, now):
+    """Disposable chart rotation state, separate from settlement fetches and all public files."""
+    if file.is_symlink() or file.parent.is_symlink():
+        raise ValueError("Unexpected chart rotation link")
+    if not file.is_file():
+        return {}
+    try:
+        raw = json.loads(file.read_text(encoding="utf-8-sig"))
+    except ValueError:
+        return {}
+    result = {}
+    if isinstance(raw, dict):
+        for code, stamp in raw.items():
+            if code not in tracked or not isinstance(stamp, str):
+                continue
+            try:
+                value = datetime.fromisoformat(stamp)
+                if value.tzinfo and value <= now:
+                    result[code] = value.astimezone(timezone.utc).isoformat()
+            except (ValueError, OverflowError):
+                continue
+    return result
+
+
+def chart_queue(needed, background, forward, priority, attempts, limit):
+    """Rotate failed fetches within tiers and reserve some capacity for old charts.
+
+    Input lists are ordered and disjoint. The daily job uses 20 slots. Up to 16
+    serve urgent charts first, then three give older gaps a chance, and one can
+    revisit stale charts outside current positions. Spare slots flow back.
+    """
+    if not limit:
+        return []
+    order = {code: i for i, code in enumerate(attempts)}
+
+    def age(code):
+        return attempts.get(code, ""), order.get(code, -1)
+
+    reserve = max(1, limit // 5) if limit > 1 else 0
+    urgent = sorted(needed, key=lambda c: (c not in forward, c not in priority, age(c)))
+    active = urgent[:limit-reserve]
+    gaps = sorted(urgent[len(active):], key=age)
+    stale = sorted(background, key=age)
+    count = limit - len(active)
+    # A gap is more urgent than a stale chart. A single-slot budget keeps the
+    # existing current-position preference, as in manual repair and CI tests.
+    slots = count - int(bool(stale) and reserve >= 2)
+    other = gaps[:slots]
+    stale_slots = count-len(other)
+    if stale_slots:
+        other[1:1] = stale[:stale_slots]
+    # Let a slow provider reach a rotation slot before the end of the step.
+    for i, code in enumerate(other):
+        active.insert(1+5*i, code)
+    return active
+
+
 def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, max_fetch=4, fetcher=None, published=()):
     if not 1 <= limit <= 260 or not 0 <= max_fetch <= 20:
         raise ValueError("Chart export requires 1..260 bars and 0..20 fetches")
@@ -160,20 +217,36 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                     latest[key] = row
         priority = {h["code"] for row in latest.values() for h in row["baskets"]["selected"]["holdings"]}
         priority.update(forward)
-        needed = []
+        rotation = cache_dir.parent / "chart_rotation" / "fetch_attempts.json"
+        attempts = chart_attempts(rotation, tracking["securities"], now) if max_fetch else {}
+        needed, background = [], []
+        from scripts.site_events import EVENTS
         for code in tracking["securities"]:
             market = code.split(".")[0]
+            # A post-termination print or a reused ticker must not revive an
+            # old issuer's chart. Retain the existing series for inspection.
+            event = EVENTS.get(code)
+            if (event and event[0] == tracking["securities"][code].get("name")
+                    and event[1] <= expected[market]):
+                continue
             available, _ = series[code]
             if (jumps[code] or not available or code in lagging_repairs or
                     (code in priority and available[-1][0] < expected[market])):
                 needed.append(code)
+            elif available[-1][0] < expected[market]:
+                background.append(code)
         needed.sort(key=lambda c: (tracking["securities"][c].get("last_seen", ""), c), reverse=True)
         # Revisit the oldest displayed positions first, even after a change of screening pool.
         needed.sort(key=lambda c: (c not in forward, not jumps[c], c not in priority,
                                    series[c][0][-1][0] if c in forward and series[c][0] else 0))
+        background.sort(key=lambda c: (series[c][0][-1][0], c))
+        urgent = priority | {c for c in needed if jumps[c]}
+        queue = chart_queue(needed, background, forward, urgent, attempts, max_fetch)
+        # Leave time for export and the no-fetch fallback within the four-minute step.
+        until = time.monotonic() + 155
         if fetcher is None:
             from screener.history_fetch import hk_bars, us_bars
-            repairs = set(needed[:max_fetch]) & forward
+            repairs = set(queue) & forward
             charts = {}
             if repairs:
                 # A settlement-only run before entry has no marks yet. Use the same verified
@@ -191,9 +264,15 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                     bars = charts.get(code, [])
                     if len(bars) >= 10 and not detect_split_jumps(bars):
                         return bars
-                    return us_bars(code, deadline=time.monotonic()+10)
-                return (hk_bars if code.startswith("HK.") else us_bars)(code)
-        for code in needed[:max_fetch]:
+                provider = hk_bars if code.startswith("HK.") else us_bars
+                return provider(code, deadline=min(until, time.monotonic()+10))
+        attempted = False
+        for code in queue:
+            if time.monotonic() >= until:
+                break
+            attempted = True
+            attempts.pop(code, None)
+            attempts[code] = now.astimezone(timezone.utc).isoformat()
             try:
                 raw = fetcher(code) or []
                 fresh, rejected = display_bars(raw, code.split(".")[0], now)
@@ -207,6 +286,8 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
             except Exception as exc:
                 print(f"Chart fetch unavailable: {code} ({type(exc).__name__})")
             time.sleep(.1)
+        if attempted:
+            write_json(rotation, attempts)
         lagging = sorted(c for c in forward if not series[c][0] or series[c][0][-1][0] < expected["US"])
         if lagging:
             print("::warning::Forward charts pending (display only):", ", ".join(lagging))

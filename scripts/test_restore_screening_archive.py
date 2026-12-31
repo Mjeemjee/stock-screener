@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from restore_screening_archive import restore
+from scripts.restore_screening_archive import restore
 from screener.tracking import freeze_snapshot, read_archives
 
 

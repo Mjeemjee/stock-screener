@@ -28,6 +28,17 @@ BAD = {"1.03", "2.04", "2.05", "2.06", "3.01", "4.02"}
 PRICE_SOURCES = {"yahoo_adjusted", "tencent_qfq"}
 
 
+def tx_lookback(needed, through):
+    """Limit traffic for short holdings, retain a longer window for the original SPY mark.
+
+    A known short response must never be joined to the earlier adjusted observation.
+    The caller checks coverage of *both* ends again even when the limit is reached.
+    """
+    oldest = min(needed)
+    count = sum(oldest <= d <= through for d in session_closes("US"))
+    return min(1200, max(320, count + 10))
+
+
 def valid_code(code):
     return isinstance(code, str) and code.startswith("US.") and bool(TICKER.fullmatch(code[3:]))
 
@@ -218,7 +229,8 @@ class Quotes:
                     key = self.names.get(code)
                     if not key:
                         continue
-                    raw = self._request("tx", TX_US_KLINE_URL.format(code=key, count=320), headers=TX_HEADERS)
+                    count = tx_lookback(needed,self.through)
+                    raw = self._request("tx", TX_US_KLINE_URL.format(code=key, count=count), headers=TX_HEADERS)
                     rows = tx_series(code, key, raw, self.through, chart=chart)
                 if not rows:
                     continue

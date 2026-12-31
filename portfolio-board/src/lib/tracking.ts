@@ -16,7 +16,12 @@ const list = (v: unknown, valid: (item: unknown) => boolean) => Array.isArray(v)
 function basket(v: unknown) {
   return record(v) && count(v.count) && count(v.known_count) && typeof v.complete === 'boolean'
     && nullable(v.return_pct) && list(v.holdings, h => record(h) && strings(h, 'code', 'status')
-      && nullable(h.return_pct) && optional(h.entry_price) && optional(h.exit_price))
+      && nullable(h.return_pct) && optional(h.entry_price) && optional(h.exit_price)
+      && (h.entry_conflict===undefined || (record(h.entry_conflict) && h.return_pct===null
+        && typeof h.entry_conflict.recorded==='number' && h.entry_conflict.recorded>0
+        && h.entry_conflict.recorded===h.entry_price && Array.isArray(h.entry_conflict.observed)
+        && h.entry_conflict.observed.length>0 && h.entry_conflict.observed.every(p=>
+          typeof p==='number' && Number.isFinite(p) && p>0 && p!==h.entry_price))))
 }
 
 export function isTrackingData(value: unknown): value is TrackingData {
@@ -27,6 +32,7 @@ export function isTrackingData(value: unknown): value is TrackingData {
       || typeof protocol.cost_bps_per_side !== 'number' || !Number.isFinite(protocol.cost_bps_per_side)
       || protocol.cost_bps_per_side < 0) return false
   if (!record(refresh) || !count(refresh.needed) || !count(refresh.fetched) || !count(refresh.budget_excluded)
+      || (refresh.entry_conflicts!==undefined && !count(refresh.entry_conflicts))
       || !list(refresh.failed, code => typeof code === 'string')) return false
   if (!record(securities) || !record(appearances)
       || !Object.values(securities).every(s => record(s) && strings(s, 'code', 'name', 'reason')

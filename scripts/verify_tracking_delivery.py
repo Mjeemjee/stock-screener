@@ -45,7 +45,16 @@ def verify_top50(archived, result):
 def verify_candidates(record, current):
     require(current["archive_id"] == record["id"], "Latest prospective archive ID mismatch")
     require(record["complete_candidates"] is True, "Incomplete prospective candidates")
+    original = record["payload"].get("data_quality",{})
+    shown_quality = current.get("data_quality",{})
+    require(original.get("verified_markets")==shown_quality.get("verified_markets") and
+            ("verified_markets" in original)==("verified_markets" in shown_quality),
+            "Regional coverage has changed")
+    markets = original.get("verified_markets",["HK","US"])
+    require(markets in (["HK"],["US"],["HK","US"]), "Bad regional coverage")
     strategies = record["payload"]["strategies"]
+    require(all(h["code"].split(".")[0] in markets for s in strategies for h in s["hits"]),
+            "Candidate outside verified market")
     full = {s["meta"]["id"]: s for s in strategies}
     public = current["strategies"]
     require(len(full) == len(strategies) == len(public) and

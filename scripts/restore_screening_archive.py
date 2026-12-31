@@ -60,7 +60,10 @@ def restore(source, destination):
                 raise ValueError("Lab backup symlinks are not accepted")
             path = destination / file.relative_to(source)
             path.parent.mkdir(parents=True, exist_ok=True)
-            if file.parent.name in ("snapshots", "evidence") and path.exists():
+            if file.parent.name == "settled":
+                from screener.factor_research import read_sealed
+                read_sealed(file)
+            if file.parent.name in ("snapshots", "evidence", "settled") and path.exists():
                 if json.loads(file.read_text(encoding="utf-8")) != json.loads(path.read_text(encoding="utf-8")):
                     raise ValueError("Conflicting immutable lab snapshot")
                 continue
@@ -124,6 +127,21 @@ def restore(source, destination):
                 shutil.copy2(file, target_file)
     from scripts.oversold_forward import preserve
     preserve(source, destination)
+    from scripts.site_evolution import preserve as keep_evolution
+    keep_evolution(source, destination)
+    for f in (source/"chart_prices").glob("*.json"):
+        if f.is_symlink() or f.parent.is_symlink():
+            raise ValueError("Unexpected chart link")
+        record = json.loads(f.read_text(encoding="utf-8"))
+        if record.get("code") != f.stem or not isinstance(record.get("bars"), list):
+            raise ValueError("Invalid chart backup")
+        (destination/"chart_prices").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f,destination/"chart_prices"/f.name)
+    if (source/"hk_master.json").is_file():
+        shutil.copy2(source/"hk_master.json",destination/"hk_master.json")
+    hold = source/"restore_hold.json"
+    if hold.is_file() and not hold.is_symlink():
+        shutil.copy2(hold,destination/hold.name)
     return len(read_archives(destination))
 
 

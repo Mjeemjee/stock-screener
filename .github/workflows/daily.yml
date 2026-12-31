@@ -25,8 +25,9 @@ concurrency:
 
 jobs:
   scan-build-deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 125
     steps:
       - uses: actions/checkout@v4
 
@@ -40,8 +41,8 @@ jobs:
       - name: 选股、结算与发布检查
         run: |
           python -m unittest screener.tests.test_strategy_pipeline screener.tests.test_history_fetch \
-            scripts.test_site_tracking scripts.test_verify_tracking_delivery \
-            scripts.test_export_chart_history
+            scripts.test_site_market scripts.test_hk_directory scripts.test_site_events scripts.test_site_hzn scripts.test_site_pairs scripts.test_site_tracking scripts.test_site_restore scripts.test_verify_tracking_delivery \
+            scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_formal_openings
           python -m unittest discover -s scripts -p test_verify_public_build.py
 
       - name: 读取上次发布的数据，保留研究结果
@@ -54,38 +55,46 @@ jobs:
 
       - name: 恢复累计选股档案
         id: restore
+        timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive_run_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=screening-archive&per_page=100" --jq '[.artifacts[] | select(.name == "screening-archive" and .expired == false)] | sort_by(.created_at) | reverse | .[0].workflow_run.id // empty')
-          test -n "$archive_run_id"
-          restored_archive=$(mktemp -d)
-          gh run download "$archive_run_id" --name screening-archive --dir "$restored_archive"
-          python -m scripts.site_tracking --restore "$restored_archive"
+        run: python -m scripts.site_restore
 
       - name: 运行云端选股引擎（HKEX + NASDAQ + 腾讯快照）
         id: scan
+        timeout-minutes: 24
         if: ${{ !inputs.settlement_only }}
         continue-on-error: true
-        run: python -m scripts.site_scan
+        run: python -m scripts.site_scan --regional data/site-inputs.json
+
+      - name: 选股已存档，独立更新有可靠快照的市场历史
+        if: steps.scan.outcome == 'success'
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python -m scripts.site_history data/site-inputs.json
+
+      - name: 单独更新 ETF 历史
+        if: steps.scan.outcome == 'success'
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python -m screener.etf_fetch
 
       - name: 按需恢复行情池，不生成策略或选股档案
         if: inputs.settlement_only && inputs.refresh_history
+        timeout-minutes: 18
         continue-on-error: true
         run: |
           python -m screener.history_fetch
           python -m screener.etf_fetch
 
       - name: 按原定交易日补结算，扫描失败仍结算已有名单
-        run: python -m scripts.site_tracking ${{ steps.scan.outcome == 'success' && '--new-scan' || '' }}
+        run: python -m scripts.site_tracking ${{ steps.scan.outcome == 'success' && '--new-scan' || (steps.scan.outcome == 'failure' && '--failed-scan' || '') }}
 
       - name: 验证完整归档与公开追踪一致
         run: python scripts/verify_tracking_delivery.py
 
       - name: 安装模拟用公告表读取工具
-        if: steps.scan.outcome == 'success' || github.event_name == 'workflow_dispatch'
+        if: contains(steps.scan.outputs.markets, 'US') || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         timeout-minutes: 2
         run: |
@@ -108,6 +117,22 @@ jobs:
           echo "::warning::Forward study unavailable. No new paper result."
           python -m scripts.site_oversold carry
 
+      - name: 分开更新实验记录、固定池、长周期和两个进化模拟账户
+        id: studies
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          MODE: ${{ steps.scan.outcome == 'success' && 'scan' || (inputs.settlement_only && 'settle' || 'failed') }}
+        run: |
+          python -m unittest scripts.test_study_reports scripts.test_study_quotes scripts.test_evolution scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_factor_origins scripts.test_site_studies
+          python -m scripts.site_studies "$MODE"
+
+      - name: 记录研究延迟，继续发布已验证的主站成绩
+        if: steps.studies.outcome == 'failure' || steps.studies.outputs.retained != ''
+        run: |
+          echo "::warning::One or more optional studies were retained. Check their update dates."
+          echo "部分研究沿用了旧报告。主站继续结算，下一次更新自动重试。" >> "$GITHUB_STEP_SUMMARY"
+
       - name: 手动试跑时检查公告数据可用性
         if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
@@ -117,6 +142,9 @@ jobs:
         run: python -m scripts.site_oversold probe
 
       - name: 导出跟踪股票日K（仅展示）
+        id: candles
+        continue-on-error: true
+        timeout-minutes: 4
         run: |
           set -euo pipefail
           previous=$(mktemp -d)
@@ -125,6 +153,13 @@ jobs:
           fi
           python -m scripts.export_chart_history --fetch-missing --max-fetch 20 \
             --published .published/data/candles --published "$previous/data/candles"
+
+      - name: 按照旧档重新导出缺漏图表
+        if: steps.candles.outcome == 'failure'
+        run: python -m scripts.export_chart_history --published .published/data/candles
+
+      - name: 从本次待发布数据复核下次能否完整恢复
+        run: python -c 'from scripts.site_restore import validate, ARCHIVE_DIR, site; print(validate(ARCHIVE_DIR, site.DATA))'
 
       - name: 保存累计选股档案
         id: screening_archive
@@ -137,14 +172,32 @@ jobs:
           if-no-files-found: error
           compression-level: 9
 
-      - name: 保留最近三份累计备份
-        if: success() && steps.screening_archive.outputs.artifact-id != ''
+      - name: 重新下载本次备份并核对每个文件
+        timeout-minutes: 6
         env:
           GH_TOKEN: ${{ github.token }}
+          SAVED_ID: ${{ steps.screening_archive.outputs.artifact-id }}
+          SAVED_DIGEST: ${{ steps.screening_archive.outputs.artifact-digest }}
+        run: python -m scripts.site_restore --verify-upload
+
+      - name: 保留最近三份累计备份及待检查的备份
+        if: success() && steps.screening_archive.outputs.artifact-id != '' && steps.restore.outputs.fallback == 'false'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP_IDS: ${{ steps.restore.outputs.protected_ids }}
+          SAVED_ID: ${{ steps.screening_archive.outputs.artifact-id }}
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=screening-archive&per_page=100" --jq '[.artifacts[] | select(.name == "screening-archive" and .expired == false)] | sort_by(.created_at) | reverse | .[3:][].id' > old-screening-artifacts.txt
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=screening-archive&per_page=100" |
+          python -c '
+          import json, os, sys
+          from scripts.site_restore import prunable
+          for i in prunable(json.load(sys.stdin)["artifacts"], json.loads(os.environ["KEEP_IDS"]), int(os.environ["SAVED_ID"])):
+              print(i)
+          ' > old-screening-artifacts.txt
           while read -r artifact_id; do
             gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
           done < old-screening-artifacts.txt
@@ -156,9 +209,10 @@ jobs:
       - name: 构建前端
         working-directory: portfolio-board
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           node --test src/lib/*.test.cjs
           npm run build
+          (cd .. && python -m scripts.compact_public_data && python -m scripts.compact_public_data --check)
           # Only the separate research publisher owns the live study and its UI.
           test -s ../.published/research-progress/progress.json
           rsync -a --delete ../.published/research-progress/ dist/research-progress/
@@ -168,10 +222,7 @@ jobs:
         run: python scripts/verify_public_build.py
 
       - name: 部署到 GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./portfolio-board/dist
+        run: python -m scripts.site_publish
 
       - name: 报告本次扫描是否缺失
         if: steps.scan.outcome == 'failure'

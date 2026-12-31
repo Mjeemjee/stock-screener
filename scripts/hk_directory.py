@@ -1,5 +1,7 @@
 """Same HKEX security master in two official languages for the website job."""
 from datetime import datetime, timezone
+import hashlib
+import json
 from email.utils import parsedate_to_datetime
 from io import BytesIO
 import re
@@ -72,7 +74,7 @@ def parse_hkex(content, source, now, modified=None):
     return frame
 
 
-def hk_directory(*, get=None, now=None):
+def hk_directory(*, get=None, now=None, verified=None):
     get = get or requests.get
     failures = []
     for source, url in SOURCES:
@@ -83,8 +85,12 @@ def hk_directory(*, get=None, now=None):
                 status = response.status_code
                 if status != 200:
                     raise ValueError(f"HTTP {status}")
-                return parse_hkex(response.content, source, now or datetime.now(timezone.utc),
-                                  response.headers.get("Last-Modified"))
+                observed = now or datetime.now(timezone.utc)
+                modified = response.headers.get("Last-Modified")
+                frame = parse_hkex(response.content, source, observed, modified)
+                if verified:
+                    verified(frame, observed, modified, hashlib.sha256(response.content).hexdigest())
+                return frame
             except (requests.RequestException, ValueError, TypeError) as exc:
                 # Do not print response bodies, cookies or arbitrary request exceptions in Actions.
                 reason = str(exc) if type(exc) is ValueError and status == 200 else type(exc).__name__
@@ -96,3 +102,42 @@ def hk_directory(*, get=None, now=None):
                     break
                 sleep(1)
     raise RuntimeError("No verified HKEX list; skip new scan. " + " | ".join(failures))
+
+
+def cached_directory(cache, now):
+    """Only the exact old HKEX master, still valid under the *same* publication clock."""
+    from screener.tracking import instant
+    sealed = json.loads(cache.read_text(encoding="utf-8"))
+    row = sealed["master"]
+    encoded = json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+    if (hashlib.sha256(encoded).hexdigest()!=sealed["checksum"] or row["source"] not in dict(SOURCES)
+            or not re.fullmatch("[0-9a-f]{64}",row["workbook"]) or instant(row["at"])>now):
+        raise ValueError("Unverified cached master")
+    day = datetime.strptime(row["date"],"%Y-%m-%d")
+    for stamp in (instant(row["at"]),now):
+        _list_date(day.strftime("Updated as at %d/%m/%Y"),stamp,row["modified"])
+    codes = row["codes"]
+    if (len(codes)<2400 or len(codes)!=len(set(codes))
+            or not {"HK.00005","HK.00700","HK.00941","HK.09988"}<=set(codes)
+            or not all(re.fullmatch(r"HK\.[0-79][0-9]{4}",c) for c in codes)):
+        raise ValueError("Bad cached securities list")
+    frame = pd.DataFrame({"code":codes,"market":"HK"})
+    frame.attrs.update(directory=row["source"]+"_verified_copy",directory_time=row["date"])
+    return frame
+
+
+def resilient_directory(cache, *, get=None, now=None):
+    from screener.tracking import write_json
+    def save(frame, observed, modified, workbook):
+        row = dict(source=frame.attrs["directory"],date=frame.attrs["directory_time"],
+                   codes=frame["code"].tolist(),at=observed.isoformat(),modified=modified,workbook=workbook)
+        encoded = json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+        write_json(cache,dict(master=row,checksum=hashlib.sha256(encoded).hexdigest()))
+    try:
+        return hk_directory(get=get,now=now,verified=save)
+    except RuntimeError:
+        if not cache.is_file():
+            raise
+        frame = cached_directory(cache,now or datetime.now(timezone.utc))
+        print("::warning::Using previously verified HKEX master for the same session.")
+        return frame

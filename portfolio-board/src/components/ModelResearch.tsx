@@ -16,7 +16,7 @@ const RESULT: Record<string, string> = {
 
 export function modelConnection(data: ResearchData) {
   const m = data.model_research
-  return m ? `DeepSeek Flash：${CONNECTION[m.connection] ?? '状态未知'}` : '模型研究尚未配置'
+  return m ? `DeepSeek Flash 上次核验 · ${CONNECTION[m.connection] ?? '状态未知'} · ${scanTimeInfo(m.checked_at).display}` : '模型研究尚未配置'
 }
 
 function CallSummary({ call }: { call: ResearchCall }) {
@@ -33,7 +33,7 @@ export default function ModelResearch({ data }: { data: ResearchData }) {
   return <section aria-label="DeepSeek 研究提案" className="space-y-3 border-b pb-5">
     <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-base font-semibold">DeepSeek Flash 研究提案</h2>
       <span className="text-xs text-muted-foreground">研究轮次 {m.calls.length} / {m.max_calls}</span></div>
-    <p className="text-xs text-muted-foreground">{modelConnection(data)} · {scanTimeInfo(m.checked_at).display}</p>
+    <p className="text-xs text-muted-foreground">{modelConnection(data)}。仅在手动允许时尝试生成提案。日常进化不调用大模型。</p>
     {!m.calls.length && <p className="py-3 text-sm text-muted-foreground">尚无模型提案 · 研究触发条件：{m.min_cohorts} 期完整前瞻结果</p>}
     {m.calls.slice().reverse().map(call => <div key={call.id} className="space-y-3 border-t pt-3">
       <CallSummary call={call} />
