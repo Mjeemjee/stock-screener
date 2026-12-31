@@ -1,1 +1,0 @@
-import{y as a,H as i,X as s,Y as t,z as e}from"./generateCategoricalChart-C1L2zzJB.js";var x=a({chartName:"BarChart",GraphicalChild:i,defaultTooltipEventType:"axis",validateTooltipEventTypes:["axis","item"],axisComponents:[{axisType:"xAxis",AxisComp:s},{axisType:"yAxis",AxisComp:t}],formatAxisMap:e});export{x as B};
