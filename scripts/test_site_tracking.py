@@ -35,6 +35,24 @@ class WebsiteSettlement(TestCase):
                 patch("screener.research_lab.update_lab", side_effect=AssertionError):
             return site.settle(self.archive, self.old, self.data, now=self.now, fetch=fetch, **kwargs)
 
+    def test_indexes_recover_missing_research_sessions_without_official_baskets(self):
+        def obs(entry, end=20261009, **changes):
+            return {**dict(trial_id="t",entry_date=entry,exit_date=end,benchmark_pct=None),**changes}
+        report = dict(programs=[dict(id="t",market="US")],
+                      observations=[obs(20261005),obs(20261006,20261013),obs(20261007,benchmark_pct=0)])
+        write_json(self.old/"research.json",report)
+        write_json(self.old/"lab.json",dict(trials=[dict(id="t",market="HK")],
+                                            observations=[obs(20261006),obs(20261004)]))
+        write_json(self.old/"long_research.json",dict(cohorts=[obs(20261007,market="HK")]))
+        write_json(self.old/"evolution.json",dict(markets=dict(US=dict(
+            decisions=[dict(id="settled",entry=20261006,exit=20261008),
+                       dict(id="due",entry=20261007,exit=20261008)],
+            results={"settled":{}}))))
+        self.assertEqual(site.study_index_dates(self.old,self.now),
+                         {"US":{20261005,20261007,20261008,20261009},"HK":{20261006,20261007,20261009}})
+        (self.old/"research.json").write_text("{",encoding="utf8")
+        self.assertEqual(site.study_index_dates(self.old,self.now)["US"],{20261007,20261008})
+
     def test_timeout_retains_the_unattempted_queue_for_next_run(self):
         def fail(*a,**kw):
             self.fail("Expired download should not start")

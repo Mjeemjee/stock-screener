@@ -23,6 +23,8 @@ def restore(source, destination):
             raise ValueError("Invalid immutable snapshot ID")
         if record["id"] in existing and record != existing[record["id"]]:
             raise ValueError(f"Conflicting immutable snapshot: {record['id']}")
+    from scripts.site_seal import import_seal
+    import_seal(source, destination, incoming)
     target = destination / "snapshots"
     target.mkdir(parents=True, exist_ok=True)
     for record in incoming:
@@ -60,10 +62,10 @@ def restore(source, destination):
                 raise ValueError("Lab backup symlinks are not accepted")
             path = destination / file.relative_to(source)
             path.parent.mkdir(parents=True, exist_ok=True)
-            if file.parent.name == "settled":
+            if file.parent.name in ("settled","approvals"):
                 from screener.factor_research import read_sealed
                 read_sealed(file)
-            if file.parent.name in ("snapshots", "evidence", "settled") and path.exists():
+            if file.parent.name in ("snapshots", "evidence", "settled","approvals") and path.exists():
                 if json.loads(file.read_text(encoding="utf-8")) != json.loads(path.read_text(encoding="utf-8")):
                     raise ValueError("Conflicting immutable lab snapshot")
                 continue
@@ -129,6 +131,12 @@ def restore(source, destination):
     preserve(source, destination)
     from scripts.site_evolution import preserve as keep_evolution
     keep_evolution(source, destination)
+    for f in (source/"chart_rotation").glob("*.json"):
+        if f.is_symlink() or f.parent.is_symlink():
+            raise ValueError("Unexpected chart rotation link")
+        json.loads(f.read_text("utf-8"))
+        (destination/"chart_rotation").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f,destination/"chart_rotation"/f.name)
     for f in (source/"chart_prices").glob("*.json"):
         if f.is_symlink() or f.parent.is_symlink():
             raise ValueError("Unexpected chart link")

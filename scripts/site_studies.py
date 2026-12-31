@@ -4,7 +4,7 @@ Each writer gets only its own disposable copy. A killed calculation cannot
 publish a half-written report. Restoration and the core site never call a model.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from scripts.study_queue import DEFERRED, dispatch
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -104,7 +104,7 @@ def fix_quotes(archive, history, previous, kind, now, *, fetch=None):
     limit = time.monotonic()+55
     def download(code):
         if time.monotonic()>=limit:
-            return None
+            return DEFERRED
         try:
             deadline = min(limit,time.monotonic()+13)
             bars = None
@@ -179,31 +179,32 @@ def fix_quotes(archive, history, previous, kind, now, *, fetch=None):
             return merged, bars
         except (ValueError, OSError, TypeError, KeyError, RuntimeError, IndexError):
             return None
-    queue = sorted(needed,key=lambda c:(not needed[c],c))
+    issued = dispatch(archive, kind, needed, now, download)
     fixed = set()
-    with ThreadPoolExecutor(max_workers=3) as workers:
-        for code,result in zip(queue,workers.map(download,queue)):
-            if not result:
-                continue
-            bars, raw = result
-            directory = archive/"research/prices" if kind=="research" else archive/"prices"
-            node = dict(code=code,observed_at=now.isoformat(),bars=bars)
-            if kind=="research":
-                node["pending_pairs"] = sorted(pairs[code])
-                node.update(quotes.evidence(code, pairs[code], raw, bars))
-            else:
-                node["settlement_bars"] = raw
-            write_json(directory/(code+".json"),node)
-            fixed.add(code)
-    print(kind,"quotes verified",len(fixed),"of",len(queue),flush=True)
+    for code,result in issued:
+        if not result:
+            continue
+        bars, raw = result
+        directory = archive/"research/prices" if kind=="research" else archive/"prices"
+        node = dict(code=code,observed_at=now.isoformat(),bars=bars)
+        if kind=="research":
+            node["pending_pairs"] = sorted(pairs[code])
+            node.update(quotes.evidence(code, pairs[code], raw, bars))
+        else:
+            node["settlement_bars"] = raw
+        write_json(directory/(code+".json"),node)
+        fixed.add(code)
+    print(kind,"quotes verified",len(fixed),"of",len(issued),"deferred",len(needed)-len(issued),flush=True)
     return fixed
 
 
 def run_section(kind, archive, output, previous, mode, clock, refresh, statuses):
+    from scripts.site_price_audit import fetch
+    provider = fetch if refresh else None
     history = output/"history"
     if kind=="evolution":
         from scripts.site_evolution import advance
-        return advance(archive,previous,output,mode,clock,statuses)
+        return advance(archive,previous,output,mode,clock,statuses,cash_provider=provider)
     if kind=="long_research":
         from scripts.study_long import run
         return run(archive,history,previous,output,clock,new_scan=mode=="scan",refresh=refresh)
@@ -212,7 +213,7 @@ def run_section(kind, archive, output, previous, mode, clock, refresh, statuses)
     if kind == "lab":
         return study_reports.lab(archive,history,previous,output,clock(),new_scan=mode=="scan")
     return study_reports.factor(archive,history,previous,output,clock(),new_scan=mode=="scan",
-                                repaired=fixed)
+                                repaired=fixed, cash_provider=provider)
 
 
 def stage(kind, archive, data, previous, mode, clock, refresh, statuses, runner=run_section):
@@ -245,7 +246,12 @@ def stage(kind, archive, data, previous, mode, clock, refresh, statuses, runner=
                     "Report clock regression")
         if kind=="evolution":
             from scripts.site_evolution import check_backup
-            check_backup(temp,out)
+            from scripts.evolution_receipt import check
+            from scripts.verify_evolution import verify
+            state = check_backup(temp,out)
+            report["replay_hash"] = check(temp,archive,previous,state,clock())
+            verify(report)
+            write_json(out/filename,report)
         install([temp/section,out/filename],[archive/section,data/filename],root)
         return report
 

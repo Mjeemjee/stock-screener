@@ -1,3 +1,4 @@
+import type { CashProof } from '../lib/priceAudit'
 import type { ScreenHit } from './screener'
 
 export interface ArchiveInfo {
@@ -15,7 +16,7 @@ export interface Basket {
   complete: boolean
   known_count: number
   return_pct: number | null
-  holdings: { code: string; status: string; return_pct: number | null; entry_price?: number; exit_price?: number; entry_conflict?: { recorded:number; observed:number[] }; price_evidence?: { symbol: string; original_entry_price: number } }[]
+  holdings: { code: string; status: string; return_pct: number | null; entry_price?: number; exit_price?: number; entry_conflict?: { recorded:number; observed:number[] }; price_evidence?: CashProof | { symbol: 'US.HZN'; original_entry_price: number; basis: 'single_adjusted_series'; raw_exit_price?: never } }[]
 }
 
 export interface Evaluation {
@@ -73,5 +74,5 @@ export interface TrackingData {
   summary: TrackingSummary[]
   securities: Record<string, Security>
   appearances: Record<string, Appearance[]>
-  history_refresh: { entry_conflicts?: number; needed: number; fetched: number; failed: string[]; budget_excluded: number }
+  history_refresh: { event_gaps?: {snapshot_id:string; strategy_id:string; horizon:number; code:string; first:number; filing:string}[]; entry_conflicts?: number; needed: number; fetched: number; failed: string[]; budget_excluded: number }
 }

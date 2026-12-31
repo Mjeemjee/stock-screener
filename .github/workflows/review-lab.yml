@@ -31,13 +31,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: pip install -r requirements-cloud.txt
       - name: 固定上次发布版本，校验全部研究与选股记录
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: .published
@@ -51,22 +51,14 @@ jobs:
 
       - name: Check the owner-only approval path
         run: python -m unittest scripts.test_site_decisions
-      - name: Validate owner decision and apply allowlisted policy change
+      - name: 核对所有者授权并准备审批凭据
         env:
           TRIAL_ID: ${{ inputs.trial_id }}
           EVIDENCE_HASH: ${{ inputs.evidence_hash }}
           DECISION: ${{ inputs.decision }}
           REVIEW_ACTOR: ${{ github.actor }}
-        run: python -m scripts.site_decisions lab
-      - name: Commit approved market policy only
-        if: inputs.decision == 'approve'
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add screener/market_rules.json
-          git commit -m "Approve strategy lab policy after explicit owner review"
-          git push origin HEAD:main
-      - uses: actions/upload-artifact@v4
+        run: python -m scripts.site_decisions lab --prepare-lab
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: screening_archive
         with:
           name: screening-archive
@@ -82,6 +74,15 @@ jobs:
           SAVED_ID: ${{ steps.screening_archive.outputs.artifact-id }}
           SAVED_DIGEST: ${{ steps.screening_archive.outputs.artifact-digest }}
         run: python -m scripts.site_restore --verify-upload
+      - name: 仅在凭据备份回读成功后提交已批准的市场参数
+        if: inputs.decision == 'approve'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -- screener/market_rules.json
+          git commit --only -m "Approve strategy lab policy after verified owner receipt" -- screener/market_rules.json
+          git push origin HEAD:main
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
       - name: Refresh publication or run approved policy
         env:
           GH_TOKEN: ${{ github.token }}

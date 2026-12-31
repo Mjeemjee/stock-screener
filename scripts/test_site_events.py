@@ -130,3 +130,21 @@ class ListingEvents(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvidenceLinks(unittest.TestCase):
+    def test_one_link_for_two_identical_positions_exact_listing_and_due_date(self):
+        code = "US.OGN"
+        missing = row(code,20261210,20261211,status="missing_exit",return_pct=None)
+        original = deepcopy(missing)
+        self.assertEqual(events.event_gaps([missing],rules(code)),[dict(snapshot_id="one",strategy_id="momentum_breakout",
+            horizon=20,code=code,first=FIRST["OGN"],filing=events.EVENTS[code][2])])
+        self.assertEqual(missing,original)
+        self.assertFalse(events.event_gaps([missing],rules(code,"Unrelated issuer")))
+        for bad in (dict(exit_date=20261210),dict(prospective=False),dict(strategy_id="other")):
+            self.assertFalse(events.event_gaps([{**missing,**bad}],rules(code)))
+
+    def test_only_nwe_historical_echo_has_a_link_among_known_fills(self):
+        for code in events.EVENTS:
+            item=row(code,20261001,20261228)
+            self.assertEqual(len(events.event_gaps([item],rules(code))),int(code=="US.NWE"))

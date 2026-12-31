@@ -45,7 +45,7 @@ def diagnose(program, state, archive, staged, history, now):
 
 
 def apply(kind, *, archive=ARCHIVE_DIR, history=HISTORY_DIR, rules_path=RULES_PATH,
-          env=None, now=None):
+          env=None, now=None, prepare_lab=False):
     """Keep the original actor, hash, evidence gates and proposal-card checks."""
     env = os.environ if env is None else env
     now = now or datetime.now(timezone.utc)
@@ -121,8 +121,22 @@ def apply(kind, *, archive=ARCHIVE_DIR, history=HISTORY_DIR, rules_path=RULES_PA
                 len(after["events"]) == len(before["events"]) + (2 if start else 1)
                 and after["events"][-1]["actor"] == actor,
                 "Unexpected review side effect")
-        sources.append(staged / relative)
-        targets.append(archive / relative)
+        if prepare_lab and approve_rule:
+            # The staged config will only be pushed after the cloud verifies this
+            # cumulative archive. The registry stays in review until main confirms it.
+            from scripts.site_approval import intent
+            proof = intent(config,after,identity)
+            rel = Path("lab/approvals")/(lab.digest(proof)+".json")
+            research.sealed(staged / rel,proof)
+            if (archive / rel).exists():
+                require(research.read_sealed(archive/rel)==proof,"Approval proof conflict")
+            else:
+                sources.append(staged / rel)
+                targets.append(archive / rel)
+            receipt.update(policy_changed=False, awaiting_commit=True)
+        else:
+            sources.append(staged / relative)
+            targets.append(archive / relative)
         for target in targets:
             target.parent.mkdir(parents=True, exist_ok=True)
         install(sources, targets, work)
@@ -132,7 +146,11 @@ def apply(kind, *, archive=ARCHIVE_DIR, history=HISTORY_DIR, rules_path=RULES_PA
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("section", choices=["research", "lab"])
-    result = apply(parser.parse_args().section)
+    parser.add_argument("--prepare-lab",action="store_true")
+    args = parser.parse_args()
+    if args.section=="lab" and os.environ.get("DECISION")=="approve" and os.environ.get("GITHUB_ACTIONS")=="true":
+        require(args.prepare_lab, "Cloud approval must be backed up before pushing the policy")
+    result = apply(args.section, prepare_lab=args.prepare_lab)
     print("Manual decision recorded:", json.dumps(result))
 
 

@@ -18,7 +18,7 @@ from screener.risk import completed_bars, load_histories, risk_metrics, session_
 from screener.tracking import (ARCHIVE_DIR, COST_BPS, HORIZONS, TOP_N, TRACKING_OUT,
                                evaluate_record, instant, read_archives, summarize, write_json)
 from scripts.verify_tracking_delivery import verify_tracking, verify_delivery
-from scripts.site_events import issuer_rules, protect
+from scripts.site_events import issuer_rules, protect, event_gaps
 from scripts import site_pairs, site_seal
 
 PREVIOUS = Path(".published/data")
@@ -289,6 +289,43 @@ def supplement_hsi(bars, wanted, now):
     return [current[d] for d in sorted(current)]
 
 
+def study_index_dates(previous, now):
+    """Retry original benchmark sessions even if no official basket needs them.
+
+    These files are optional hints. A broken side study must never interrupt
+    official settlement or decide which price or session is used for a return.
+    """
+    result = defaultdict(set)
+    for file in (*REPORTS,"evolution.json"):
+        if not (previous / file).is_file():
+            continue
+        try:
+            report = load(previous / file)
+            requested = []
+            if file=="evolution.json":
+                for market, book in report["markets"].items():
+                    for d in book["decisions"]:
+                        if d["id"] not in book["results"]:
+                            requested.append((market,d["entry"],d["exit"]))
+            elif file=="long_research.json":
+                requested = [(r["market"],r["entry_date"],r["exit_date"])
+                             for r in report["cohorts"] if r["benchmark_pct"] is None]
+            else:
+                key = "programs" if file=="research.json" else "trials"
+                markets = {v["id"]:v["market"] for v in report[key]}
+                requested = [(markets[r["trial_id"]],r["entry_date"],r["exit_date"])
+                             for r in report["observations"] if r["benchmark_pct"] is None]
+            for market,entry,exit_day in requested:
+                if market not in ("HK","US") or type(entry) is not int or type(exit_day) is not int:
+                    continue
+                calendar = session_closes(market)
+                if entry in calendar and exit_day in calendar and entry<exit_day and calendar[exit_day]<=now:
+                    result[market].update((entry,exit_day))
+        except (OSError, ValueError, AttributeError, KeyError, TypeError, IndexError):
+            print(f"::warning::No supplemental benchmark dates from {file}")
+    return result
+
+
 def update_indexes(history, indexes, now, previous=None, gaps=None):
     path = history / "index.json"
     payload = load(path)
@@ -329,7 +366,7 @@ def update_indexes(history, indexes, now, previous=None, gaps=None):
 
 
 def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
-           now=None, fetch=fetch_bars, limit=180, attempted=False):
+           now=None, fetch=fetch_bars, limit=180, attempted=False, cash_provider=None):
     now = now or datetime.now(timezone.utc)
     old = load(previous / "tracking.json")
     if now < instant(old["generated_at"]):
@@ -366,7 +403,7 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
                 if stock.get("single_source") is True:
                     site_pairs.add_source(sources, stock, now)
     prior = load(previous / "history/index.json")["indexes"]
-    gaps = defaultdict(set)
+    gaps = study_index_dates(previous, now)
     for r in old["evaluations"]:
         if r["exit_date"] and r["benchmark_pct"] is None:
             gaps[r["market"]].update((r["entry_date"],r["exit_date"]))
@@ -402,6 +439,11 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
                     recorded=site_pairs.recorded_opens(old))
     if queue:
         rows = evaluate()
+    if cash_provider is not None:
+        from scripts.site_price_audit import Audit, repair_tracking
+        audit = Audit(archive/"settlement", now, provider=cash_provider)
+        repair_tracking(rows, sources, rules, audit, COST_BPS)
+        print("Verified recorded openings", len(audit.paid), "of", len(audit.tapes), "queried symbols")
     remaining = required_prices(rows, stocks, rules)
     failed = sorted(set(queue).intersection(remaining))
     securities, appearances = {}, defaultdict(list)
@@ -435,6 +477,9 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
                     for h in basket["holdings"])
     if conflicts:
         result["history_refresh"]["entry_conflicts"] = conflicts
+    gaps = event_gaps(rows,rules)
+    if gaps:
+        result["history_refresh"]["event_gaps"] = gaps
     write_json(data / "tracking.json", result)
     verify_delivery(data, archive)
     for name in REPORTS:
@@ -442,7 +487,7 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
             raise ValueError("Public research changed in daily workflow")
     site_seal.save(archive, old, result, records, now)
     print("Settlement", result["generated_at"], len(records), "archives", len(rows), "evaluations",
-          result["history_refresh"])
+          {k:v for k,v in result["history_refresh"].items() if k!="event_gaps"}, "event links",len(gaps))
     return result
 
 
@@ -456,4 +501,5 @@ if __name__ == "__main__":
     if args.restore:
         restore(args.restore)
     else:
-        settle(new_scan=args.new_scan, attempted=args.failed_scan)
+        from scripts.site_price_audit import fetch as audit_source
+        settle(new_scan=args.new_scan, attempted=args.failed_scan, cash_provider=audit_source)

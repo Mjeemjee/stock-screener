@@ -209,6 +209,8 @@ def check_studies(source, previous, records):
     require((source / "lab/state.json").is_file(), "Missing lab state")
     state = lab.load_state(source)
     trials = checked_programs(public, state, "trials")
+    from scripts.site_approval import confirmations
+    confirmations(source,state)
     root = source / "lab"
     runs = records_at(root)
     require(set(state["processed_sources"].values()) == set(runs), "Incomplete lab history")
@@ -228,6 +230,8 @@ def check_studies(source, previous, records):
                     "Changed lab evidence")
 
     public = site.load(previous / "research.json")
+    from scripts.site_price_audit import verify_study
+    verify_study(public["observations"],source/"research",research.policy()["cost_bps"])
     require((source / "research/state.json").is_file(), "Missing factor state")
     state = research.load_state(source)
     programs = checked_programs(public, state, "programs")
@@ -338,6 +342,10 @@ def validate(source, previous, *, audit=None):
     if audit is not None:
         audit["settlement_pending"] = (baseline["evaluations"] != public["evaluations"] or
                                        baseline.get("settled_through") != public.get("settled_through"))
+    # A failed publish may leave newer settled trials in this private archive.
+    # Replay their receipts too, even when the pinned site still has older gaps.
+    from scripts.site_price_audit import verify_study
+    pending_studies = []
     for f in source.rglob("*.json"):
         if f == source / site_seal.FILE:
             continue  # Checked above against both the published report and the original archive.
@@ -363,6 +371,11 @@ def validate(source, previous, *, audit=None):
                          for v in row[:6]) for row in obj["bars"]), "Malformed bar")
         elif "payload" in obj and "hash" in obj:
             require(lab.digest(obj["payload"]) == obj["hash"], "Invalid sealed evidence")
+            if f.parent==source/"research/settled":
+                pending_studies.append(obj["payload"])
+        if f.parent==source/"research/settled":
+            require("payload" in obj and "hash" in obj, "Unsealed research settlement")
+    verify_study(pending_studies,source/"research",research.policy()["cost_bps"])
     check_studies(source, previous, records)
     if (previous / oversold_forward.FILE).is_file():
         require((source / oversold_forward.STATE).is_file(), "Forward history missing")
@@ -516,6 +529,8 @@ def main():
         return
     choices = retry(lambda: recent(repo), time.sleep)
     result = recover(repo, choices, archive=args.archive, previous=args.previous, data=args.data)
+    from scripts.site_approval import reconcile
+    reconcile(args.archive)
     print("Cumulative archive restored:", json.dumps(result))
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:

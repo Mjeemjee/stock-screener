@@ -4,11 +4,16 @@ const fs=require('node:fs')
 const path=require('node:path')
 const Module=require('node:module')
 const ts=require('typescript')
+require.extensions['.ts'] = (mod, file) => mod._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText, file)
 const filename=path.resolve(__dirname,'evolution.ts')
 const mod=new Module(filename,module)
+mod.filename=filename
 mod._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{
   compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS},
 }).outputText,filename)
+delete require.extensions['.ts']
 const { isEvolution, progress, pct, day, roots }=mod.exports
 
 const hash='a'.repeat(64), stamp='2026-10-02T15:20:00+00:00', now='2026-12-01T00:00:00+00:00'
@@ -155,13 +160,40 @@ test('formula inheritance requires four paid windows and includes the doubled fe
   const book=withMining().markets.US
   const windows=Array.from({length:4},(_,i)=>({...book.mining.trials[0],decision:String(i)}))
   const results=Object.fromEntries(windows.map(t=>[t.decision,structuredClone(book.results[hash])]))
+  const controls=windows.map(t=>({...book.decisions[0],id:t.decision}))
   Object.values(results).forEach(x=>x.control=0)
-  assert.equal(formulaReview(windows,results).keep,true)
+  assert.equal(formulaReview(windows,results,controls).keep,true)
+  const cash=structuredClone(results)
+  for(const r of Object.values(cash)){
+    r.control=r.index=-1
+    for (const c of windows[0].selected) {
+      r.fills[c]={status:'no_trade',return_pct:0}
+      r.returns[c]=0
+    }
+  }
+  assert.equal(formulaReview(windows,cash,controls).executed,0)
+  assert.equal(formulaReview(windows,cash,controls).keep,false)
   const v=formulaResult(windows[0],results['0'])
   assert.ok(v.vs_index>v.stress_index)
   Object.values(results).forEach(x=>x.index=x.net-.01)
-  assert.equal(formulaReview(windows,results).keep,false)
-  assert.equal(formulaReview(windows.slice(0,3),results),null)
+  assert.equal(formulaReview(windows,results,controls).keep,false)
+  assert.equal(formulaReview(windows.slice(0,3),results,controls),null)
   delete results['0']
-  assert.equal(formulaReview(windows,results),null)
+  assert.equal(formulaReview(windows,results,controls),null)
+})
+
+
+test('earliest reuse date is optional for older pages and must follow a real exit',()=>{
+  const r=filled()
+  r.markets.US.train_after=20261019
+  r.replay_hash=hash
+  assert.ok(isEvolution(r))
+  r.replay_hash='missing'
+  assert.ok(!isEvolution(r))
+  delete r.replay_hash
+  r.markets.US.train_after=20261012
+  assert.ok(!isEvolution(r))
+  delete r.markets.US.train_after
+  r.markets.HK.train_after=20261019
+  assert.ok(!isEvolution(r))
 })

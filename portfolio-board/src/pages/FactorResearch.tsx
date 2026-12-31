@@ -50,6 +50,30 @@ function ObservationStatus({ gaps }: { gaps: NonNullable<ReturnType<typeof missi
   </div>
 }
 
+function PriceReceipts({rows}:{rows: ResearchRow[]}) {
+  const seen = new Set<string>()
+  const items = rows.flatMap(r => [r.branch,r.parent,r.pool].flatMap(b=>b.holdings??[]).flatMap(h=>{
+    const p=h.price_evidence
+    if (!p) return []
+    const id=[p.symbol,p.entry_date,p.exit_date].join('-')
+    if (seen.has(id)) return []
+    seen.add(id)
+    return [{id,p,exit:h.exit_price,net:h.return_pct}]
+  }))
+  if (!items.length) return null
+  const adjusted=items.filter(i=>i.p.dividends.length>0).length
+  return <details className="border-t pt-3 text-xs leading-5">
+    <summary className="cursor-pointer font-semibold">开盘价复核 · {items.length} 笔中有 {adjusted} 笔涉及分红</summary>
+    <p className="mt-3 text-muted-foreground">同一只股票在相同日期买卖只列一次。核对范围包括策略、同期对照和研究池。原始买价必须与当时的记录一致。持有期间除息时，将卖价折算到买入时的口径计算收益。等值卖价仅用于计算。</p>
+    <ul className="mt-2 max-h-80 overflow-y-auto divide-y tabular-nums">{items.map(({id,p,exit,net})=>
+      <li key={id} className="py-2">
+        <strong>{p.symbol}</strong> · {day(p.entry_date)} 至 {day(p.exit_date)} · {p.currency}
+        <div>开盘价 {p.raw_entry_price} → {p.raw_exit_price} · 扣费后 {metric(net,'%')}</div>
+        {p.dividends.length>0 && <div>每股分红 {p.dividends.map(e=>day(e.date)+' '+e.amount).join('、')} · 等值卖价 {metric(exit)}</div>}
+      </li>)}</ul>
+  </details>
+}
+
 function Detail({ program: p, data }: { program: ResearchProgram; data: ResearchData }) {
   const [tab, setTab] = useState('forward')
   const own = data.observations.filter(r => r.trial_id === p.id)
@@ -93,6 +117,7 @@ function Detail({ program: p, data }: { program: ResearchProgram; data: Research
           definition_hash: p.definition_hash, policy_hash: data.policy_hash }, `${p.id}-review.json`)}><Download className="mr-2 h-4 w-4" />{p.status === 'review' ? '下载审核申请' : '下载暂停申请'}</Button>
           <a className="inline-flex items-center gap-1 text-sm text-primary" href={data.review_workflow.startsWith('https://github.com/Mjeemjee/stock-screener/') ? data.review_workflow : '#'} target="_blank" rel="noreferrer">仓库权限审核<ExternalLink className="h-3 w-3" /></a></div>}
       </div>
+      <PriceReceipts rows={own} />
       <details className="border-t pt-3 text-xs"><summary className="cursor-pointer font-semibold">逐期结果与缺价 · 到期缺价 {observations.filter(o => o.gaps).length} 期</summary><div className="mt-3 overflow-x-auto"><table className="w-full min-w-[680px] text-left tabular-nums"><thead><tr>{['入场', '退出', '状态', '策略收益', '同期对照', '基准', 'Rank IC'].map(v => <th key={v} className="p-2">{v}</th>)}</tr></thead>
         <tbody>{observations.map(({ r, gaps }) => <tr key={`${r.trial_id}-${r.entry_date}-${r.exit_date}`} className="border-t"><td className="p-2">{day(r.entry_date)}</td><td className="p-2">{day(r.exit_date)}</td><td className="p-2">{!r.due ? '未到期' : gaps ? <ObservationStatus gaps={gaps} /> : '完整'}</td>
           <td className="p-2">{metric(r.branch.return_pct, '%')}</td><td className="p-2">{metric(r.parent.return_pct, '%')}</td><td className="p-2">{metric(r.benchmark_pct, '%')}</td><td className="p-2">{metric(r.rank_ic)}</td></tr>)}</tbody></table></div></details>

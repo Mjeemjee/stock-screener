@@ -65,7 +65,9 @@ def verify_cycle(m, cycle, upper):
         for k in ("ic","similarity"):
             number(v[k])
             check(v[k] is None or abs(v[k])<=1+1e-9)
-        check(type(v["blockers"]) is list and set(v["blockers"])<=FAILS)
+        check(v["similarity"] is None or v["similarity"]>=0)
+        check(type(v["blockers"]) is list and set(v["blockers"])<=FAILS
+              and len(set(v["blockers"]))==len(v["blockers"]))
         if not v["blockers"]:
             check(v["changed"]>=RULES["min_changed"] and v["ic"] is not None
                   and v["ic"]>RULES["min_rank_ic"] and v["delta"]>1e-6
@@ -101,7 +103,10 @@ def verify_result(m,d,v):
             check(h["return_pct"]==rates[code]==0)
             stress[code]=0.
         else:
-            fields(h,"status return_pct entry_price exit_price")
+            fields(h,"status return_pct entry_price exit_price"+(" price_evidence" if "price_evidence" in h else ""))
+            if "price_evidence" in h:
+                from scripts.site_price_audit import verify_fill
+                verify_fill(code,h,d["entry"],d["exit"],RULES["cost"])
             check(h["status"]=="matured")
             for k in ("entry_price","exit_price","return_pct"):
                 number(h[k],True)
@@ -118,6 +123,10 @@ def verify_result(m,d,v):
 def verify_market(m,book,upper):
     from scripts.site_evolution import next_open, offset, last_completed
     spec = "stage through session valid total cycles decisions checks results missing"
+    if "train_after" in book:
+        spec += " train_after"
+        check(book["decisions"] and type(book["train_after"]) is int
+              and book["train_after"]==offset(m,book["decisions"][-1]["exit"],RULES["embargo"]))
     if "mining_status" in book:
         spec += " mining_status"
         check(book["mining_status"] in {"idle","locked","duplicate","late","pending","training","embargo",
@@ -182,7 +191,7 @@ def verify_market(m,book,upper):
               (lab["trials"][-1] if book["mining_status"]=="locked" else
                lab["rounds"][-1])["decision"]==book["decisions"][-1]["id"])
     for i,a in enumerate(book["checks"]):
-        fields(a,"n paired changed lower checks verdict evidence")
+        fields(a,"n paired changed executed lower checks verdict evidence")
         hex_id(a["evidence"])
         check(i<len(RULES["checkpoints"]) and a["n"]==RULES["checkpoints"][i]<=len(due))
         integer(a["paired"],a["n"])
@@ -192,9 +201,10 @@ def verify_market(m,book,upper):
         from scripts.evolution_signals import checkpoint
         check(checkpoint(fixed)=={k:v for k,v in a.items() if k!="evidence"})
         integer(a["changed"],a["n"])
+        integer(a["executed"],a["changed"])
         check(a["changed"]==sum(d["changed"] for d in due[:a["n"]]))
         keys = {"control","original","index","stress_index"} if a["paired"] else set()
-        check(set(a["lower"])==keys and set(a["checks"])==keys|{"coverage","signal"}|({"risk"} if keys else set()))
+        check(set(a["lower"])==keys and set(a["checks"])==keys|{"coverage","signal","execution"}|({"risk"} if keys else set()))
         check(all(type(b) is bool for b in a["checks"].values()))
         for k,v in a["lower"].items():
             number(v,True)
@@ -203,7 +213,10 @@ def verify_market(m,book,upper):
 
 
 def verify(data):
-    fields(data, "schema definition generated_at mode source scan_at tracking_at studies markets audit")
+    fields(data, "schema definition generated_at mode source scan_at tracking_at studies markets audit"
+           + (" replay_hash" if "replay_hash" in data else ""))
+    if "replay_hash" in data:
+        hex_id(data["replay_hash"])
     check(data["schema"]==1 and data["definition"]==DEFINITION and data["mode"] in ("scan","settle","failed"))
     hex_id(data["source"],24)
     for k in ("generated_at","tracking_at","scan_at"):

@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: pip install -r requirements-cloud.txt
@@ -33,11 +33,11 @@ jobs:
           python -m unittest discover -s scripts -p test_restore_screening_archive.py -v
           python -m unittest discover -s scripts -p test_verify_public_build.py -v
           python -m unittest scripts.test_prepare_public_build -v
-          python -m unittest scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_formal_openings -v
+          python -m unittest scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_formal_openings -v
           python -m unittest scripts.test_fetch_public_data -v
           python -m unittest discover -s scripts -p test_validate_factor_optimization.py -v
       - name: 固定上次发布版本，校验全部研究与选股记录
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: .published
@@ -62,7 +62,7 @@ jobs:
           python scripts/verify_tracking_delivery.py
       - name: 复核已有研究，禁止补造过去的信号
         run: |
-          python -m unittest scripts.test_site_restore scripts.test_site_decisions scripts.test_site_studies scripts.test_evolution scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_factor_origins
+          python -m unittest scripts.test_site_restore scripts.test_site_decisions scripts.test_site_studies scripts.test_evolution scripts.test_execution_review scripts.test_evolution_replay scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_study_queue scripts.test_factor_origins
           python -m scripts.site_studies settle ${{ !inputs.run_research && '--offline' || '' }}
       - name: 仅手动勾选才尝试 DeepSeek 提案
         if: inputs.run_research
@@ -76,7 +76,7 @@ jobs:
       - name: 从本次待发布数据复核下次能否完整恢复
         run: python -c 'from scripts.site_restore import validate, ARCHIVE_DIR, site; print(validate(ARCHIVE_DIR, site.DATA))'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: screening_archive
         with:
           name: screening-archive
@@ -92,9 +92,9 @@ jobs:
           SAVED_ID: ${{ steps.screening_archive.outputs.artifact-id }}
           SAVED_DIGEST: ${{ steps.screening_archive.outputs.artifact-digest }}
         run: python -m scripts.site_restore --verify-upload
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '24'
       - name: Build and verify
         working-directory: portfolio-board
         run: |

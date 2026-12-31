@@ -202,12 +202,21 @@ def choose(rows, allow_pairs):
                 independent=len(list(unique_periods(rows))), inputs=[r["id"] for r in rows])
 
 
+def bought_change(decision, outcome):
+    """A different list alone cannot earn credit for an unfilled order."""
+    return bool(decision["changed"] and outcome and any(
+        outcome["fills"][c]["status"] == "matured"
+        for c in set(decision["selected"])-set(decision["control"])))
+
+
 def checkpoint(rows):
     """One paper-only review for each predeclared *due* prefix, including unpriced intervals."""
     valid = [r["outcome"] for r in rows if r.get("outcome")]
     coverage = len(valid) / len(rows)
     changed = sum(r["changed"] for r in rows)
-    checks = {"coverage": coverage >= RULES["review_coverage"], "signal": changed >= len(rows)/2}
+    executed = sum(bought_change(r,r.get("outcome")) for r in rows)
+    checks = {"coverage": coverage >= RULES["review_coverage"], "signal": changed >= len(rows)/2,
+              "execution": executed >= len(rows)/2}
     lower = {}
     if valid:
         # A one-sided moving-block diagnostic, corrected for all reserved comparisons and looks.
@@ -229,5 +238,5 @@ def checkpoint(rows):
                                 RULES["alpha"]/RULES["comparisons"]/len(RULES["checkpoints"])/4))
             checks[name] = lower[name] > 0 and fmean(gains) > 0
         checks["risk"] = min(v["net"] for v in valid) >= RULES["worst"]
-    return dict(n=len(rows), paired=len(valid), changed=changed, lower=lower, checks=checks,
+    return dict(n=len(rows), paired=len(valid), changed=changed, executed=executed, lower=lower, checks=checks,
                 verdict="review" if valid and all(checks.values()) else "observe")

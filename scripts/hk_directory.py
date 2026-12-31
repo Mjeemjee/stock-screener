@@ -127,12 +127,12 @@ def cached_directory(cache, now):
 
 
 def resilient_directory(cache, *, get=None, now=None):
-    from screener.tracking import write_json
+    from scripts.site_atomic import write
     def save(frame, observed, modified, workbook):
         row = dict(source=frame.attrs["directory"],date=frame.attrs["directory_time"],
                    codes=frame["code"].tolist(),at=observed.isoformat(),modified=modified,workbook=workbook)
         encoded = json.dumps(row,sort_keys=True,separators=(",",":")).encode()
-        write_json(cache,dict(master=row,checksum=hashlib.sha256(encoded).hexdigest()))
+        write(cache,dict(master=row,checksum=hashlib.sha256(encoded).hexdigest()),root=cache.parent)
     try:
         return hk_directory(get=get,now=now,verified=save)
     except RuntimeError:

@@ -58,7 +58,7 @@ export function tradeMarkers(period: ChartPeriod | undefined, code: string, bars
   if (!period || !holding || holding.status === 'no_trade') return { markers, warnings }
   const events = [
     { kind: 'buy' as const, day: period.row.entry_date, price: holding.entry_price, label: '模拟买入' },
-    { kind: 'sell' as const, day: period.row.exit_date, price: holding.exit_price, label: '模拟卖出' },
+    { kind: 'sell' as const, day: period.row.exit_date, price: holding.price_evidence?.raw_exit_price ?? holding.exit_price, label: '模拟卖出' },
   ]
   for (const event of events) {
     // Planned dates and missing fills never become completed trade markers.

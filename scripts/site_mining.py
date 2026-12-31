@@ -10,7 +10,7 @@ from datetime import timedelta
 
 from screener.research_lab import digest
 from screener.tracking import instant
-from scripts.evolution_signals import RULES, require
+from scripts.evolution_signals import RULES, require, bought_change
 from scripts import mining_signals as signals
 from scripts.site_evolution import next_open, offset, last_completed
 
@@ -42,16 +42,18 @@ def metrics(codes, result):
                 stress_index=stress-result["index"])
 
 
-def feedback(trials, results):
+def feedback(trials, results, decisions):
     if len(trials) != TESTS or any(t["decision"] not in results for t in trials):
         return None
     values = [metrics(t["selected"],results[t["decision"]]) for t in trials]
     scores = {k:fmean(v[k] for v in values) for k in values[0]}
     changed = sum(t["changed"] for t in trials)
+    controls = {d["id"]:d["control"] for d in decisions}
+    executed = sum(bought_change(dict(t, control=controls[t["decision"]]),results[t["decision"]]) for t in trials)
     worst = min(v["net"] for v in values)
-    keep = (changed >= TESTS//2 and worst >= RULES["worst"] and
+    keep = (changed >= TESTS//2 and executed >= TESTS//2 and worst >= RULES["worst"] and
             all(scores[k]>0 for k in ("vs_control","vs_index","stress_index")))
-    return dict(**scores, changed=changed, worst=worst, keep=keep,
+    return dict(**scores, changed=changed, executed=executed, worst=worst, keep=keep,
                 evidence=digest([dict(trial=t["id"],result=results[t["decision"]]) for t in trials]))
 
 
@@ -135,7 +137,7 @@ def mine(lab, book, panels, decision, clock):
     cutoff = offset(market,day,-RULES["embargo"])
     restart = prior and any(u["round"]==prior["id"] for u in lab["unresolved"])
     if not restart and prior and prior["pick"] and len(since)==TESTS:
-        proof = feedback(since,book["results"])
+        proof = feedback(since,book["results"],book["decisions"])
         if not proof:
             return "pending"
         if since[-1]["exit"] > cutoff:
@@ -403,7 +405,7 @@ def verify(lab, book, market, upper, frame=None):
                       restart["session"]<=day and r["end"]>indexed[previous["id"]][-1]["exit"])
             elif previous["pick"]:
                 paid=indexed[previous["id"]]
-                verdict=feedback(paid,book["results"])
+                verdict=feedback(paid,book["results"],book["decisions"])
                 check(verdict is not None and paid[-1]["exit"]<=cutoff)
                 if verdict["keep"]:
                     parent=previous["pick"]

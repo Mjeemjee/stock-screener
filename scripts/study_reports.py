@@ -238,7 +238,7 @@ def _factor_rows(state, archive, old, quotes, indexes, now):
 
 
 def factor(archive: Path, history: Path, previous: Path, output: Path, now, *, new_scan=True,
-           repaired=()):
+           repaired=(), cash_provider=None):
     """Update factor-v1 observations without running discovery or contacting DeepSeek."""
     old, state = _before(archive, previous, now, "research", "programs", research)
     base = archive / "research"
@@ -246,7 +246,9 @@ def factor(archive: Path, history: Path, previous: Path, output: Path, now, *, n
     evo = previous / "evolution.json"
     pairs = pending(old, _read(evo) if evo.is_file() else None)
     members = {v["code"] for u in state["universes"].values() for v in u["members"]}
+    from scripts.site_price_audit import Audit, verify_study
     quotes = research_quotes(history, base / "prices", now, members)
+    quotes.audit = Audit(base, now, provider=cash_provider)
     _, indexes = factor_prices(state, archive, history, now, repaired, pairs, quotes=quotes)
     stocks = {code: quotes.panel(code) for code in members}
     active = verified_markets(output, new_scan)
@@ -262,6 +264,7 @@ def factor(archive: Path, history: Path, previous: Path, output: Path, now, *, n
     else:
         quality = _quality_only(state, stocks, now)
     rows = _factor_rows(state, archive, old, quotes, indexes, now)
+    verify_study(rows, base, research.policy()["cost_bps"])
     public = [{k: v for k, v in row.items() if k not in ("selected", "control_correlations")} for row in rows]
     baskets = ("branch", "parent", "pool")
     prior = _compare(old, public, baskets)

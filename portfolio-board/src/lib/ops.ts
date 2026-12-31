@@ -178,6 +178,20 @@ function withDelta(stats: PeriodStats, periods: ValidationPeriod[]) {
     excess: finiteOrNull(stats.excess), delta: finiteOrNull(delta) }
 }
 
+function eventLinks(refresh:unknown) {
+  const result=new Map<string,{code:string, first:number, filing:string}>()
+  for (const item of rows(record(refresh).event_gaps)) {
+    const {snapshot_id,strategy_id,horizon,code,first,filing}=item
+    if (typeof snapshot_id!=='string' || !/^[a-f0-9]{24}$/.test(snapshot_id)
+        || typeof strategy_id!=='string' || !strategy_id || ![5,20,60].includes(Number(horizon))
+        || typeof horizon!=='number' || typeof code!=='string' || !/^US\.[A-Z0-9.-]{1,24}$/.test(code)
+        || typeof first!=='number' || !/^20\d{6}$/.test(String(first)) || typeof filing!=='string'
+        || !/^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/\d+\/\d+\/[A-Za-z0-9_.-]+\.htm[l]?$/.test(filing)) continue
+    result.set(JSON.stringify([snapshot_id,strategy_id,horizon,code]),{code,first,filing})
+  }
+  return result
+}
+
 function trackingHealth(data: Record<string, unknown>, triggers: Trigger[]) {
   const rawArchives = Array.isArray(data.archives) ? data.archives : []
   const archives = rawArchives.filter((a): a is ArchiveInfo => isRecord(a) && typeof a.id === 'string' &&
@@ -193,12 +207,42 @@ function trackingHealth(data: Record<string, unknown>, triggers: Trigger[]) {
   const missing = groups.flatMap(group => group.periods.filter(period => period.state === 'missing'))
   const missingBenchmark = missing.filter(period => !isFiniteNumber(period.row.benchmark_pct)).length
   const counts = new Map<string, number>()
-  for (const period of missing) {
-    for (const code of missingCodes(period.row.baskets)) counts.set(code, (counts.get(code) ?? 0) + 1)
+  const eventIds=eventLinks(data.history_refresh)
+  const cases=new Map<string,{code:string,first:number,filing:string,periods:number}>()
+  let eventOnly=0
+  for (const {row} of missing) {
+    const codes=missingCodes(row.baskets)
+    let allExplained=codes.length>0 && isFiniteNumber(row.benchmark_pct)
+    for (const code of codes) {
+      const link=eventIds.get(JSON.stringify([row.snapshot_id,row.strategy_id,row.horizon,code]))
+      const explained=link && row.market==='US' && Object.values(record(row.baskets)).flatMap(b=>rows(record(b).holdings))
+        .filter(h=>h.code===code && (h.status==='missing_entry' || h.status==='missing_exit'))
+        .every(h=>(h.status==='missing_entry'?row.entry_date??0:row.exit_date??0)>=link.first)
+      if (link && explained) {
+        cases.set(code,{...link,periods:(cases.get(code)?.periods??0)+1})
+      } else {
+        allExplained=false
+        counts.set(code,(counts.get(code)??0)+1)
+      }
+    }
+    if (allExplained) eventOnly++
   }
+  const companyEvents=[...cases.values()].sort((a,b)=>b.periods-a.periods||a.code.localeCompare(b.code))
+  const unpriced=missing.length-eventOnly
+  const positions=rows(data.evaluations).flatMap(row=>Object.values(record(row.baskets))
+    .flatMap(b=>rows(record(b).holdings)))
+  const conflicts=positions.filter(h=>h.entry_conflict!=null && h.return_pct===null)
+  const distinctConflictCodes=new Set(conflicts.map(h=>h.code)).size
+  const receiptCount=positions.filter(h=>record(h.price_evidence).source==='yahoo_chart').length
+  if (companyEvents.length) triggers.push({id:'tracking-events',severity:'warning',
+    title:'公司事件涉及 '+companyEvents.length+' 只股票',
+    detail:'停牌、并购或代码变化后，先核对证券身份和实际对价。保留缺口，不把没有成交的报价当成收益。',target:'/tracking'})
+  if (conflicts.length) triggers.push({id:'tracking-opens',severity:'monitor',
+    title:distinctConflictCodes+' 只股票出现买入价差异',
+    detail:'原模拟买价已锁定。到期时尝试核实原始开盘和持有期间的分红，核不上的继续留空。',target:'/tracking'})
   const hotspots = [...counts].map(([code, periods]) => ({ code, periods }))
     .sort((a, b) => b.periods - a.periods || a.code.localeCompare(b.code)).slice(0, 5)
-  if (missing.length) triggers.push({ id: 'tracking-gaps', severity: 'blocker', title: `追踪有 ${missing.length} 个到期窗口缺证`,
+  if (unpriced) triggers.push({ id: 'tracking-gaps', severity: 'blocker', title: `追踪有 ${unpriced} 个到期窗口仍要补价`,
     detail: hotspots.length ? `优先核对 ${hotspots.map(h => h.code).join('、')} 的开盘价。` : '核对同期基准和配对篮子数据。',
     target: '/tracking' })
   if (invalid) triggers.push({ id: 'tracking-invalid', severity: 'warning', title: `追踪有 ${invalid} 条记录未通过校验`,
@@ -208,7 +252,8 @@ function trackingHealth(data: Record<string, unknown>, triggers: Trigger[]) {
       all: withDelta(g.all, g.periods), separated: withDelta(g.separated, g.periods.filter(p => p.separated)) }))
     .sort((a, b) => a.strategy.localeCompare(b.strategy) || a.market.localeCompare(b.market) || a.horizon - b.horizon)
   return { archiveCount: rawArchives.length, prospectiveCount: prospective.length, version: latest?.strategy_version ?? null,
-    missingWindows: missing.length, missingBenchmark, hotspots, overview }
+    missingWindows: missing.length, missingBenchmark, hotspots, overview, eventOnly, unpriced, companyEvents,
+    receiptCount, conflicts:conflicts.length, distinctConflictCodes }
 }
 
 function experimentStatus(input: Partial<Record<Source,unknown>>, triggers:Trigger[]) {

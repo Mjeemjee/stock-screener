@@ -131,3 +131,33 @@ def protect_lab(rows, records):
                     basket["complete"] = False
                     basket["return_pct"] = None
                     basket["known_count"] = sum(v["return_pct"] is not None for v in basket["holdings"])
+
+
+def event_gaps(rows, rules):
+    """Explanations for the exact frozen issuer and window. Never a replacement price."""
+    links = []
+    for row in rows:
+        if not row["prospective"] or row["market"] != "US":
+            continue
+        seen = set()
+        for basket in row["baskets"].values():
+            for h in basket["holdings"]:
+                code = h["code"]
+                if code in seen or code not in EVENTS:
+                    continue
+                if h["status"] == "missing_entry":
+                    day = row["entry_date"]
+                elif h["status"] == "missing_exit":
+                    day = row["exit_date"]
+                elif code=="US.NWE" and h["status"]=="matured":
+                    # The public projection withholds two previously sealed vendor echoes.
+                    day = row["exit_date"]
+                else:
+                    continue
+                if not blocked(rules,row,code,day):
+                    continue
+                seen.add(code)
+                _, first, filing = EVENTS[code]
+                links.append(dict(snapshot_id=row["snapshot_id"], strategy_id=row["strategy_id"],
+                                  horizon=row["horizon"], code=code, first=first, filing=filing))
+    return sorted(links,key=lambda v:(v["snapshot_id"],v["strategy_id"],v["horizon"],v["code"]))

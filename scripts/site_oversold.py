@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 import shutil
 
-from screener.tracking import ARCHIVE_DIR, TRACKING_OUT, read_archives, instant, write_json
+from screener.tracking import ARCHIVE_DIR, TRACKING_OUT, read_archives, instant
+from scripts.site_atomic import write
 from scripts import oversold_forward as study
 from scripts.oversold_inputs import Quotes
 from scripts.verify_oversold import verify
@@ -59,8 +60,8 @@ def run(mode, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *,
             for before,after in zip(v["periods"], report["accounts"][key]["periods"]):
                 if before["state"]=="closed" and before!=after:
                     raise ValueError("Settled forward period would be revised")
-    write_json(archive/study.STATE,study.seal(state))
-    write_json(data/study.FILE,report)
+    write(archive/study.STATE,study.seal(state),root=archive)
+    write(data/study.FILE,report,root=data)
     verify(study.read(data/study.FILE))
     # This cache is one-way. No chart can add a quote or trade to either ledger.
     if getattr(quotes, "charts", None):

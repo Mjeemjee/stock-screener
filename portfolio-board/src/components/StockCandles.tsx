@@ -115,11 +115,14 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
       {holding?.entry_conflict && <p className="rounded-md bg-amber-50 p-3 text-xs leading-5 text-amber-900">
         模拟买入时记录为 {price(holding.entry_conflict.recorded)}，后来查到的同一天开盘价为 {holding.entry_conflict.observed.map(x=>price(x)).join('、')}。可能与分红调整或行情修订有关。保留原价，核对清楚前不计算收益。
       </p>}
-      {holding?.price_evidence?.symbol==='US.HZN' && <p className="text-xs text-muted-foreground">
+      {holding?.price_evidence?.basis==='cash_adjusted_to_entry' && <p className="text-xs leading-5 text-muted-foreground">
+        持有期间有 {holding.price_evidence.dividends.length} 次除息。下面显示原始开盘价。计算收益时按每次分红折算，等值卖价为 {price(holding.exit_price)}，不代表这个价格能成交。
+      </p>}
+      {holding?.price_evidence?.basis==='single_adjusted_series' && <p className="text-xs text-muted-foreground">
         BKH 更名为 HZN。已核对证券身份和分红，两端统一按 HZN 复权价计算，原记录买价 {price(holding.price_evidence.original_entry_price)}。
         <a className="underline" href="https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm" target="_blank" rel="noreferrer">核对更名公告</a>
       </p>}
-      {holding && period && <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs tnum"><span>状态：{statusLabel[holding.status] ?? holding.status}</span><span>模拟买入：{period.row.entry_date ? dayLabel(period.row.entry_date) : '等待开盘'} · {price(period.row.entry_date ? holding.entry_price : undefined)}</span><span>模拟卖出：{period.row.exit_date ? dayLabel(period.row.exit_date) : `预计 ${period.row.scheduled_exit_date ? dayLabel(period.row.scheduled_exit_date) : '待定'}`} · {price(period.row.exit_date ? holding.exit_price : undefined)}</span><span>扣费收益：{holding.return_pct == null || !['matured', 'no_trade'].includes(holding.status) ? '待定' : `${formatNumber(holding.return_pct)}%`}</span></div>}
+      {holding && period && <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs tnum"><span>状态：{statusLabel[holding.status] ?? holding.status}</span><span>模拟买入：{period.row.entry_date ? dayLabel(period.row.entry_date) : '等待开盘'} · {price(period.row.entry_date ? holding.entry_price : undefined)}</span><span>模拟卖出：{period.row.exit_date ? dayLabel(period.row.exit_date) : `预计 ${period.row.scheduled_exit_date ? dayLabel(period.row.scheduled_exit_date) : '待定'}`} · {price(period.row.exit_date ? holding.price_evidence?.raw_exit_price ?? holding.exit_price : undefined)}</span><span>扣费收益：{holding.return_pct == null || !['matured', 'no_trade'].includes(holding.status) ? '待定' : `${formatNumber(holding.return_pct)}%`}</span></div>}
       <p className="text-[11px] leading-relaxed text-muted-foreground">蓝色箭头为模拟买入日，棕色为模拟卖出日；价格以此处记录为准。预计日期不画成已成交，模拟记录不代表真实下单。</p>
     </div> : <p className="text-xs text-muted-foreground">该股尚未进入跟踪组合，取得日线后可看走势；暂无模拟买卖标记。</p>}
     {loading && <p role="status" className="py-12 text-center text-sm text-muted-foreground">正在读取日K线…</p>}

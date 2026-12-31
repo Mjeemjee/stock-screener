@@ -212,3 +212,28 @@ test('the operations panel separately surfaces stale, absent, and misaligned res
     assert.ok(report.experiments.marketStatus.every(x=>x.ready!==null))
   }
 })
+
+
+test('a verified issuer event explains its window only, never hiding missing prices or an index',()=>{
+  const id='a'.repeat(24)
+  const r=evaluation(id,20261208,20261215,null,{baskets:{selected:basket(null,['US.OGN']),original:basket(1)}})
+  const link={snapshot_id:id,strategy_id:r.strategy_id,horizon:5,code:'US.OGN',first:20261211,
+    filing:'https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm'}
+  function check(changes={}) {
+    return summarize({tracking:{...history([r]),history_refresh:{event_gaps:[{...link,...changes}]}}}).trackingOverview
+  }
+  assert.equal(check().eventOnly,1)
+  assert.equal(check().unpriced,0)
+  assert.equal(check().missingWindows,1)
+  assert.equal(check().companyEvents[0].code,'US.OGN')
+  for(const fields of [{first:20261216},{horizon:20},{strategy_id:'wrong'},{filing:'https://example.com/'}]){
+    assert.equal(check(fields).eventOnly,0)
+    assert.equal(check(fields).unpriced,1)
+  }
+  r.benchmark_pct=null
+  assert.equal(check().unpriced,1)
+  r.benchmark_pct=0
+  r.baskets.original=basket(null,['US.LOAR'])
+  assert.equal(check().unpriced,1)
+  assert.deepEqual(check().hotspots,[{code:'US.LOAR',periods:1}])
+})

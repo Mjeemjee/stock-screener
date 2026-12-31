@@ -9,6 +9,10 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import time
+from tempfile import TemporaryDirectory
+import shutil
+
+from scripts.site_atomic import write
 
 import pandas as pd
 
@@ -72,13 +76,8 @@ def publish_pool(payload, target, *, expected=None):
         print(f"::warning::{market} incomplete history. Keeping the previously published pool.")
         return False
     print(market,"history",len(current),"/",payload["pool_size_requested"],flush=True)
-    # Use the same directory so replacement cannot cross volumes. Write only
-    # completed JSON; interrupting this step leaves the last pool available.
-    target.parent.mkdir(parents=True, exist_ok=True)
-    temp = target.with_suffix(".tmp")
-    temp.write_text(json.dumps(payload,separators=(",",":"),ensure_ascii=False,allow_nan=False),
-                    encoding="utf-8")
-    temp.replace(target)
+    write(target,payload,root=target.parent.parent if target.parent.name=="history" else target.parent,
+          compact=True)
     return True
 
 
@@ -90,13 +89,54 @@ def run(inputs, archive=ARCHIVE_DIR, data=DATA):
     frame = pd.DataFrame(batch["rows"])
     require(frame["code"].is_unique and set(frame["market"])==set(batch["markets"])
             and all(row.code.startswith(row.market+".") for row in frame.itertuples()), "Malformed history inputs")
-    for m in batch["markets"]:
+    refresh(frame,batch["markets"],data)
+
+
+def refresh(frame, markets, data=DATA):
+    for m in markets:
         pool = history.select_pool(frame, m)
         payload = fetch_pool(m,pool)
         publish_pool(payload,data/"history"/(m.lower()+".json"),expected=last_completed(m,datetime.now(timezone.utc)))
 
 
+def restore_pools(data=DATA,archive=ARCHIVE_DIR):
+    """Refresh only histories on operator request without rerunning stock selection."""
+    from scripts.site_market import collect,engine,resilient_directory
+    _,quotes = collect(hk=lambda:resilient_directory(archive/"hk_master.json"))
+    active = quotes.attrs["snapshot_quality"]["verified_markets"]
+    refresh(engine.clean(quotes),active,data)
+
+
+def update_etf(data=DATA):
+    """Read the prior ETF cache, but never let a timed-out provider write in public/."""
+    from screener import etf_fetch
+    out = data/"history"/"etf.json"
+    if out.is_symlink() or out.parent.is_symlink():
+        raise ValueError("Linked ETF target")
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory(dir=data.parent.parent if data.parent.name=="public" else data.parent,
+                            prefix=".etf-refresh-") as work:
+        candidate = Path(work)/"etf.json"
+        if out.is_file():
+            shutil.copyfile(out,candidate)
+        etf_fetch.main(out_dir=work)
+        panel = load(candidate)
+        require(panel["bench_bars"] and len(panel["stocks"])==len(etf_fetch.ETF_POOL)
+                and all(stock["bars"] for stock in panel["stocks"]), "Incomplete ETF series")
+        candidate.replace(out)
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inputs",type=Path)
-    run(parser.parse_args().inputs)
+    parser.add_argument("inputs",type=Path,nargs="?")
+    parser.add_argument("--etf",action="store_true")
+    parser.add_argument("--refresh",action="store_true")
+    args = parser.parse_args()
+    if sum((args.etf,args.refresh,bool(args.inputs)))!=1:
+        parser.error("Specify one history source")
+    if args.etf:
+        update_etf()
+    elif args.refresh:
+        restore_pools()
+    else:
+        run(args.inputs)

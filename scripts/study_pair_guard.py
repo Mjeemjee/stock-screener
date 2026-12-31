@@ -92,6 +92,7 @@ class ResearchQuotes:
     """One original reply per trade. A chart can veto a reported trade, never prove one."""
     def __init__(self, now):
         self.now, self.sources, self.volumes = now, {}, {}
+        self.audit = None
 
     def observe(self, code, rows):
         observed = self.volumes.setdefault(code, {})
@@ -167,6 +168,10 @@ class ResearchQuotes:
             return {k: v for k, v in prior.items() if k != "code"}
         bars = self.pair(code, start, end, prior)
         if not bars and end:
+            if self.audit is not None:
+                proof = self.audit.resolve(code,start,end,prior,cost,self.volumes.get(code, {}))
+                if proof:
+                    return {k:v for k,v in proof.items() if k!="code"}
             # An uncontested entry remains useful even with a disputed or absent exit.
             bars = self.pair(code, start, None, prior)
             end_for_price = None

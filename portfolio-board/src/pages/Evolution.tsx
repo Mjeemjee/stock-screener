@@ -36,9 +36,29 @@ const explanations: Partial<Record<Ledger['stage'],string>> = {
   holding:'同一市场只模拟一笔持仓。等这期结束后才允许下一次入场。',
 }
 
+function Calendar({b,d}:{b:Ledger,d:Decision}) {
+  const gaps = b.missing[d.id] ?? []
+  const finished = !!b.results[d.id]
+  const eligible = b.train_after && b.through >= b.train_after
+  const step = !finished ? b.through < d.entry ? 0 : 1 : eligible ? -1 : 2
+  const dates = [
+    ['模拟买入',day(d.entry),'按当天开盘价记账'],
+    ['到期核对',day(d.exit),finished?'已配齐股票和指数':gaps.length?'还缺 '+gaps.length+' 项行情':'扣除双边费用再比较'],
+    ['最早用于选规则',b.train_after?day(b.train_after):'再等 5 个交易日',
+      eligible?(finished?'有资格参与后续筛选':'仍须补齐本期价格'):'留出 5 个交易日间隔'],
+  ]
+  return <aside className="ev-calendar" aria-label="最近一份模拟名单的时间表">
+    <div><b>第 {b.decisions.length} 期</b><span>按当地交易日排期，收齐行情后更新</span></div>
+    <ol>{dates.map(([title,date,help],i)=><li key={title} aria-current={i===step?'step':undefined}>
+      <span>{title}</span><strong>{date}</strong><small>{help}</small>
+    </li>)}</ol>
+    {gaps.length>0&&<p>缺少 {gaps.slice(0,5).join('、')}{gaps.length>5?' 等':''}。继续补查原定日期，保留整期记录。</p>}
+  </aside>
+}
+
 function Picture({b,m}:{b:Ledger,m:Market}) {
   const p = progress(b), c = b.cycles.at(-1), d = b.decisions.at(-1)
-  const focus = alerts.includes(b.stage) ? 0 : !c ? 1 : !d ? 2 : p.complete ? 4 : 3
+  const focus = alerts.includes(b.stage) ? 0 : !c ? 1 : !d ? 2 : b.results[d.id] ? 4 : b.through<d.entry ? 2 : 3
   const steps = [
     ['检查行情',b.valid+' / '+b.total+' 只'],
     ['挑选因子',c ? '已比较 '+c.candidates.length+' 项':'等待样本'],
@@ -67,6 +87,7 @@ function Picture({b,m}:{b:Ledger,m:Market}) {
         {i<4&&<ArrowRight aria-hidden="true" size={16}/>}
       </li>)}
     </ol>
+    {d&&<Calendar b={b} d={d}/>}
     <div className={alerts.includes(b.stage)?'ev-note ev-warn':'ev-note'}>
       <strong>{stages[b.stage]}</strong>
       <span>{explanations[b.stage]??(d?.changed?'名单已固定。每边扣 0.15% 费用，到期再与同期对照比较。':'本期没有改变持仓，记入整体成绩，不算新因子的独立胜利。')}</span>
@@ -140,12 +161,13 @@ function Fills({r,d,m}:{r:Result,d:Decision,m:Market}) {
   return <details>
     <summary>核对全部 {order.length} 只股票的模拟买卖价和费用</summary>
     <p>{m==='US'?'美元':'港元'}计价。收益按卖出价乘 0.9985，再除以买入价乘 1.0015 的结果，减 1。入场日确认无成交的部分保留现金。</p>
+    {order.some(c=>r.fills[c].price_evidence?.dividends.length) && <p>遇到分红时，先显示原始开盘价，再附上折算后的等值卖价。等值价只用于算收益。</p>}
     <div className="ev-scroll" tabIndex={0} role="region" aria-label="模拟成交明细"><table>
       <thead><tr><th>代码</th><th>组合</th><th>买入价</th><th>卖出价</th><th>扣费后</th></tr></thead>
       <tbody>{order.map(c=>{
         const h=r.fills[c]
         return <tr key={c}><td>{c}</td><td>{[d.selected.includes(c)&&'进化',d.control.includes(c)&&'对照',d.original.includes(c)&&'原筛选'].filter(Boolean).join(' / ')||'仅研究池'}</td>
-          <td>{price(h.entry_price)}</td><td>{price(h.exit_price)}</td><td>{h.status==='no_trade'?'未成交':pct(h.return_pct)}</td></tr>
+          <td>{price(h.entry_price)}</td><td>{price(h.price_evidence?.raw_exit_price ?? h.exit_price)}{h.price_evidence?.basis==='cash_adjusted_to_entry' && <small>含分红折算 {price(h.exit_price)}</small>}</td><td>{h.status==='no_trade'?'未成交':pct(h.return_pct)}</td></tr>
       })}</tbody>
     </table></div>
     <p>{indexName[m]} 同期开盘点位 {price(r.index_prices[0])} → {price(r.index_prices[1])}。</p>
@@ -183,15 +205,15 @@ function Outcomes({b,m}:{b:Ledger,m:Market}) {
   const p=progress(b)
   return <section className="ev-block">
     <div className="ev-row"><h2>有没有跑赢</h2><small>单期平均收益 · 只看新成绩</small></div>
-    <p>已到期 {p.due} 期，价格齐全 {p.complete} 期，其中 {p.changed} 期实际换股。{p.gaps?'到期记录仍有缺价，暂不报告整体平均。':!p.complete?'尚无可评估的新成绩。':'所有排期一起比较，不把收益直接连乘。'}</p>
+    <p>已到期 {p.due} 期，价格齐全 {p.complete} 期，其中 {p.changed} 期名单有变，{p.executed} 期有新选股票成交。{p.gaps?'到期记录仍有缺价，暂不报告整体平均。':!p.complete?'尚无可评估的新成绩。':'所有排期一起比较，不把收益直接连乘。'}</p>
     <dl className="ev-totals">{([['进化名单',p.net],['同数量对照',p.control],['原研究筛选',p.original],[indexName[m],p.index],['研究池等权',p.pool],['进化名单费用翻倍',p.stress]] as const).map(([label,value])=>
       <div key={label}><dt>{label}</dt><dd>{value===null?'—':pct(value)}</dd></div>)}</dl>
     <p>股票买卖每边各扣 0.15%，费用翻倍时各扣 0.30%。指数按同期点位涨跌计算，不扣费用。原筛选可能持有现金。</p>
-    {b.checks.map(a=><details key={a.n}><summary>第 {a.n} 期 · {a.verdict==='review'?'值得人工复核':'继续观察'}</summary>
+    {b.checks.map(a=><details key={a.n}><summary>第 {a.n} 期 · 新选股票成交 {a.executed} 期 · {a.verdict==='review'?'值得人工复核':'继续观察'}</summary>
       <ul className="ev-list">{(Object.keys(gates) as (keyof typeof gates)[]).map(k=><li key={k}>{a.checks[k]?'通过':'未通过'} · {gates[k]}</li>)}</ul></details>)}
     <details><summary>为什么要等 20、40、60 期</summary>
       <p>先确定检查时间，减少反复挑好日子报喜。每期持有 5 个交易日，首轮 20 期至少需要 100 个持仓交易日。停牌、假期、行情缺失都可能延后。</p>
-      <p>每次都要收齐排期内的全部价格，至少一半的名单实际换股，单期最大亏损不超过 10%。还要成组重复抽取历史成绩，给多次比较留出余量。正常费用下相对三种对照、费用加倍后相对指数，保守估计均需为正。</p>
+      <p>每次都要收齐排期内的全部价格，至少一半的期数里有对照名单以外的股票实际成交，单期最大亏损不超过 10%。还要成组重复抽取历史成绩，给多次比较留出余量。正常费用下相对三种对照、费用加倍后相对指数，保守估计均需为正。</p>
       <p>首次达标后交给人复核。到 60 期仍未通过，保留结论并继续记账。小样本有误差，相对领先也可能亏钱。整个过程只做模拟。</p>
     </details>
   </section>
@@ -205,6 +227,10 @@ function Records({r}:{r:Report}) {
     <p>最新名单在 {time(r.scan_at)} 锁定，跟踪在 {time(r.tracking_at)} 更新。以下时间均为香港时间。</p>
     <ul>{(Object.keys(fields) as (keyof typeof fields)[]).map(k=><li key={k}><b>{fields[k]}</b><span>{r.studies[k].status==='updated'?'本轮已复算':'沿用旧记录'} · {time(r.studies[k].at)}</span></li>)}</ul>
     {pairs>0&&<p>旧的 {formulas} 个公式共比较 {pairs} 次，实际换股 {changed} 次。现在会直接检查股票名单有没有变化。日常筛选使用预先写好并可复算的因子，DeepSeek 提案仍由人工单独启动。</p>}
+    {r.replay_hash && <details><summary>怎样确认旧成绩没有改写过去的选择</summary>
+      <p>每轮保留当时用过的 20 期数据和顺序。后来补齐的价格可以用于今后的研究。重算旧决策仍用旧输入，算法或证据有变化时重新逐轮核对。</p>
+      <p>本次复算记录编号　<code>{r.replay_hash.slice(0,16)}</code>。下载文件可查完整编号和每轮输入。</p>
+    </details>}
     <nav aria-label="核查记录">
       <a href={dataUrl(file)} download="evolution.json">下载核对数据 <ArrowDownToLine size={14}/></a>
       <a href={actions} target="_blank" rel="noreferrer">查看运行日志 <ArrowUpRight size={14}/></a>

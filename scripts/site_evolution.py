@@ -84,6 +84,12 @@ def from_archive(archive):
             if result is not None:
                 require(result["returns"].keys()==frame["panel"].keys(), "Incomplete paper labels")
                 verify_result(market,d,result)
+            receipt = result or partial.get(d["id"],{})
+            for code, h in receipt.get("fills",{}).items():
+                if "price_evidence" in h:
+                    from scripts.site_price_audit import verify_fill
+                    verify_fill(code,h,d["entry"],d["exit"],RULES["cost"],
+                                evidence_dir=Path(archive)/"evolution")
         require(book["results"].keys() <= ids and partial.keys() <= ids, "Orphan paper result")
         for c in book["cycles"]:
             require(c["id"] == digest({k:v for k,v in c.items() if k!="id"}), "Changed training record")
@@ -133,6 +139,8 @@ def preserve(source, destination):
     state, before = from_archive(source), from_archive(destination)
     ensure_prefix(before, state)
     if (Path(source)/STATE).is_file():
+        from scripts.site_price_audit import preserve_cash
+        preserve_cash(Path(source)/"evolution",Path(destination)/"evolution")
         (Path(destination)/STATE).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(Path(source)/STATE, Path(destination)/STATE)
 
@@ -309,7 +317,8 @@ def _verify_pending(item, codes):
             continue
         cost = RULES["cost"] / 10000
         require(positive(h["exit_price"]) and type(h["return_pct"]) in (int, float)
-                and set(h) == {"status","entry_price","exit_price","return_pct"} and h["status"]=="matured"
+                and set(h)-{"price_evidence"} == {"status","entry_price","exit_price","return_pct"}
+                and h["status"]=="matured"
                 and h["return_pct"] == round(((h["exit_price"]/h["entry_price"])*(1-cost)/(1+cost)-1)*100,6),
                 "Bad pending sale")
 
@@ -385,7 +394,7 @@ def settle(book, panels, stocks, indexes, through, *, quotes=None, partial=None)
     return missing
 
 
-def advance(archive, previous, data, mode, clock, statuses):
+def advance(archive, previous, data, mode, clock, statuses, *, cash_provider=None):
     from scripts.verify_evolution import verify
     state = check_backup(archive, previous)
     registry = research.load_state(archive)
@@ -406,7 +415,9 @@ def advance(archive, previous, data, mode, clock, statuses):
         require(instant(read(previous/FILE)["generated_at"])<=now, "Evolution clock regressed")
     from scripts.study_pair_guard import research_quotes
     members = {v["code"] for m in MARKETS for v in registry["universes"][m]["members"]}
+    from scripts.site_price_audit import Audit
     quotes = research_quotes(data/"history", archive/"research/prices", now, members)
+    quotes.audit = Audit(archive/"evolution", now, provider=cash_provider)
     indexes = {k:v["bars"] for k,v in read(data/"history/index.json")["indexes"].items()}
     markets = {}
     for m in MARKETS:
@@ -449,6 +460,8 @@ def advance(archive, previous, data, mode, clock, statuses):
         print(m,"formula search",mining_status,flush=True)
         markets[m] = dict(**book, stage=stage, mining_status=mining_status, missing=missing, through=through, session=day,
                           valid=quality["valid"], total=quality["total"])
+        if book["decisions"]:
+            markets[m]["train_after"] = offset(m,book["decisions"][-1]["exit"],RULES["embargo"])
     report = dict(schema=1, definition=DEFINITION, generated_at=clock().isoformat(), mode=mode,
                   source=scan["id"], scan_at=scan["frozen_at"], tracking_at=tracking["generated_at"],
                   studies={key:dict(status=statuses[key],at=read(data/(key+".json"))["generated_at"])

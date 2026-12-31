@@ -226,8 +226,8 @@ class EvolutionTests(TestCase):
 
     def test_checkpoint_waits_for_every_reserved_period_and_is_reproducible(self):
         p,b,d=self.first()
-        b["decisions"]=[dict(d,id=str(i),changed=True) for i in range(20)]
-        outcome=dict(net=2.,original=0.,control=1.,index=1.,stress=1.5)
+        b["decisions"]=[dict(d,id=str(i),changed=True,control=["US.T31"],selected=["US.T01"]) for i in range(20)]
+        outcome=dict(net=2.,original=0.,control=1.,index=1.,stress=1.5,fills={"US.T01":dict(status="matured")})
         b["results"]={str(i):outcome for i in range(19)}
         ev.settle(b,p,{}, {},d["exit"])
         self.assertFalse(b["checks"])

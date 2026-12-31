@@ -4,12 +4,17 @@ const fs = require('node:fs')
 const path = require('node:path')
 const Module = require('node:module')
 const ts = require('typescript')
+require.extensions['.ts'] = (mod, file) => mod._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText, file)
 const filename = path.join(__dirname, 'research.ts')
 const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText
 const loaded = new Module(filename, module)
+loaded.filename = filename
 loaded._compile(compiled, filename)
+delete require.extensions['.ts']
 const { isResearchData, parseProposal, formula, validExpression, validResearchCard, formatCallDiagnostics } = loaded.exports
 const actual = JSON.parse(fs.readFileSync(path.join(__dirname, '../../public/data/research.json'), 'utf8'))
 const proposal = { name: 'Gap hypothesis', market: actual.universes[0].market, parent_id: null,

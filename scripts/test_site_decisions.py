@@ -260,3 +260,54 @@ class ManualReview(unittest.TestCase):
         write_json(self.archive / "lab/evidence" / (pin+".json"),{"assessment":{}, "cohorts":[]})
         env = dict(self.lab_env, TRIAL_ID=p["id"], DECISION="approve",EVIDENCE_HASH=pin)
         self.expect_rejection("lab",env)
+
+
+    def test_cloud_intent_waits_for_main_and_can_retry_after_an_interruption(self):
+        from scripts.site_approval import reconcile
+        p = self.trial(ready=True)
+        env = dict(self.lab_env, TRIAL_ID=p["id"], DECISION="approve", EVIDENCE_HASH=p["assessments"][0]["hash"])
+        original = self.rules.read_bytes()
+        for i in range(2):
+            draft = decisions.apply("lab",archive=self.archive,rules_path=self.rules,env=env,
+                                    now=self.clock+timedelta(minutes=i),prepare_lab=True)
+            self.assertTrue(draft["awaiting_commit"])
+            self.assertFalse(draft["policy_changed"])
+            staged = self.rules.read_bytes()
+            self.assertNotEqual(staged,original)
+            # Upload or push failed. A fresh checkout must not claim a changed policy.
+            self.rules.write_bytes(original)
+            self.assertEqual(reconcile(self.archive,self.rules),0)
+            self.assertEqual(lab.load_state(self.archive)["trials"][0]["status"],"review")
+        self.rules.write_bytes(staged)
+        self.assertEqual(reconcile(self.archive,self.rules),1)
+        self.assertEqual(reconcile(self.archive,self.rules),0)
+        state=lab.load_state(self.archive)
+        self.assertEqual(state["trials"][0]["status"],"approved")
+        self.assertEqual(state["events"][-1]["at"],(self.clock+timedelta(minutes=1)).isoformat(timespec="seconds"))
+        self.assertEqual(self.rules.read_bytes(),staged)
+        self.expect_rejection("lab",env)
+
+    def test_live_config_must_have_matching_owner_receipt_and_terms(self):
+        from scripts.site_approval import reconcile
+        p = self.trial(ready=True)
+        env = dict(self.lab_env, TRIAL_ID=p["id"], DECISION="approve", EVIDENCE_HASH=p["assessments"][0]["hash"])
+        decisions.apply("lab",archive=self.archive,rules_path=self.rules,env=env,now=self.clock,prepare_lab=True)
+        staged = self.rules.read_bytes()
+        state=json.loads(staged)
+        state["promotions"][p["root_id"]][p["market"]]["actor"]="someone-else"
+        write_json(self.rules,state)
+        with self.assertRaises(ValueError):
+            reconcile(self.archive,self.rules)
+        self.rules.write_bytes(staged)
+        next((self.archive/"lab/approvals").glob("*.json")).unlink()
+        with self.assertRaises(ValueError):
+            reconcile(self.archive,self.rules)
+        self.assertEqual(lab.load_state(self.archive)["trials"][0]["status"],"review")
+
+    def test_workflow_requires_verified_archive_before_policy_push(self):
+        text=(Path(__file__).resolve().parents[1]/".github/workflows/review-lab.yml").read_text(encoding="utf-8")
+        self.assertLess(text.index("lab --prepare-lab"),text.index("actions/upload-artifact@"))
+        self.assertLess(text.index("actions/upload-artifact@"),text.index("scripts.site_restore --verify-upload"))
+        self.assertLess(text.index("scripts.site_restore --verify-upload"),text.index("git push origin HEAD:main"))
+        self.assertEqual(text.count("git push"),1)
+        self.assertIn("git commit --only", text)

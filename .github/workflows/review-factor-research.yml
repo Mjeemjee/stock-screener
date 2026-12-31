@@ -32,15 +32,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: pip install -r requirements-cloud.txt
       - name: Regression checks
         run: python -m unittest discover -s screener/tests -v
       - name: 固定上次发布版本，校验全部研究与选股记录
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: .published
@@ -62,7 +62,7 @@ jobs:
           RESEARCH_PROPOSAL: ${{ inputs.proposal_json }}
           RESEARCH_ACTOR: ${{ github.actor }}
         run: python -m scripts.site_decisions research
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: screening_archive
         with:
           name: screening-archive

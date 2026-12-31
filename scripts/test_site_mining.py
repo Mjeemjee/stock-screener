@@ -98,10 +98,10 @@ class ConsecutiveExperiments(TestCase):
         b=deepcopy(self.book)
         lab=b["mining"]
         paid=lab["trials"][:4]
-        self.assertIsNone(mine.feedback(paid[:3],b["results"]))
-        self.assertIsNotNone(mine.feedback(paid,b["results"]))
+        self.assertIsNone(mine.feedback(paid[:3],b["results"],b["decisions"]))
+        self.assertIsNotNone(mine.feedback(paid,b["results"],b["decisions"]))
         del b["results"][paid[1]["decision"]]
-        self.assertIsNone(mine.feedback(paid,b["results"]))
+        self.assertIsNone(mine.feedback(paid,b["results"],b["decisions"]))
         with self.assertRaises(ValueError):
             mine.verify(lab,b,'US',self.stamp,self.p.frame)
 
@@ -232,7 +232,7 @@ class ExpiredExperiments(TestCase):
         b=deepcopy(self.after)
         frozen=deepcopy(b["mining"])
         b["results"][self.gap]=self.restore
-        self.assertTrue(mine.feedback(frozen["trials"][:4],b["results"])["keep"])
+        self.assertTrue(mine.feedback(frozen["trials"][:4],b["results"],b["decisions"])["keep"])
         mine.verify(b["mining"],b,"US",self.stamp,self.p.frame)
         mine.ensure_prefix(self.after,b)
         self.assertEqual(b["mining"],frozen)

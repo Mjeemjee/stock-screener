@@ -1,4 +1,5 @@
 /** Display only. Accepted data has already been replayed from the sealed source on the runner. */
+import { validPrice, type CashProof } from './priceAudit'
 export const roots = ['lower_tail', 'red_pressure', 'gap_restore', 'resilience'] as const
 export const pairs = ['tail_pressure', 'tail_restore', 'restore_stable', 'pressure_stable'] as const
 export const names = {
@@ -28,7 +29,7 @@ export const stages = {
   duplicate: '同一日已有记录', frozen: '已锁定新名单', control: '本期与对照一致',
 }
 export const gates = {
-  coverage: '价格完整', signal: '至少半数期换股', risk: '最差一期亏损不超过 10%',
+  coverage: '价格完整', signal: '至少半数期名单有变', execution: '至少半数期有新增股票成交', risk: '最差一期亏损不超过 10%',
   control: '胜过同数量对照', original: '胜过原筛选', index: '胜过指数', stress_index: '费用翻倍后胜过指数',
 }
 export type Market = 'HK' | 'US'
@@ -49,13 +50,13 @@ export type Decision = {
   id: string, at: string, entry: number, exit: number, session: number, pick: Signal, cycle: string, source: string,
   selected: string[], control: string[], original: string[], changed: boolean,
 }
-type Fill = { status: 'no_trade' | 'matured', entry_price?: number, exit_price?: number, return_pct: number }
+type Fill = { price_evidence?: CashProof, status: 'no_trade' | 'matured', entry_price?: number, exit_price?: number, return_pct: number }
 export type Result = {
   net: number, original: number, control: number, index: number, pool: number, stress: number,
   fills: Record<string,Fill>, index_prices: number[], returns: Record<string,number>,
 }
 export type Check = {
-  n: number, paired: number, changed: number, verdict: 'review'|'observe',
+  n: number, paired: number, changed: number, executed:number, verdict: 'review'|'observe',
   checks: Record<keyof typeof gates,boolean>, lower: Record<string,number>,
 }
 export const formulaNames = {
@@ -78,7 +79,7 @@ export type Formula = { op:keyof typeof operators, terms:Term[] }
 export type Proposal = Omit<Candidate,'key'|'blockers'> & { key:string, spec:Formula, blockers:(keyof typeof mineReasons)[] }
 export type FormulaTrade = { id:string, round:string, decision:string, at:string, selected:string[], changed:boolean, entry:number, exit:number }
 type Score = { net:number, vs_control:number, vs_index:number, stress_index:number }
-type Feedback = Score & { changed:number, worst:number, keep:boolean, evidence:string }
+type Feedback = Score & { changed:number, executed:number, worst:number, keep:boolean, evidence:string }
 export type Generation = {
   id:string, generation:number, decision:string, session:number, at:string, source:string, start:number, end:number,
   inputs:string[], parent:string|null, feedback:Feedback|null, candidates:Proposal[], pick:string|null,
@@ -91,11 +92,11 @@ type Unresolved = {
 export type Mining = { definition:string, rounds:Generation[], trials:FormulaTrade[], unresolved?:Unresolved[] }
 export type Ledger = {
   mining?:Mining, mining_status?:keyof typeof mineStages,
-  stage: keyof typeof stages, through: number, session: number, valid: number, total: number,
+  train_after?: number, stage: keyof typeof stages, through: number, session: number, valid: number, total: number,
   decisions: Decision[], results: Record<string,Result>, cycles: Cycle[], missing: Record<string,string[]>, checks: Check[],
 }
 export type Evolution = {
-  schema: 1, definition: string, source: string, scan_at: string, generated_at: string, tracking_at: string,
+  schema: 1, definition: string, replay_hash?: string, source: string, scan_at: string, generated_at: string, tracking_at: string,
   mode: 'scan'|'settle'|'failed', markets: Record<Market,Ledger>,
   studies: Record<'lab'|'research'|'long_research',{ at:string, status:'updated'|'retained' }>,
   audit: { market:Market, formulas:number, periods:number, changed:number }[],
@@ -121,7 +122,7 @@ function isResult(r:Result,d:Decision,m:Market) {
   const stress:Record<string,number> = {}
   for (const c of codes) {
     const h = r.fills[c]
-    if (!symbol(c,m) || !h || !Number.isFinite(h.return_pct) || h.return_pct!==r.returns[c]) return false
+    if (!symbol(c,m) || !h || !validPrice(h,c,d.entry,d.exit,15) || !Number.isFinite(h.return_pct) || h.return_pct!==r.returns[c]) return false
     if (h.status==='no_trade' && h.return_pct===0 && h.entry_price===undefined && h.exit_price===undefined) stress[c]=0
     else if (h.status==='matured' && h.entry_price && h.exit_price && h.entry_price>0 && h.exit_price>0 &&
       Number.isFinite(h.entry_price) && Number.isFinite(h.exit_price)) {
@@ -152,14 +153,20 @@ export function formulaResult(t:FormulaTrade,r?:Result): Score|null {
   return {net,vs_control:net-r.control,vs_index:net-r.index,stress_index:stress-r.index}
 }
 
-export function formulaReview(trials:FormulaTrade[],results:Ledger['results']) {
+function boughtChange(t:Pick<Decision,'selected'|'changed'>,r:Result,d:Decision) {
+  return t.changed && t.selected?.some(c=>!d.control.includes(c) && r.fills[c].status==='matured')
+}
+
+export function formulaReview(trials:FormulaTrade[],results:Ledger['results'],decisions:Decision[]) {
   if (trials.length!==4 || trials.some(t=>!results[t.decision])) return null
   const scores=trials.map(t=>formulaResult(t,results[t.decision])!)
   const avg=(k:keyof Score)=>mean(scores.map(v=>v[k]))
   const vs_control=avg('vs_control'), vs_index=avg('vs_index'), stress_index=avg('stress_index')
   const worst=Math.min(...scores.map(v=>v.net)), changed=trials.filter(t=>t.changed).length
-  return {net:avg('net'),vs_control,vs_index,stress_index,worst,changed,
-          keep:changed>=2 && worst>=-10 && vs_control>0 && vs_index>0 && stress_index>0}
+  const controls=new Map(decisions.map(d=>[d.id,d]))
+  const executed=trials.filter(t=>boughtChange(t,results[t.decision],controls.get(t.decision)!)).length
+  return {net:avg('net'),vs_control,vs_index,stress_index,worst,changed,executed,
+          keep:changed>=2 && executed>=2 && worst>=-10 && vs_control>0 && vs_index>0 && stress_index>0}
 }
 
 function validFormula(s:Formula) {
@@ -226,8 +233,8 @@ function isMining(b:Ledger,m:Market,now:number) {
           || r.parent!==null || r.feedback!==null) return false
       skipped.push(...locked)
     } else if (previous?.pick) {
-      const q=formulaReview(byRound.get(previous.id)??[],b.results), f=r.feedback
-      if (!q || !f || !hash(f.evidence) || q.keep!==f.keep || q.changed!==f.changed
+      const q=formulaReview(byRound.get(previous.id)??[],b.results,b.decisions), f=r.feedback
+      if (!q || !f || !hash(f.evidence) || q.keep!==f.keep || q.changed!==f.changed || q.executed!==f.executed
           || r.parent!==(q.keep?previous.pick:null)
           || (['net','vs_control','vs_index','stress_index','worst'] as const).some(k=>!Number.isFinite(f[k]) || !close(q[k],f[k]))) return false
     } else if (r.parent!==null || r.feedback!==null) return false
@@ -264,6 +271,8 @@ function isMining(b:Ledger,m:Market,now:number) {
 function isLedger(b:Ledger,m:Market,now:number) {
   if (!owns(stages,b.stage) || b.total!==40 || !count(b.valid,b.total) || !date(b.session) || !date(b.through)
       || !Array.isArray(b.cycles) || !Array.isArray(b.decisions) || !Array.isArray(b.checks)) return false
+  if (b.train_after!==undefined && (!b.decisions.length || !date(b.train_after)
+      || b.train_after<=b.decisions[b.decisions.length-1].exit)) return false
   const known = new Map<string,Cycle>()
   for (const c of b.cycles) {
     if (!hash(c.id) || known.has(c.id) || !stamp(c.at) || Date.parse(c.at)>now || ![1,2].includes(c.generation)
@@ -273,7 +282,7 @@ function isLedger(b:Ledger,m:Market,now:number) {
        || !Array.isArray(c.candidates) || !owns(names,c.pick)) return false
     const keys = c.generation===1 ? roots : [...roots,...pairs]
     if (c.candidates.length!==keys.length || c.candidates.some((v,i)=>v.key!==keys[i] || !count(v.changed,20)
-       || !Number.isFinite(v.delta) || !correlation(v.ic) || !correlation(v.similarity) || !Array.isArray(v.blockers)
+       || !Number.isFinite(v.delta) || !correlation(v.ic) || !correlation(v.similarity) || (v.similarity!==null && v.similarity<0) || !Array.isArray(v.blockers)
        || v.blockers.some(k=>!owns(reasons,k)) || (!v.blockers.length && (v.changed<10 || v.delta<=.000001 ||
         v.ic===null || v.ic<=.02 || v.similarity===null || v.similarity>=.85)))) return false
     const best = c.candidates.filter(v=>!v.blockers.length).sort((a,b)=>b.delta-a.delta || (b.ic??0)-(a.ic??0))[0]
@@ -311,6 +320,9 @@ function isLedger(b:Ledger,m:Market,now:number) {
   if ([...Object.keys(b.results),...Object.keys(b.missing)].some(k=>!ids.has(k))) return false
   return isMining(b,m,now) && b.checks.every((v,i)=>v.n===[20,40,60][i] && v.paired===v.n && b.decisions.length>=v.n &&
     b.decisions.slice(0,v.n).every(d=>!!b.results[d.id]) && count(v.changed,v.n)
+    && v.changed===b.decisions.slice(0,v.n).filter(d=>d.changed).length
+    && v.executed===b.decisions.slice(0,v.n).filter(d=>boughtChange(d,b.results[d.id],d)).length
+    && v.checks.execution===(v.executed>=v.n/2) && v.checks.signal===(v.changed>=v.n/2)
     && Object.keys(gates).every(k=>typeof v.checks[k as keyof typeof gates]==='boolean')
     && v.verdict===(Object.values(v.checks).every(Boolean)?'review':'observe'))
 }
@@ -319,7 +331,7 @@ export function isEvolution(input:unknown):input is Evolution {
   try {
     const r = input as Evolution
     const now = Date.parse(r.generated_at)
-    return r.schema===1 && hash(r.definition) && /^[a-f0-9]{24}$/.test(r.source) &&
+    return r.schema===1 && hash(r.definition) && (r.replay_hash===undefined || hash(r.replay_hash)) && /^[a-f0-9]{24}$/.test(r.source) &&
       [r.scan_at,r.generated_at,r.tracking_at].every(stamp) && Date.parse(r.scan_at)<=Date.parse(r.tracking_at)
       && Date.parse(r.tracking_at)<=now && ['scan','settle','failed'].includes(r.mode)
       && (['HK','US'] as const).every(m=>isLedger(r.markets[m],m,now))
@@ -334,12 +346,13 @@ export function progress(b:Ledger) {
   const due = b.decisions.filter(d=>d.exit<=b.through)
   const complete = due.filter(d=>b.results[d.id])
   const changed = complete.filter(d=>d.changed).length
+  const executed = complete.filter(d=>boughtChange(d,b.results[d.id],d)).length
   const review = b.checks.some(c=>c.verdict==='review')
   const target = review ? undefined : [20,40,60].find(n=>!b.checks.some(c=>c.n===n))
   const ready = target ? due.slice(0,target).filter(d=>!!b.results[d.id]).length : complete.length
   const average = (key:'net'|'index'|'control'|'original'|'pool'|'stress') =>
     complete.length && complete.length===due.length ? mean(complete.map(d=>b.results[d.id][key])) : null
-  return { target, ready, changed, due:due.length, review, complete:complete.length, gaps:due.length-complete.length,
+  return { target, ready, changed, executed, due:due.length, review, complete:complete.length, gaps:due.length-complete.length,
     net:average('net'), control:average('control'), original:average('original'), index:average('index'),
     stress:average('stress'), pool:average('pool') }
 }

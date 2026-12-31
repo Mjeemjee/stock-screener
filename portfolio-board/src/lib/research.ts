@@ -1,3 +1,4 @@
+import { validPrice } from './priceAudit'
 import type { CallDiagnostics, Expression, Proposal, ResearchData, ResearchCard } from '../types/research'
 
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -114,9 +115,12 @@ export function isResearchData(v: unknown): v is ResearchData {
       && object(p.historical) && text(p.historical.status) && text(p.historical.note)
       && array(p.historical.folds, f => object(f) && ['train_start', 'train_end', 'test_start', 'test_end', 'test_periods', 'complete', 'purged', 'embargo'].every(k => number(f[k]))
         && ['rank_ic', 'train_rank_ic', 'pearson_ic', 'mean_delta_pp', 'coverage', 'icir', 'ic_lower', 'ic_upper', 'q5_q1_pp', 'degradation'].every(k => nullable(f[k]))))) return false
+  const cost = policy.cost_bps
   if (!array(v.observations, r => object(r) && text(r.trial_id) && number(r.entry_date) && number(r.exit_date) && typeof r.due === 'boolean'
       && nullable(r.rank_ic) && nullable(r.pearson_ic) && nullable(r.benchmark_pct)
-      && ['branch', 'parent', 'pool'].every(k => object(r[k]) && typeof r[k].complete === 'boolean' && nullable(r[k].return_pct))
+      && ['branch', 'parent', 'pool'].every(k => object(r[k]) && typeof r[k].complete === 'boolean' && nullable(r[k].return_pct)
+        && (r[k].holdings===undefined || array(r[k].holdings,h=>object(h) && text(h.code) && text(h.status)
+          && nullable(h.return_pct) && validPrice(h,h.code,r.entry_date,r.exit_date,cost))))
       && object(r.branch) && number(r.branch.count) && array(r.branch.holdings, h => object(h) && text(h.code) && text(h.status) && nullable(h.return_pct)))) return false
   if (!array(v.events, e => object(e) && text(e.action) && text(e.at))) return false
   if (v.research_review !== undefined) {

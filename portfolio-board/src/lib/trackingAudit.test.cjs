@@ -18,7 +18,7 @@ function load(name, dependencies = {}) {
 const validation = load('validation')
 const { auditTracking, hasNweSuspension, isNweSuspended, NWE_SUSPENSION } =
   load('trackingAudit', { './validation': validation })
-const { isTrackingData } = load('tracking')
+const { isTrackingData } = load('tracking', { './priceAudit':load('priceAudit') })
 const { chartPeriods, tradeMarkers } = load('candles')
 const { computeRerankAttribution } = load('attribution', { './validation': validation })
 

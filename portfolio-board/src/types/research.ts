@@ -1,3 +1,4 @@
+import type { CashProof } from '../lib/priceAudit'
 import type { LabMetrics } from './lab'
 
 export type Expression = { op: 'feature'; name: string } | { op: 'neg'; arg: Expression }
@@ -34,10 +35,13 @@ export interface ResearchProgram extends Proposal {
   historical: { kind: string; status: string; note: string; as_of: string; folds: ResearchFold[] }
   latest_selection: { code: string; score: number; features: Record<string, number> }[]; latest_frozen_at: string | null
 }
+export interface ResearchHolding {
+  code:string; status:string; return_pct:number|null; entry_price?:number; exit_price?:number; price_evidence?:CashProof
+}
 export interface ResearchRow {
   trial_id: string; entry_date: number; exit_date: number; due: boolean; rank_ic: number | null; pearson_ic: number | null
-  branch: { count: number; complete: boolean; return_pct: number | null; holdings: { code: string; status: string; return_pct: number | null }[] }
-  parent: { complete: boolean; return_pct: number | null }; pool: { complete: boolean; return_pct: number | null }; benchmark_pct: number | null
+  branch: { count: number; complete: boolean; return_pct: number | null; holdings: ResearchHolding[] }
+  parent: { complete: boolean; return_pct: number | null; holdings?:ResearchHolding[] }; pool: { complete: boolean; return_pct: number | null; holdings?:ResearchHolding[] }; benchmark_pct: number | null
 }
 export interface CallDiagnostics {
   provider_status?: string

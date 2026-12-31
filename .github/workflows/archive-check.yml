@@ -12,19 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install -r requirements-cloud.txt
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: .published
           persist-credentials: false
       - name: Restore regression tests
-        run: python -m unittest scripts.test_site_restore scripts.test_restore_screening_archive
+        run: python -m unittest scripts.test_site_restore scripts.test_evolution_replay scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_restore_screening_archive
       - name: Restore actual cumulative backup twice over tracked seeds
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,3 +32,13 @@ jobs:
           python -m scripts.site_restore
           python -m scripts.site_restore
           python -c 'from scripts.site_restore import validate, ARCHIVE_DIR, site; print(validate(ARCHIVE_DIR, site.PREVIOUS))'
+      - name: 用封存的原始输入复算主实验与公式挖掘
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          from scripts.site_restore import ARCHIVE_DIR, site_evolution
+          from scripts.evolution_replay import audit_state
+          state = site_evolution.from_archive(ARCHIVE_DIR)
+          if any(book["cycles"] for book in state["books"].values()):
+              print(audit_state(ARCHIVE_DIR, state, datetime.now(timezone.utc)))
+          PY

@@ -16,7 +16,7 @@ function load(file, imports = {}) {
   mod._compile(compiled.outputText, filename)
   return mod.exports
 }
-const tracking = load('tracking.ts')
+const tracking = load('tracking.ts', {'./priceAudit':load('priceAudit.ts')})
 const { isTrackingData, formatFetchError } = tracking
 const { fmt, toHKD } = load('../hooks/usePortfolio.ts', {
   '@/lib/tracking': tracking, '@/lib/dataSource': load('dataSource.ts'),

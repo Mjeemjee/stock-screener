@@ -77,7 +77,7 @@ export default function FormulaMining({b,m}:{b:Ledger,m:Market}) {
   </section>
   const choice=r.candidates.find(x=>x.key===r.pick), group=lab.trials.filter(t=>t.round===r.id)
   const hold=lab.unresolved?.find(u=>u.round===r.id)
-  const complete=group.filter(t=>b.results[t.decision]).length, review=hold?null:formulaReview(group,b.results)
+  const complete=group.filter(t=>b.results[t.decision]).length, review=hold?null:formulaReview(group,b.results,b.decisions)
   const priorHold=lab.unresolved?.find(u=>u.round===lab.rounds[r.generation-2]?.id)
   const parent=lab.rounds[r.generation-2]?.candidates.find(c=>c.key===r.parent)
   const active=r.id===lab.rounds.at(-1)?.id
@@ -106,7 +106,7 @@ export default function FormulaMining({b,m}:{b:Ledger,m:Market}) {
         {parent?'本代保留「'+title(parent)+'」的部分条件，搭配新线索再试。':'本轮从新方向里选。'}</p>}
       {choice && <Tests group={group} b={b} m={m}/>}
       {!!missed.length && <p className="ev-hole">有 {missed.length} 次主实验锁定了名单，本代未同步锁定。对应交易日为 {missed.map(d=>day(d.session)).join('、')}。跳过的日期不补选。</p>}
-      {review && <p>四期扣费后平均 {pct(review.net)}，比同数量对照 {pp(review.vs_control)}，比指数 {pp(review.vs_index)}。<b>{review.keep?'可作为下一代的起点。':'未满足继承条件。'}</b>
+      {review && <p>四期中有 {review.executed} 期的新选股票成交。扣费后平均 {pct(review.net)}，比同数量对照 {pp(review.vs_control)}，比指数 {pp(review.vs_index)}。<b>{review.keep?'可作为下一代的起点。':'未满足继承条件。'}</b>
         这只是一次探索，还不足以证明长期有效。</p>}
       <div className="ev-row ev-hint"><span>{hold?'本代未决':active ? stage:'已归档'}{gaps>0 && ' · '+gaps+' 期缺价，保留原名单'}</span>
         <span>本代锁定于 {stamp(r.at)}</span></div>
@@ -116,7 +116,7 @@ export default function FormulaMining({b,m}:{b:Ledger,m:Market}) {
       <ol className="ev-list">
         <li>取 8 种量价线索，分别看 3、5、8、12、20、30 个交易日。可以单用，也可以把两种线索的排名取平均、取较弱项或取较强项。总共 3,072 种，试过的同一公式不重复。</li>
         <li>每次取出最多 4 个新公式，与原评分各占一半，仍选 10 只。历史上至少 10 期实际换股，扣费后平均提高至少 0.05 个百分点。还要排除重复名单和排名太相似的想法，检查排名与后来的收益是否相关。</li>
-        <li>新名单买卖每边各扣 0.15%。四期至少两期换股，最差一期亏损不超过 10%，平均胜过对照和指数，费用翻倍后仍胜过指数，才允许继承。</li>
+        <li>新名单买卖每边各扣 0.15%。四期至少两期有对照名单之外的新选股票成交，最差一期亏损不超过 10%，平均胜过对照和指数，费用翻倍后仍胜过指数，才允许继承。</li>
         <li>结算后再隔 5 个交易日，等下一次合格机会。符合条件时，最多留两个位置给上一代的变化，其他位置尝试新方向。派生公式还要在同一批旧数据里超过上一代。</li>
         <li>第四期结束超过 20 个交易日后，在下一次能锁定名单时复查。如果仍缺价，这四期一起保留为未决。有新完整结果后再从其他方向开始。</li>
       </ol>

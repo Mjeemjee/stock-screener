@@ -14,7 +14,7 @@ import time
 
 from screener.daily_bars import detect_split_jumps
 from screener.risk import completed_bars, load_histories, session_closes
-from screener.tracking import write_json
+from scripts.site_atomic import write
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE = re.compile(r"(?:HK\.[0-9]{5}|US\.[A-Z0-9][A-Z0-9.\-]{0,29})\Z")
@@ -82,7 +82,7 @@ def cache_forward_charts(archive, report, tracked, charts):
             old = json.loads(file.read_text(encoding="utf-8"))
             if old.get("code") != code or (old["bars"] and old["bars"][-1][0] >= fresh[-1][0]):
                 continue
-        write_json(file, {"code": code, "bars": fresh[-260:]})
+        write(file, {"code": code, "bars": fresh[-260:]},root=archive)
         saved += 1
     return saved
 
@@ -199,7 +199,7 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                 continue
             available, rejected, gaps = fresh, 0, []
             sources[code] = "chart_history"
-            write_json(file, {"code": code, "bars": available})
+            write(file, {"code": code, "bars": available},root=cache_dir.parent)
         series[code] = available, rejected
         jumps[code] = gaps
     fetched = 0
@@ -279,7 +279,7 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                 old, _ = series[code]
                 if improves_series(old, jumps[code], fresh):
                     # Cache only the validated, closed candles that passed the split check.
-                    write_json(chart_cache / f"{code}.json", {"code": code, "bars": fresh})
+                    write(chart_cache / f"{code}.json", {"code": code, "bars": fresh},root=cache_dir.parent)
                     series[code] = fresh, rejected
                     sources[code] = "chart_history"
                     fetched += 1
@@ -287,7 +287,7 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
                 print(f"Chart fetch unavailable: {code} ({type(exc).__name__})")
             time.sleep(.1)
         if attempted:
-            write_json(rotation, attempts)
+            write(rotation, attempts,root=cache_dir.parent)
         lagging = sorted(c for c in forward if not series[c][0] or series[c][0][-1][0] < expected["US"])
         if lagging:
             print("::warning::Forward charts pending (display only):", ", ".join(lagging))
@@ -308,9 +308,7 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
             "bars": bars,
         }
         target = out / f"{code}.json"
-        temporary = target.with_suffix(".json.tmp")
-        temporary.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-        temporary.replace(target)
+        write(target,payload,root=data_dir,compact=True)
         counts["securities"] += 1
         counts[payload["status"]] += 1
     # Only clean files managed by this exporter. Arbitrary files remain for the

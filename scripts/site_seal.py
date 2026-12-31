@@ -14,6 +14,7 @@ from pathlib import Path
 from screener.risk import session_closes
 from screener.tracking import COST_BPS, HORIZONS, TOP_N, evaluate_holding, instant
 from scripts.verify_tracking_delivery import require
+from scripts import site_cash, site_price_audit
 
 FILE = Path("settlement/latest.json")
 FIELDS = ("generated_at", "protocol", "archives", "settled_through", "evaluations")
@@ -74,7 +75,8 @@ def _holding(fill, expected, start, end):
                 "Settlement net return changed")
         shape.update(("entry_price","exit_price"))
         if "price_evidence" in fill:
-            require(fill["code"]=="US.BKH" and fill["price_evidence"]["symbol"]=="US.HZN",
+            require(fill["price_evidence"].get("source")==site_cash.SOURCE or
+                    (fill["code"]=="US.BKH" and fill["price_evidence"]["symbol"]=="US.HZN"),
                     "Unexpected corporate event evidence")
             shape.add("price_evidence")
     elif state=="no_trade":
@@ -115,7 +117,7 @@ def _corporate_evidence(fill, row, side, when):
     require(resolve and resolve(row,side,prior)==fill, "Unverified corporate action")
 
 
-def _check_row(row, expected, when):
+def _check_row(row, expected, when, cash_dir=None):
     for field in expected:
         if field not in ("baskets","benchmark_pct"):
             require(type(row[field]) is type(expected[field]) and row[field]==expected[field],
@@ -135,7 +137,10 @@ def _check_row(row, expected, when):
         for fill, ref in zip(basket["holdings"],base["holdings"]):
             _holding(fill,ref,start,end)
             if "price_evidence" in fill:
-                _corporate_evidence(fill,row,side,when)
+                if fill["price_evidence"].get("source")==site_cash.SOURCE:
+                    site_price_audit.verify_fill(fill["code"],fill,start,end,COST_BPS,evidence_dir=cash_dir)
+                else:
+                    _corporate_evidence(fill,row,side,when)
             if fill["return_pct"] is not None:
                 gains.append(fill["return_pct"])
         complete = bool(end and len(gains)==count)
@@ -145,7 +150,7 @@ def _check_row(row, expected, when):
                  if complete else basket["return_pct"] is None), "Invalid basket settlement")
 
 
-def _replay(body, records, now):
+def _replay(body, records, now, *, root):
     # Import lazily to let site_tracking use this module from both CLI and tests.
     from scripts.site_tracking import evaluate_site
     when = instant(body["generated_at"])
@@ -168,7 +173,7 @@ def _replay(body, records, now):
         for expected in evaluate_site(record, {}, {}, through):
             row = rows.pop(_key(expected),None)
             require(row is not None,"Missing settlement row")
-            _check_row(row,expected,when)
+            _check_row(row,expected,when,Path(root)/"settlement")
     require(not rows, "Orphan settlement result")
 
 
@@ -207,14 +212,26 @@ def preserve(earlier, later, *, fallback=False):
                                 "Fallback would erase a recorded opening conflict")
 
 
+def _public_prices(root, public):
+    """A private ledger older than the site may lack receipts that the site now depends on."""
+    for row in public.get("evaluations",()):
+        for basket in row.get("baskets",{}).values():
+            for h in basket["holdings"]:
+                if h.get("price_evidence",{}).get("source")==site_cash.SOURCE:
+                    site_price_audit.verify_fill(h["code"],h,row["entry_date"],row["exit_date"],
+                                                 COST_BPS,evidence_dir=Path(root)/"settlement")
+
+
 def baseline(root, public, records, now):
     """Use only a verified extension of the public history, including failed-deploy suffixes."""
     body = _read(root)
     if body is None:
+        _public_prices(root,public)
         return public
-    _replay(body, records, now)
+    _replay(body, records, now, root=root)
     if instant(body["generated_at"]) < instant(public["generated_at"]):
         preserve(body,public)
+        _public_prices(root,public)
         return public
     preserve(public,body)
     return {**public, **body}
@@ -235,7 +252,7 @@ def guard(newer, selected, public=None):
 def save(root, previous, result, records, now):
     """Call only after verify_delivery and the unchanged-study checks."""
     body = projection(result)
-    _replay(body,records,now)
+    _replay(body,records,now,root=root)
     preserve(previous,body)
     file = Path(root)/FILE
     require(not file.is_symlink() and not file.parent.is_symlink(), "Linked settlement receipt")
@@ -245,3 +262,20 @@ def save(root, previous, result, records, now):
         staged = Path(work)/file.name
         staged.write_bytes(encode(dict(schema=1,body=body,sha256=digest(body))))
         staged.replace(file)
+
+
+def import_seal(source, destination, incoming):
+    """Retain the unpublished settlement suffix when restoring a backup manually."""
+    current, before = _read(source), _read(destination)
+    if current is None:
+        require(before is None, "Backup predates the private settlement receipt")
+        return
+    now = datetime.now(timezone.utc)
+    _replay(current,incoming,now,root=source)
+    if before is not None:
+        _replay(before,incoming,now,root=destination)
+        require(instant(before["generated_at"])<=instant(current["generated_at"]),
+                "Outdated settlement receipt")
+        preserve(before,current,fallback=True)
+    site_price_audit.preserve_cash(Path(source)/"settlement",Path(destination)/"settlement")
+    save(destination,before or current,current,incoming,now)

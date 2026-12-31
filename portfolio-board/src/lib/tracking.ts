@@ -1,3 +1,4 @@
+import { validPrice } from './priceAudit'
 import type { TrackingData } from '../types/tracking'
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -13,9 +14,10 @@ const optional = (n: unknown) => n === undefined || Number.isFinite(n)
 const strings = (row: Record<string, unknown>, ...keys: string[]) => keys.every(key => typeof row[key] === 'string')
 const list = (v: unknown, valid: (item: unknown) => boolean) => Array.isArray(v) && v.every(valid)
 
-function basket(v: unknown) {
+function basket(v: unknown, e:Record<string,unknown>, cost:unknown) {
   return record(v) && count(v.count) && count(v.known_count) && typeof v.complete === 'boolean'
     && nullable(v.return_pct) && list(v.holdings, h => record(h) && strings(h, 'code', 'status')
+      && validPrice(h,h.code,e.entry_date,e.exit_date,cost,true)
       && nullable(h.return_pct) && optional(h.entry_price) && optional(h.exit_price)
       && (h.entry_conflict===undefined || (record(h.entry_conflict) && h.return_pct===null
         && typeof h.entry_conflict.recorded==='number' && h.entry_conflict.recorded>0
@@ -48,7 +50,7 @@ export function isTrackingData(value: unknown): value is TrackingData {
       && positive(e.horizon) && typeof e.prospective === 'boolean' && typeof e.original_rank_known === 'boolean'
       && nullable(e.entry_date) && nullable(e.exit_date) && nullable(e.benchmark_pct)
       && optional(e.scheduled_entry_date) && optional(e.scheduled_exit_date)
-      && record(e.baskets) && basket(e.baskets.selected) && (e.baskets.original === undefined || basket(e.baskets.original)))
+      && record(e.baskets) && basket(e.baskets.selected,e,protocol.cost_bps_per_side) && (e.baskets.original === undefined || basket(e.baskets.original,e,protocol.cost_bps_per_side)))
     && list(value.summary, s => record(s) && strings(s, 'strategy_id', 'market', 'strategy_version')
       && positive(s.horizon) && count(s.cohorts) && count(s.matured_pairs)
       && [s.mean_selected_pct, s.mean_original_pct, s.mean_benchmark_pct, s.mean_delta_pp].every(nullable))

@@ -107,12 +107,24 @@ function TrackingSection({ data }: { data: OpsSummary['trackingOverview'] }) {
     </p> : <p className="text-sm text-muted-foreground">当前快照没有可识别的前向策略版本。</p>}
     {missingWindows > 0 && <div className="rounded-md border bg-muted/30 p-3 text-xs leading-5">
       <p className="font-medium tnum">到期缺证 {missingWindows} 窗 · 其中基准缺价 {missingBenchmark} 窗</p>
+      <p className="mt-2">其中 {data.eventOnly} 窗只涉及公司事件，另有 {data.unpriced} 窗仍要补行情或核对基准。同一期开盘的重复名单合并计算，部分持有期仍会重叠。</p>
+      {!!data.companyEvents.length && <details className="mt-3">
+        <summary className="cursor-pointer font-semibold">为什么停牌或并购要单独核对</summary>
+        <p className="my-2 text-muted-foreground">旧代码可能已停牌，或已换成另一种证券。未经核实的卖出价会让人误判盈亏。这些组合继续留空，下面可查公司公告。同一窗口可能含多只股票。</p>
+        <ul className="flex flex-wrap gap-3">{data.companyEvents.map(c=><li key={c.code}>
+          <a className="underline underline-offset-4" href={c.filing} target="_blank" rel="noopener noreferrer">{c.code} · {c.periods} 窗</a>
+        </li>)}</ul>
+      </details>}
       {hotspots.length > 0 && <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <strong>缺价热点 Top {hotspots.length}</strong>
+        <strong>需查开盘价</strong>
         <ol className="flex flex-wrap gap-x-4 gap-y-1 tnum">{hotspots.map(({ code, periods }) =>
           <li key={code}><span className="font-medium">{code}</span> {periods} 窗</li>)}</ol>
       </div>}
     </div>}
+    {(data.conflicts>0 || data.receiptCount>0) && <p className="my-3 text-xs leading-5 text-muted-foreground">
+      {data.conflicts>0 && <>另有 {data.distinctConflictCodes} 只股票的 {data.conflicts} 条买入记录与最新报价不一致，保留原价等待核对。不同组合可能持有同一只股票。</>}
+      {data.receiptCount>0 && <>已通过独立行情复核 {data.receiptCount} 条买卖记录，原始开盘和分红见个股图表。</>}
+    </p>}
     {overview.length === 0 ? <p className="text-sm text-muted-foreground">暂无当前版本的 5／20 日前向窗口。</p> : <>
       <div className="grid gap-2 md:hidden">
         {overview.map(row => <article key={`${row.strategy}-${row.market}-${row.horizon}`} className="space-y-3 rounded-md border bg-card p-3">
