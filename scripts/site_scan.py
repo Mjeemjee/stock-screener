@@ -13,6 +13,7 @@ import pandas as pd
 import requests
 
 from screener import cloud_engine as engine
+from scripts.hk_directory import hk_directory
 
 NY = ZoneInfo("America/New_York")
 TABLE = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&offset=0"
@@ -95,8 +96,16 @@ def us_directory(primary, get=requests.get):
 
 def main():
     # Standalone CLI. No change to the share selection, policy, ranking or archive writer.
+    original_hk = engine.fetch_hk_universe
     directory, snapshots = engine.fetch_us_universe, engine.fetch_tx_snapshots
     sizes = {}
+
+    def hk_listing():
+        frame = hk_directory()
+        sizes.update(hk_listing_source=frame.attrs["directory"], hk_listing_count=len(frame),
+                     hk_listing_as_of=frame.attrs["directory_time"])
+        print("Verified HK listing", sizes)
+        return frame
 
     def listing():
         frame = us_directory(directory)
@@ -122,9 +131,11 @@ def main():
         return result
 
     try:
+        engine.fetch_hk_universe = hk_listing
         engine.fetch_us_universe, engine.fetch_tx_snapshots = listing, guarded
         engine.main(site_only=True)
     finally:
+        engine.fetch_hk_universe = original_hk
         engine.fetch_us_universe, engine.fetch_tx_snapshots = directory, snapshots
 
 
