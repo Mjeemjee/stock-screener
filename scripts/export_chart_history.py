@@ -164,6 +164,8 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
     chart_cache = cache_dir.parent / "chart_prices"
     sources, series, jumps = {}, {}, {}
     lagging_repairs = set()
+    published = tuple(published)
+    last_publication = {}
     for code in tracking["securities"]:
         if not CODE.fullmatch(code):
             raise ValueError(f"Invalid public security code: {code}")
@@ -190,6 +192,8 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
             if not old.is_file() or old.is_symlink():
                 continue
             node = json.loads(old.read_text(encoding="utf-8"))
+            if directory == published[0]:
+                last_publication[code] = node
             if (node.get("code") != code or node.get("schema_version") != 1 or
                     node.get("price_basis") != "source_adjusted" or not node.get("bars")):
                 continue
@@ -307,6 +311,18 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
             "rejected_rows": rejected,
             "bars": bars,
         }
+        # Preserve the file's generation time only when its rendering, source,
+        # dates, counts and prices are identical to the main publication.
+        old = last_publication.get(code)
+        if old and isinstance(old.get("generated_at"),str):
+            try:
+                stamp = datetime.fromisoformat(old["generated_at"])
+                if (stamp.tzinfo and stamp<=now and
+                        (not bars or session_closes(code[:2])[bars[-1][0]] <= stamp)
+                        and old == dict(payload,generated_at=old["generated_at"])):
+                    payload["generated_at"] = old["generated_at"]
+            except (ValueError,OverflowError,TypeError,KeyError):
+                pass
         target = out / f"{code}.json"
         write(target,payload,root=data_dir,compact=True)
         counts["securities"] += 1

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import json
 from pathlib import Path
 import tempfile
@@ -34,6 +34,30 @@ class CandleExportTests(unittest.TestCase):
 
     def run_export(self):
         return export(self.data, self.cache, as_of=self.now)
+
+    def test_unchanged_chart_reuses_generation_but_never_copies_a_foreign_field(self):
+        self.run_export()
+        file = self.data/"candles/US.TEST.json"
+        before = file.read_bytes()
+        old = self.read()
+        pinned = self.root/"pinned"
+        pinned.mkdir()
+        now = self.now+timedelta(hours=2)
+        def again(value):
+            self.write(pinned/file.name, value)
+            export(self.data,self.cache,as_of=now,published=[pinned])
+            return self.read()
+        self.assertEqual(again(old),old)
+        self.assertEqual(file.read_bytes(),before)
+        for other in [dict(old,rejected_rows=1),dict(old,secret="x"),dict(old,source="chart_history"),
+                      dict(old,generated_at=(now+timedelta(days=1)).isoformat()),
+                      dict(old,generated_at=(self.now-timedelta(days=7)).isoformat()),
+                      dict(old,generated_at="bad"),dict(old,generated_at="2026-10-23T22:00:00")]:
+            self.assertEqual(again(other),dict(old,generated_at=now.isoformat()))
+        self.rows[-1][2] = 17
+        self.write(self.data/"history/us.json",{"stocks":[{"code":"US.TEST","bars":self.rows}]})
+        self.assertEqual(again(old)["generated_at"],now.isoformat())
+        self.assertEqual(self.read()["bars"][-1][2],17)
 
     def test_exports_exact_ohlcv_and_keeps_tracking_unchanged(self):
         before = (self.data / "tracking.json").read_bytes()

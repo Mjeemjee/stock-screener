@@ -366,7 +366,7 @@ def update_indexes(history, indexes, now, previous=None, gaps=None):
 
 
 def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
-           now=None, fetch=fetch_bars, limit=180, attempted=False, cash_provider=None):
+           now=None, fetch=fetch_bars, limit=180, attempted=False, cash_provider=None, us_provider=None):
     now = now or datetime.now(timezone.utc)
     old = load(previous / "tracking.json")
     if now < instant(old["generated_at"]):
@@ -444,6 +444,9 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
         audit = Audit(archive/"settlement", now, provider=cash_provider)
         repair_tracking(rows, sources, rules, audit, COST_BPS)
         print("Verified recorded openings", len(audit.paid), "of", len(audit.tapes), "queried symbols")
+        if us_provider is not None and queue:
+            from scripts.site_us_pair import repair
+            repair(rows,old,records,sources,rules,archive,now,set(queue),cash_provider,get=us_provider)
     remaining = required_prices(rows, stocks, rules)
     failed = sorted(set(queue).intersection(remaining))
     securities, appearances = {}, defaultdict(list)
@@ -502,4 +505,6 @@ if __name__ == "__main__":
         restore(args.restore)
     else:
         from scripts.site_price_audit import fetch as audit_source
-        settle(new_scan=args.new_scan, attempted=args.failed_scan, cash_provider=audit_source)
+        from scripts.site_us_pair import fetch_daily
+        settle(new_scan=args.new_scan, attempted=args.failed_scan, cash_provider=audit_source,
+               us_provider=fetch_daily)

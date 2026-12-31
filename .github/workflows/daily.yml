@@ -40,10 +40,10 @@ jobs:
 
       - name: 选股、结算与发布检查
         run: |
-          python -m unittest screener.tests.test_strategy_pipeline screener.tests.test_history_fetch \
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b screener.tests.test_strategy_pipeline screener.tests.test_history_fetch \
             scripts.test_site_market scripts.test_hk_directory scripts.test_site_events scripts.test_site_hzn scripts.test_site_pairs scripts.test_site_atomic scripts.test_site_tracking scripts.test_site_restore scripts.test_verify_tracking_delivery \
-            scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_formal_openings
-          python -m unittest discover -s scripts -p test_verify_public_build.py
+            scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_site_us_pair scripts.test_formal_openings
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_verify_public_build.py
 
       - name: 读取上次发布的数据，保留研究结果
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -108,7 +108,7 @@ jobs:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
           MODE: ${{ steps.scan.outcome == 'success' && 'scan' || (inputs.settlement_only && 'settle' || 'failed') }}
         run: |
-          python -m unittest scripts.test_oversold_forward
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_oversold_forward
           python -m scripts.site_oversold "$MODE"
 
       - name: 模拟失败时沿用已发布成绩，保留原站结算
@@ -124,7 +124,7 @@ jobs:
         env:
           MODE: ${{ steps.scan.outcome == 'success' && 'scan' || (inputs.settlement_only && 'settle' || 'failed') }}
         run: |
-          python -m unittest scripts.test_study_reports scripts.test_study_quotes scripts.test_evolution scripts.test_execution_review scripts.test_evolution_replay scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_study_queue scripts.test_factor_origins scripts.test_site_studies
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_study_reports scripts.test_study_quotes scripts.test_evolution scripts.test_execution_review scripts.test_evolution_replay scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_study_queue scripts.test_factor_origins scripts.test_site_studies
           python -m scripts.site_studies "$MODE"
 
       - name: 记录研究延迟，继续发布已验证的主站成绩

@@ -38,7 +38,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements-cloud.txt
       - name: Regression checks
-        run: python -m unittest discover -s screener/tests -v
+        run: env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s screener/tests -v
       - name: 固定上次发布版本，校验全部研究与选股记录
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,7 +53,7 @@ jobs:
         run: python -m scripts.site_restore
 
       - name: Check the owner-only approval path
-        run: python -m unittest scripts.test_site_decisions
+        run: env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_site_decisions
       - name: Apply authenticated research decision
         env:
           RESEARCH_DECISION: ${{ inputs.decision }}

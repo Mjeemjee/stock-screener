@@ -57,18 +57,17 @@ def confirmations(archive,state,rules_path=RULES_PATH):
     for root, markets in live.items():
         for market, change in markets.items():
             p=_trial(state,change["trial_id"])
+            matched = [v["event"] for v in drafts.values()
+                       if v["root"]==root and v["market"]==market and v["promotion"]==change]
+            require(len(matched)==1, "Missing proof for a deployed policy")
             if p["status"]=="approved":
                 require(p["root_id"]==root and p["market"]==market and p["params"]==change["params"]
                         and p["definition_hash"]==change["definition_hash"]
                         and p["assessments"][-1]["hash"]==change["evidence_hash"]
-                        and any(e.get("action")=="approve" and e.get("trial_id")==p["id"]
-                                and e.get("actor")==change["actor"] and e.get("at")==change["approved_at"]
-                                and e.get("evidence_hash")==change["evidence_hash"] for e in state["events"]),
+                        and state["events"].count(matched[0])==1,
                         "Live rule does not match its approval")
                 continue
-            matched = [v["event"] for v in drafts.values()
-                       if v["root"]==root and v["market"]==market and v["promotion"]==change]
-            require(len(matched)==1 and p["status"]=="review","Missing proof for a deployed policy")
+            require(p["status"]=="review","Missing proof for a deployed policy")
             events.append(matched[0])
     return sorted(events,key=lambda e:instant(e["at"]))
 

@@ -24,7 +24,7 @@ jobs:
           path: .published
           persist-credentials: false
       - name: Restore regression tests
-        run: python -m unittest scripts.test_site_restore scripts.test_evolution_replay scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_restore_screening_archive
+        run: env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_site_restore scripts.test_evolution_replay scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_site_us_pair scripts.test_restore_screening_archive
       - name: Restore actual cumulative backup twice over tracked seeds
         env:
           GH_TOKEN: ${{ github.token }}

@@ -14,7 +14,7 @@ from pathlib import Path
 from screener.risk import session_closes
 from screener.tracking import COST_BPS, HORIZONS, TOP_N, evaluate_holding, instant
 from scripts.verify_tracking_delivery import require
-from scripts import site_cash, site_price_audit
+from scripts import site_cash, site_price_audit, site_us_pair
 
 FILE = Path("settlement/latest.json")
 FIELDS = ("generated_at", "protocol", "archives", "settled_through", "evaluations")
@@ -75,7 +75,7 @@ def _holding(fill, expected, start, end):
                 "Settlement net return changed")
         shape.update(("entry_price","exit_price"))
         if "price_evidence" in fill:
-            require(fill["price_evidence"].get("source")==site_cash.SOURCE or
+            require(fill["price_evidence"].get("source") in (site_cash.SOURCE,site_us_pair.SOURCE) or
                     (fill["code"]=="US.BKH" and fill["price_evidence"]["symbol"]=="US.HZN"),
                     "Unexpected corporate event evidence")
             shape.add("price_evidence")
@@ -117,7 +117,7 @@ def _corporate_evidence(fill, row, side, when):
     require(resolve and resolve(row,side,prior)==fill, "Unverified corporate action")
 
 
-def _check_row(row, expected, when, cash_dir=None):
+def _check_row(row, expected, when, cash_dir=None, issuers=None):
     for field in expected:
         if field not in ("baskets","benchmark_pct"):
             require(type(row[field]) is type(expected[field]) and row[field]==expected[field],
@@ -139,6 +139,10 @@ def _check_row(row, expected, when, cash_dir=None):
             if "price_evidence" in fill:
                 if fill["price_evidence"].get("source")==site_cash.SOURCE:
                     site_price_audit.verify_fill(fill["code"],fill,start,end,COST_BPS,evidence_dir=cash_dir)
+                elif fill["price_evidence"].get("source")==site_us_pair.SOURCE:
+                    name = (issuers or {}).get((row["snapshot_id"],row["strategy_id"],fill["code"]))
+                    require(row["prospective"] and row["market"]=="US" and name,"Missing US issuer")
+                    site_us_pair.verify(fill,start,end,name,cash_dir,when)
                 else:
                     _corporate_evidence(fill,row,side,when)
             if fill["return_pct"] is not None:
@@ -165,6 +169,7 @@ def _replay(body, records, now, *, root):
     rows = {_key(row):row for row in body["evaluations"]}
     require(len(rows)==len(body["evaluations"]) and 0<len(body["archives"])<=len(records),
             "Duplicate or incomplete settlement receipt")
+    issuers = site_us_pair.issuer_map(records)
     for saved, record in zip(body["archives"],records):
         require(all(saved[k]==record[k] for k in ("id","frozen_at","strategy_version","provenance",
                 "complete_candidates")) and saved["generated_at"]==record["payload"]["generated_at"]
@@ -173,7 +178,7 @@ def _replay(body, records, now, *, root):
         for expected in evaluate_site(record, {}, {}, through):
             row = rows.pop(_key(expected),None)
             require(row is not None,"Missing settlement row")
-            _check_row(row,expected,when,Path(root)/"settlement")
+            _check_row(row,expected,when,Path(root)/"settlement",issuers)
     require(not rows, "Orphan settlement result")
 
 
@@ -212,26 +217,35 @@ def preserve(earlier, later, *, fallback=False):
                                 "Fallback would erase a recorded opening conflict")
 
 
-def _public_prices(root, public):
+def _public_prices(root, public, records, now):
     """A private ledger older than the site may lack receipts that the site now depends on."""
+    issuers = None
     for row in public.get("evaluations",()):
         for basket in row.get("baskets",{}).values():
             for h in basket["holdings"]:
                 if h.get("price_evidence",{}).get("source")==site_cash.SOURCE:
                     site_price_audit.verify_fill(h["code"],h,row["entry_date"],row["exit_date"],
                                                  COST_BPS,evidence_dir=Path(root)/"settlement")
+                elif h.get("price_evidence",{}).get("source")==site_us_pair.SOURCE:
+                    if issuers is None:
+                        issuers = site_us_pair.issuer_map(records)
+                    name = issuers.get((row["snapshot_id"],row["strategy_id"],h["code"]))
+                    when = instant(public["generated_at"])
+                    require(row["prospective"] and row["market"]=="US" and name and when<=now,
+                            "Unbound public US pair")
+                    site_us_pair.verify(h,row["entry_date"],row["exit_date"],name,Path(root)/"settlement",when)
 
 
 def baseline(root, public, records, now):
     """Use only a verified extension of the public history, including failed-deploy suffixes."""
     body = _read(root)
     if body is None:
-        _public_prices(root,public)
+        _public_prices(root,public,records,now)
         return public
     _replay(body, records, now, root=root)
     if instant(body["generated_at"]) < instant(public["generated_at"]):
         preserve(body,public)
-        _public_prices(root,public)
+        _public_prices(root,public,records,now)
         return public
     preserve(public,body)
     return {**public, **body}

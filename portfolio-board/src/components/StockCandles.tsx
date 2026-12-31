@@ -118,6 +118,9 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
       {holding?.price_evidence?.basis==='cash_adjusted_to_entry' && <p className="text-xs leading-5 text-muted-foreground">
         持有期间有 {holding.price_evidence.dividends.length} 次除息。下面显示原始开盘价。计算收益时按每次分红折算，等值卖价为 {price(holding.exit_price)}，不代表这个价格能成交。
       </p>}
+      {holding?.price_evidence?.basis==='raw_open_pair' && holding.price_evidence.source==='tencent_us_daily' && <p className="text-xs leading-5 text-muted-foreground">
+        备用行情已核对。买卖价均取自腾讯 {holding.price_evidence.provider_symbol} 同一段日线。原买价未变，持有期内每天的开盘和收盘与另一份报价一致，未发现分红或拆并股。
+      </p>}
       {holding?.price_evidence?.basis==='single_adjusted_series' && <p className="text-xs text-muted-foreground">
         BKH 更名为 HZN。已核对证券身份和分红，两端统一按 HZN 复权价计算，原记录买价 {price(holding.price_evidence.original_entry_price)}。
         <a className="underline" href="https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm" target="_blank" rel="noreferrer">核对更名公告</a>

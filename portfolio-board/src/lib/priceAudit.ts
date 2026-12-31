@@ -1,6 +1,6 @@
 /** Check the summary shown to readers. The runner additionally replays the sealed history. */
 export interface CashProof {
-  source: 'yahoo_chart'
+  source: 'yahoo_chart' | 'tencent_us_daily'
   symbol: string
   provider_symbol: string
   basis: 'raw_open_pair' | 'cash_adjusted_to_entry'
@@ -21,20 +21,23 @@ const positive = (v:unknown):v is number => typeof v==='number' && Number.isFini
 const keys = (v:object,names:string) => Object.keys(v).sort().join(' ')===names.split(' ').sort().join(' ')
 const close = (v:number,w:number) => Number.isFinite(w) && Math.abs(v-w)<=1e-10*Math.max(1,Math.abs(w))
 
-export function validPrice(h:Priced, code:unknown, start:unknown, end:unknown, cost:unknown, allowRename=false) {
+export function validPrice(h:Priced, code:unknown, start:unknown, end:unknown, cost:unknown, officialTracking=false) {
   if (h.price_evidence===undefined) return true
   if (!h.price_evidence || typeof h.price_evidence!=='object' || h.status!=='matured'
       || !positive(h.entry_price) || !positive(h.exit_price) || typeof h.return_pct!=='number'
       || !Number.isFinite(h.return_pct) || !positive(start) || !positive(end) || start>=end
       || typeof code!=='string' || typeof cost!=='number' || !Number.isFinite(cost) || cost<0 || cost>=10000) return false
   const p=h.price_evidence as CashProof | {symbol:string,basis:string,original_entry_price:number}
-  if (!('source' in p)) return allowRename && code==='US.BKH' && p.symbol==='US.HZN'
+  if (!('source' in p)) return officialTracking && code==='US.BKH' && p.symbol==='US.HZN'
     && p.basis==='single_adjusted_series' && positive(p.original_entry_price)
   if (!keys(p,'source symbol provider_symbol basis original_entry_price raw_entry_price raw_exit_price adjusted_entry adjusted_exit currency entry_date exit_date dividends series_hash')
-      || p.source!=='yahoo_chart' || p.symbol!==code || p.entry_date!==start || p.exit_date!==end
+      || !['yahoo_chart','tencent_us_daily'].includes(p.source) || p.symbol!==code || p.entry_date!==start || p.exit_date!==end
       || !/^(HK\.\d{5}|US\.[A-Z0-9]+([.-][A-Z0-9]+)*)$/.test(code)
       || p.currency!==(code.startsWith('HK.')?'HKD':'USD')
-      || p.provider_symbol!==(code.startsWith('HK.')?String(Number(code.slice(3))).padStart(4,'0')+'.HK':code.slice(3).replaceAll('.','-'))
+      || (p.source==='tencent_us_daily' ?
+        (!officialTracking || !/^US\.[A-Z][A-Z0-9]{0,9}$/.test(code) || p.basis!=='raw_open_pair'
+          || ![code.slice(3)+'.N',code.slice(3)+'.OQ'].includes(p.provider_symbol)) :
+        p.provider_symbol!==(code.startsWith('HK.')?String(Number(code.slice(3))).padStart(4,'0')+'.HK':code.slice(3).replaceAll('.','-')))
       || p.raw_entry_price!==h.entry_price || p.original_entry_price!==h.entry_price
       || !positive(p.adjusted_entry) || !positive(p.raw_exit_price) || p.adjusted_exit!==p.raw_exit_price
       || typeof p.series_hash!=='string' || !/^[0-9a-f]{64}$/.test(p.series_hash)

@@ -121,7 +121,7 @@ def apply(kind, *, archive=ARCHIVE_DIR, history=HISTORY_DIR, rules_path=RULES_PA
                 len(after["events"]) == len(before["events"]) + (2 if start else 1)
                 and after["events"][-1]["actor"] == actor,
                 "Unexpected review side effect")
-        if prepare_lab and approve_rule:
+        if approve_rule:
             # The staged config will only be pushed after the cloud verifies this
             # cumulative archive. The registry stays in review until main confirms it.
             from scripts.site_approval import intent
@@ -133,8 +133,9 @@ def apply(kind, *, archive=ARCHIVE_DIR, history=HISTORY_DIR, rules_path=RULES_PA
             else:
                 sources.append(staged / rel)
                 targets.append(archive / rel)
-            receipt.update(policy_changed=False, awaiting_commit=True)
-        else:
+            if prepare_lab:
+                receipt.update(policy_changed=False, awaiting_commit=True)
+        if not (prepare_lab and approve_rule):
             sources.append(staged / relative)
             targets.append(archive / relative)
         for target in targets:

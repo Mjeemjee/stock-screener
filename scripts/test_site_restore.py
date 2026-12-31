@@ -296,6 +296,19 @@ class RestoreTests(TestCase):
         self.assertEqual(before,(inventory(self.destination), inventory(self.data)))
 
 
+    def test_capacity_observation_is_informational_only(self):
+        before = inventory(self.source)
+        with patch("builtins.print") as out:
+            msg = restore.capacity(self.source,before,1024)
+            self.assertIn(f"{len(before)}/50000",msg)
+            self.assertFalse(out.call_args.args[0].startswith("::warning::"))
+            restore.capacity(self.source,before,restore.MAX_ZIP-1)
+            self.assertTrue(out.call_args.args[0].startswith("::warning::"))
+            with patch.object(restore,"MAX_MEMBERS",len(before)):
+                restore.capacity(self.source,before,10)
+                self.assertTrue(out.call_args.args[0].startswith("::warning::"))
+        self.assertEqual(inventory(self.source),before)
+
     def test_upload_must_roundtrip_to_the_identical_tree_and_current_run(self):
         def check(files=None, run=42, claimed=None):
             a=self.bundle(13, files)

@@ -53,3 +53,23 @@ test('matches a raw opening pair with no cash, keeps unsupported proofs out',()=
   assert.equal(validPrice(h,'US.BKH',20261005,20261012,15),false)
   assert.equal(validPrice(h,'US.BKH',20261005,20261012,15,true),true)
 })
+
+
+test('an exchange-qualified secondary series is restricted to official US no-dividend tracking',()=>{
+  const h=trade(), check=(code='US.TST',official=true)=>validPrice(h,code,20261005,20261012,15,official)
+  h.exit_price=102
+  h.return_pct=(1.02*.9985/1.0015-1)*100
+  Object.assign(h.price_evidence,{source:'tencent_us_daily',symbol:'US.TST',provider_symbol:'TST.N',
+    basis:'raw_open_pair',adjusted_entry:100,dividends:[],currency:'USD'})
+  assert.ok(check())
+  assert.ok(!check('US.TST',false))
+  h.price_evidence.provider_symbol='TST.OQ'
+  assert.ok(check())
+  for (const sym of ['TST','TST.PK','TST.A','BAD.N']) {
+    h.price_evidence.provider_symbol=sym
+    assert.ok(!check())
+  }
+  h.price_evidence.provider_symbol='TST.N'
+  h.price_evidence.basis='cash_adjusted_to_entry'
+  assert.ok(!check())
+})

@@ -50,7 +50,7 @@ jobs:
         run: python -m scripts.site_restore
 
       - name: Check the owner-only approval path
-        run: python -m unittest scripts.test_site_decisions
+        run: env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_site_decisions
       - name: 核对所有者授权并准备审批凭据
         env:
           TRIAL_ID: ${{ inputs.trial_id }}

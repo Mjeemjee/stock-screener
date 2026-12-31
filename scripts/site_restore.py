@@ -32,6 +32,7 @@ NAME = "screening-archive"
 LIMIT = 3
 HOLD = "restore_hold.json"
 MAX_ZIP = 512 * 1024 * 1024
+MAX_MEMBERS = 50000
 BAD = (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError,
        EOFError, OverflowError, RuntimeError, subprocess.SubprocessError, zipfile.BadZipFile, zlib.error)
 
@@ -86,7 +87,7 @@ def retry(action, wait):
 def unpack(path, destination):
     with zipfile.ZipFile(path) as package:
         members = package.infolist()
-        require(0 < len(members) <= 50000 and
+        require(0 < len(members) <= MAX_MEMBERS and
                 sum(f.file_size for f in members) <= 6 * MAX_ZIP, "Invalid backup dimensions")
         seen = set()
         for member in members:
@@ -135,11 +136,30 @@ def inventory(directory):
                 key.casefold() not in seen and f.stat().st_size <= MAX_ZIP//4, "Unexpected backup file")
         seen.add(key.casefold())
         total += f.stat().st_size
-        require(total <= 6*MAX_ZIP and len(seen) <= 50000, "Backup exceeds restore capacity")
+        require(total <= 6*MAX_ZIP and len(seen) <= MAX_MEMBERS, "Backup exceeds restore capacity")
         with f.open("rb") as stream:
             expected[key] = hashlib.file_digest(stream,"sha256").hexdigest()
     require(expected, "Empty backup")
     return expected
+
+
+def capacity(directory, files, zipped):
+    """Show restore headroom before an actual limit is reached. Never discard data."""
+    sizes = [(Path(directory)/name).stat().st_size for name in files]
+    units = 1024**2
+    metrics = {"压缩包":(zipped,MAX_ZIP),"解压后":(sum(sizes),6*MAX_ZIP),
+               "最大文件":(max(sizes,default=0),MAX_ZIP//4),"文件数":(len(sizes),MAX_MEMBERS)}
+    fraction = max(n/limit for n,limit in metrics.values())
+    summary = " · ".join(f"{k} {n}/{cap}" if k=="文件数" else f"{k} {n/units:.1f}/{cap/units:g} MiB"
+                         for k,(n,cap) in metrics.items())
+    message = f"恢复容量占用最高 {fraction:.1%}。"+summary+"。"
+    # Informational only. A warning does not change retention or restore limits.
+    if fraction >= .8:
+        message += "请提前规划归档分卷，保留完整历史。"
+        print("::warning::"+message)
+    else:
+        print(message)
+    return message
 
 
 def verify_upload(repository, identifier, digest, run_id, *, archive=ARCHIVE_DIR,
@@ -166,9 +186,11 @@ def verify_upload(repository, identifier, digest, run_id, *, archive=ARCHIVE_DIR
         fetch(repository,item,work,get,wait)
         require(expected == inventory(work/"source"), "Incomplete or changed uploaded inventory")
     print(f"Verified cumulative archive {identifier}, {len(expected)} files, {wanted}")
+    usage = capacity(archive, expected, item["size_in_bytes"])
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a",encoding="utf-8") as out:
             print(f"已重新下载备份 {identifier}，逐一核对 {len(expected)} 个文件，内容完整。",file=out)
+            print(usage,file=out)
     return len(expected)
 
 

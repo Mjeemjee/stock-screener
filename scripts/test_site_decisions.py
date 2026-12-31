@@ -226,6 +226,8 @@ class ManualReview(unittest.TestCase):
         self.assertEqual(changed["actor"],env["GITHUB_ACTOR"])
         self.assertEqual(new["strategies"],old["strategies"])
         self.assertEqual(lab.load_state(self.archive)["trials"][0]["status"],"approved")
+        from scripts.site_approval import reconcile
+        self.assertEqual(reconcile(self.archive,self.rules),0)
         self.expect_rejection("lab",env)
 
     def test_clock_regression_and_unsupported_actions_are_rejected(self):
@@ -286,6 +288,16 @@ class ManualReview(unittest.TestCase):
         self.assertEqual(state["events"][-1]["at"],(self.clock+timedelta(minutes=1)).isoformat(timespec="seconds"))
         self.assertEqual(self.rules.read_bytes(),staged)
         self.expect_rejection("lab",env)
+        changed = json.loads(staged)
+        changed["promotions"][p["root_id"]][p["market"]]["base_params"] = {}
+        write_json(self.rules,changed)
+        with self.assertRaisesRegex(ValueError,"Missing proof"):
+            reconcile(self.archive,self.rules)
+        self.rules.write_bytes(staged)
+        for file in (self.archive/"lab/approvals").glob("*.json"):
+            file.unlink()
+        with self.assertRaisesRegex(ValueError,"Missing proof"):
+            reconcile(self.archive,self.rules)
 
     def test_live_config_must_have_matching_owner_receipt_and_terms(self):
         from scripts.site_approval import reconcile

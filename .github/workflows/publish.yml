@@ -29,13 +29,13 @@ jobs:
       - run: pip install -r requirements-cloud.txt
       - name: Regression checks
         run: |
-          python -m unittest discover -s screener/tests -v
-          python -m unittest discover -s scripts -p test_restore_screening_archive.py -v
-          python -m unittest discover -s scripts -p test_verify_public_build.py -v
-          python -m unittest scripts.test_prepare_public_build -v
-          python -m unittest scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_formal_openings -v
-          python -m unittest scripts.test_fetch_public_data -v
-          python -m unittest discover -s scripts -p test_validate_factor_optimization.py -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s screener/tests -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_restore_screening_archive.py -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_verify_public_build.py -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_prepare_public_build -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_site_us_pair scripts.test_formal_openings -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_fetch_public_data -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_validate_factor_optimization.py -v
       - name: 固定上次发布版本，校验全部研究与选股记录
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,7 +62,7 @@ jobs:
           python scripts/verify_tracking_delivery.py
       - name: 复核已有研究，禁止补造过去的信号
         run: |
-          python -m unittest scripts.test_site_restore scripts.test_site_decisions scripts.test_site_studies scripts.test_evolution scripts.test_execution_review scripts.test_evolution_replay scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_study_queue scripts.test_factor_origins
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_site_restore scripts.test_site_decisions scripts.test_site_studies scripts.test_evolution scripts.test_execution_review scripts.test_evolution_replay scripts.test_evolution_diagnostic scripts.test_site_mining scripts.test_mining_signals scripts.test_study_pair_guard scripts.test_study_queue scripts.test_factor_origins
           python -m scripts.site_studies settle ${{ !inputs.run_research && '--offline' || '' }}
       - name: 仅手动勾选才尝试 DeepSeek 提案
         if: inputs.run_research
