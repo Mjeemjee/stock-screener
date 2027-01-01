@@ -1,8 +1,10 @@
 import { isEvolution, stages, mineStages } from './evolution'
 import { isStudy, attempts } from './oversoldForward'
+import { readPoolCheck } from './poolCheck'
+import { validPrice } from './priceAudit'
 import type { ArchiveInfo, Evaluation } from '../types/tracking'
 import { countOrNull, isFiniteNumber, isRecord, fundamentalsHealth, marketFundamentals, textOrNull } from './screener'
-import { validationGroups, type PeriodStats, type ValidationPeriod } from './validation'
+import { validDate, validationGroups, type PeriodStats, type ValidationPeriod } from './validation'
 
 export const OPS_SOURCES = {
   screener: 'screener_results.json', tracking: 'tracking.json', lab: 'lab.json',
@@ -192,6 +194,30 @@ function eventLinks(refresh:unknown) {
   return result
 }
 
+function historicalNotes(data: Record<string, unknown>) {
+  const raw=rows(record(data.history_refresh).event_reviews)
+  const byKey=new Map(rows(data.evaluations).filter(v=>v.prospective===true && v.market==='US')
+    .map(v=>[JSON.stringify([v.snapshot_id,v.strategy_id,v.horizon]),v]))
+  const freezes=new Map(rows(data.archives).map(v=>[v.id,timestamp(v.frozen_at)]))
+  const result=new Map<string,{code:string,entry:number,exit:number,period:string,filing:string,dividend:boolean,frozen:string|null}>()
+  for (const item of raw) {
+    const {snapshot_id,strategy_id,horizon,code,entry,exit,side}=item
+    const [link]=eventLinks({event_gaps:[item]}).values()
+    if (!link || !validDate(entry) || !validDate(exit) || !validDate(link.first) || entry>=exit
+      || link.first>exit || !['selected','original'].includes(String(side))
+      || typeof side!=='string' || typeof strategy_id!=='string' || !/^[a-z0-9_]+$/.test(strategy_id)) continue
+    const r=byKey.get(JSON.stringify([snapshot_id,strategy_id,horizon]))
+    if (!r || r.entry_date!==entry || r.exit_date!==exit) continue
+    const target=rows(record(record(r.baskets)[side]).holdings)
+      .find(v=>v.code===code && v.status==='matured' && isFiniteNumber(v.return_pct) && !v.price_evidence)
+    if (!target) continue
+    const period=[snapshot_id,strategy_id,horizon,side].join(':')
+    result.set(link.code+period,{code:link.code,entry,exit,period,filing:link.filing,frozen:freezes.get(snapshot_id)??null,
+      dividend:link.code==='US.BKH' && entry<20261117 && exit>=20261117})
+  }
+  return [...result.values()].sort((a,b)=>Number(b.dividend)-Number(a.dividend)||b.exit-a.exit)
+}
+
 function trackingHealth(data: Record<string, unknown>, triggers: Trigger[]) {
   const rawArchives = Array.isArray(data.archives) ? data.archives : []
   const archives = rawArchives.filter((a): a is ArchiveInfo => isRecord(a) && typeof a.id === 'string' &&
@@ -233,7 +259,14 @@ function trackingHealth(data: Record<string, unknown>, triggers: Trigger[]) {
     .flatMap(b=>rows(record(b).holdings)))
   const conflicts=positions.filter(h=>h.entry_conflict!=null && h.return_pct===null)
   const distinctConflictCodes=new Set(conflicts.map(h=>h.code)).size
-  const receiptCount=positions.filter(h=>record(h.price_evidence).source==='yahoo_chart').length
+  const receiptCount=rows(data.evaluations).reduce((n,r)=>n+Object.values(record(r.baskets))
+    .flatMap(b=>rows(record(b).holdings))
+    .filter(h=>['tencent_us_daily','yahoo_chart'].includes(String(record(h.price_evidence).source))
+      && validPrice(h,h.code,r.entry_date,r.exit_date,record(data.protocol).cost_bps_per_side,true)).length,0)
+  const reviews=historicalNotes(data)
+  if (reviews.length) triggers.push({id:'tracking-review',severity:'monitor',
+    title:reviews.length+' 条旧成交跨过公司变动日',
+    detail:'与已核实的更名成交分开列出。原成绩保留，重点查看是否跨过分红日。',target:'#tracking-overview'})
   if (companyEvents.length) triggers.push({id:'tracking-events',severity:'warning',
     title:'公司事件涉及 '+companyEvents.length+' 只股票',
     detail:'停牌、并购或代码变化后，先核对证券身份和实际对价。保留缺口，不把没有成交的报价当成收益。',target:'/tracking'})
@@ -253,7 +286,7 @@ function trackingHealth(data: Record<string, unknown>, triggers: Trigger[]) {
     .sort((a, b) => a.strategy.localeCompare(b.strategy) || a.market.localeCompare(b.market) || a.horizon - b.horizon)
   return { archiveCount: rawArchives.length, prospectiveCount: prospective.length, version: latest?.strategy_version ?? null,
     missingWindows: missing.length, missingBenchmark, hotspots, overview, eventOnly, unpriced, companyEvents,
-    receiptCount, conflicts:conflicts.length, distinctConflictCodes }
+    reviews,receiptCount, conflicts:conflicts.length, distinctConflictCodes }
 }
 
 function experimentStatus(input: Partial<Record<Source,unknown>>, triggers:Trigger[]) {
@@ -353,7 +386,16 @@ export function buildOpsSummary(input: Partial<Record<Source, unknown>>, referen
   const longHorizonStatus = longHorizon(record(input.longResearch), triggers)
   const researchStatus = researchHealth(record(input.research), triggers)
   const trackingOverview = trackingHealth(record(input.tracking), triggers)
+  const pool = readPoolCheck(input.tracking)
+  if (isRecord(input.tracking) && !pool) triggers.push({id:'pool-absent',severity:'monitor',
+    title:'日线核对记录暂不可用',detail:'这份跟踪记录缺少完整的行情说明，不能确认行情已更新。',target:'#pool-check'})
+  if (pool) {
+    if (pool.issues) triggers.push({id:'pool-issues',severity:'warning',title:'历史行情有待核实的价格',
+      detail:'核对异常行情后再使用相关回测。正式模拟的买卖另按成交凭证检查。',target:'#pool-check'})
+    if (pool.late || pool.partial) triggers.push({id:'pool-lag',severity:'warning',title:'部分日线没有跟上结算日期',
+      detail:'查看两地日线和指数的最后交易日。上次有效行情仍可查看。',target:'#pool-check'})
+  }
   const experiments=experimentStatus(input,triggers)
-  return { referenceDay, sources, scan, experiments, labCountdowns, longHorizon: longHorizonStatus, researchStatus, trackingOverview,
+  return { referenceDay, sources, scan, pool, experiments, labCountdowns, longHorizon: longHorizonStatus, researchStatus, trackingOverview,
     triggers: triggers.sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]) }
 }

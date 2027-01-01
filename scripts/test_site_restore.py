@@ -31,6 +31,13 @@ class RestoreTests(TestCase):
         self.source, self.public, self.destination, self.data = [
             self.root / name for name in ("backup", "published", "private", "data")]
         self.moment = datetime(2026, 10, 1, 12, 10, tzinfo=timezone.utc)
+        # The synthetic ledger belongs to its own policy, even after a real approval.
+        from scripts import site_approval
+        self.policy = self.root/"fixture-rules.json"
+        write_json(self.policy, {"promotions":{}})
+        check = site_approval.confirmations
+        self.enterContext(patch.object(site_approval,"confirmations",
+                                     lambda archive,state:check(archive,state,self.policy)))
         self.seed = freeze_snapshot(fixture(), self.source, frozen_at=self.moment)
         write_json(self.public / "history/index.json", {"indexes":{"SPX":{"bars":history(6)}}})
         update_tracking(self.source, self.public / "history", self.public / "tracking.json", as_of=self.moment)
@@ -94,6 +101,11 @@ class RestoreTests(TestCase):
         self.assertEqual(restore.prunable(items,[7,3],5),[])
         with self.assertRaises(ValueError):
             restore.prunable(items,["bad"],8)
+
+    def test_fixture_still_checks_policy_against_approvals(self):
+        write_json(self.policy,{"promotions":{"momentum_breakout":{"US":{"trial_id":"not-in-fixture"}}}})
+        with self.assertRaisesRegex(ValueError,"Missing reviewed lab trial"):
+            restore.validate(self.source,self.public)
 
     def test_restores_full_tree_and_is_idempotent(self):
         item = self.bundle(3)

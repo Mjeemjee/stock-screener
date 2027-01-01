@@ -42,7 +42,7 @@ jobs:
         run: |
           env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b screener.tests.test_strategy_pipeline screener.tests.test_history_fetch \
             scripts.test_site_market scripts.test_hk_directory scripts.test_site_events scripts.test_site_hzn scripts.test_site_pairs scripts.test_site_atomic scripts.test_site_tracking scripts.test_site_restore scripts.test_verify_tracking_delivery \
-            scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_site_us_pair scripts.test_formal_openings
+            scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_site_us_pair scripts.test_site_hygiene scripts.test_formal_openings
           env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_verify_public_build.py
 
       - name: 读取上次发布的数据，保留研究结果

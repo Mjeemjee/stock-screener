@@ -2,7 +2,6 @@
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
-import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -42,7 +41,10 @@ class ManualReview(unittest.TestCase):
         self.rules = root / "policy.json"
         self.clock = datetime(2026, 10, 20, 13, 0, tzinfo=timezone.utc)
         self.start = self.clock - timedelta(days=2)
-        shutil.copyfile(market_policy.RULES_PATH, self.rules)
+        # Keep the actual base strategy but use this test's own approval history.
+        policy = json.loads(market_policy.RULES_PATH.read_bytes())
+        policy.pop("promotions",None)
+        write_json(self.rules,policy)
         write_json(self.public / "tracking.json", {"unchanged":True})
         write_json(self.archive / "oversold/forward.json", {"unchanged":True})
         write_json(self.archive / "evolution/state.json", {"unchanged":True})

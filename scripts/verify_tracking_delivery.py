@@ -107,7 +107,7 @@ def verify_summary(records, rows, summary):
         raise ValueError(f"Missing summary group: {min(missing)}")
 
 
-def verify_tracking(records, tracking):
+def verify_tracking(records, tracking, *, restoring=False):
     require(tracking["protocol"]["version"] == 2, "Tracking protocol version must be 2")
     # Derive coverage from the producer even if the delivery drops a whole horizon.
     require(Counter(tracking["protocol"]["horizons"]) == Counter(HORIZONS),
@@ -141,10 +141,8 @@ def verify_tracking(records, tracking):
     if missing:
         raise ValueError(f"Missing evaluation key: {min(missing)} ({len(missing)} missing)")
     verify_summary(records, tracking["evaluations"], tracking["summary"])
-    if "event_gaps" in tracking.get("history_refresh",{}):
-        from scripts.site_events import event_gaps, issuer_rules
-        require(tracking["history_refresh"]["event_gaps"]==event_gaps(tracking["evaluations"],issuer_rules(records)),
-                "Issuer explanation differs from the frozen listing")
+    from scripts.site_events import verify_notes
+    verify_notes(records,tracking,restoring=restoring)
 
 
 def verify_delivery(data_dir=DATA_DIR, archive_dir=ARCHIVE_DIR, report_path=None):

@@ -102,7 +102,20 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
   const bars = data?.bars
   const { markers, warnings } = useMemo(() => tradeMarkers(period, code, bars ?? []), [period, code, bars])
   const holding = period?.row.baskets[period.mode]?.holdings.find(h => h.code === code)
-  return <section className="min-w-0 space-y-3" aria-label="股票日K线">
+  const target = useRef<HTMLElement>(null)
+  const requested = params.get('period')
+  const anchored = useRef<string | null>(null)
+  useEffect(() => {
+    if (!requested || period?.id!==requested || anchored.current===requested) return
+    const id = requestAnimationFrame(() => {
+      if (target.current) {
+        target.current.scrollIntoView({ block: 'start' })
+        anchored.current=requested
+      }
+    })
+    return () => cancelAnimationFrame(id)
+  }, [requested,period?.id])
+  return <section ref={target} className="min-w-0 scroll-mt-32 space-y-3" aria-label="股票日K线">
     <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-sm font-semibold">日K线与成交量</h2><Button variant="ghost" size="sm" disabled={loading} onClick={retry}>刷新K线</Button></div>
     <div className="flex flex-wrap gap-1" role="group" aria-label="K线显示范围">{[[20, '1个月'], [60, '3个月'], [120, '6个月'], [260, '12个月']].map(([n, label]) => <button key={n} type="button" aria-pressed={sessions === n} onClick={() => setSessions(Number(n))} className={`rounded border px-3 py-1.5 text-xs ${sessions === n ? 'border-primary bg-primary text-primary-foreground' : 'bg-white'}`}>{label}</button>)}</div>
     <p className="text-xs leading-relaxed text-muted-foreground">范围按约 20／60／120／260 个交易日显示，以已取得的数据为限。仅显示已收盘日线，不是实时行情。</p>
@@ -121,6 +134,13 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
       {holding?.price_evidence?.basis==='raw_open_pair' && holding.price_evidence.source==='tencent_us_daily' && <p className="text-xs leading-5 text-muted-foreground">
         备用行情已核对。买卖价均取自腾讯 {holding.price_evidence.provider_symbol} 同一段日线。原买价未变，持有期内每天的开盘和收盘与另一份报价一致，未发现分红或拆并股。
       </p>}
+      {code==='US.BKH' && holding?.status==='matured' && !holding.price_evidence && period?.row.exit_date!=null
+        && period.row.exit_date>=20261116 && period.row.entry_date!=null && period.row.entry_date<=20261116 &&
+        <p className="rounded-md bg-amber-50 p-3 text-xs leading-5 text-amber-900">
+          BKH 在这期更名为 HZN。下面保留早期模拟结果，尚缺能复核整段行情的凭据。
+          {period.row.exit_date>=20261117 && <>这期还跨过 11 月 17 日除息日，分红是否计入有待核实。
+            <a className="underline" href="https://ir.blackhillscorp.com/news-releases/news-release-details/black-hills-corp-announces-quarterly-dividend-29" target="_blank" rel="noreferrer">核对分红公告</a></>}
+        </p>}
       {holding?.price_evidence?.basis==='single_adjusted_series' && <p className="text-xs text-muted-foreground">
         BKH 更名为 HZN。已核对证券身份和分红，两端统一按 HZN 复权价计算，原记录买价 {price(holding.price_evidence.original_entry_price)}。
         <a className="underline" href="https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm" target="_blank" rel="noreferrer">核对更名公告</a>

@@ -97,6 +97,31 @@ function Signed({ amount }: { amount: number | null }) {
   return <span className={`whitespace-nowrap ${style}`}>{amount !== null && amount > 0 ? '+' : ''}{value(amount, ' pp')}</span>
 }
 
+function PoolSection({ pool }: { pool: OpsSummary['pool'] }) {
+  return <Section id="pool-check" title="回测行情和指数更新到哪天">
+    {!pool ? <p className="text-sm text-muted-foreground">这份报告未提供可核对的日线记录。</p> : <>
+      <p className="text-xs leading-5 text-muted-foreground tnum">发布前核对 {number(pool.series)} 条序列、{number(pool.bars)} 根日线。下表使用各地交易日期，比较的是同一市场最后一个已收盘的交易日。</p>
+      <div className="grid gap-3 sm:grid-cols-2">{pool.markets.map(m=>
+        <article key={m.market} className="rounded-md border bg-card p-3 text-sm tnum">
+          <h3 className="flex flex-wrap items-center justify-between gap-2 font-medium">{marketName(m.market)}
+            <span className="text-xs font-normal text-muted-foreground">结算至 {dateLabel(m.expected)}</span></h3>
+          <dl className="mt-3 grid grid-cols-2 gap-2 text-xs leading-5">
+            <div><dt className="text-muted-foreground">日线已跟上结算</dt>
+              <dd className={m.current && m.current===m.stocks?'font-medium':'text-amber-800'}>{m.stocks?m.current+' / '+m.stocks+' 只':'暂无行情'}</dd>
+              {m.last!==m.expected && <dd className="text-amber-800">最新 {m.last?dateLabel(m.last):'待核对'}</dd>}</div>
+            <div><dt className="text-muted-foreground">{m.market==='HK'?'恒生指数':'标普 500'}</dt>
+              <dd className={m.index===m.expected?'font-medium':'text-amber-800'}>{m.index?dateLabel(m.index):'缺少日线'}</dd>
+              {m.index!==m.expected && <dd className="text-amber-800">指数待更新</dd>}</div>
+          </dl>
+        </article>)}</div>
+      <p className={'text-xs leading-5 '+(pool.issues||pool.partial?'text-amber-800':'text-muted-foreground')}>
+        {pool.partial && '只有部分文件可用。'}疑似拆并股 {pool.splits} 只{pool.codes.length?'（'+pool.codes.join('、')+'）':''}，异常尖峰 {pool.spikes} 处，日线格式或价格异常 {pool.errors} 处。
+        {pool.jumps>0 && <>另有 {pool.jumps} 处大幅涨跌，需结合公告判断原因。</>}这项检查只覆盖回测池和指数，单笔模拟成交另行核对。
+      </p>
+    </>}
+  </Section>
+}
+
 function TrackingSection({ data }: { data: OpsSummary['trackingOverview'] }) {
   const { archiveCount, prospectiveCount, version, overview, missingWindows, missingBenchmark, hotspots } = data
   return <Section id="tracking-overview" title="模拟追踪归因" action={<nav aria-label="追踪与验证" className="flex gap-4">
@@ -125,6 +150,16 @@ function TrackingSection({ data }: { data: OpsSummary['trackingOverview'] }) {
       {data.conflicts>0 && <>另有 {data.distinctConflictCodes} 只股票的 {data.conflicts} 条买入记录与最新报价不一致，保留原价等待核对。不同组合可能持有同一只股票。</>}
       {data.receiptCount>0 && <>已通过独立行情复核 {data.receiptCount} 条买卖记录，原始开盘和分红见个股图表。</>}
     </p>}
+    {data.reviews.length>0 && <details className="rounded-md border bg-card p-3 text-xs leading-5">
+      <summary className="cursor-pointer font-medium">查看 {data.reviews.length} 条还需核对的旧成交</summary>
+      <p className="my-2 text-muted-foreground">这些收益在早期已经记账，尚无完整的公司变动凭据。保留原数供核查。点击股票可查看当期记录。</p>
+      <ul className="divide-y">{data.reviews.map(r=><li key={r.code+r.period} className="flex flex-wrap justify-between gap-2 py-2">
+        <span className="w-full text-muted-foreground">选股时间（香港） {time(r.frozen)}</span>
+        <Jump to={'/stock/'+r.code+'?period='+encodeURIComponent(r.period)}>{r.code} · {dateLabel(r.entry)} 至 {dateLabel(r.exit)} · {r.period.endsWith(':original')?'原排序':'最终排序'}</Jump>
+        <a href={r.filing} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>公司公告</a>
+        {r.dividend && <span className="w-full text-amber-800">这期还跨过除息日，需确认原收益是否反映分红。</span>}
+      </li>)}</ul>
+    </details>}
     {overview.length === 0 ? <p className="text-sm text-muted-foreground">暂无当前版本的 5／20 日前向窗口。</p> : <>
       <div className="grid gap-2 md:hidden">
         {overview.map(row => <article key={`${row.strategy}-${row.market}-${row.horizon}`} className="space-y-3 rounded-md border bg-card p-3">
@@ -212,6 +247,7 @@ export default function OpsHealth() {
             </dd></div>)}
         </dl>
       </section>
+      <PoolSection pool={summary.pool} />
       <Section id="experimental-progress" title="两地跟踪进度" action={<Jump to="/lab/evolution">查看策略进化</Jump>}>
         <p className="text-xs text-muted-foreground">选股、结算和研究分开更新。扫描未完成时，旧名单仍会继续跟踪。</p>
         <div className="grid gap-3 sm:grid-cols-2">

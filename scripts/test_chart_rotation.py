@@ -39,6 +39,59 @@ class ChartRotation(unittest.TestCase):
             "stocks":[{"code":c,"bars":[self.bar]} for c in codes]
         }),encoding="utf-8")
 
+    def study_fixture(self):
+        from screener.factor_research import sealed
+        folder = self.prices.parent / "long_study"
+        public = self.data / "long_research.json"
+        codes = self.codes[:10] + ["US.BKH"]
+        eligible = [{"code": code, "name": code} for code in codes]
+        sha = sealed(folder / "definition.json", {"members": {"US": eligible}})
+        public.write_text(json.dumps({"definition_hash": sha}), encoding="utf-8")
+        securities = {c: {"name": c} for c in codes}
+        securities[codes[3]]["name"] = "Different issuer"
+        self.track.write_text(json.dumps({"securities": securities, "settled_through": {"US": 20261231}}),
+                              encoding="utf-8")
+        days = sorted(day for day in charts.session_closes("US") if day <= 20261231)[-260:]
+        bars = [[d, *self.bar[1:]] for d in days]
+        (folder / "prices").mkdir()
+        return folder, public, codes, bars
+
+    def test_study_source_must_be_verified_contiguous_and_display_only(self):
+        folder, _, codes, bars = self.study_fixture()
+        self.history([codes[0]])
+        def put(i, **data):
+            (folder / "prices" / f"{codes[i]}.json").write_text(json.dumps(data), encoding="utf-8")
+        put(0, single_source=True, bars=bars)
+        put(1, bars=[], settlement_bars=bars)
+        put(2, bars=bars)
+        put(3, single_source=True, bars=bars)
+        put(4, settlement_bars=bars[:10]+bars[11:])
+        put(5, code=codes[0], settlement_bars=bars)
+        put(6, settlement_bars=bars[:-1]+[[20261231, 20, 23, 19, 21, 0]])
+        put(7, settlement_bars=bars[:5]+[[bars[5][0], 90, 92, 88, 91, 100]]+bars[6:])
+        put(8, settlement_bars=bars[:-1]+[[20261231, 30, 23, 19, 21, 200]])
+        (folder / "prices" / f"{codes[9]}.json").write_text("{", encoding="utf-8")
+        put(10, single_source=True, bars=bars)
+        frozen = {p: p.read_bytes() for p in self.root.rglob("*.json")}
+        result = charts.export(self.data, self.prices, as_of=self.now)
+        self.assertEqual(result["available"], 2)
+        self.assertEqual(result["fetched"], 0)
+        for c in codes[:2]:
+            file = self.data / "candles" / f"{c}.json"
+            verify_candles(file)
+            self.assertEqual(json.loads(file.read_bytes())["bars"], bars)
+        self.assertEqual(frozen, {p: p.read_bytes() for p in self.root.rglob("*.json") if p.parent.name != "candles"})
+
+    def test_unbound_or_corrupt_study_is_skipped(self):
+        folder, public, codes, bars = self.study_fixture()
+        (folder / "prices" / f"{codes[0]}.json").write_text(json.dumps({"settlement_bars": bars}), encoding="utf-8")
+        saved = public.read_bytes()
+        public.write_text('{"definition_hash":"unrelated"}', encoding="utf-8")
+        self.assertEqual(charts.export(self.data, self.prices, as_of=self.now)["available"], 0)
+        public.write_bytes(saved)
+        (folder / "definition.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(charts.export(self.data, self.prices, as_of=self.now)["available"], 0)
+
     def test_failures_rotate_even_at_the_same_timestamp_and_never_enter_settlement(self):
         before = self.track.read_bytes()
         seen = []

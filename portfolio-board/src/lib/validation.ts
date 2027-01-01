@@ -30,7 +30,7 @@ export interface ValidationGroup {
 }
 
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
-function validDate(value: unknown): value is number {
+export function validDate(value: unknown): value is number {
   if (!Number.isInteger(value) || String(value).length !== 8) return false
   const s = String(value)
   const date = new Date(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}T00:00:00Z`)

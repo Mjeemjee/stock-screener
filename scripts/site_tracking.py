@@ -18,7 +18,7 @@ from screener.risk import completed_bars, load_histories, risk_metrics, session_
 from screener.tracking import (ARCHIVE_DIR, COST_BPS, HORIZONS, TOP_N, TRACKING_OUT,
                                evaluate_record, instant, read_archives, summarize, write_json)
 from scripts.verify_tracking_delivery import verify_tracking, verify_delivery
-from scripts.site_events import issuer_rules, protect, event_gaps
+from scripts.site_events import issuer_rules, protect, annotate
 from scripts import site_pairs, site_seal
 
 PREVIOUS = Path(".published/data")
@@ -45,7 +45,7 @@ def restore(source, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA):
         if not r or any(r[k] != item[k] for k in ("frozen_at", "strategy_version", "provenance")):
             raise ValueError("Missing or changed published snapshot " + item["id"])
         public.append(r)
-    verify_tracking(public, old)
+    verify_tracking(public, old, restoring=True)
     for seed in read_archives(archive):
         if by_id.get(seed["id"]) != seed:
             raise ValueError("Seed conflict " + seed["id"])
@@ -365,6 +365,25 @@ def update_indexes(history, indexes, now, previous=None, gaps=None):
         write_json(path, payload)
 
 
+def add_diagnostics(data, result, records):
+    from scripts.site_hygiene import record as record_history
+    annotate(records,result)
+    if "settled_through" in result:
+        record_history(data/"history",result)
+    elif "hygiene" in result["history_refresh"]:
+        raise ValueError("Published history check without settlement dates")
+
+
+def refresh_diagnostics(data=DATA, archive=ARCHIVE_DIR):
+    """Manual republish: refresh notes only, never candidates, fills or timestamps."""
+    result = load(data/"tracking.json")
+    records = read_archives(archive)
+    verify_tracking(records,result,restoring=True)
+    add_diagnostics(data,result,records)
+    verify_tracking(records,result)
+    write_json(data/"tracking.json",result)
+
+
 def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
            now=None, fetch=fetch_bars, limit=180, attempted=False, cash_provider=None, us_provider=None):
     now = now or datetime.now(timezone.utc)
@@ -480,9 +499,8 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
                     for h in basket["holdings"])
     if conflicts:
         result["history_refresh"]["entry_conflicts"] = conflicts
-    gaps = event_gaps(rows,rules)
-    if gaps:
-        result["history_refresh"]["event_gaps"] = gaps
+    add_diagnostics(data,result,records)
+    gaps = result["history_refresh"]["event_gaps"]
     write_json(data / "tracking.json", result)
     verify_delivery(data, archive)
     for name in REPORTS:
@@ -490,7 +508,7 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
             raise ValueError("Public research changed in daily workflow")
     site_seal.save(archive, old, result, records, now)
     print("Settlement", result["generated_at"], len(records), "archives", len(rows), "evaluations",
-          {k:v for k,v in result["history_refresh"].items() if k!="event_gaps"}, "event links",len(gaps))
+          {k:v for k,v in result["history_refresh"].items() if k not in ("event_gaps","event_reviews","hygiene")}, "event links",len(gaps))
     return result
 
 
@@ -498,11 +516,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--restore", type=Path)
+    mode.add_argument("--diagnostics-only", action="store_true")
     mode.add_argument("--new-scan", action="store_true")
     mode.add_argument("--failed-scan", action="store_true")
     args = parser.parse_args()
     if args.restore:
         restore(args.restore)
+    elif args.diagnostics_only:
+        refresh_diagnostics()
     else:
         from scripts.site_price_audit import fetch as audit_source
         from scripts.site_us_pair import fetch_daily

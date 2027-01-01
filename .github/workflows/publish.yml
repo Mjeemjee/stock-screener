@@ -33,7 +33,7 @@ jobs:
           env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_restore_screening_archive.py -v
           env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_verify_public_build.py -v
           env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_prepare_public_build -v
-          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_site_us_pair scripts.test_formal_openings -v
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_export_chart_history scripts.test_chart_rotation scripts.test_site_source scripts.test_site_tracking_rotation scripts.test_compact_public_data scripts.test_site_publish scripts.test_site_seal scripts.test_site_cash scripts.test_site_price_audit scripts.test_site_us_pair scripts.test_site_hygiene scripts.test_formal_openings -v
           env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest -b scripts.test_fetch_public_data -v
           env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT python -m unittest discover -b -s scripts -p test_validate_factor_optimization.py -v
       - name: 固定上次发布版本，校验全部研究与选股记录
@@ -57,6 +57,7 @@ jobs:
             python -m scripts.site_oversold settle || python -m scripts.site_oversold carry
           else
             cp .published/data/{screener_results,tracking}.json portfolio-board/public/data/
+            python -m scripts.site_tracking --diagnostics-only
             python -m scripts.site_oversold carry
           fi
           python scripts/verify_tracking_delivery.py

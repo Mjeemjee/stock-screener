@@ -64,11 +64,18 @@ def verify(directory):
     unexpected = actual - public_data_names(data)
     if unexpected:
         raise ValueError(f"Unexpected public data files: {sorted(unexpected)}")
-    for name in ("screener_results.json", "tracking.json"):
+    def public_object(name):
         payload = json.loads((data / name).read_text(encoding="utf-8-sig"))
         if not isinstance(payload, dict):
             raise ValueError(f"Expected a JSON object: {name}")
-    tracked = json.loads((data / "tracking.json").read_text(encoding="utf-8-sig")).get("securities", {})
+        return payload
+    public_object("screener_results.json")
+    tracking = public_object("tracking.json")
+    if "hygiene" in tracking.get("history_refresh",{}):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.site_hygiene import verify as verify_history
+        verify_history(data,tracking)
+    tracked = tracking.get("securities", {})
     if "evolution.json" in actual:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from scripts.verify_evolution import verify as verify_evolution

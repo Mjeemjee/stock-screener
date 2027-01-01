@@ -237,3 +237,68 @@ test('a verified issuer event explains its window only, never hiding missing pri
   assert.equal(check().unpriced,1)
   assert.deepEqual(check().hotspots,[{code:'US.LOAR',periods:1}])
 })
+
+function poolData(){
+  const expected=20261211
+  const pool={expected,stocks:1,current:1,last:expected,index:expected}
+  const hygiene={version:1,status:'available',series:4,bars:402,split_symbols:0,split_codes:[],
+    single_day_spikes:0,intraday_moves:1,violations:0,
+    markets:{HK:{...pool},US:{...pool}},sha256:{'hk.json':'a'.repeat(64),'us.json':'b'.repeat(64),'index.json':'c'.repeat(64)}}
+  return {tracking:{generated_at,settled_through:{HK:expected,US:expected},history_refresh:{hygiene}}}
+}
+test('the audit dates belong to the tracked pools, never the time of the latest job',()=>{
+  const input=poolData()
+  const ok=summarize(input)
+  assert.equal(ok.pool.bars,402)
+  assert.ok(!ok.triggers.some(x=>x.id.startsWith('pool-')))
+  const check=input.tracking.history_refresh.hygiene
+  check.markets.HK.index=20261210
+  const late=summarize(input)
+  assert.equal(late.pool.late,true)
+  assert.ok(late.triggers.some(x=>x.id==='pool-lag'))
+  check.markets.HK.index=20261211
+  check.markets.US={...check.markets.US,stocks:2}
+  check.series=5
+  assert.ok(summarize(input).pool.late)
+  check.split_symbols=1
+  check.split_codes=['US.TST']
+  assert.ok(summarize(input).triggers.some(x=>x.id==='pool-issues'))
+})
+test('bad or missing public pool summaries never become clean results',()=>{
+  for (const patch of [v=>v.markets.US.index=20270230,v=>v.markets.HK.expected=20261210,v=>v.bars=-2,
+    v=>v.sha256['hk.json']='secret',v=>delete v.markets.HK,v=>v.split_codes=['<div>'],v=>v.series=3,
+    v=>v.markets.US.current=2,v=>v.markets.US.last=20270101]){
+    const input=poolData()
+    patch(input.tracking.history_refresh.hygiene)
+    assert.equal(summarize(input).pool,null)
+  }
+  assert.equal(summarize({tracking:{generated_at}}).pool,null)
+})
+test('count only verified official fallback fills, including complete Tencent pairs',()=>{
+  const r=evaluation('x',20261005,20261012)
+  const fill={code:'US.TST',entry_price:100,exit_price:102,status:'matured',return_pct:(1.02*.9985/1.0015-1)*100,
+    price_evidence:{source:'tencent_us_daily',symbol:'US.TST',provider_symbol:'TST.N',currency:'USD',
+      original_entry_price:100,raw_entry_price:100,raw_exit_price:102,adjusted_entry:100,adjusted_exit:102,
+      entry_date:20261005,exit_date:20261012,dividends:[],basis:'raw_open_pair',series_hash:'b'.repeat(64)}}
+  r.baskets.selected.holdings=[fill]
+  const count=()=>summarize({tracking:{...history([r]),protocol:{cost_bps_per_side:15}}}).trackingOverview.receiptCount
+  assert.equal(count(),1)
+  fill.price_evidence.provider_symbol='TST'
+  assert.equal(count(),0)
+  fill.price_evidence.source='yahoo_chart'
+  assert.equal(count(),1)
+})
+test('late corporate news points only at the actual sealed leg and never changes a result',()=>{
+  const id='e'.repeat(24),r=evaluation(id,20261022,20261119,2,{horizon:20})
+  r.baskets.original.holdings=[{code:'US.BKH',status:'matured',return_pct:1.62}]
+  const note={snapshot_id:id,strategy_id:r.strategy_id,horizon:20,code:'US.BKH',first:20261116,side:'original',
+    entry:r.entry_date,exit:r.exit_date,filing:'https://www.sec.gov/Archives/edgar/data/1/2/doc.htm'}
+  const notes=(extra={})=>summarize({tracking:{...history([r]),history_refresh:{event_reviews:[{...note,...extra}]}}}).trackingOverview.reviews
+  const before=JSON.stringify(r)
+  assert.equal(notes()[0].dividend,true)
+  assert.equal(notes()[0].period,id+':momentum_breakout:20:original')
+  for(const o of [{entry:20261023},{exit:20261118},{side:'selected'},{filing:'https://example.com'},{code:'US.NEW'}]){
+    assert.equal(notes(o).length,0)
+  }
+  assert.equal(before,JSON.stringify(r))
+})

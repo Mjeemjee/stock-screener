@@ -215,7 +215,9 @@ class LabTests(unittest.TestCase):
         trial = report['trials'][0]
         self.assertEqual(trial['status'], 'review')
         config = self.path / 'rules.json'
-        config.write_bytes((lab.ROOT / 'screener/market_rules.json').read_bytes())
+        policy = json.loads((lab.ROOT / 'screener/market_rules.json').read_bytes())
+        policy.pop('promotions', None)  # This synthetic ledger has no earlier approvals.
+        config.write_text(json.dumps(policy),encoding='utf8')
         before = json.loads(config.read_text())
         evidence = trial['assessments'][-1]['hash']
         lab.review(self.path, trial['id'], 'approve', evidence, 'repository-owner', config)
@@ -265,7 +267,9 @@ class LabTests(unittest.TestCase):
     def test_later_promotion_keeps_original_prescreen_universe(self):
         trial = self.qualify()
         config = self.path / 'rules.json'
-        config.write_bytes((lab.ROOT / 'screener/market_rules.json').read_bytes())
+        policy = json.loads((lab.ROOT / 'screener/market_rules.json').read_bytes())
+        policy.pop('promotions', None)  # This synthetic ledger has no earlier approvals.
+        config.write_text(json.dumps(policy),encoding='utf8')
         original = json.loads(config.read_text())
         lab.review(self.path, trial['id'], 'approve', trial['assessments'][-1]['hash'], 'owner', config)
         self.state = lab.load_state(self.path)
@@ -338,7 +342,9 @@ class LabTests(unittest.TestCase):
         self.assertTrue(any(t['generation'] == 2 for t in report['trials']))
         self.assertFalse(any(t['status'] == 'approved' for t in report['trials']))
         config = self.path / 'rules.json'
-        config.write_bytes((lab.ROOT / 'screener/market_rules.json').read_bytes())
+        policy = json.loads((lab.ROOT / 'screener/market_rules.json').read_bytes())
+        policy.pop('promotions', None)  # This synthetic ledger has no earlier approvals.
+        config.write_text(json.dumps(policy),encoding='utf8')
         lab.review(self.path, trial_id, 'approve', trial['assessments'][-1]['hash'], 'owner', config, finish)
         formal = deepcopy(main[-1]['payload']['strategies'][0])
         expected = lab.selected(formal['hits'], 'US', self.params, trial['params'])

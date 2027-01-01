@@ -144,6 +144,64 @@ def chart_queue(needed, background, forward, priority, attempts, limit):
     return active
 
 
+def reuse_study_charts(data_dir, archive, tracking, now, series, sources, jumps, lagging):
+    """Borrow entire verified tapes for display only. Never feed them back to settlement."""
+    from screener.daily_bars import detect_single_day_spikes
+    from screener.factor_research import digest, read_sealed
+    from scripts.site_events import EVENTS
+
+    folder = archive / "long_study"
+    definition, report = folder / "definition.json", data_dir / "long_research.json"
+    prices = folder / "prices"
+    invalid = (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError)
+    try:
+        if (any(path.is_symlink() for path in (archive, folder, definition, prices, report))
+                or not report.is_file() or not definition.is_file() or not prices.is_dir()):
+            return 0
+        study = read_sealed(definition)
+        if digest(study) != json.loads(report.read_text(encoding="utf-8-sig"))["definition_hash"]:
+            return 0
+        members = {(market, item["code"]): item["name"]
+                   for market, pool in study["members"].items() for item in pool}
+        through = tracking.get("settled_through", {})
+        dates = {m: sorted(day for day, close in session_closes(m).items()
+                           if close <= now and day <= through.get(m, 0))[-260:]
+                 for m in ("HK", "US")}
+    except invalid:
+        return 0
+    count = 0
+    for code, (current, _) in series.items():
+        market = code[:2]
+        name = members.get((market, code))
+        last = through.get(market)
+        expected = dates[market]
+        if (code in EVENTS or not name or name != tracking["securities"][code].get("name")
+                or len(expected) != 260 or expected[-1] != last or (current and current[-1][0] >= last)):
+            continue
+        try:
+            file = prices / f"{code}.json"
+            if file.is_symlink() or not file.is_file():
+                continue
+            node = json.loads(file.read_text(encoding="utf-8-sig"))
+            if node.get("code", code) != code:
+                continue
+            # Mixed-provider history is never a valid substitute for a single response.
+            raw = node["bars"] if node.get("single_source") is True else node["settlement_bars"]
+            bars, bad = display_bars(raw, market, now)
+            bars = bars[-260:]
+            if (bad or [row[0] for row in bars] != expected or bars[-1][5] <= 0
+                    or detect_split_jumps(bars) or detect_single_day_spikes(bars)):
+                continue
+        except invalid:
+            continue
+        series[code] = bars, 0
+        sources[code] = "chart_history"
+        jumps[code] = []
+        lagging.discard(code)
+        count += 1
+    return count
+
+
 def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, max_fetch=4, fetcher=None, published=()):
     if not 1 <= limit <= 260 or not 0 <= max_fetch <= 20:
         raise ValueError("Chart export requires 1..260 bars and 0..20 fetches")
@@ -206,6 +264,9 @@ def export(data_dir, cache_dir, *, as_of=None, limit=260, fetch_missing=False, m
             write(file, {"code": code, "bars": available},root=cache_dir.parent)
         series[code] = available, rejected
         jumps[code] = gaps
+    reused = reuse_study_charts(data_dir, cache_dir.parent, tracking, now, series, sources, jumps, lagging_repairs)
+    if reused:
+        print("Reused long study charts:", reused)
     fetched = 0
     if fetch_missing:
         path = data_dir / "oversold_forward.json"
