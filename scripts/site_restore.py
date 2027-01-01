@@ -143,6 +143,35 @@ def inventory(directory):
     return expected
 
 
+def preflight_upload(directory):
+    """Check the existing restore ceiling before an oversized artifact can hide its predecessor.
+
+    All four uploaders use per-entry ZIP deflate level 9. Budget filenames, local and
+    central headers, stream descriptors and a small margin for encoder differences.
+    Skip compression if even a conservative uncompressed estimate easily fits.
+    The actual artifact must separately pass the size, digest and content checks.
+    """
+    directory = Path(directory)
+    files = inventory(directory)
+    raw = sum((directory / name).stat().st_size for name in files)
+    headers = 1024 + sum(256 + 2 * len(name.encode("utf8")) for name in files)
+    if headers + raw + (raw + 99) // 100 <= MAX_ZIP:
+        return
+    size = 0
+    for name, expected in files.items():
+        compressor = zlib.compressobj(9, zlib.DEFLATED, -zlib.MAX_WBITS)
+        checksum = hashlib.sha256()
+        with (directory / name).open("rb") as src:
+            while chunk := src.read(1024 * 1024):
+                size += len(compressor.compress(chunk))
+                checksum.update(chunk)
+        size += len(compressor.flush())
+        require(checksum.hexdigest() == expected, "Backup changed during upload sizing")
+        require(headers + size + (size + 99) // 100 <= MAX_ZIP,
+                "Estimated ZIP exceeds safe restore capacity. Keep the previous backup and review storage.")
+    print("ZIP preflight passed", len(files), "files, compressed payload", size, "bytes")
+
+
 def capacity(directory, files, zipped):
     """Show restore headroom before an actual limit is reached. Never discard data."""
     sizes = [(Path(directory)/name).stat().st_size for name in files]
@@ -313,12 +342,12 @@ def check_studies(source, previous, records):
                     "Changed long settlement")
 
 
-def check_evolution(source, previous):
+def check_evolution(source, previous, records):
     if (previous / site_evolution.FILE).is_file():
         require((source / site_evolution.STATE).is_file(), "Evolution state missing")
     state = site_evolution.check_backup(source, previous)
     if any(book["decisions"] for book in state["books"].values()):
-        check_evolution_sources(state, records_at(source), source)
+        check_evolution_sources(state, records, source)
 
 
 def check_evolution_sources(state, records, source):
@@ -402,7 +431,7 @@ def validate(source, previous, *, audit=None):
     if (previous / oversold_forward.FILE).is_file():
         require((source / oversold_forward.STATE).is_file(), "Forward history missing")
     oversold_forward.load_state(source, previous, list(records.values()))
-    check_evolution(source, previous)
+    check_evolution(source, previous, records)
     return len(records), len(published)
 
 
@@ -543,7 +572,12 @@ def main():
     parser.add_argument("--archive", type=Path, default=ARCHIVE_DIR)
     parser.add_argument("--data", type=Path, default=site.DATA)
     parser.add_argument("--verify-upload", action="store_true")
+    parser.add_argument("--preflight-upload", action="store_true")
     args = parser.parse_args()
+    if args.preflight_upload:
+        require(not args.verify_upload, "Choose one upload check")
+        preflight_upload(args.archive)
+        return
     repo = os.environ["GITHUB_REPOSITORY"]
     if args.verify_upload:
         verify_upload(repo, int(os.environ["SAVED_ID"]), os.environ["SAVED_DIGEST"],

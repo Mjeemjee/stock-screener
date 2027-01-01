@@ -217,7 +217,8 @@ class RestoreTests(TestCase):
                     proof(rows,rec)
 
     def test_evolution_check_and_nonrollback(self):
-        def check(path, previous):
+        def check(path, previous, records):
+            self.assertTrue(records)
             if not (path / "evolution/ledger.json").is_file():
                 raise ValueError("Missing evolution history")
         with patch.object(restore,"check_evolution",side_effect=check):
@@ -358,3 +359,46 @@ class RestoreTests(TestCase):
             bad.unlink()
         with patch.object(restore,"MAX_ZIP",10), self.assertRaises(ValueError):
             restore.inventory(self.source)
+
+
+class RestorePreflight(TestCase):
+    def test_fits_uncompressed_can_skip_recompression(self):
+        with TemporaryDirectory() as name:
+            folder = Path(name)
+            (folder/"small.json").write_bytes(b"{}")
+            with patch.object(restore.zlib, "compressobj", side_effect=AssertionError):
+                restore.preflight_upload(folder)
+            (folder/".not-uploaded.json").write_bytes(b"{}")
+            with self.assertRaises(ValueError):
+                restore.preflight_upload(folder)
+
+    def test_uncompressed_can_fit_but_zip_exceeds_limit_and_vice_versa(self):
+        with TemporaryDirectory() as name, patch.object(restore, "MAX_ZIP", 65536):
+            folder = Path(name)
+            files = [folder/f"{i}.json" for i in range(11)]
+            for f in files:
+                f.write_text(json.dumps({"text": "a"*12000}), encoding="utf-8")
+            with patch("builtins.print") as log:
+                restore.preflight_upload(folder)
+            self.assertIn("ZIP preflight passed", log.call_args.args[0])
+            for i, f in enumerate(files):
+                payload = hashlib.shake_256(str(i).encode()).hexdigest(6000)
+                f.write_text(json.dumps({"text":payload}), encoding="utf-8")
+            before = inventory(folder)
+            self.assertEqual(len(restore.inventory(folder)), len(files))
+            with self.assertRaisesRegex(ValueError, "ZIP exceeds"):
+                restore.preflight_upload(folder)
+            self.assertEqual(inventory(folder), before)
+
+    def test_all_evidence_uploads_preflight_and_read_back(self):
+        flows = Path(restore.__file__).resolve().parents[1] / ".github/workflows"
+        checked = set()
+        for path in flows.glob("*.yml"):
+            steps = path.read_text(encoding="utf8")
+            if "uses: actions/upload-artifact@" in steps and "name: screening-archive" in steps:
+                self.assertEqual(steps.count("uses: actions/upload-artifact@"), 1)
+                self.assertLess(steps.index("site_restore --preflight-upload"),steps.index("actions/upload-artifact@"))
+                self.assertLess(steps.index("actions/upload-artifact@"),steps.index("site_restore --verify-upload"))
+                self.assertIn("compression-level: 9", steps)
+                checked.add(path.stem)
+        self.assertTrue({"daily","publish","review-lab","review-factor-research"} <= checked)

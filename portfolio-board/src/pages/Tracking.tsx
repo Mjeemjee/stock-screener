@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react'
+import type { Evaluation, TrackingData } from '@/types/tracking'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { RefreshCw } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button } from '@/components/ui/button'
 import { hasNweSuspension, NWE_SUSPENSION } from '@/lib/trackingAudit'
 import { useTracking } from '@/hooks/useTracking'
-import { cashComparison, computeRerankAttribution, explainOversold, type Contribution } from '@/lib/attribution'
+import { cashComparison, groupAttribution, explainOversoldGroups, type Contribution } from '@/lib/attribution'
 import { formatNumber, scanTimeInfo } from '@/lib/screener'
 import { validationGroups } from '@/lib/validation'
 
@@ -38,33 +39,123 @@ function ContributionTable({ title, items }: { title: string; items: Contributio
   </div>
 }
 
+const PAGE_SIZE = 30
+
+function BasketLinks({ row, securities }: { row: Evaluation; securities: TrackingData['securities'] }) {
+  const [open, setOpen] = useState(false)
+  return <details onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary className="cursor-pointer whitespace-nowrap text-primary">查看股票 / K线</summary>
+    {open && <div className="space-y-3 py-3">
+      {(['selected', 'original'] as const).map(mode => {
+        const basket = row.baskets[mode]
+        if (!basket) return null
+        const period = [row.snapshot_id, row.strategy_id, row.horizon, mode].join(':')
+        return <div key={mode}>
+          <p className="mb-1 font-medium">{mode === 'selected' ? '最终排序' : '原排序'}</p>
+          <ul className="space-y-2">{basket.holdings.map(h => <li key={h.code}>
+            <Link className="block text-primary underline underline-offset-2"
+              to={'/stock/' + encodeURIComponent(h.code) + '?period=' + encodeURIComponent(period)}>
+              {securities[h.code]?.name ?? h.code} · {h.code}
+            </Link>
+            <span className="text-muted-foreground tnum">
+              {h.return_pct == null ? '收益待定' : percent(h.return_pct)}
+              {h.entry_conflict && ' · 买入价待核对'}
+              {h.price_evidence?.symbol==='US.HZN' && ' · 更名为 HZN，含分红调整'}
+            </span>
+          </li>)}</ul>
+        </div>
+      })}
+    </div>}
+  </details>
+}
+
+function ResultTable({ rows, data, archives }: {
+  rows: Evaluation[]; data: TrackingData; archives: Map<string, TrackingData['archives'][number]>
+}) {
+  const [page, setPage] = useState(1)
+  const startRef = useRef<HTMLHeadingElement>(null)
+  const tableRef = useRef<HTMLDivElement>(null)
+  const total = Math.ceil(rows.length / PAGE_SIZE)
+  const current = Math.min(page, total)
+  const start = (current - 1) * PAGE_SIZE
+  // Only paginate the visible rows. All comparisons above still use the full data set.
+  const visible = rows.slice(Math.max(0, rows.length - start - PAGE_SIZE), rows.length - start).reverse()
+  const changePage = (value: number) => {
+    setPage(value)
+    if (tableRef.current) tableRef.current.scrollLeft = 0
+    startRef.current?.focus({preventScroll: true})
+    startRef.current?.scrollIntoView({block:'start'})
+  }
+  const controls = (where:string) => total > 1 && <nav aria-label={'逐期结果' + where + '分页'}
+    className="flex flex-wrap items-center gap-2 text-xs">
+    <Button type="button" variant="outline" size="sm" disabled={current<=1} onClick={() => changePage(current - 1)}>上一页</Button>
+    <select aria-label={where+'页码'} className="h-9 rounded-md border bg-background px-2 tnum"
+      value={current} onChange={event => changePage(Number(event.target.value))}>
+      {Array.from({length:total}, (_,i) => <option key={i+1} value={i+1}>第 {i+1} / {total} 页</option>)}
+    </select>
+    <Button type="button" variant="outline" size="sm" disabled={current>=total} onClick={() => changePage(current + 1)}>下一页</Button>
+  </nav>
+  return <section className="space-y-3" aria-labelledby="tracking-periods">
+    <h2 ref={startRef} id="tracking-periods" tabIndex={-1} className="scroll-mt-32 text-sm font-semibold">逐期结果</h2>
+    {!rows.length ? <p className="py-6 text-sm text-muted-foreground">当前市场和策略暂无记录。</p> : <>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p aria-live="polite" className="text-xs text-muted-foreground tnum">第 {start + 1}–{start + visible.length} 条，共 {rows.length} 条 · 最近在前</p>
+        {controls('上方')}
+      </div>
+      <p className="text-xs leading-5 text-muted-foreground">明细保留每份名单，同一开盘可能有多条。上方统计按策略版本和开盘日去重，使用全部页的记录。</p>
+      <div ref={tableRef} className={scrollRegion} tabIndex={0} role="region" aria-label="逐期名单与股票">
+        <table className="w-full text-left text-xs"><thead className="border-b text-muted-foreground"><tr>
+          {['冻结时间', '策略', '状态', '最终排序', '原排序', '指数', '股票 / K线'].map(label =>
+            <th key={label} scope="col" className="whitespace-nowrap p-2 font-normal">{label}</th>)}
+        </tr></thead>
+        <tbody>{visible.map(row => {
+          const archive = archives.get(row.snapshot_id)
+          const selected = row.baskets.selected
+          const status = !row.prospective ? '历史导入' : !row.exit_date ? '未到期' :
+            !selected.complete || !row.baskets.original?.complete ? '缺价格' : row.benchmark_pct == null ? '基准缺价' : '已到期'
+          return <tr key={row.snapshot_id + '-' + row.strategy_id} className="border-b align-top">
+            <td className="whitespace-nowrap p-2">{archive ? scanTimeInfo(archive.frozen_at).display : '-'}</td>
+            <td className="min-w-28 p-2">{row.strategy_name}</td>
+            <td className="whitespace-nowrap p-2">{status}<span className="block text-[10px] text-muted-foreground">
+              {status === '未到期' ? '预计 ' + dateLabel(row.scheduled_exit_date) : '价格 ' + selected.known_count + '/' + selected.count}
+            </span></td>
+            <td className="p-2 tnum">{percent(selected.return_pct)}</td>
+            <td className="p-2 tnum">{percent(row.baskets.original?.return_pct)}</td>
+            <td className="p-2 tnum">{percent(row.benchmark_pct)}</td>
+            <td className="min-w-48 p-2"><BasketLinks row={row} securities={data.securities}/></td>
+          </tr>
+        })}</tbody></table>
+      </div>
+      {controls('下方')}
+    </>}
+  </section>
+}
+
 export default function Tracking() {
   const { data, error, loading, retry } = useTracking()
   const [market, setMarket] = useState('US')
   const [horizon, setHorizon] = useState(20)
   const [strategy, setStrategy] = useState('ALL')
+  const groups = useMemo(() => data ? validationGroups(data).groups : [], [data])
+  const visibleGroups = useMemo(() => groups.filter(g => g.market === market && g.horizon === horizon &&
+    (strategy === 'ALL' || g.strategy === strategy)), [groups, market, horizon, strategy])
   const review = useMemo(() => strategy === 'ALL' || strategy === 'oversold_watch'
-    ? explainOversold(data, market, horizon) : null, [data, market, horizon, strategy])
-  const exceptions = useMemo(() => data ? validationGroups(data).groups.filter(g => g.market === market &&
-    g.horizon === horizon && (strategy === 'ALL' || g.strategy === strategy)).flatMap(g => g.periods.flatMap(p =>
+    ? explainOversoldGroups(visibleGroups, market, horizon) : null, [visibleGroups, market, horizon, strategy])
+  const exceptions = useMemo(() => data ? visibleGroups.flatMap(g => g.periods.flatMap(p =>
     (['selected', 'original'] as const).flatMap(mode => {
       const alt = cashComparison(p.row.baskets[mode], p.row.entry_date, p.row.exit_date, data.protocol.cost_bps_per_side)
       return alt ? [{ ...alt, key: p.row.snapshot_id + g.strategy + mode, name: g.name, mode, exit: p.exit }] : []
-    }))) : [], [data, market, horizon, strategy])
+    }))) : [], [data, visibleGroups])
   const archives = useMemo(() => new Map(data?.archives.map(record => [record.id, record]) ?? []), [data])
   const rows = data?.evaluations.filter(row => row.market === market && row.horizon === horizon &&
     (strategy === 'ALL' || row.strategy_id === strategy)) ?? []
   const summary = data?.summary.filter(row => row.market === market && row.horizon === horizon &&
     (strategy === 'ALL' || row.strategy_id === strategy)) ?? []
   const names = new Map(data?.evaluations.map(row => [row.strategy_id, row.strategy_name]) ?? [])
-  const attribution = useMemo(() => {
-    if (!data) return []
-    return validationGroups(data).groups.filter(group => group.market === market && group.horizon === horizon &&
-      (strategy === 'ALL' || group.strategy === strategy)).flatMap(group => {
-      const result = computeRerankAttribution(data, { strategyId: group.strategy, market, horizon, version: group.version })
-      return result.hasRerankDiff ? [{ ...result, strategyId: group.strategy }] : []
-    })
-  }, [data, market, horizon, strategy])
+  const attribution = useMemo(() => visibleGroups.flatMap(group => {
+    const result = groupAttribution(group)
+    return result.hasRerankDiff ? [{ ...result, strategyId: group.strategy }] : []
+  }), [visibleGroups])
   return <AppShell title="选股效果追踪" subtitle="每日冻结名单 · 原排序与最终排序对照">
     <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
       <div className="text-sm text-muted-foreground">
@@ -172,20 +263,7 @@ export default function Tracking() {
         </article>)}
         <p className="rounded-md border-l-4 border-amber-600 bg-amber-50/60 px-3 py-2 text-xs leading-6 text-muted-foreground">成熟样本有限，持有窗口可能共享行情。全量窗口的重排差区间也可能跨零，当前均值只描述这批样本。</p>
       </section>}
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold">逐期结果</h2>
-        {rows.length === 0 ? <p className="py-6 text-sm text-muted-foreground">当前市场和策略暂无记录。</p> : <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs"><thead className="border-b text-muted-foreground"><tr>{['冻结时间', '策略', '状态', '最终排序', '原排序', '指数', '股票 / K线'].map(label => <th key={label} className="whitespace-nowrap p-2 font-normal">{label}</th>)}</tr></thead>
-            <tbody>{[...rows].reverse().map(row => {
-              const archive = archives.get(row.snapshot_id)
-              const selected = row.baskets.selected
-              const status = !row.prospective ? '历史导入' : !row.exit_date ? '未到期' :
-                !selected.complete || !row.baskets.original?.complete ? '缺价格' : row.benchmark_pct == null ? '基准缺价' : '已到期'
-              return <tr key={`${row.snapshot_id}-${row.strategy_id}`} className="border-b align-top"><td className="whitespace-nowrap p-2">{archive ? scanTimeInfo(archive.frozen_at).display : '-'}</td><td className="min-w-28 p-2">{row.strategy_name}</td><td className="whitespace-nowrap p-2">{status}<span className="block text-[10px] text-muted-foreground">{status === '未到期' ? `预计 ${dateLabel(row.scheduled_exit_date)}` : `价格 ${selected.known_count}/${selected.count}`}</span></td><td className="p-2 tnum">{percent(selected.return_pct)}</td><td className="p-2 tnum">{percent(row.baskets.original?.return_pct)}</td><td className="p-2 tnum">{percent(row.benchmark_pct)}</td><td className="min-w-48 p-2"><details><summary className="cursor-pointer whitespace-nowrap text-primary">查看股票 / K线</summary><div className="space-y-3 py-3">{(['selected', 'original'] as const).map(mode => row.baskets[mode] && <div key={mode}><p className="mb-1 font-medium">{mode === 'selected' ? '最终排序' : '原排序'}</p><ul className="space-y-2">{row.baskets[mode]!.holdings.map(h => <li key={h.code}><Link className="block text-primary underline underline-offset-2" to={`/stock/${encodeURIComponent(h.code)}?period=${encodeURIComponent(`${row.snapshot_id}:${row.strategy_id}:${row.horizon}:${mode}`)}`}>{data.securities[h.code]?.name ?? h.code} · {h.code}</Link><span className="text-muted-foreground tnum">{h.return_pct == null ? '收益待定' : percent(h.return_pct)}{h.entry_conflict && ' · 买入价待核对'}{h.price_evidence?.symbol==='US.HZN' && ' · 更名为 HZN，含分红调整'}</span></li>)}</ul></div>)}</div></details></td></tr>
-            })}</tbody>
-          </table>
-        </div>}
-      </section>
+      <ResultTable key={[market, horizon, strategy, data.generated_at].join(':')} rows={rows} data={data} archives={archives}/>
       <details className="border-t pt-4 text-xs">
         <summary className="cursor-pointer font-medium">归档记录（{data.archives.length}）</summary>
         <div className="mt-3 divide-y">{[...data.archives].reverse().map(record => <div key={record.id} className="flex flex-wrap gap-x-4 gap-y-1 py-3 text-muted-foreground"><span>{scanTimeInfo(record.frozen_at).display}</span><span>{record.provenance === 'prospective' ? '前瞻冻结' : '历史导入'}</span><span>{record.candidate_count} 条候选 · {record.complete_candidates ? '完整名单' : '部分名单'}</span><span className="font-mono">{record.strategy_version.slice(0, 10)}</span></div>)}</div>

@@ -175,7 +175,7 @@ export function watchlistToCsv(rows: readonly WatchlistRow[]) {
   return '\uFEFF' + [headers, ...values].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 
-function stockHistory(code: string, data?: HistoryData | null): HoldingHistory[] {
+function stockHistory(code: string, data?: HistoryData | null) {
   const archives = new Map(data?.archives.map(archive => [archive.id, archive]))
   const market = marketOf(code)
   const cohorts = new Map<string, { frozenAt: number; row: Evaluation }>()
@@ -199,27 +199,60 @@ function stockHistory(code: string, data?: HistoryData | null): HoldingHistory[]
   })
   return ([5, 20] as const).map(horizon => {
     const observations = holdings.filter(({ row }) => row.horizon === horizon)
-    const net = observations.flatMap(({ row, holding }) =>
-      row.entry_date != null && row.exit_date != null && holding.status === 'matured' &&
-      isFiniteNumber(holding.return_pct) ? [holding.return_pct] : [])
-    const matured = net.length
-    return {
-      horizon, appearances: observations.length, matured,
-      missingPrices: observations.filter(({ holding }) => holding.status === 'missing_entry' ||
-        holding.status === 'missing_exit' || (holding.status === 'matured' && !isFiniteNumber(holding.return_pct))).length,
-      winRatePct: matured ? net.filter(value => value > 0).length / matured * 100 : null,
-      meanNetReturnPct: matured ? net.reduce((sum, value) => sum + value, 0) / matured : null,
-      worstNetReturnPct: matured ? net.reduce((min, value) => Math.min(min, value)) : null,
-      bestNetReturnPct: matured ? net.reduce((max, value) => Math.max(max, value)) : null,
+    type Observation = typeof observations[number]
+    function stats(items: Observation[]): HoldingHistory {
+      const net = items.flatMap(({ row, holding }) =>
+        row.entry_date != null && row.exit_date != null && holding.status === 'matured' &&
+        isFiniteNumber(holding.return_pct) ? [holding.return_pct] : [])
+      const matured = net.length
+      return {
+        horizon, appearances: items.length, matured,
+        missingPrices: items.filter(({ holding }) => holding.status === 'missing_entry' ||
+          holding.status === 'missing_exit' || (holding.status === 'matured' && !isFiniteNumber(holding.return_pct))).length,
+        winRatePct: matured ? net.filter(value => value > 0).length / matured * 100 : null,
+        meanNetReturnPct: matured ? net.reduce((sum, value) => sum + value, 0) / matured : null,
+        worstNetReturnPct: matured ? net.reduce((min, value) => Math.min(min, value)) : null,
+        bestNetReturnPct: matured ? net.reduce((max, value) => Math.max(max, value)) : null,
+      }
     }
+
+    // Aggregate the same exposure once, after choosing each strategy's first locked list.
+    // Never pick a better or more complete result among contradictory accounts.
+    const byStart = new Map<number, Observation[]>()
+    let conflicts = 0
+    for (const item of observations) {
+      const start = item.row.scheduled_entry_date ?? item.row.entry_date
+      if (!start) { conflicts++; continue }
+      const entries = byStart.get(start) ?? []
+      entries.push(item)
+      byStart.set(start, entries)
+    }
+    const windows: Observation[] = []
+    for (const [start, entries] of byStart) {
+      const { row: first, holding: h } = entries[0]
+      if (entries.some(({row, holding}) =>
+        row.entry_date !== first.entry_date || row.exit_date !== first.exit_date ||
+        (row.entry_date != null && row.entry_date !== start) ||
+        (row.scheduled_exit_date ?? row.exit_date) !== (first.scheduled_exit_date ?? first.exit_date) ||
+        (row.scheduled_exit_date != null && row.exit_date != null && row.scheduled_exit_date !== row.exit_date) ||
+        holding.status !== h.status || holding.entry_price !== h.entry_price ||
+        holding.exit_price !== h.exit_price || !Object.is(holding.return_pct, h.return_pct))) {
+        conflicts++
+      } else {
+        windows.push(entries[0])
+      }
+    }
+    return { byStrategy: stats(observations), byOpening: stats(windows), conflicts }
   })
 }
 
 export function summarizeStockHistory(code: string, trackingData?: HistoryData | null, screenerResults?: ScreenerResults | null) {
   const canonicalCode = code.toUpperCase()
   const scan = scanIndex(screenerResults).get(canonicalCode)
+  const history = stockHistory(canonicalCode, trackingData)
   return {
     ...stockSnapshot(canonicalCode, trackingData?.securities[canonicalCode], scan?.rows ?? []),
-    periods: stockHistory(canonicalCode, trackingData),
+    periods: history.map(p => p.byStrategy),
+    windows: history,
   }
 }

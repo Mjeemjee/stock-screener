@@ -7,13 +7,14 @@ import { Button } from '@/components/ui/button'
 import { useScreenerResults } from '@/hooks/useScreenerResults'
 import { useTracking } from '@/hooks/useTracking'
 import { formatNumber, isFiniteNumber, scanTimeInfo } from '@/lib/screener'
-import { summarizeStockHistory, type HoldingHistory } from '@/lib/stockInsights'
+import { summarizeStockHistory } from '@/lib/stockInsights'
 
 const StockCandles = lazy(() => import('@/components/StockCandles'))
 const CAP_LABELS = { us_total: '美股总市值', hk_listed: '港股挂牌市值', circulating: '流通市值' }
 const percentage = (value: number | null) => value === null ? '暂无' : `${formatNumber(value)}%`
 
-function SettlementCard({ period }: { period: HoldingHistory }) {
+function SettlementCard({ window }: { window: ReturnType<typeof summarizeStockHistory>['windows'][number] }) {
+  const { byOpening: period, byStrategy: hits, conflicts } = window
   const metrics = [
     ['胜率', percentage(period.winRatePct)],
     ['平均单次净收益', percentage(period.meanNetReturnPct)],
@@ -22,13 +23,19 @@ function SettlementCard({ period }: { period: HoldingHistory }) {
   ]
   return <article className="min-w-0 space-y-3 rounded-lg border bg-card p-4">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h3 className="font-semibold">{period.horizon} 日持有</h3>
+      <h3 className="font-semibold">{period.horizon} 日持有 · 按买入日去重</h3>
       {period.matured < 5 && <span className="text-xs text-amber-800">小样本 · 成熟少于 5 次</span>}
     </div>
-    <p className="text-sm text-muted-foreground tnum">成熟 <strong className="text-foreground">{period.matured}</strong> / 出现 {period.appearances} 次 · 缺价 {period.missingPrices} 次</p>
+    <p className="text-sm text-muted-foreground tnum">已结算 <strong className="text-foreground">{period.matured}</strong> / {period.appearances} 个买入日 · 缺价 {period.missingPrices} 期</p>
+    {conflicts>0 && <p className="text-xs leading-5 text-amber-800">另有 {conflicts} 期日期或成交记录待核对，未计入上方期数与下方收益。</p>}
     <dl className="grid grid-cols-2 gap-3 border-t pt-3">
       {metrics.map(([label, value]) => <div key={label} className="min-w-0"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-words font-semibold tnum">{value}</dd></div>)}
     </dl>
+    <details className="border-t pt-2 text-xs leading-5 text-muted-foreground">
+      <summary className="cursor-pointer text-primary">查看按策略统计的 {hits.appearances} 次入选</summary>
+      <p className="pt-1 tnum">已结算 {hits.matured} 次 · 胜率 {percentage(hits.winRatePct)} · 平均净收益 {percentage(hits.meanNetReturnPct)}</p>
+      <p>同日被两套策略选中，这里会计两次。上方按买入日只计一次。</p>
+    </details>
   </article>
 }
 
@@ -112,8 +119,8 @@ export default function StockDetail() {
         <h2 id="stock-settlement" className="font-display text-lg font-semibold">{fromOversold ? '网站常规追踪记录' : '历史前瞻追踪结算表现'}</h2>
         {fromOversold && <p className="text-sm text-muted-foreground">以下是这只股票在常规选股里的历史记录。超跌模拟的成绩在独立账本里计算。</p>}
         {data ? <>
-          <div className="grid gap-3 sm:grid-cols-2">{stock.periods.map(period => <SettlementCard key={period.horizon} period={period} />)}</div>
-          <p className="text-xs leading-relaxed text-muted-foreground">同一策略、开仓日和持有期取最早冻结名单。胜率按单次净收益大于 0 计算，收益统计仅含已结算且有价格的持仓。{isFiniteNumber(data.protocol?.cost_bps_per_side) && `追踪档案按每边 ${data.protocol.cost_bps_per_side} 基点计费。`}</p>
+          <div className="grid gap-3 sm:grid-cols-2">{stock.windows.map(window => <SettlementCard key={window.byOpening.horizon} window={window} />)}</div>
+          <p className="text-xs leading-relaxed text-muted-foreground">同一策略、开仓日和持有期取最早冻结名单。不同策略同一天买入这只股票，主表只计一次，日期或成交不一致时单独核对。不同买入日仍可能经历同一段涨跌。胜率只看已结算的持仓中净收益大于 0 的比例。{isFiniteNumber(data.protocol?.cost_bps_per_side) && `追踪档案按每边 ${data.protocol.cost_bps_per_side} 基点计费。`}</p>
         </> : <p className="text-sm text-muted-foreground">{tracking.loading ? '正在读取追踪档案…' : '暂无可用追踪档案。'}</p>}
       </section>
 

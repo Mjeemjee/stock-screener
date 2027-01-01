@@ -54,6 +54,20 @@ def _bundle(repo, dist):
     return bundle
 
 
+def report_public_size(dist):
+    """Warn well before the Git single-blob limit. Never trim published history."""
+    sizes = [p.stat().st_size for folder in OWNED for p in
+             ([dist/folder] if (dist/folder).is_file() else (dist/folder).rglob("*")) if p.is_file()]
+    if not sizes:
+        return
+    unit = 1024 * 1024
+    message = f"主站文件共 {sum(sizes)/unit:.1f} MiB，最大单文件 {max(sizes)/unit:.1f} MiB。"
+    if max(sizes) >= 50 * unit or sum(sizes) >= 800_000_000:
+        print("::warning::"+message+"请在达到 Git 或 Pages 大小限制前规划历史文件分卷，保留全部记录。")
+    else:
+        print(message)
+
+
 def _push(repo, commit):
     # No force. If another writer won, re-read its tree and compare ownership first.
     _git(repo,"push","origin",commit+":"+BRANCH)
@@ -62,6 +76,7 @@ def _push(repo, commit):
 def publish(repo, pinned, dist, *, push=_push):
     verify(dist)
     bundle = _bundle(repo,dist)
+    report_public_size(dist)
     prior = _tree(pinned,"HEAD")
     if not OWNED.issubset(prior) or ".nojekyll" not in prior or DESK not in prior:
         raise ValueError("Incomplete pinned site")

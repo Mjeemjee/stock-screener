@@ -347,3 +347,26 @@ class ExpiredExperiments(TestCase):
                     resign(trial)
             with self.subTest(cause=cause), self.assertRaises(ValueError):
                 mine.verify(lab,b,"US",self.stamp,self.p.frame)
+
+
+class FinishedDeck(TestCase):
+    def test_idle_preserves_exhaustion_without_dropping_a_last_valid_trial(self):
+        from unittest.mock import patch
+        with patch.dict(ms.POLICY,capacity=4):
+            book = dict(mining=mine.new_lab(), results={})
+            lab = book["mining"]
+            self.assertEqual(mine.run(book,None,"settle",None),"idle")
+            lab["rounds"] = [dict(id="r",pick=None,candidates=[{}]*4)]
+            self.assertEqual(mine.run(book,None,"settle",None),"exhausted")
+            lab["rounds"][0]["pick"] = "z"
+            self.assertEqual(mine.run(book,None,"settle",None),"idle")
+            lab["trials"] = [dict(round="r",decision=str(j)) for j in range(mine.TESTS)]
+            book["results"] = {"0":{}, "1":{}, "2":{}}
+            self.assertEqual(mine.run(book,None,"settle",None),"idle")
+            before = deepcopy(book)
+            book["results"]["3"] = {}
+            self.assertEqual(mine.run(book,None,"settle",None),"exhausted")
+            self.assertEqual(lab, before["mining"])
+            del book["results"]["3"]
+            lab["unresolved"].append(dict(round="r"))
+            self.assertEqual(mine.run(book,None,"failed",None),"exhausted")

@@ -1,5 +1,5 @@
 import type { Basket, TrackingData } from '@/types/tracking'
-import { validationGroups } from './validation'
+import { validationGroups, type ValidationGroup } from './validation'
 
 type TrackingInput = Pick<TrackingData, 'archives' | 'evaluations'> | null | undefined
 interface AttributionFilter {
@@ -52,9 +52,12 @@ function matchingGroup(data: TrackingInput, { strategyId, market, horizon, versi
 
 /** Equal-weight attribution, including all windfalls. Cash is a sensitivity check only. */
 export function explainOversold(data: TrackingInput, market: string, horizon: number) {
-  const groups = data ? validationGroups(data).groups.filter(group =>
-    group.market === market && group.strategy === 'oversold_watch' && group.horizon === horizon) : []
-  const group = groups.find(g => g.all.complete > 0)
+  return explainOversoldGroups(data ? validationGroups(data).groups : [], market, horizon)
+}
+
+export function explainOversoldGroups(groups: ValidationGroup[], market: string, horizon: number) {
+  const group = groups.find(g => g.market === market && g.strategy === 'oversold_watch' &&
+    g.horizon === horizon && g.all.complete > 0)
   if (!group || group.all.net == null || group.all.benchmark == null) return null
   const contributions = new Map<string, { code: string; count: number; points: number }>()
   const periods = group.periods.filter(p => p.state === 'complete')
@@ -106,7 +109,10 @@ export function cashComparison(basket: Basket | undefined, entry: number | null,
 }
 
 export function computeRerankAttribution(data: TrackingInput, filter: AttributionFilter) {
-  const group = matchingGroup(data, filter)
+  return groupAttribution(matchingGroup(data, filter))
+}
+
+export function groupAttribution(group?: ValidationGroup) {
   const totals = { added: 0, dropped: 0, overlap: 0 }
   const details: Contribution[] = []
   let maturePeriods = 0

@@ -188,6 +188,17 @@ def mine(lab, book, panels, decision, clock):
 def run(book, panels, stage, clock):
     """Commit only complete, independently verifiable mutations."""
     if stage not in ("control","frozen"):
+        # Idle settlements should not hide exhaustion. A final accepted generation
+        # still needs real trials and feedback even if it used the last formula.
+        lab = book.get("mining")
+        if lab and lab.get("rounds") and (
+                sum(len(r["candidates"]) for r in lab["rounds"]) == signals.POLICY["capacity"]):
+            last = lab["rounds"][-1]
+            if not last["pick"] or any(u["round"] == last["id"] for u in lab.get("unresolved", [])):
+                return "exhausted"
+            trials = [t for t in lab["trials"] if t["round"] == last["id"]]
+            if len(trials) == TESTS and all(t["decision"] in book["results"] for t in trials):
+                return "exhausted"
         return "idle"
     lab = deepcopy(book.get("mining",new_lab()))
     try:

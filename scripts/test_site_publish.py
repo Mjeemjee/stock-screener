@@ -114,5 +114,22 @@ class Publication(unittest.TestCase):
         self.assertEqual(git(self.remote,"rev-parse","gh-pages"),initial)
 
 
+class SizeNotice(unittest.TestCase):
+    def test_large_bundles_warn_without_touching_history(self):
+        with TemporaryDirectory() as name:
+            path = Path(name)
+            (path/"data").mkdir()
+            item = path/"data"/"tracking.json"
+            item.write_bytes(b"{}")
+            with patch("builtins.print") as console:
+                site.report_public_size(path)
+                self.assertNotIn("::warning::",console.call_args.args[0])
+                with item.open("r+b") as handle:
+                    handle.truncate(50*1024*1024)
+                site.report_public_size(path)
+                self.assertTrue(console.call_args.args[0].startswith("::warning::"))
+                self.assertEqual(item.stat().st_size,50*1024*1024)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -161,6 +161,9 @@ jobs:
       - name: 从本次待发布数据复核下次能否完整恢复
         run: python -c 'from scripts.site_restore import validate, ARCHIVE_DIR, site; print(validate(ARCHIVE_DIR, site.DATA))'
 
+      - name: 在上传前核对备份恢复容量
+        run: python -m scripts.site_restore --preflight-upload
+
       - name: 保存累计选股档案
         id: screening_archive
         if: success() && steps.restore.outcome == 'success'

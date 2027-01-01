@@ -77,6 +77,8 @@ jobs:
       - name: 从本次待发布数据复核下次能否完整恢复
         run: python -c 'from scripts.site_restore import validate, ARCHIVE_DIR, site; print(validate(ARCHIVE_DIR, site.DATA))'
 
+      - name: 在上传前核对备份恢复容量
+        run: python -m scripts.site_restore --preflight-upload
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: screening_archive
         with:

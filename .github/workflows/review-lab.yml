@@ -58,6 +58,8 @@ jobs:
           DECISION: ${{ inputs.decision }}
           REVIEW_ACTOR: ${{ github.actor }}
         run: python -m scripts.site_decisions lab --prepare-lab
+      - name: 在上传前核对备份恢复容量
+        run: python -m scripts.site_restore --preflight-upload
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: screening_archive
         with:

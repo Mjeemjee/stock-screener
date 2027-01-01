@@ -310,3 +310,57 @@ test('production-backed watchlist export keeps sort, trading currency and formul
   assert.ok(csv.includes('"-59.53"'))
   assert.ok(csv.split('\r\n')[1].startsWith('"HK.00939"'))
 })
+
+
+const opened = (...entries) => summarizeStockHistory(stockCode, track({}, entries)).windows[0]
+
+test('count same-day cross-strategy picks only once without losing the old hit statistics', () => {
+  const a = entry('first', '2026-11-21T10:00:00Z', hold(8))
+  const b = entry('second', '2026-11-21T10:10:00Z', hold(8), { strategy_id: 'lowvol' })
+  const c = entry('third', '2026-11-23T22:10:00Z', hold(-4), {
+    scheduled_entry_date: 20261124, entry_date: 20261124, scheduled_exit_date: 20261201, exit_date: 20261201 })
+  const original = JSON.stringify([a,b,c])
+  const {byOpening, byStrategy, conflicts} = opened(a,b,c)
+  assert.equal(conflicts, 0)
+  assert.deepEqual([byOpening.appearances,byOpening.matured,byOpening.meanNetReturnPct,byOpening.winRatePct],[2,2,2,50])
+  assert.deepEqual([byStrategy.appearances,byStrategy.matured,byStrategy.meanNetReturnPct],[3,3,4])
+  assert.equal(JSON.stringify([a,b,c]),original)
+  assert.deepEqual(opened(c,b,a).byOpening,byOpening)
+})
+
+test('a duplicate with a different price, date, status or return cannot give the stock a win', () => {
+  const a = entry('a','2026-11-21T10:00:00Z', hold(8))
+  for(const [h,fields] of [
+    [hold(15),{}], [{...hold(8), entry_price:211},{}], [hold(8),{exit_date:20261201}],
+    [hold(null,'missing_exit'),{}], [hold(null,'pending'),{exit_date:null}],
+    [hold(8),{scheduled_exit_date:20261129}], [hold(8),{entry_date:20261122}],
+  ]){
+    const b = entry('b','2026-11-21T12:00:00Z', h, {strategy_id:'other',...fields})
+    const result = opened(a,b)
+    assert.equal(result.conflicts,1)
+    assert.equal(result.byOpening.appearances,0)
+    assert.equal(result.byOpening.meanNetReturnPct,null)
+    assert.deepEqual(result,opened(b,a))
+  }
+})
+
+test('pending, missing, no trade and genuine zero are distinct after grouping same opening', () => {
+  for(const [status, ret, expected] of [['pending',null,[0,0,null]],['missing_entry',null,[0,1,null]],
+    ['no_trade',0,[0,0,null]],['matured',0,[1,0,0]]]){
+    const a = entry('a','2026-11-21T10:00:00Z', hold(ret,status))
+    const b = entry('b','2026-11-21T12:00:00Z', hold(ret,status), {strategy_id:'other'})
+    const {byOpening:p, conflicts} = opened(b,a)
+    assert.equal(conflicts,0)
+    assert.equal(p.appearances,1)
+    assert.deepEqual([p.matured,p.missingPrices,p.winRatePct],expected)
+  }
+})
+
+test('earliest frozen list still determines exposure before grouping by stock', () => {
+  const a = entry('a', '2026-11-21T09:00:00Z', hold(9, 'matured', 'US.OTHER'))
+  const b = entry('b', '2026-11-21T10:00:00Z', hold(9))
+  const c = entry('c', '2026-11-21T11:00:00Z', hold(-2),{strategy_id:'value'})
+  assert.equal(opened(c,b,a).byOpening.meanNetReturnPct,-2)
+  assert.equal(opened(c,b,a).conflicts,0)
+  assert.equal(opened(b,a).byOpening.appearances,0)
+})
