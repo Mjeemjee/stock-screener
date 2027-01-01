@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import LabTabs from '@/components/LabTabs'
+import LabTabs, { useLabMarket, labLink } from '@/components/LabTabs'
 import LabCountdown from '@/components/LabCountdown'
 import { Link } from 'react-router'
 import { Check, Clock3, Download, ExternalLink, GitFork, RefreshCw, X } from 'lucide-react'
@@ -87,14 +87,14 @@ function Detail({ trial, data }: { trial: LabTrial; data: LabData }) {
 
 export default function StrategyLab() {
   const { data, error, loading, retry } = useLab()
-  const [market, setMarket] = useState('ALL')
+  const [market, setMarket] = useLabMarket('ALL')
   const [status, setStatus] = useState('ALL')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const trials = data?.trials.filter(row => (market === 'ALL' || row.market === market) && (status === 'ALL' || row.status === status)) ?? []
   const selectedTrial = trials.find(row => row.id === selectedId) ?? trials[0]
   return <AppShell title="策略进化实验室" subtitle="独立前瞻验证 · 有限分支 · 人工晋级">
     <LabTabs />
-    <Link to="/lab/evolution" className="mb-5 flex flex-wrap items-center justify-between gap-2 border-l-4 border-[#0b6c61] bg-[#eff6f8] px-4 py-3 text-sm leading-6 text-[#112b3b] hover:underline">
+    <Link to={labLink('/lab/evolution', market)} className="mb-5 flex flex-wrap items-center justify-between gap-2 border-l-4 border-[#0b6c61] bg-[#eff6f8] px-4 py-3 text-sm leading-6 text-[#112b3b] hover:underline">
       <strong>策略进化 · 查看新因子的模拟进度 →</strong><span>看它换了哪些股票，扣费后能否跑赢对照</span>
     </Link>
     <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">

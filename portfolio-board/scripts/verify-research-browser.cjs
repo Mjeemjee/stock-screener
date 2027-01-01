@@ -158,7 +158,7 @@ async function main() {
       await page.screenshot({ path: path.join(reports, 'deepseek-proposals-mobile-320.png'), fullPage: true })
       fixture.model_research.connection = 'authentication_failed'
       await page.reload()
-      await page.getByText('DeepSeek Flash：认证失败', { exact: true }).waitFor()
+      await page.getByText(/^DeepSeek Flash 上次核验 · 认证失败 · \d{4}\/\d{2}\/\d{2} \d{2}:\d{2}$/).waitFor()
       await page.getByRole('button', { name: '下载审核申请', exact: true }).waitFor()
       fixture.model_research.connection = 'verified'
     })

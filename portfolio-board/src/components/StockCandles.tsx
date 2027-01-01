@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { CandlestickSeries, ColorType, createChart, createSeriesMarkers, HistogramSeries } from 'lightweight-charts'
 import type { IChartApi, ISeriesMarkersPluginApi, Time } from 'lightweight-charts'
 import { useCandles } from '@/hooks/useCandles'
@@ -78,8 +78,11 @@ function CandleCanvas({ code, bars, markers, sessions }: { code: string; bars: B
     chartRef.current?.timeScale().setVisibleLogicalRange({ from: Math.max(0, bars.length - sessions), to: bars.length + 3 })
   }, [bars, sessions])
   return <div className="min-w-0 rounded-md border bg-white">
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 text-xs"><span className="tnum">{active ? dayLabel(active[0]) : '—'} · {currencyOf(code)}</span><span className="text-muted-foreground">红涨绿跌（收盘对比开盘）</span></div>
-    {active && <dl aria-label="日K价格明细" className="grid grid-cols-3 gap-x-3 gap-y-2 px-3 py-3 text-xs sm:grid-cols-6">{[['开盘', price(active[1])], ['最高', price(active[2])], ['最低', price(active[3])], ['收盘', price(active[4])], ['开盘至收盘涨跌', changeLabel], ['成交量（源单位）', formatNumber(active[5], 0)]].map(([label, value]) => <div key={label}><dt className="text-muted-foreground">{label}</dt><dd className="mt-1 break-all font-medium tnum">{value}</dd></div>)}</dl>}
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 text-xs"><span className="tnum">{active ? dayLabel(active[0]) : '—'} · {currencyOf(code)}</span><span className="text-muted-foreground">收盘对比开盘，红涨绿跌</span></div>
+    {active && <dl aria-label="日K价格明细" className="grid grid-cols-3 gap-x-3 gap-y-2 px-3 py-3 text-xs sm:grid-cols-6">{[['开盘', price(active[1])], ['最高', price(active[2])], ['最低', price(active[3])], ['收盘', price(active[4])], ['开盘至收盘涨跌', changeLabel], ['成交量（源单位）', formatNumber(active[5], 0)]].map(([label, value]) => <div key={label}><dt className="text-muted-foreground" title={label}>
+        {label === '开盘至收盘涨跌' ? <>开<span className="hidden sm:inline">盘至</span>收<span className="hidden sm:inline">盘</span>涨跌</>
+          : label === '成交量（源单位）' ? <>成交量<span className="hidden sm:inline">（源单位）</span></> : label}
+      </dt><dd className="mt-1 break-all font-medium tnum">{value}</dd></div>)}</dl>}
     {chartError && <p role="alert" className="px-3 py-8 text-sm text-destructive">图表暂时无法显示，可展开下方日线表格查看价格。</p>}
     <div ref={container} className={`h-[360px] min-w-0 w-full ${chartError ? 'hidden' : ''}`} role="img" aria-label={`${code} 日K线与成交量，蓝色为模拟买入，棕色为模拟卖出`} />
     <div className="flex flex-wrap items-center gap-2 border-t px-3 py-2">
@@ -96,6 +99,8 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
 }) {
   const { data, error, loading, retry } = useCandles(code)
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const simulationRef = useRef<HTMLDivElement>(null)
   const [sessions, setSessions] = useState(60)
   const periods = useMemo(() => chartOnly ? [] : chartPeriods(evaluations, code), [chartOnly, evaluations, code])
   const period = periods.find(p => p.id === params.get('period')) ?? periods[0]
@@ -115,16 +120,12 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
     })
     return () => cancelAnimationFrame(id)
   }, [requested,period?.id])
-  return <section ref={target} className="min-w-0 scroll-mt-32 space-y-3" aria-label="股票日K线">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-sm font-semibold">日K线与成交量</h2><Button variant="ghost" size="sm" disabled={loading} onClick={retry}>刷新K线</Button></div>
-    <div className="flex flex-wrap gap-1" role="group" aria-label="K线显示范围">{[[20, '1个月'], [60, '3个月'], [120, '6个月'], [260, '12个月']].map(([n, label]) => <button key={n} type="button" aria-pressed={sessions === n} onClick={() => setSessions(Number(n))} className={`rounded border px-3 py-1.5 text-xs ${sessions === n ? 'border-primary bg-primary text-primary-foreground' : 'bg-white'}`}>{label}</button>)}</div>
-    <p className="text-xs leading-relaxed text-muted-foreground">范围按约 20／60／120／260 个交易日显示，以已取得的数据为限。仅显示已收盘日线，不是实时行情。</p>
-    {chartOnly ? <p className="rounded-md bg-muted/40 p-3 text-xs leading-relaxed">
+  const simulation = chartOnly ? <p className="rounded-md bg-muted/40 p-3 text-xs leading-relaxed">
       这里只看股价走势。模拟买卖、费用和到期成绩请看
       <Link to="/tracking/oversold" className="font-medium text-primary underline">超跌账本</Link>。
       <Link to={'/stock/' + encodeURIComponent(code)} className="font-medium text-primary underline">查看常规追踪标记</Link>
     </p> : periods.length > 0 ? <div className="space-y-2 rounded-md border bg-muted/30 p-3">
-      <label className="block space-y-2 text-xs"><span className="font-medium">查看哪一期模拟跟踪</span><select aria-label="K线跟踪期" className="h-10 w-full min-w-0 rounded border bg-white px-2" value={period?.id ?? ''} onChange={e => { const next = new URLSearchParams(params); next.set('period', e.target.value); setParams(next, { replace: true }) }}>{periods.map(p => <option key={p.id} value={p.id}>{p.row.scheduled_entry_date ? dayLabel(p.row.scheduled_entry_date) : '未定日期'} · {p.row.strategy_name} · {p.row.horizon}交易日 · {p.mode === 'selected' ? '最终排序' : '原排序'} · {p.row.prospective ? '前瞻' : '历史导入'}</option>)}</select></label>
+      <label className="block space-y-2 text-xs"><span className="font-medium">查看哪一期模拟跟踪</span><select aria-label="K线跟踪期" className="h-10 w-full min-w-0 rounded border bg-white px-2" value={period?.id ?? ''} onChange={e => { const next = new URLSearchParams(params); next.set('period', e.target.value); setParams(next, { replace: true, state: location.state }) }}>{periods.map(p => <option key={p.id} value={p.id}>{p.row.scheduled_entry_date ? dayLabel(p.row.scheduled_entry_date) : '未定日期'} · {p.row.strategy_name} · {p.row.horizon}交易日 · {p.mode === 'selected' ? '最终排序' : '原排序'} · {p.row.prospective ? '前瞻' : '历史导入'}</option>)}</select></label>
       {holding?.entry_conflict && <p className="rounded-md bg-amber-50 p-3 text-xs leading-5 text-amber-900">
         模拟买入时记录为 {price(holding.entry_conflict.recorded)}，后来查到的同一天开盘价为 {holding.entry_conflict.observed.map(x=>price(x)).join('、')}。可能与分红调整或行情修订有关。保留原价，核对清楚前不计算收益。
       </p>}
@@ -146,13 +147,35 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
         <a className="underline" href="https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm" target="_blank" rel="noreferrer">核对更名公告</a>
       </p>}
       {holding && period && <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs tnum"><span>状态：{statusLabel[holding.status] ?? holding.status}</span><span>模拟买入：{period.row.entry_date ? dayLabel(period.row.entry_date) : '等待开盘'} · {price(period.row.entry_date ? holding.entry_price : undefined)}</span><span>模拟卖出：{period.row.exit_date ? dayLabel(period.row.exit_date) : `预计 ${period.row.scheduled_exit_date ? dayLabel(period.row.scheduled_exit_date) : '待定'}`} · {price(period.row.exit_date ? holding.price_evidence?.raw_exit_price ?? holding.exit_price : undefined)}</span><span>扣费收益：{holding.return_pct == null || !['matured', 'no_trade'].includes(holding.status) ? '待定' : `${formatNumber(holding.return_pct)}%`}</span></div>}
-      <p className="text-[11px] leading-relaxed text-muted-foreground">蓝色箭头为模拟买入日，棕色为模拟卖出日；价格以此处记录为准。预计日期不画成已成交，模拟记录不代表真实下单。</p>
-    </div> : <p className="text-xs text-muted-foreground">该股尚未进入跟踪组合，取得日线后可看走势；暂无模拟买卖标记。</p>}
+      <p className="text-[11px] leading-relaxed text-muted-foreground">蓝色箭头为模拟买入日，棕色为模拟卖出日。价格以此处记录为准。预计日期不画成已成交，模拟记录不代表真实下单。</p>
+    </div> : <p className="text-xs text-muted-foreground">该股尚未进入跟踪组合，取得日线后可看走势；暂无模拟买卖标记。</p>
+  const simulationFirst = chartOnly || !!requested || !!holding?.entry_conflict || warnings.length > 0
+  return <section ref={target} className="min-w-0 scroll-mt-32 space-y-3" aria-label="股票日K线">
+    <div className="sc-chart-tools">
+      <h2 className="text-sm font-semibold">日K线与成交量</h2>
+      <div className="flex flex-wrap gap-1" role="group" aria-label="K线显示范围">
+        {[[20, '1个月'], [60, '3个月'], [120, '6个月'], [260, '12个月']].map(([n, label]) =>
+          <button key={n} type="button" aria-pressed={sessions === n} onClick={() => setSessions(Number(n))}
+            title={`约 ${n} 个交易日`}
+            className={`rounded border px-3 py-1.5 text-xs ${sessions === n ? 'border-primary bg-primary text-primary-foreground' : 'bg-white'}`}>
+            {label}
+          </button>)}
+      </div>
+      <Button variant="ghost" size="sm" disabled={loading} onClick={retry}>刷新K线</Button>
+    </div>
+    {simulationFirst && simulation}
     {loading && <p role="status" className="py-12 text-center text-sm text-muted-foreground">正在读取日K线…</p>}
     {error && <div role="alert" className="rounded border p-4 text-sm"><p>{error}</p><Button className="mt-3" variant="outline" size="sm" onClick={retry}>重试日K线</Button></div>}
     {data && !data.bars.length && <p className="border-y py-12 text-center text-sm text-muted-foreground">暂无完整的开、高、低、收和成交量数据，暂不绘制K线。</p>}
     {bars && bars.length > 0 && <>
-      <p className="text-xs text-muted-foreground">日线截至 {dayLabel(data!.as_of!)} · 已取得 {bars.length} 根 · {currencyOf(code)}{!chartOnly && ' · ' + markers.length + ' 个模拟买卖标记'}</p>
+      <div className="sc-chart-facts">
+        <p>日线截至 {dayLabel(data!.as_of!)} · {bars.length} 根<span className="sc-currency"> · {currencyOf(code)}</span></p>
+        {!chartOnly && <span>{markers.length} 个模拟买卖标记</span>}
+        {!simulationFirst && periods.length > 0 && <button type="button" onClick={() => {
+          simulationRef.current?.focus({ preventScroll: true })
+          simulationRef.current?.scrollIntoView({ block: 'start' })
+        }}>查看模拟期</button>}
+      </div>
       {settledThrough != null && data!.as_of! < settledThrough && <p className="text-xs leading-relaxed text-amber-800" role="status">
         网站已核对到 {dayLabel(settledThrough)}，本股日线暂时只到 {dayLabel(data!.as_of!)}。图上最后一根可能早于名单日期。
       </p>}
@@ -162,7 +185,8 @@ export default function StockCandles({ code, evaluations, chartOnly, settledThro
       {warnings.map(w => <p key={w} className="text-xs leading-relaxed text-amber-800">{w}</p>)}
       <details className="text-xs"><summary className="cursor-pointer py-2 font-medium">日线价格表（支持不用图表查看）</summary><div className="max-h-80 overflow-auto"><table className="w-full text-right text-xs tnum"><thead className="sticky top-0 bg-white"><tr>{['日期', '开盘', '最高', '最低', '收盘', '成交量（源单位）'].map(x => <th key={x} className="whitespace-nowrap border-b p-2 font-normal">{x}</th>)}</tr></thead><tbody>{[...bars].reverse().map(b => <tr key={b[0]} className="border-b">{b.map((v, i) => <td key={i} className="whitespace-nowrap p-2">{i === 0 ? dayLabel(v) : i === 5 ? formatNumber(v, 0) : price(v)}</td>)}</tr>)}</tbody></table></div></details>
     </>}
-    <p className="text-[11px] leading-relaxed text-muted-foreground">图上开盘、最高、最低、收盘价均按数据源复权。成交量保留原单位，可能用股或手，跨来源比较时请留意。{!chartOnly && '买卖价与图上价格不一致时，隐藏对应标记。'}</p>
+    {!simulationFirst && <div ref={simulationRef} tabIndex={-1}>{simulation}</div>}
+    <p className="text-[11px] leading-relaxed text-muted-foreground">各档约 20、60、120、260 个交易日，以已取得的收盘日线为限。行情非实时。图上开盘、最高、最低、收盘价均按数据源复权。成交量保留原单位，可能用股或手，跨来源比较时请留意。{!chartOnly && '买卖价与图上价格不一致时，隐藏对应标记。'}</p>
     <p className="text-[10px] text-muted-foreground">图表使用 <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer" className="underline">TradingView Lightweight Charts™</a>，Copyright © 2025 TradingView, Inc.</p>
   </section>
 }

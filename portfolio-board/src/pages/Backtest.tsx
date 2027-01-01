@@ -1,19 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import {
+  ArrowDownToLine, ArrowUp, ArrowUpRight, Check, ChevronDown, ChevronLeft,
+  ChevronRight, CodeXml, FileJson, ListFilter, Loader2, Play, Plus, RotateCcw, Search, SlidersHorizontal, Trash2,
+} from 'lucide-react'
+import './Backtest.css'
 import { investmentMethodPreset } from '@/lib/investmentMethods'
 import { dataUrl } from '@/lib/dataSource'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import {
   Table,
   TableBody,
@@ -174,9 +169,6 @@ const toYmd = (iso: string) => Number(iso.replaceAll('-', ''))
 const fmtD = (d: number) => toIso(d)
 const fmtPct = (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%`
 
-/** 拼图块的强调色（按在组合中的位置循环） */
-const BLOCK_COLORS = ['#e11d48', '#2563eb', '#d97706', '#059669', '#7c3aed', '#0891b2']
-
 const resolveStrategy = (id: string) => STRATEGIES.find((s) => s.id === id)
 
 function defaultsOf(specs: { key: string; default: number }[]) {
@@ -268,90 +260,99 @@ const TOOLTIP_STYLE = {
   boxShadow: '0 8px 24px -12px rgb(16 24 40 / 0.25)',
 } as const
 
-/** 拼图块：一个策略实例卡片 */
-function BlockCard({
-  block,
-  color,
-  onChange,
-  onRemove,
-}: {
+// Keep an in-progress numeric string visible while the existing handlers enforce the same limits.
+function NumericInput({ value, onChange, ...props }: ComponentProps<typeof Input>) {
+  const [draft, setDraft] = useState<string | null>(null)
+  return <Input {...props} value={draft ?? value} onChange={event => {
+    setDraft(event.target.value)
+    onChange?.(event)
+  }} onBlur={() => setDraft(null)} />
+}
+
+function jumpTo(node: HTMLElement | null) {
+  if (!node) return
+  node.focus({ preventScroll: true })
+  node.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+}
+
+function Trades({ trades }: { trades: BacktestResult['trades'] }) {
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(0)
+  const start = useRef<HTMLHeadingElement>(null)
+  const term = query.trim().toLocaleLowerCase()
+  const list = useMemo(() => term
+    ? trades.filter(t => [t.code, t.name, t.reason].some(s => s?.toLocaleLowerCase().includes(term)))
+    : trades, [trades, term])
+  const total = Math.ceil(list.length / 30)
+  const at = Math.max(0, Math.min(page, total - 1))
+  const visible = list.slice(at * 30, (at + 1) * 30)
+  const goToPage = (idx: number) => {
+    setPage(idx)
+    jumpTo(start.current)
+  }
+  return <section className="bt-trades" aria-label="交易明细">
+    <div className="bt-trade-head">
+      <h3 tabIndex={-1} ref={start}>交易明细 <span>共 {trades.length} 笔，按出场时间倒序</span></h3>
+      {trades.length > 0 && <label><Search size={15} />
+        <input type="search" aria-label="搜索交易明细" value={query} placeholder="股票、代码或出场原因"
+          onChange={event => { setQuery(event.target.value); setPage(0) }}/>
+      </label>}
+    </div>
+    <div className="bt-page" aria-live="polite">
+      {list.length > 0
+        ? <span>显示 {at * 30 + 1}–{at * 30 + visible.length} / {list.length} 笔</span>
+        : <span>{trades.length === 0 ? '区间内没有已完成的交易。' : '没有匹配的交易。'}</span>}
+      {total > 1 && <nav aria-label="交易明细分页">
+        <button type="button" aria-label="交易上一页" disabled={!at} onClick={() => goToPage(at - 1)}><ChevronLeft /></button>
+        <select aria-label="交易页码" value={at} onChange={e => goToPage(Number(e.target.value))}>
+          {Array.from({ length: total }, (_, i) => <option key={i} value={i}>{i + 1} / {total}</option>)}
+        </select>
+        <button type="button" aria-label="交易下一页" disabled={at + 1 >= total} onClick={() => goToPage(at + 1)}><ChevronRight /></button>
+      </nav>}
+    </div>
+    {visible.length > 0 && <>
+      <div className="md:hidden"><TradeCards trades={visible} /></div>
+      <div className="hidden md:block"><TradeTable trades={visible} /></div>
+    </>}
+  </section>
+}
+
+function BlockCard({ block, onChange, onRemove }: {
   block: StrategyBlock
-  color: string
   onChange: (patch: Partial<StrategyBlock>) => void
   onRemove: () => void
 }) {
   const mod = resolveStrategy(block.strategyId)
   if (!mod) return null
   return (
-    <div
-      className={`relative rounded-xl border border-border/70 bg-secondary/40 p-3.5 pl-4 transition-opacity ${
-        block.enabled ? '' : 'opacity-55'
-      }`}
-    >
-      <span
-        className="absolute left-0 top-3 bottom-3 w-1 rounded-full"
-        style={{ background: color }}
-      />
-      <div className="flex items-center gap-2.5 flex-wrap">
-        <span className="font-medium text-sm">{mod.name}</span>
-        <span className="text-[11px] text-muted-foreground">{mod.id}</span>
-        <div className="ml-auto flex items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            权重
-            <Input
-              type="number"
-              min={0}
-              max={10}
-              step={0.5}
-              value={block.weight}
+    <section className="bt-block" aria-label={mod.name} data-enabled={block.enabled && block.weight > 0}>
+      <div className="bt-block-title">
+        <h3>{mod.name}</h3>
+        <div className="bt-block-tools">
+          <label>权重
+            <NumericInput type="number" min={0} max={10} step={0.5} value={block.weight}
               onChange={(e) => {
                 const v = Number(e.target.value)
                 if (Number.isFinite(v)) onChange({ weight: Math.min(10, Math.max(0, v)) })
-              }}
-              className="h-7 w-16 px-2 text-xs tnum"
-            />
+              }} />
           </label>
-          {/* 启用开关（原生按钮实现，避免新增依赖） */}
-          <button
-            type="button"
-            role="switch"
-            aria-checked={block.enabled}
-            aria-label={block.enabled ? '停用该策略块' : '启用该策略块'}
-            onClick={() => onChange({ enabled: !block.enabled })}
-            className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-              block.enabled ? 'bg-primary' : 'bg-muted'
-            }`}
-          >
-            <span
-              className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
-                block.enabled ? 'translate-x-[22px]' : 'translate-x-0.5'
-              }`}
-            />
+          <button type="button" role="switch" aria-checked={block.enabled}
+            aria-label={(block.enabled ? '停用' : '启用') + mod.name}
+            title={block.enabled ? '停用模块' : '启用模块'}
+            onClick={() => onChange({ enabled: !block.enabled })}>
+            <span />
           </button>
-          <button
-            type="button"
-            onClick={onRemove}
-            aria-label="移除该策略块"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/15 hover:text-destructive"
-          >
-            ✕
-          </button>
+          <button type="button" className="bt-remove" onClick={onRemove} aria-label={'移除' + mod.name}
+            title="移除模块"><Trash2 size={16} /></button>
         </div>
       </div>
-      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground line-clamp-2">
-        {mod.description}
-      </p>
+      <p>{mod.description}</p>
       {mod.params.length > 0 && (
-        <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div className="bt-fields bt-params">
           {mod.params.map((spec) => (
-            <label key={spec.key} className="space-y-1 block" title={spec.description}>
-              <span className="block text-[11px] text-muted-foreground">
-                {spec.label}
-                <span className="ml-1 opacity-70">
-                  {spec.min}~{spec.max}
-                </span>
-              </span>
-              <Input
+            <label key={spec.key} title={spec.description}>
+              <span>{spec.label} <small>{spec.min}–{spec.max}</small></span>
+              <NumericInput
                 type="number"
                 min={spec.min}
                 max={spec.max}
@@ -362,20 +363,27 @@ function BlockCard({
                   const v = Number(e.target.value)
                   if (Number.isNaN(v)) return
                   onChange({
-                    params: {
-                      ...block.params,
-                      [spec.key]: Math.min(spec.max, Math.max(spec.min, v)),
-                    },
+                    params: { ...block.params, [spec.key]: Math.min(spec.max, Math.max(spec.min, v)) },
                   })
                 }}
-                className="h-8 px-2 text-xs tnum"
               />
             </label>
           ))}
         </div>
       )}
-    </div>
+    </section>
   )
+}
+
+function downloadStack(stack: StackConfig) {
+  const anchor = document.createElement('a')
+  const url = URL.createObjectURL(new Blob([serializeStack(stack)], { type: 'application/json' }))
+  anchor.href = url
+  anchor.download = 'strategy-stack.json'
+  document.body.appendChild(anchor)
+  anchor.click()
+  anchor.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 export default function Backtest() {
@@ -427,6 +435,37 @@ export default function Backtest() {
   const [stress, setStress] = useState<{ mult: number; ret: number; sharpe: number }[] | null>(null)
   const resultRef = useRef<HTMLDivElement>(null)
 
+  const [etf, setEtf] = useState<RotationData | null>(null)
+  const [reload, setReload] = useState(0)
+  const [lastSetup, setLastSetup] = useState('')
+  const [adding, setAdding] = useState(false)
+  const [runId, setRunId] = useState(0)
+  const setupRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLDivElement>(null)
+  const picker = useRef<HTMLButtonElement>(null)
+  const codeFile = useRef<HTMLInputElement>(null)
+  const source = mode === 'single' ? md : etf
+  const name = mode === 'rotation' ? 'A 股 ETF' : market === 'US' ? '美股' : '港股'
+  const benchmark = mode === 'rotation' ? '沪深 300' : market === 'US' ? '标普 500' : '恒生指数'
+  const bounds = source && source.stocks.length && source.minDate <= source.maxDate
+    ? { min: toIso(source.minDate), max: toIso(source.maxDate) } : null
+  const dateError = startIso && endIso && startIso > endIso ? '开始日期不能晚于结束日期。'
+    : bounds && ((endIso && endIso < bounds.min) || (startIso && startIso > bounds.max))
+      ? '日期超出可用行情范围，请选择有效区间。' : ''
+  const unapplied = mode === 'single' && codeMode && codeText !== serializeStack(stack)
+  const configKey = JSON.stringify([
+    mode, mode === 'single' ? [market, stack, maxPositions, excludeSplits, costStress] : rot,
+    startIso, endIso, initialCash, costPct, takeProfit, stopLoss, maxHold,
+  ])
+  const edited = result && (lastSetup !== configKey || unapplied)
+  const selectYears = (years: number) => {
+    if (!bounds) return
+    const end = new Date(bounds.max + 'T00:00:00Z')
+    end.setUTCFullYear(end.getUTCFullYear() - years)
+    const start = end.toISOString().slice(0, 10)
+    setStartIso(!years || start < bounds.min ? bounds.min : start)
+    setEndIso(bounds.max)
+  }
   useEffect(() => {
     if (methodPreset.stack) {
       setStack(methodPreset.stack)
@@ -441,47 +480,33 @@ export default function Backtest() {
     maxPositions !== 10 || costPct !== .15 || stopLoss !== 0 || takeProfit !== 0 || maxHold !== 0 ||
     pool.length !== hygiene.totalStocks)
 
-  // 切换市场 → 懒加载该市场数据
+
+  // Only the currently selected universe may initialize the date inputs.
   useEffect(() => {
     let cancelled = false
-    setMd(null)
     setLoading(true)
     setLoadError(null)
     setResult(null)
     setStress(null)
-    loadMarket(market)
-      .then((d) => {
-        if (cancelled) return
-        setMd(d)
-        setStartIso(toIso(d.minDate))
-        setEndIso(toIso(d.maxDate))
-      })
+    setMd(null)
+    setEtf(null)
+    setStartIso('')
+    setEndIso('')
+    const pending: Promise<MarketData | RotationData> = mode === 'single' ? loadMarket(market) : loadEtf()
+    pending.then((d) => {
+      if (cancelled) return
+      if (!d.stocks.length || !Number.isFinite(d.minDate) || d.minDate > d.maxDate) {
+        throw new Error('缺少可用的历史行情，暂时无法运行。')
+      }
+      if ('bench' in d) setEtf(d)
+      else setMd(d)
+      setStartIso(toIso(d.minDate))
+      setEndIso(toIso(d.maxDate))
+    })
       .catch((e: Error) => !cancelled && setLoadError(e.message))
       .finally(() => !cancelled && setLoading(false))
-    return () => {
-      cancelled = true
-    }
-  }, [market])
-
-  // 切到轮动模式 → 预加载 ETF 池并把日期区间切到 ETF 数据的真实范围
-  // （ETF 池回溯至 2013，港美股池仅 2024 起；不切换会让样本外区间无法选择）
-  useEffect(() => {
-    if (mode !== 'rotation') return
-    let cancelled = false
-    setLoading(true)
-    setLoadError(null)
-    loadEtf()
-      .then((etf) => {
-        if (cancelled) return
-        setStartIso(toIso(etf.minDate))
-        setEndIso(toIso(etf.maxDate))
-      })
-      .catch((e: Error) => !cancelled && setLoadError(e.message))
-      .finally(() => !cancelled && setLoading(false))
-    return () => {
-      cancelled = true
-    }
-  }, [mode])
+    return () => { cancelled = true }
+  }, [market, mode, reload])
 
   const updateBlock = useCallback((idx: number, patch: Partial<StrategyBlock>) => {
     setStack((prev) => ({
@@ -506,27 +531,48 @@ export default function Backtest() {
 
   const activeCount = stack.blocks.filter((b) => b.enabled && b.weight > 0).length
 
-  // 进入代码模式：序列化当前组合；退出时不强制应用（避免丢失未应用的编辑由用户决定）
+
+  const disabled = !!(methodPreset.error || running || loading || !bounds || dateError || unapplied ||
+    (mode === 'single' && (!pool.length || !activeCount)))
   const enterCodeMode = () => {
     setCodeText(serializeStack(stack))
     setCodeErrors([])
     setCodeMsg(null)
     setCodeMode(true)
+    setAdding(false)
   }
   const applyCode = () => {
     const r = parseStack(codeText, resolveStrategy)
     if (r.ok) {
       setStack(r.stack)
+      setCodeText(serializeStack(r.stack))
       setCodeErrors([])
-      setCodeMsg('已应用：表单与组合已同步')
+      setCodeMsg('已应用，参数按允许范围显示。')
     } else {
       setCodeErrors(r.errors)
       setCodeMsg(null)
     }
   }
+  const readFile = async (file?: File) => {
+    if (!file) return
+    setCodeMsg(null)
+    if (file.size > 250000) { setCodeErrors(['组合文件请小于 250 KB。']); return }
+    try {
+      const draft = await file.text()
+      setCodeText(draft)
+      setCodeErrors([])
+      setCodeMsg('已载入文件，请核对并应用。')
+    } catch { setCodeErrors(['读取失败，请重新选择文件或粘贴 JSON。']) }
+  }
+  function showResult(res: BacktestResult) {
+    setResult(res)
+    setRunId(id => id + 1)
+    setLastSetup(configKey)
+    window.setTimeout(() => jumpTo(resultRef.current), 80)
+  }
 
   function handleRun() {
-    if (methodPreset.error) return
+    if (disabled) return
     if (mode === 'rotation') {
       handleRunRotation()
       return
@@ -570,8 +616,7 @@ export default function Backtest() {
           return res
         })
         .then((res) => {
-          setResult(res)
-          setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth' }), 80)
+          showResult(res)
         })
         .catch((e: Error) => setLoadError(`回测运行失败：${e.message}`))
         .finally(() => setRunning(false))
@@ -611,8 +656,7 @@ export default function Backtest() {
           return res
         })
         .then((res: RotationResult) => {
-          setResult(res)
-          setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth' }), 80)
+          showResult(res)
         })
         .catch((e: Error) => setLoadError(`轮动回测运行失败：${e.message}`))
         .finally(() => setRunning(false))
@@ -634,361 +678,266 @@ export default function Backtest() {
       ]
     : []
 
-  return (
-    <AppShell
-      title="策略回测实验室"
-      subtitle={
-        <>
-          像拼图一样组合多个策略模块 → 调参数（或用代码）→ 一键跑历史回测，全部在你的浏览器里完成
-          {mode === 'single' && md && (
-            <>
-              <span className="hidden sm:inline">｜</span>
-              <br className="sm:hidden" />
-              {market === 'US' ? '美股' : '港股'}池 {md.stocks.length} 只 · 数据更新于 {md.generatedAt}
-            </>
+  return <AppShell title="策略回测实验室">
+    <div className="bt-desk">
+      <div className="bt-mode">
+        <div role="group" aria-label="回测模式">
+          {(['single','rotation'] as const).map(key =>
+            <button key={key} type="button" aria-pressed={mode === key} disabled={running}
+              onClick={() => {
+                if (key === mode) return
+                setMode(key)
+                setResult(null)
+                setStress(null)
+              }}>
+              {key === 'single' ? '单标的组合' : '横截面 · ETF 轮动'}
+            </button>
           )}
-        </>
-      }
-    >
-      <div className="space-y-5 sm:space-y-6">
-        {methodPreset.error && <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">{methodPreset.error} <Link to="/methods" className="underline">返回方法库</Link>；<Link to="/backtest" className="underline">使用普通回测</Link>。</div>}
-        {methodPreset.method && !methodPreset.error && <div className="space-y-2 rounded-md border bg-muted/20 p-4 text-sm" data-testid="method-backtest-context"><p className="font-medium">{methodPreset.method.name} · {methodCustom ? '自定义配置' : '项目初始配置'}</p><p className="leading-6 text-muted-foreground">收盘突破、放量过滤、股票只做多、等权分仓、次一交易日开盘成交；未复现原系统的波动仓位、加仓和空头规则。多模块权重是信号票数，不是资金比例。</p><Link to={`/methods/${methodPreset.method.id}`} className="inline-block text-xs text-primary underline">查看来源与完整差异说明</Link></div>}
-        {/* ⓪ 模式切换：单标的组合 vs 横截面轮动 */}
-        <Card>
-          <CardContent className="py-3">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-sm font-medium">回测模式</span>
-              <div className="flex rounded-full border border-border/60 bg-card/60 p-0.5 text-xs">
-                {(['single', 'rotation'] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    disabled={running}
-                    onClick={() => {
-                      setMode(m)
-                      setResult(null)
-                      setStress(null)
-                    }}
-                    className={`rounded-full px-4 py-1.5 transition-colors ${
-                      mode === m ? 'bg-primary font-medium text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    {m === 'single' ? '单标的 · 策略拼图' : '横截面 · ETF 轮动'}
-                  </button>
-                ))}
-              </div>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
-                {mode === 'single'
-                  ? '每只标的独立出信号、等权分仓、最多持有 N 只——用于个股策略研究。'
-                  : '复现聚宽 81505「ETF 三因子轮动」：固定池打分、满仓单标的、挑战者 > 持仓 × 阈值才换仓。'}
-              </p>
-            </div>
-            {mode === 'rotation' && (
-              <div className="mt-3 grid grid-cols-2 md:grid-cols-4 gap-3 border-t border-border/60 pt-3">
-                <div className="space-y-1.5">
-                  <Label>Bias 周期</Label>
-                  <Input type="number" min={10} max={60} step={1} value={rot.biasN}
+        </div>
+        <p>{source
+          ? <>{name}池 {source.stocks.length} 只 <span>· 数据更新于 {source.generatedAt}</span></>
+          : loading ? '正在载入历史数据…' : '行情待载入'}</p>
+      </div>
+      <div className="bt-actions">
+        <nav aria-label="回测页导航">
+          <button type="button" aria-label={mode === 'single' ? '策略组合' : '轮动参数'} onClick={() => jumpTo(setupRef.current)}>
+            <SlidersHorizontal />{mode === 'single' ? <>策略<span>组合</span></> : <>轮动<span>参数</span></>}</button>
+          <button type="button" aria-label="运行条件" onClick={() => jumpTo(inputRef.current)}><span>运行</span>条件</button>
+          {result && <button type="button" onClick={() => jumpTo(resultRef.current)}>结果{edited && ' *'}</button>}
+        </nav>
+        {bounds && <span className="bt-run-range">{startIso || bounds.min} 至 {endIso || bounds.max}</span>}
+        <Button type="button" onClick={handleRun} disabled={disabled} className="bt-run">
+          {running || loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Play aria-hidden="true"/>}
+          {loading ? '数据加载中…' : running ? '回测运行中…'
+            : mode === 'rotation' ? '运行轮动回测' : `运行回测（${activeCount} 块）`}
+        </Button>
+      </div>
+      {methodPreset.error && <div role="alert" className="bt-warning">{methodPreset.error} <Link to="/methods">返回方法库</Link>　<Link to="/backtest">使用普通回测</Link></div>}
+      {methodPreset.method && !methodPreset.error &&
+        <div className="bt-method" data-testid="method-backtest-context">
+          <strong>{methodPreset.method.name} · {methodCustom ? '自定义配置' : '项目初始配置'}</strong>
+          <p>简化版采用收盘突破、放量过滤、股票只做多、等权分仓和次日开盘成交。原系统的波动仓位、加仓和空头规则未复现。</p>
+          <Link to={`/methods/${methodPreset.method.id}`}>查看来源与完整差异说明 <ArrowUpRight size={14}/></Link>
+        </div>}
+      {loadError && <div role="alert" className="bt-warning">{loadError} {!source && <button type="button" onClick={() => setReload(v => v + 1)}>重新加载</button>}</div>}
+      {mode === 'single' && hygiene.affectedCodes.length > 0 && (
+        <aside aria-label="历史价格断层提示" className="bt-warning">
+          <p><strong>{hygiene.affectedCodes.length} 只标的疑似存在未复权拆合股断层</strong> · {hygiene.affectedCodes.join('、')}</p>
+          <p>价格跳变可能扭曲收益或误触止损。默认保留原股票池，勾选后将整只排除。</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <label className="flex cursor-pointer items-center gap-2 font-medium">
+              <input type="checkbox" checked={excludeSplits} disabled={running}
+                onChange={event => {
+                  setExcludeSplits(event.target.checked)
+                  setResult(null)
+                  setStress(null)
+                }} />
+              回测时排除含未复权拆股断层的标的
+            </label>
+            <span aria-live="polite">实际参测 {pool.length} / {hygiene.totalStocks} 只</span>
+          </div>
+        </aside>
+      )}
+      {edited && <div role="status" className="bt-warning">
+        配置已修改。下方仍为上一次运行的结果，重新回测后更新。
+      </div>}
+      <fieldset disabled={running} className="bt-workspace">
+        <legend className="sr-only">回测设置</legend>
+        <div tabIndex={-1} ref={setupRef} className="bt-rules">
+          {mode === 'rotation' ? <>
+            <div className="bt-head"><h2>三因子轮动</h2><span>聚宽 81505 · 规则复现</span></div>
+            <p className="bt-note">对固定 ETF 池打分。候选得分高于持仓得分 × 阈值时换仓，单只满仓。</p>
+            <div className="bt-fields bt-rot">
+                <label>
+                  <span>乖离周期</span>
+                  <NumericInput type="number" min={10} max={60} step={1} value={rot.biasN}
                     onChange={(e) => setRot({ ...rot, biasN: Math.min(60, Math.max(10, Math.round(Number(e.target.value) || 25))) })} className="tnum" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>回归窗口（bias 动量）</Label>
-                  <Input type="number" min={10} max={50} step={5} value={rot.momN}
+                </label>
+                <label>
+                  <span>动量回归窗口</span>
+                  <NumericInput type="number" min={10} max={50} step={5} value={rot.momN}
                     onChange={(e) => setRot({ ...rot, momN: Math.min(50, Math.max(10, Math.round(Number(e.target.value) || 25))) })} className="tnum" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>Slope / 效率窗口</Label>
-                  <Input type="number" min={10} max={60} step={5} value={rot.slopeN}
+                </label>
+                <label>
+                  <span>斜率与效率窗口</span>
+                  <NumericInput type="number" min={10} max={60} step={5} value={rot.slopeN}
                     onChange={(e) => {
                       const v = Math.min(60, Math.max(10, Math.round(Number(e.target.value) || 25)))
                       setRot({ ...rot, slopeN: v, effN: v })
                     }} className="tnum" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>换仓阈值（乘法）</Label>
-                  <Input type="number" min={1} max={3} step={0.1} value={rot.threshold}
+                </label>
+                <label>
+                  <span>换仓阈值（倍）</span>
+                  <NumericInput type="number" min={1} max={3} step={0.1} value={rot.threshold}
                     onChange={(e) => setRot({ ...rot, threshold: Math.min(3, Math.max(1, Number(e.target.value) || 1.5)) })} className="tnum" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>权重 bias</Label>
-                  <Input type="number" min={0} max={1} step={0.05} value={rot.wBias}
+                </label>
+                <label>
+                  <span>乖离动量权重</span>
+                  <NumericInput type="number" min={0} max={1} step={0.05} value={rot.wBias}
                     onChange={(e) => setRot({ ...rot, wBias: Math.min(1, Math.max(0, Number(e.target.value) || 0)) })} className="tnum" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>权重 slope×R²</Label>
-                  <Input type="number" min={0} max={1} step={0.05} value={rot.wSlope}
+                </label>
+                <label>
+                  <span>斜率 × R² 权重</span>
+                  <NumericInput type="number" min={0} max={1} step={0.05} value={rot.wSlope}
                     onChange={(e) => setRot({ ...rot, wSlope: Math.min(1, Math.max(0, Number(e.target.value) || 0)) })} className="tnum" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label>权重 efficiency</Label>
-                  <Input type="number" min={0} max={1} step={0.05} value={rot.wEff}
+                </label>
+                <label>
+                  <span>效率权重</span>
+                  <NumericInput type="number" min={0} max={1} step={0.05} value={rot.wEff}
                     onChange={(e) => setRot({ ...rot, wEff: Math.min(1, Math.max(0, Number(e.target.value) || 0)) })} className="tnum" />
-                </div>
-                <div className="flex items-end pb-0.5">
-                  <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    原文默认 0.3 / 0.3 / 0.4，阈值 1.5。
-                  </p>
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-{/* ① 策略拼图 */}
-        {mode === 'single' && (
-        <Card>
-          <CardHeader className="pb-1">
-            <CardTitle className="flex items-center gap-2.5 text-base flex-wrap">
-              策略拼图
-              <Badge variant="outline" className="tnum">
-                {activeCount} 块生效
-              </Badge>
-              <Link
-                to="/learn"
-                className="text-xs font-normal text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
-              >
-                各策略的底层逻辑 →
-              </Link>
-              <div className="ml-auto flex rounded-full border border-border/60 bg-card/60 p-0.5 text-xs">
-                {(['visual', 'code'] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => (mode === 'code' ? enterCodeMode() : setCodeMode(false))}
-                    className={`rounded-full px-3 py-1 transition-colors ${
-                      (codeMode ? 'code' : 'visual') === mode
-                        ? 'bg-primary font-medium text-primary-foreground'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    {mode === 'visual' ? '可视化' : '代码'}
-                  </button>
-                ))}
-              </div>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {codeMode ? (
-              /* —— 代码模式：组合 JSON 直编 —— */
-              <div className="space-y-2.5">
-                <textarea
-                  value={codeText}
-                  onChange={(e) => {
-                    setCodeText(e.target.value)
-                    setCodeMsg(null)
-                  }}
-                  spellCheck={false}
-                  rows={18}
-                  className="code-editor w-full resize-y rounded-xl border border-border/70 bg-background/70 p-3.5 text-xs leading-relaxed outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20"
-                />
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <Button size="sm" onClick={applyCode}>
-                    应用代码
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      setCodeText(serializeStack(stack))
-                      setCodeErrors([])
-                      setCodeMsg('已还原为当前组合')
-                    }}
-                  >
-                    还原为当前组合
-                  </Button>
-                  {codeMsg && <span className="text-xs text-emerald-600">{codeMsg}</span>}
-                </div>
-                {codeErrors.length > 0 && (
-                  <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-xs text-rose-700 space-y-1">
-                    {codeErrors.map((e, i) => (
-                      <p key={i}>· {e}</p>
-                    ))}
-                  </div>
-                )}
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  字段说明：strategy=策略 id（{STRATEGIES.map((s) => s.id).join(' / ')}）；
-                  entryMode：all 全部同意 / any 任一同意 / vote 加权投票（配合 voteThresholdPct）；
-                  exitMode：any 任一块出信号即卖 / all 全部块出信号才卖；weight=投票权重；params 越界自动收敛到合法范围。
-                </p>
-              </div>
-            ) : (
-              /* —— 可视化模式：拼图块 —— */
-              <>
-                {/* 可添加的策略模块 */}
-                {availableToAdd.length > 0 && (
-                  <div>
-                    <p className="mb-2 text-xs text-muted-foreground">点击添加策略块：</p>
-                    <div className="flex flex-wrap gap-2">
-                      {availableToAdd.map((s) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => addBlock(s.id)}
-                          title={s.description}
-                          className="rounded-full border border-dashed border-border bg-secondary/30 px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-foreground"
-                        >
-                          ＋ {s.name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* 组合中的块 */}
-                <div className="space-y-2.5">
-                  {stack.blocks.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-                      组合为空——从上方添加至少一个策略块
-                    </p>
-                  )}
-                  {stack.blocks.map((b, i) => (
-                    <BlockCard
-                      key={`${b.strategyId}-${i}`}
-                      block={b}
-                      color={BLOCK_COLORS[i % BLOCK_COLORS.length]}
-                      onChange={(patch) => updateBlock(i, patch)}
-                      onRemove={() => removeBlock(i)}
-                    />
-                  ))}
-                </div>
-
-                {/* 组合逻辑 */}
-                <div className="rounded-xl border border-border/60 bg-secondary/30 p-3.5 space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="space-y-1.5">
-                      <Label>买入逻辑（多块如何表决）</Label>
-                      <Select
-                        value={stack.combo.entryMode}
-                        onValueChange={(v) =>
-                          setStack((prev) => ({
-                            ...prev,
-                            combo: { ...prev.combo, entryMode: v as EntryMode },
-                          }))
-                        }
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">全部同意才买（最严）</SelectItem>
-                          <SelectItem value="any">任一同意即买（最松）</SelectItem>
-                          <SelectItem value="vote">加权投票（按权重）</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    {stack.combo.entryMode === 'vote' && (
-                      <div className="space-y-1.5">
-                        <Label>
-                          投票阈值
-                          <span className="ml-1.5 tnum text-primary">{stack.combo.voteThresholdPct}%</span>
-                        </Label>
-                        <input
-                          type="range"
-                          min={1}
-                          max={100}
-                          step={1}
-                          value={stack.combo.voteThresholdPct}
-                          onChange={(e) =>
-                            setStack((prev) => ({
-                              ...prev,
-                              combo: { ...prev.combo, voteThresholdPct: Number(e.target.value) },
-                            }))
-                          }
-                          className="mt-2.5 w-full"
-                        />
-                      </div>
-                    )}
-                    <div className="space-y-1.5">
-                      <Label>卖出逻辑</Label>
-                      <Select
-                        value={stack.combo.exitMode}
-                        onValueChange={(v) =>
-                          setStack((prev) => ({
-                            ...prev,
-                            combo: { ...prev.combo, exitMode: v as ExitMode },
-                          }))
-                        }
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="any">任一块说出场就卖（风控优先）</SelectItem>
-                          <SelectItem value="all">全部块说出场才卖（拿得更久）</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                  <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    {stack.combo.entryMode === 'all' &&
-                      '所有启用的策略块在同一天都出买入信号，才会买入——信号更少但更稳。'}
-                    {stack.combo.entryMode === 'any' &&
-                      '任何一个启用的策略块出买入信号就买入——信号更多但更杂。'}
-                    {stack.combo.entryMode === 'vote' &&
-                      `按权重计票：同意买入的块权重之和 ÷ 启用块总权重 ≥ ${stack.combo.voteThresholdPct}% 才买入。给更信任的策略块加大权重。`}
-                    停用或权重为 0 的块不参与表决。
-                  </p>
-                </div>
-              </>
-            )}
-          </CardContent>
-        </Card>
-
-        )}
-
-        {/* ② 运行条件 */}
-        {mode === 'single' && hygiene.affectedCodes.length > 0 && (
-          <aside aria-label="历史价格断层提示" className="space-y-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950 tabular-nums dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
-            <p><strong>{hygiene.affectedCodes.length} 只标的疑似存在未复权拆合股断层</strong> · {hygiene.affectedCodes.join('、')}</p>
-            <p>价格跳变可能扭曲收益或误触止损。默认保留原股票池，勾选后将整只排除。</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              <label className="flex cursor-pointer items-center gap-2 font-medium">
-                <input type="checkbox" className="size-4 shrink-0 accent-amber-700" checked={excludeSplits} disabled={running}
-                  onChange={event => {
-                    setExcludeSplits(event.target.checked)
-                    setResult(null)
-                    setStress(null)
-                  }} />
-                回测时排除含未复权拆股断层的标的
-              </label>
-              <span aria-live="polite">实际参测 {pool.length} / {hygiene.totalStocks} 只</span>
+                </label>
             </div>
-          </aside>
-        )}
-        <Card>
-          <CardHeader className="pb-1">
-            <CardTitle className="text-base">运行条件</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="space-y-1.5">
-                <Label>市场</Label>
-                {mode === 'single' ? (
-                  <Select disabled={running} value={market} onValueChange={(v) => setMarket(v as MarketKey)}>
-                    <SelectTrigger className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="US">美股（标普500 基准）</SelectItem>
-                      <SelectItem value="HK">港股（恒生指数 基准）</SelectItem>
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <div className="rounded-lg border border-border/60 bg-secondary/30 px-3 py-2 text-xs text-muted-foreground">
-                    A股 ETF 池 · 4 只（基准沪深300）
-                  </div>
-                )}
+            <p className="bt-note">原文默认权重依次为 0.3、0.3、0.4，换仓阈值为 1.5 倍。</p>
+            {etf && <section className="bt-pool">
+              <h3>固定 ETF 池 <span>{etf.stocks.length} 只</span></h3>
+              <ul>{etf.stocks.map(stock => <li key={stock.code}><span>{stock.name}</span><small>{stock.code}</small></li>)}</ul>
+            </section>}
+          </> : <>
+            <div className="bt-head">
+              <h2>策略模块 <span>{activeCount} / {stack.blocks.length} 生效</span></h2>
+              <div className="bt-format" role="group" aria-label="设置方式">
+                <button type="button" aria-pressed={!codeMode} onClick={() => setCodeMode(false)}>
+                  <ListFilter/>可视化
+                </button>
+                <button type="button" aria-pressed={codeMode} onClick={() => { if (!codeMode) enterCodeMode() }}>
+                  <CodeXml/>代码
+                </button>
               </div>
-              <div className="space-y-1.5">
-                <Label>开始日期</Label>
-                <Input type="date" value={startIso} onChange={(e) => setStartIso(e.target.value)} />
+            </div>
+            <p className="bt-note">每只股票独立产生信号，入选后等权分仓。权重只决定投票分量。</p>
+            {codeMode ? (
+              <section className="bt-code" aria-label="编辑组合 JSON">
+                <div className="bt-inline-actions">
+                  <button type="button" onClick={() => codeFile.current?.click()}><FileJson /> 导入 JSON</button>
+                  <input type="file" aria-label="选择策略组合文件" accept=".json,application/json" ref={codeFile} hidden
+                    onChange={e => { void readFile(e.target.files?.[0]); e.target.value = '' }}/>
+                  <button type="button" onClick={() => downloadStack(stack)}><ArrowDownToLine/> 导出已应用组合</button>
+                </div>
+                <textarea value={codeText} aria-label="策略组合 JSON" rows={15}
+                  onChange={event => {
+                    setCodeText(event.target.value)
+                    setCodeMsg(null)
+                    setCodeErrors([])
+                  }} spellCheck={false} className="code-editor" />
+                <div className="bt-code-actions">
+                  <Button size="sm" onClick={applyCode}><Check/> 应用代码</Button>
+                  <Button size="sm" variant="outline" onClick={enterCodeMode}><RotateCcw/>还原为当前组合</Button>
+                </div>
+                {codeMsg && <p className="bt-note" role="status">{codeMsg}</p>}
+                {codeErrors.length > 0 && <div role="alert" className="bt-warning">
+                  {codeErrors.map((e,i) => <p key={i}>{e}</p>)}
+                </div>}
+                {unapplied && <p className="bt-note">有待应用的代码。切回可视化会放弃本次编辑。</p>}
+                <details className="bt-code-guide">
+                  <summary>JSON 字段说明</summary>
+                  <p>strategy 对应模块 ID。可用值有 {STRATEGIES.map(s => s.id).join('、')}。</p>
+                  <p>entryMode 支持 all、any、vote，分别对应全部同意、任一同意、按权重投票。voteThresholdPct 设置投票阈值。</p>
+                  <p>exitMode 支持 any 或 all。weight 为投票权重，params 超出范围会按边界值应用。JSON 只包含模块与表决规则，日期和资金等运行条件单独设置。</p>
+                </details>
+              </section>
+            ) : <>
+              <div className="bt-add">
+                <button type="button" aria-expanded={adding} ref={picker} disabled={!availableToAdd.length}
+                  onClick={() => setAdding(value => !value)} className="bt-add-btn">
+                  <Plus/> {availableToAdd.length ? '添加模块' : '模块已全部添加'} <ChevronDown/>
+                </button>
+                <Link to="/learn">策略说明 <ArrowUpRight/></Link>
               </div>
-              <div className="space-y-1.5">
-                <Label>结束日期</Label>
-                <Input type="date" value={endIso} onChange={(e) => setEndIso(e.target.value)} />
+              {adding && availableToAdd.length > 0 && <div className="bt-menu">
+                {availableToAdd.map(s =>
+                  <button type="button" key={s.id} title={s.description} onClick={() => {
+                    addBlock(s.id)
+                    setAdding(false)
+                    picker.current?.focus({preventScroll:true})
+                  }}>
+                    <span>{s.name}</span><Plus size={15}/>
+                  </button>)}
+              </div>}
+              <div className="bt-block-list">
+                {stack.blocks.length === 0 && <p className="bt-note">组合为空。添加一个模块后可运行回测。</p>}
+                {stack.blocks.map((b, i) => <BlockCard key={`${b.strategyId}-${i}`} block={b}
+                  onChange={patch => updateBlock(i, patch)}
+                  onRemove={() => removeBlock(i)}/>)}
               </div>
-              <div className="space-y-1.5">
-                <Label>初始资金</Label>
-                <Input
+              <section className="bt-vote">
+                <h3>组合表决</h3>
+                <div className="bt-fields">
+                  <label><span>买入规则</span>
+                    <select value={stack.combo.entryMode} onChange={event => {
+                      const entryMode = event.target.value as EntryMode
+                      setStack(prev => ({ ...prev, combo: { ...prev.combo, entryMode } }))
+                    }}>
+                      <option value="all">全部同意</option>
+                      <option value="any">任一同意</option>
+                      <option value="vote">加权投票</option>
+                    </select>
+                  </label>
+                  {stack.combo.entryMode === 'vote' && <label>
+                    <span>投票阈值 <b>{stack.combo.voteThresholdPct}%</b></span>
+                    <input type="range" min={1} max={100} step={1} value={stack.combo.voteThresholdPct}
+                      onChange={event => {
+                        const voteThresholdPct = Number(event.target.value)
+                        setStack(prev => ({ ...prev, combo: { ...prev.combo, voteThresholdPct } }))
+                      }}/>
+                  </label>}
+                  <label><span>卖出规则</span>
+                    <select value={stack.combo.exitMode} onChange={event => {
+                      const exitMode = event.target.value as ExitMode
+                      setStack(prev => ({ ...prev, combo: { ...prev.combo, exitMode } }))
+                    }}>
+                      <option value="any">任一发出卖出信号</option>
+                      <option value="all">全部发出卖出信号</option>
+                    </select>
+                  </label>
+                </div>
+                <p className="bt-note">
+                  {stack.combo.entryMode === 'all' && '同一天所有生效模块均发出买入信号才会入场。'}
+                  {stack.combo.entryMode === 'any' && '任一生效模块发出买入信号即入场。'}
+                  {stack.combo.entryMode === 'vote' && `买入权重占比达到 ${stack.combo.voteThresholdPct}% 时入场。`}
+                  停用或权重为 0 的模块不参与表决。
+                </p>
+              </section>
+            </>}
+            {activeCount === 0 && <p role="status" className="bt-warning">至少启用一个权重大于 0 的模块。</p>}
+          </>}
+        </div>
+        <div ref={inputRef} tabIndex={-1} className="bt-settings">
+          <div className="bt-head"><h2>运行条件</h2><span>基准 · {benchmark}</span></div>
+          <div className="bt-market">
+            {mode === 'single'
+              ? <div role="group" aria-label="回测市场" className="bt-format">
+                {(['US','HK'] as const).map(key => <button key={key} type="button" aria-pressed={market === key}
+                  onClick={() => setMarket(key)}>{key === 'US' ? '美股' : '港股'}</button>)}
+                </div>
+              : <strong>固定 A 股 ETF 池</strong>}
+            {source && <span>{mode === 'single' ? '实际参测 ' + pool.length + ' 只' : '仅持有 1 只'}</span>}
+          </div>
+          <div className="bt-period">
+            <h3>历史区间</h3>
+            <div>{[1,3,0].map(years =>
+              <button type="button" key={years} onClick={() => selectYears(years)} disabled={!bounds}
+                title={years ? '从最近可用交易日向前取数，最早为历史起点' : '恢复全部历史'}>
+                {years ? '近' + years + '年' : '全部'}
+              </button>)}
+            </div>
+          </div>
+          <div className="bt-fields bt-dates">
+            <label><span>开始日期</span>
+              <Input type="date" value={startIso} onChange={e => setStartIso(e.target.value)}
+                disabled={!bounds} min={bounds?.min} max={bounds?.max} aria-invalid={!!dateError} />
+            </label>
+            <label><span>结束日期</span>
+              <Input type="date" value={endIso} onChange={e => setEndIso(e.target.value)}
+                disabled={!bounds} min={bounds?.min} max={bounds?.max} aria-invalid={!!dateError}/>
+            </label>
+          </div>
+          {dateError && <p role="alert" className="bt-warning">{dateError}</p>}
+          {!dateError && bounds && <p className="bt-note">可用行情　{bounds.min} 至 {bounds.max}</p>}
+          <div className="bt-subhead"><h3>资金与成本</h3></div>
+          <div className="bt-fields">
+              <label>
+                <span>初始资金（原币）</span>
+                <NumericInput
                   type="number"
                   min={10000}
                   step={10000}
@@ -996,13 +945,28 @@ export default function Backtest() {
                   onChange={(e) => setInitialCash(Math.max(10000, Number(e.target.value) || 10000))}
                   className="tnum"
                 />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-              <div className="space-y-1.5">
-                <Label>最大持仓只数</Label>
-                {mode === 'single' ? (
-                  <Input
+              </label>
+              <label>
+                <span>单边成本 %</span>
+                <NumericInput
+                  type="number"
+                  min={0}
+                  max={2}
+                  step={0.05}
+                  value={costPct}
+                  onChange={(e) => setCostPct(Math.min(2, Math.max(0, Number(e.target.value) || 0)))}
+                  className="tnum"
+                />
+              </label>
+          </div>
+          {mode === 'single' && <label className="bt-stress-option">
+            <input type="checkbox" checked={costStress} onChange={event => setCostStress(event.target.checked)}/>
+            <span>成本压力测试 <small>1× / 2× / 3×</small></span>
+          </label>}
+          <div className="bt-subhead"><h3>持仓与退出</h3><span>风控参数为 0 时关闭</span></div>
+          <div className="bt-fields">
+            {mode === 'single' ? <label><span>最大持仓只数</span>
+                  <NumericInput
                     type="number"
                     min={1}
                     max={50}
@@ -1012,27 +976,10 @@ export default function Backtest() {
                     }
                     className="tnum"
                   />
-                ) : (
-                  <div className="rounded-lg border border-border/60 bg-secondary/30 px-3 py-2 text-xs text-muted-foreground tnum">
-                    1（轮动满仓单标的）
-                  </div>
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <Label>单边成本 %</Label>
-                <Input
-                  type="number"
-                  min={0}
-                  max={2}
-                  step={0.05}
-                  value={costPct}
-                  onChange={(e) => setCostPct(Math.min(2, Math.max(0, Number(e.target.value) || 0)))}
-                  className="tnum"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label>止损 %（0=关）</Label>
-                <Input
+            </label> : <div className="bt-fixed"><span>最大持仓只数</span><b>1 只 · 满仓</b></div>}
+              <label>
+                <span>止损 %</span>
+                <NumericInput
                   type="number"
                   min={0}
                   max={50}
@@ -1041,10 +988,10 @@ export default function Backtest() {
                   onChange={(e) => setStopLoss(Math.min(50, Math.max(0, Number(e.target.value) || 0)))}
                   className="tnum"
                 />
-              </div>
-              <div className="space-y-1.5">
-                <Label>止盈 %（0=关）</Label>
-                <Input
+              </label>
+              <label>
+                <span>止盈 %</span>
+                <NumericInput
                   type="number"
                   min={0}
                   max={200}
@@ -1053,10 +1000,10 @@ export default function Backtest() {
                   onChange={(e) => setTakeProfit(Math.min(200, Math.max(0, Number(e.target.value) || 0)))}
                   className="tnum"
                 />
-              </div>
-              <div className="space-y-1.5">
-                <Label>最大持有 K 线（0=关）</Label>
-                <Input
+              </label>
+              <label>
+                <span>最长持有（K 线）</span>
+                <NumericInput
                   type="number"
                   min={0}
                   max={500}
@@ -1065,105 +1012,40 @@ export default function Backtest() {
                   onChange={(e) => setMaxHold(Math.min(500, Math.max(0, Math.round(Number(e.target.value) || 0))))}
                   className="tnum"
                 />
-              </div>
-            </div>
-            <div className="flex items-center gap-3 flex-wrap pt-1">
-              <Button
-                onClick={handleRun}
-                disabled={
-                  !!methodPreset.error || running ||
-                  (mode === 'single' ? loading || !pool.length || activeCount === 0 : false)
-                }
-                className="min-w-32 shadow-sm"
-              >
-                {mode === 'rotation'
-                  ? running
-                    ? '轮动回测运行中…'
-                    : '运行轮动回测'
-                  : loading
-                    ? '数据加载中…'
-                    : running
-                      ? '回测运行中…'
-                      : `运行回测（${activeCount} 块）`}
-              </Button>
-              {mode === 'single' && (
-                <label className="flex items-center gap-2 text-sm text-muted-foreground cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={costStress}
-                    onChange={(e) => setCostStress(e.target.checked)}
-                    className="accent-[hsl(var(--primary))] w-4 h-4"
-                  />
-                  成本压力测试（同参数 1×/2×/3× 成本各跑一次）
-                </label>
-              )}
-              {result && (
-                <span className="text-xs text-muted-foreground tnum">
-                  本次用时 {result.elapsedMs}ms · 覆盖 {result.stockCount} 只股票
-                </span>
-              )}
-              {activeCount === 0 && (
-                <span className="text-xs text-amber-600">至少启用 1 个权重 &gt; 0 的策略块</span>
-              )}
-            </div>
-            {loadError && <p className="text-sm text-rose-600">{loadError}</p>}
-          </CardContent>
-        </Card>
-
-        {/* ③ 结果区 */}
-        {result && m && (
-          <div ref={resultRef} className="space-y-5 sm:space-y-6">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {metricCards.map((c) => (
-                <div
-                  key={c.label}
-                  className="rounded-xl border border-border bg-card p-3.5 sm:p-4 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_8px_24px_-16px_rgb(16_24_40/0.12)]"
-                >
-                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                    {c.label}
-                  </p>
-                  <p className="mt-1 text-xl sm:text-2xl font-semibold">{c.node}</p>
-                </div>
-              ))}
-            </div>
-
-            {stress && (
-              <div className="rounded-xl border border-border bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_8px_24px_-16px_rgb(16_24_40/0.12)]">
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                  成本压力 · 总收益 / 夏普 随成本倍数变化
-                </p>
-                <div className="mt-2 flex items-center gap-4 sm:gap-8 flex-wrap">
-                  {stress.map((s) => (
-                    <div key={s.mult} className="flex items-baseline gap-2">
-                      <span className="text-xs text-muted-foreground tnum">{s.mult}×</span>
-                      <span className="text-lg font-semibold tnum">
-                        <Pct v={s.ret} />
-                      </span>
-                      <span className="text-xs text-muted-foreground tnum">夏普 {s.sharpe}</span>
-                    </div>
-                  ))}
-                  <span className="text-xs text-muted-foreground">
-                    {stress[2].ret <= 0
-                      ? '成本翻倍即吞噬全部收益——策略对成本高度敏感，审慎对待'
-                      : stress[0].ret - stress[2].ret > stress[0].ret * 0.5
-                        ? '成本敏感度偏高，收益过半依赖低摩擦环境'
-                        : '成本敏感度可控'}
-                  </span>
-                </div>
-              </div>
-            )}
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 flex-wrap text-base">
-                  净值曲线（起点 = 1）
-                  <Badge variant="outline">{result.label ?? result.strategyId}</Badge>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-64 sm:h-80">
+              </label>
+          </div>
+          <p className="bt-note">收盘产生信号，下一交易日开盘执行。成本包括佣金和滑点。输入超出允许范围时按边界值应用。</p>
+          {source && <span className="bt-mobile-updated">行情更新于 {source.generatedAt}</span>}
+        </div>
+      </fieldset>
+      {result && m && (
+        <div ref={resultRef} className="bt-output" tabIndex={-1} aria-label="历史模拟结果">
+          <div className="bt-output-head">
+            <h2>{edited ? '上一次回测结果' : '回测结果'}</h2>
+            <span>{name} · {result.stockCount} 只 · {result.elapsedMs} ms</span>
+            <button type="button" onClick={() => jumpTo(setupRef.current)}><ArrowUp/>调整配置</button>
+          </div>
+          {edited && <p className="bt-warning">当前设置与本次结果不同，请重新运行回测。</p>}
+          <p className="bt-run-info">
+            {result.equity.length > 0
+              ? <>{fmtD(result.equity[0].d)} 至 {fmtD(result.equity[result.equity.length-1].d)} · </>
+              : '区间内没有可用行情。'}
+            初始资金 {result.options.initialCash.toLocaleString()} · 单边成本 {result.options.costPct}%
+          </p>
+          <div className="bt-metrics">
+            {metricCards.map(c => <div key={c.label}>
+              <p>{c.label}</p><p>{result.equity.length ? c.node : '—'}</p>
+            </div>)}
+          </div>
+          {result.equity.length > 0 && <>
+            <div className="bt-report-grid">
+              <section className="bt-chart">
+                <h3>净值曲线 <span>起点 = 1</span></h3>
+                <p className="bt-note">{result.label?.replace('拼图组合', '组合') ?? result.strategyId}</p>
+                {!result.equity.some(d => d.bench !== null) && <p className="bt-warning">{benchmark}数据缺失，图中仅显示策略净值。</p>}
+                <div className="bt-line">
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={result.equity} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+                    <LineChart syncId="bt-lines" data={result.equity} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(220 16% 90%)" opacity={0.8} />
                       <XAxis
                         dataKey="d"
@@ -1178,7 +1060,7 @@ export default function Backtest() {
                       />
                       <Tooltip
                         contentStyle={TOOLTIP_STYLE}
-                        labelStyle={{ color: 'hsl(213 31% 91%)' }}
+                        labelStyle={{ color: '#182532' }}
                         labelFormatter={(d) => fmtD(Number(d))}
                         formatter={(value: number | string, name: string) => [
                           typeof value === 'number' ? value.toFixed(3) : value,
@@ -1187,37 +1069,30 @@ export default function Backtest() {
                       />
                       <Legend />
                       <Line
-                        type="monotone"
+                        type="linear"
                         dataKey="v"
                         name="策略净值"
-                        stroke="#e11d48"
-                        dot={false}
+                        stroke="#096b75"
+                        dot={false} isAnimationActive={false}
                         strokeWidth={2}
                       />
                       <Line
-                        type="monotone"
+                        type="linear"
                         dataKey="bench"
-                        name="基准（指数）"
+                        name={benchmark} hide={!result.equity.some(d => d.bench !== null)}
                         stroke="#64748b"
-                        dot={false}
+                        dot={false} isAnimationActive={false}
                         strokeWidth={1.2}
                         strokeDasharray="4 3"
-                        connectNulls
+                        connectNulls={false}
                       />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base">回撤（%）</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-40 sm:h-48">
+                <h3 className="bt-dd-head">回撤（%）</h3>
+                <div className="bt-dd">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={result.drawdown} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+                    <AreaChart syncId="bt-lines" data={result.drawdown} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(220 16% 90%)" opacity={0.8} />
                       <XAxis
                         dataKey="d"
@@ -1231,77 +1106,54 @@ export default function Backtest() {
                       />
                       <Tooltip
                         contentStyle={TOOLTIP_STYLE}
-                        labelStyle={{ color: 'hsl(213 31% 91%)' }}
+                        labelStyle={{ color: '#182532' }}
                         labelFormatter={(d) => fmtD(Number(d))}
                         formatter={(value: number | string) => [
                           `${typeof value === 'number' ? value.toFixed(2) : value}%`,
                           '回撤',
                         ]}
                       />
-                      <Area type="monotone" dataKey="dd" stroke="#d97706" fill="#d9770622" strokeWidth={1.4} />
+                      <Area type="linear" isAnimationActive={false} dataKey="dd" stroke="#a46517" fill="#c7862326" strokeWidth={1.4} />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-base">
-                  交易明细
-                  <span className="ml-2 text-sm font-normal text-muted-foreground tnum">
-                    共 {result.trades.length} 笔
-                    {result.trades.length > 30 ? '，按出场时间显示最近 30 笔' : ''}
-                  </span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-0 sm:p-0">
-                <div className="md:hidden">
-                  <TradeCards trades={result.trades.slice(0, 30)} />
-                </div>
-                <div className="hidden md:block">
-                  <TradeTable trades={result.trades.slice(0, 30)} />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
-
-        {/* 首次使用引导 */}
-        {!result && !loading && (
-          <Card>
-            <CardContent className="py-8 text-center space-y-3">
-              <p className="text-gradient text-lg font-semibold">三步上手</p>
-              <div className="mx-auto grid max-w-2xl grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-                {[
-                  ['① 拼策略', '从上方点击添加策略块，可以只留一个，也可以多个组合'],
-                  ['② 调规则', '可视化拖数字，或切到「代码」模式直接改 JSON'],
-                  ['③ 跑回测', '点「运行回测」，看净值曲线有没有跑赢基准指数'],
-                ].map(([t, d]) => (
-                  <div key={t} className="rounded-xl border border-border/60 bg-secondary/30 p-3.5">
-                    <p className="text-sm font-medium">{t}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{d}</p>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        <div className="space-y-1 pb-6 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            {mode === 'single'
-              ? '口径说明：前复权日K；信号当日收盘产生、次日开盘成交（T+1）；等权分仓、允许零碎股；单边成本含佣金与滑点。'
-              : '口径说明：前复权日K；固定 4 只 A股 ETF 池横截面打分、满仓单标的；挑战者分数 > 持仓分数 × 阈值才换仓（原文 1.5）；信号当日收盘产生、次日开盘成交（T+1）；单边成本含佣金与滑点。'}
-          </p>
-          <p className="text-amber-600">
-            {mode === 'rotation'
-              ? 'ETF 池为原文标的（无幸存者偏差）；历史回测不代表未来收益，结果仅供研究，不构成投资建议。'
-              : md?.note ?? '股票池按当日成交额选取，回测存在幸存者偏差，结果偏乐观。'}
-            历史回测不代表未来收益，结果仅供研究，不构成投资建议。
-          </p>
+              </section>
+              <aside className="bt-report-side" aria-label="结果解读">
+                {stress && <section className="bt-stress">
+                  <h3>成本压力测试</h3>
+                  <table aria-label="不同单边成本下的历史表现">
+                    <thead><tr><th>单边成本</th><th>总收益率</th><th>夏普</th></tr></thead>
+                    <tbody>{stress.map(s => <tr key={s.mult}>
+                      <td>{s.mult}× <small>{Number((s.mult * result.options.costPct).toFixed(5))}%</small></td>
+                      <td><Pct v={s.ret}/></td><td>{s.sharpe.toFixed(2)}</td>
+                    </tr>)}</tbody>
+                  </table>
+                  <p className="bt-note">保持策略与样本不变，分别以三档单边成本重新计算。</p>
+                </section>}
+                <section className="bt-limits">
+                  <h3>模拟口径</h3>
+                  <p>以{benchmark}为参照，按前复权日线生成信号，次日开盘成交。收益已计入设定的交易成本。</p>
+                  <p>{mode === 'single'
+                    ? '等权分仓，允许零碎股。股票池按当期成交额筛选，回测可能高估历史表现。'
+                    : '固定 ETF 池，持有单一标的。回测未反映可选基金范围的变化。'}</p>
+                  <p>历史模拟不代表未来收益。</p>
+                  <Link to="/learn">查看指标释义 <ArrowUpRight size={14}/></Link>
+                </section>
+              </aside>
+            </div>
+            <Trades trades={result.trades} key={runId} />
+          </>}
         </div>
-      </div>
-    </AppShell>
-  )
+      )}
+      <footer className="bt-terms">
+        <h3>模型与数据限制</h3>
+        <p>{mode === 'single'
+          ? '前复权日线，信号当日收盘产生、次日开盘成交（T+1）。等权分仓，允许零碎股。单边成本包含佣金与滑点。'
+          : '前复权日线，固定 ETF 池横截面打分，单只满仓。候选得分高于持仓得分乘以换仓阈值才换仓，默认阈值 1.5。收盘产生信号，次日开盘成交（T+1）。单边成本包含佣金与滑点。'}</p>
+        <p>{mode === 'rotation' ? '沿用原文固定的 ETF 池，未模拟可选基金范围随时间变化。'
+          : md?.note ?? '按当期成交额筛选的股票池存在幸存者偏差，结果可能偏乐观。'}</p>
+        <p>历史模拟结果仅供研究，不构成投资建议。</p>
+      </footer>
+    </div>
+  </AppShell>
 }

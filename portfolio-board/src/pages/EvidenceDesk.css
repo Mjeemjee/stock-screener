@@ -1,0 +1,178 @@
+/* Shared by the forward ledger and its same-period evidence view. */
+.ev-desk { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; color: var(--ink) }
+.ev-desk .ev-paper { background: white; border: 1px solid var(--rule); border-radius: 8px; min-width: 0 }
+.ev-desk :is(h2,h3) { letter-spacing: 0 }
+.ev-desk h2 { font-size: 16px; line-height: 1.45; font-weight: 660 }
+.ev-desk :where(button,select,a,summary,label):focus-visible { outline-offset: 2px }
+.ev-desk :where(a,button,select) { transition: background-color .15s,color .15s }
+.ev-filters { padding-inline: 18px }
+.ev-market-note { padding: 6px 0 11px; font-size: 12px; color: var(--soft-ink); line-height: 1.6 }
+.ev-filter-grid { display: grid; grid-template-columns: auto auto minmax(0,1.28fr) minmax(0,1fr); align-items: center; gap: 12px 22px; padding-block: 16px }
+.ev-filter-grid label { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; font-size: 12px; color: var(--soft-ink) }
+.ev-filter-grid select { flex: 1; min-width: 0; width: 100%; max-width: 100%; padding-inline: 9px; height: 37px; background: white; border: 1px solid #cdd7dd; border-radius: 5px; font-size: 13px; color: var(--ink); text-overflow: ellipsis }
+.ev-filter-grid label:first-of-type select { min-width: 104px }
+.ev-market { display: flex; background: #f1f4f6; min-width: 110px; padding: 3px; border-radius: 6px }
+.ev-market button { flex: 1; min-width: 50px; min-height: 31px; border-radius: 4px; font-size: 13px; color: var(--soft-ink) }
+.ev-market button:hover { color: var(--marine); background: var(--mist) }
+.ev-market button[aria-pressed=true] { color: white; background: var(--marine); font-weight: 640 }
+.ev-actions, .ev-heading, .ev-summary-footer { display: flex; align-items: center; gap: 6px 20px; flex-wrap: wrap }
+.ev-actions { border-top: 1px solid var(--rule); padding-block: 7px }
+.ev-text, .ev-actions a, .ev-table a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; color: var(--marine); font-size: 13px; font-weight: 570; min-height: 30px }
+.ev-actions button:last-child { margin-left: auto; font-size: 12px; color: var(--soft-ink) }
+.ev-text:hover, .ev-actions a:hover, .ev-table a:hover { color: var(--marine); text-decoration: underline; text-underline-offset: 4px }
+.ev-text[aria-expanded=true] svg { transform: rotate(180deg) }
+.ev-heading, .ev-summary-footer { padding: 15px 18px; justify-content: space-between }
+.ev-heading p, .ev-summary-footer, .ev-ready { font-size: 12px; color: var(--soft-ink); line-height: 1.65 }
+.ev-heading p { margin-top: 3px }
+.ev-ready { display: flex; align-items: center; cursor: pointer; min-height: 30px; gap: 6px }
+.ev-ready span { font-size: 13px; color: var(--marine); font-weight: 620 }
+.ev-ready input { width: 15px; height: 15px; accent-color: var(--marine) }
+.ev-scroll { overflow-x: auto; overscroll-behavior-x: contain }
+.ev-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: right; white-space: nowrap; font-size: 13px }
+.ev-table :is(th,td) { border-top: 1px solid var(--rule); padding: 10px 14px; line-height: 1.45 }
+.ev-table th { font-weight: 500 }
+.ev-table th:first-child { padding-left: 18px; text-align: left; background: white; position: sticky; z-index: 1; left: 0 }
+.ev-table td:last-child { padding-right: 18px }
+.ev-table thead th, .ev-table thead th:first-child { background: #f6f8fa; color: var(--soft-ink); font-size: 12px; padding-block: 9px }
+.ev-table tbody tr:hover > *, .ev-table tbody tr:focus-within > * { background: #f2faf9 }
+.ev-table th a { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0; min-height: 36px; color: var(--ink); font-weight: 640 }
+.ev-table th a > span { display: inline-flex; align-items: center; gap: 4px }
+.ev-table th a svg { color: var(--marine) }
+.ev-table th small { display: block; color: var(--soft-ink); font-size: 11px; margin-top: 3px; font-weight: 400 }
+.ev-table th small time { margin-right: 8px }
+.ev-table th small span { font-family: Consolas, monospace }
+.ev-count { display: block; font-weight: 630 }
+.ev-count span { font-size: 12px; color: var(--soft-ink); font-weight: 450 }
+.ev-track { display: block; background: #e4ebee; height: 4px; width: 66px; margin: 5px 0 0 auto; border-radius: 2px; overflow: hidden }
+.ev-track i { display: block; height: 100%; background: #208987 }
+.ev-table .ev-pending { text-align: left; font-size: 12px; color: var(--soft-ink); padding-left: 24px }
+.ev-table .ev-gain { color: var(--up); font-weight: 620 }
+.ev-table .ev-loss { color: var(--down); font-weight: 620 }
+.ev-summary-footer { border-top: 1px solid var(--rule); padding-block: 9px }
+.ev-empty { font-size: 14px; padding: 26px 18px; color: var(--soft-ink) }
+.ev-empty button { margin: 12px 18px 0 0 }
+.ev-slice, .ev-periods { padding: 18px }
+.ev-note { color: var(--soft-ink); line-height: 1.7; font-size: 12px; padding: 0 2px }
+.ev-note summary { color: var(--marine); font-weight: 560; padding: 4px 0 }
+.ev-note p { margin-top: 5px }
+.ev-periods table { font-size: 13px }
+.ev-periods table tbody tr:hover { background: #f5fafb }
+@media (max-width: 1150px) {
+  .ev-filter-grid { gap: 10px 12px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  .ev-filter-grid label { flex-direction: column; align-items: stretch; gap: 5px }
+  .ev-filter-grid select { flex: none }
+  .ev-filter-grid > .ev-market { align-self: flex-end }
+}
+@media (max-width: 760px) {
+  .ev-desk { gap: 12px }
+  .ev-filters { padding-inline: 12px }
+  .ev-heading, .ev-summary-footer, .ev-slice, .ev-periods { padding: 12px }
+  .ev-filter-grid { padding-block: 12px; gap: 10px }
+  .ev-market button { min-width: 40px; min-height: 33px }
+  .ev-filter-grid select { height: 39px; padding-inline: 5px }
+  .ev-actions { gap: 2px 14px }
+  .ev-tracking .ev-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px 6px }
+  .ev-tracking .ev-actions :is(a,button) { white-space: nowrap; justify-content: flex-start }
+  .ev-actions button:last-child { margin-left: 0 }
+  .ev-actions a, .ev-actions button { font-size: 12px; min-height: 34px }
+  .ev-table :is(td,th) { padding: 10px 9px }
+  .ev-table th:first-child { padding-left: 12px; border-right: 1px solid var(--rule) }
+  .ev-table th small { font-size: 11px }
+  .ev-table th small time { display: block; margin: 0 }
+  .ev-table th a { min-height: 25px }
+  .ev-heading p { font-size: 12px }
+  .ev-summary-footer { padding-block: 8px }
+  .ev-summary-footer button { margin-left: auto }
+}
+
+.ev-actual { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px }
+.ev-comparison-state { display: flex; flex-direction: column; align-items: flex-start; gap: 3px }
+.ev-heading p.ev-upcoming { color: var(--ink); font-weight: 520 }
+.ev-verdict { color: var(--marine); font-size: 13px; font-weight: 600 }
+.ev-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule) }
+.ev-scores article { border: 0; border-radius: 0; padding: 16px 20px; min-width: 0 }
+.ev-scores article + article { border-left: 1px solid var(--rule); background: #f5faf9 }
+.ev-scores h4 { font-size: 14px; color: var(--ink) }
+.ev-scores article > div:first-of-type { margin: 8px 0; gap: 6px }
+.ev-scores .ev-composition { height: 5px; border-radius: 2px; overflow: hidden; display: flex; background: #e7ebee }
+.ev-composition i:first-child { background: var(--marine) }
+.ev-composition i:nth-child(2) { background: #d6dee3 }
+.ev-composition i:last-child { background: #be8937 }
+.ev-state { color: var(--soft-ink); font-size: 12px; margin: 6px 0 13px }
+.ev-scores dd { text-align: right; margin-left: auto; font-weight: 570 }
+.ev-scores dl > div { flex-wrap: nowrap }
+.ev-scores article > p:last-child { margin-top: 10px }
+.ev-period-check > button { margin: 8px 18px }
+.ev-period-check table { font-size: 13px }
+.ev-period-check table th, .ev-period-check table td { padding: 11px 18px; white-space: nowrap; font-size: 13px }
+.ev-period-check table th { border-top: 1px solid var(--rule); background: #f7f9fa; font-size: 12px; font-weight: 520 }
+.ev-period-check tr > :nth-last-child(-n+2) { text-align: right }
+.ev-period-check table tbody tr:hover { background: #eff7f6 }
+.ev-validation > section:not(.ev-actual) { padding-top: 16px; font-size: 14px }
+.ev-validation > section :is(h2,h3)[tabindex="-1"] { scroll-margin-top: 10px }
+.ev-validation > section h2[tabindex="-1"]:focus { outline: none }
+.ev-validation .ev-paper .ev-table th, .ev-validation .ev-paper th { position: relative }
+@media (min-width: 1151px) {
+  .ev-validation .ev-filter-grid { grid-template-columns: minmax(132px,.5fr) minmax(170px,.72fr) minmax(0,1.35fr) minmax(0,1.15fr) }
+  .ev-validation .ev-filter-grid label:first-of-type select { min-width: 72px }
+}
+@media (max-width: 760px) {
+  .ev-actual { gap: 12px }
+  .ev-scores article { padding: 12px }
+  .ev-scores article > div:first-of-type { margin: 6px 0 }
+  .ev-scores article > div:first-of-type span:first-child { font-size: 25px; line-height: 1.25 }
+  .ev-scores article > div:first-of-type span + span { font-size: 12px }
+  .ev-scores article > p:last-child { font-size: 11px; line-height: 1.6 }
+  .ev-scores h4 { font-size: 13px }
+  .ev-scores dt, .ev-scores dd { font-size: 12px; line-height: 1.5 }
+  .ev-scores dl > div { flex-wrap: wrap; gap: 3px }
+  .ev-scores .ev-state { font-size: 11px; margin-bottom: 8px }
+  .ev-verdict { font-size: 12px }
+  .ev-validation>.ev-actions { padding-inline: 4px }
+  .ev-period-check table th, .ev-period-check table td { padding: 10px 12px }
+  .ev-table .ev-pending { padding-left: 8px }
+}
+@media (max-width: 420px) {
+  .ev-scores article { padding-inline: 10px }
+  .ev-scores dl > div { display: block }
+  .ev-scores dd { text-align: left }
+  .ev-scores .ev-state { line-height: 1.6 }
+}
+
+/* The first two mobile tables reflow in place: no cloned data, no hidden columns. */
+@media (max-width: 670px) {
+  .ev-scroll, .ev-period-check [role=region] { position: relative }
+  .ev-table, .ev-period-check table { display: block; min-width: 0 }
+  .ev-table tbody, .ev-period-check tbody { display: block }
+  .ev-table thead, .ev-period-check thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .ev-table tbody tr, .ev-period-check tbody tr {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px 3px;
+    align-items: center; padding: 10px 12px; border-top: 1px solid var(--rule); border-bottom: 0
+  }
+  .ev-table tbody th:first-child { position: static; padding: 0; border: 0; grid-column: 1 / span 3 }
+  .ev-table tbody th a { font-size: 14px; min-height: 39px }
+  .ev-table th small time { display: inline; margin-right: 8px }
+  .ev-table th small { margin-top: 0 }
+  .ev-table tbody td, .ev-period-check tbody td { padding: 0; border: 0; font-size: 12px; line-height: 1.5 }
+  .ev-count::before { content: '完整 / 总数'; font-size: 11px; display: block; font-weight: 400; color: var(--soft-ink) }
+  .ev-table tbody td:nth-child(2) { padding: 0; grid-column: 4; align-self: center }
+  .ev-table .ev-track { max-width: 100% }
+  .ev-table tbody td.ev-pending { padding-left: 0; grid-column: 1/-1; white-space: normal; color: var(--soft-ink); line-height: 1.65 }
+  .ev-table tbody td:nth-child(3) { text-align: left }
+  .ev-table tbody td[data-label]::before, .ev-period-check tbody td[data-label]::before { content: attr(data-label); display: block; color: var(--soft-ink); font-size: 11px; font-weight: 400; line-height: 1.5 }
+  .ev-table tbody td:last-child { display: none }
+  .ev-period-check tbody td:first-child { grid-column: 1/-1; font-weight: 640; font-size: 13px }
+  .ev-period-check tbody td:nth-child(3) { white-space: normal }
+  .ev-ready { min-height: 34px }
+  .ev-heading { gap: 2px }
+}
+@media (max-width: 350px) {
+  .ev-table tbody tr, .ev-period-check tbody tr { padding-inline: 9px }
+  .ev-table tbody td, .ev-period-check tbody td { font-size: 11px }
+  .ev-table tbody td.ev-pending { font-size: 12px }
+  .ev-actions { gap: 1px 9px }
+  .ev-actions svg { display: none }
+  .ev-actions :is(a,button) { min-height: 36px }
+  .ev-scores h4 { font-size: 12px; text-wrap: balance }
+  .ev-tracking .ev-actions { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}

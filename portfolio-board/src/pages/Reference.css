@@ -1,0 +1,119 @@
+.guide-layout {
+  display: grid; grid-template-columns: minmax(235px, 280px) minmax(0,1fr);
+  align-items: start; gap: 20px; max-width: 1180px; margin: 4px auto; color: var(--ink);
+}
+.guide-layout > aside { position: sticky; top: calc(var(--mast-height) + 20px) }
+.guide-catalog, .guide-copy, .method-details {
+  background: white; border: 1px solid var(--rule); border-radius: 9px; min-width: 0;
+}
+.guide-catalog { display: flex; flex-direction: column; max-height: calc(100dvh - var(--mast-height) - 54px); padding: 16px 10px 12px }
+.guide-search { display: flex; gap: 7px; align-items: center; color: #647784; border-radius: 5px; border: 1px solid #d1dbe1; margin: 0 5px 5px; padding-inline: 11px 4px; flex-shrink: 0 }
+.guide-search:focus-within { border-color: var(--marine) }
+.guide-search input { min-width: 0; flex: 1; height: 36px; font-size: 13px; color: var(--ink); outline: none }
+.guide-search button { display: grid; place-items: center; height: 32px; width: 28px }
+.guide-entries { min-height: 0; overflow: auto; scrollbar-width: thin }
+.guide-entries h3 { margin: 19px 12px 8px; font-size: 12px; font-weight: 560; color: var(--soft-ink) }
+.guide-entries a, .guide-extra a, .guide-action a, .guide-index, .guide-next a {
+  display: flex; font-size: 14px; align-items: center; justify-content: space-between;
+  gap: 9px; padding: 9px 12px; border-radius: 5px; min-height: 39px;
+}
+.guide-entries svg { flex-shrink: 0; color: #889ca5 }
+.guide-entries a:hover, .guide-next a:hover { background: var(--paper) }
+.guide-entries a[aria-current] { color: var(--marine); background: var(--mist); font-weight: 620 }
+.guide-entries > p { margin: 18px; font-size: 14px; color: var(--soft-ink) }
+.guide-extra { border-top: 1px solid var(--rule); margin-top: 13px; padding-top: 7px }
+.guide-extra a { color: var(--marine); font-size: 13px }
+.guide-index { display: none }
+.guide-copy { padding: clamp(23px, 3vw, 48px); outline: none }
+.guide-copy header { display: flex; justify-content: space-between; color: var(--marine); font-weight: 600; font-size: 13px; align-items: center }
+.guide-copy header small { color: var(--soft-ink); font-size: 12px }
+.guide-copy h2 { font-size: 26px; line-height: 1.45; font-weight: 670; margin: 9px 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--rule) }
+.guide-copy h3 { font-size: 17px; line-height: 1.6; font-weight: 650; margin-top: 19px }
+.guide-copy :is(p,li) { font-size: 15px; line-height: 1.95; color: #3a505e; margin: 9px 0; overflow-wrap: anywhere }
+.guide-copy strong { font-weight: 640; color: var(--ink) }
+.guide-copy > p a, .guide-copy section a, .guide-copy li a, .guide-copy details a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px }
+.guide-copy ol { padding-left: 22px; list-style-type: decimal }
+.guide-copy ol li { padding-left: 5px }
+.guide-copy ol li::marker { color: var(--marine); font-weight: 620 }
+.guide-copy details { border-bottom: 1px solid var(--rule); padding: 9px 0 }
+.guide-copy summary { padding: 5px 0; font-size: 15px; font-weight: 570 }
+.guide-copy pre { background: var(--paper); padding: 12px; max-width: 100%; border-radius: 6px; overflow: auto; font-size: 13px; line-height: 1.9 }
+.guide-copy code { font: 13px/1.6 Consolas, monospace; overflow-wrap: anywhere }
+.guide-copy kbd { font: 13px 'Segoe UI',sans-serif; padding: 1px 6px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px }
+.guide-action { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.guide-action a { color: var(--marine); background: var(--mist); font-size: 13px; font-weight: 590 }
+.guide-action a:hover { background: #d8efee }
+.guide-next { display: flex; justify-content: space-between; margin-top: 30px; border-top: 1px solid var(--rule); padding-top: 14px; gap: 5px }
+.guide-next a { padding-inline: 6px; color: var(--marine); margin-right: auto }
+.guide-next a:has(>span:first-child) { text-align: right; margin-inline: auto 0 }
+.guide-next a small { display: block; font-size: 12px; color: var(--soft-ink); margin-bottom: 4px }
+.guide-next svg { flex-shrink: 0 }
+@media (max-width: 800px) {
+  .guide-layout { grid-template-columns: minmax(0,1fr); gap: 9px; margin: 0 }
+  .guide-layout > aside { display: none }
+  .guide-index { display: flex; justify-content: flex-start; padding-inline: 4px; min-height: 38px; color: var(--marine); font-weight: 590 }
+  .guide-index span { margin-left: auto; font-weight: 450; color: var(--soft-ink) }
+  .guide-mobile .guide-catalog { border: 0; max-height: 73dvh }
+  .guide-copy { padding: 20px }
+  .guide-copy h2 { font-size: 22px }
+  .guide-copy h3 { font-size: 16px }
+  .guide-copy :is(li,p) { font-size: 14px }
+  .guide-copy header small { display: none }
+  .guide-next a { font-size: 13px; padding-inline: 0 }
+  .guide-copy pre { font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere }
+}
+@media (max-width: 360px) {
+  .guide-copy { padding: 15px }
+}
+
+.method-page { max-width: 1430px; margin: auto }
+.method-top, .method-fields, .method-tabs, .method-top a, .method-row a { display: flex; align-items: center; gap: 8px }
+.method-top { justify-content: space-between; padding: 4px 0 18px }
+.method-top h2 { font-size: 18px; font-weight: 650 }
+.method-top h2 span { font-weight: 480; color: var(--soft-ink); font-size: 14px; margin-left: 6px }
+.method-top a, .method-row a { color: var(--marine); font-weight: 560; font-size: 13px }
+.method-browser { border: 1px solid var(--rule); background: white; border-radius: 9px; overflow: clip }
+.method-tabs { gap: clamp(12px,2vw,30px); border-bottom: 1px solid var(--rule); padding-inline: 22px }
+.method-tabs button { display: flex; gap: 7px; align-items: center; font-size: 14px; border-bottom: 2px solid transparent; min-height: 52px; color: var(--soft-ink) }
+.method-tabs button[aria-pressed=true] { color: var(--marine); font-weight: 640; border-color: var(--marine) }
+.method-tabs span { font-size: 12px; color: var(--soft-ink) }
+.method-fields { padding: 15px 20px; gap: 12px }
+.method-fields .guide-search { flex: 1; margin: 0 }
+.method-fields select, .method-reset { min-width: 115px; border: 1px solid #d1dbe1; border-radius: 5px; background: white; height: 38px; font-size: 13px; padding-inline: 11px }
+.method-reset { min-width: 0; font-size: 13px; color: var(--marine) }
+.method-reset:disabled { color: #77868d; background: var(--paper) }
+.method-mobile-tools { display: none }
+.method-rail, .method-row { display: grid; align-items: center; grid-template-columns: minmax(200px, 31%) minmax(0,1fr) 163px; gap: 25px; border-top: 1px solid var(--rule); padding: 16px 22px }
+.method-rail { color: var(--soft-ink); font-size: 12px; padding-block: 9px; background: var(--paper) }
+.method-row:hover, .method-row:focus-within { background: #f9fbfb }
+.method-row h3 a { display: inline; font-size: 15px; font-weight: 620; color: var(--ink); overflow-wrap: anywhere }
+.method-row h3 svg { display: inline; color: var(--marine) }
+.method-row header p, .method-tool small { display: block; font-size: 12px; color: var(--soft-ink); margin-top: 5px; line-height: 1.65 }
+.method-row a:hover, .method-reset:enabled:hover { color: var(--marine); text-decoration: underline; text-underline-offset: 3px }
+.method-brief { color: #425865; font-size: 13px; line-height: 1.75 }
+.method-brief summary { font-size: 12px; color: #586c77; margin-top: 4px; max-width: max-content }
+.method-brief details[open] p { margin-top: 7px; padding-left: 10px; border-left: 2px solid #c6d5da }
+.method-brief details a { margin-top: 5px; min-height: 26px }
+.method-tip { margin-top: 14px; font-size: 13px; line-height: 1.7; color: var(--soft-ink) }
+.method-details { padding: clamp(18px,3.5vw,42px) }
+.method-details h3 { font-size: 17px; font-weight: 620 }
+.method-details header { margin-top: 18px }
+.method-details > section + section { border-top: 1px solid var(--rule); padding-top: 20px }
+@media (max-width: 1040px) {
+  .method-rail, .method-row { gap: 15px; grid-template-columns: minmax(170px, 30%) minmax(0,1fr) 134px }
+}
+@media (max-width: 760px) {
+  .method-rail, .method-tabs { display: none }
+  .method-row { grid-template-columns: minmax(0,1fr); gap: 7px; padding: 16px }
+  .method-fields { gap: 8px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 13px }
+  .method-fields .guide-search { grid-column: 1/-1 }
+  .method-fields select { min-width: 0; padding-inline: 6px }
+  .method-mobile-tools { display: block }
+  .method-tool { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between }
+  .method-tool small { margin: 0 }
+  .method-tool a { min-height: 31px }
+  .method-brief summary { min-height: 28px; padding-top: 4px }
+  .method-top { padding-bottom: 12px }
+  .method-top h2 { font-size: 16px }
+  .method-details h2 { font-size: 21px }
+}

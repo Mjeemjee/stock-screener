@@ -6,7 +6,7 @@ import AppShell from '@/components/AppShell'
 import LabCountdown from '@/components/LabCountdown'
 import { labCountdown } from '@/lib/ops'
 import { missingHoldingsByBasket } from '@/lib/longResearch'
-import LabTabs from '@/components/LabTabs'
+import LabTabs, { useLabMarket, labLink } from '@/components/LabTabs'
 import ResearchProposal from '@/components/ResearchProposal'
 import ResearchReview from '@/components/ResearchReview'
 import ModelResearch, { modelConnection } from '@/components/ModelResearch'
@@ -149,7 +149,7 @@ function Detail({ program: p, data }: { program: ResearchProgram; data: Research
 export default function FactorResearch() {
   const { data, loading, error, retry } = useResearch()
   const [tab, setTab] = useState('experiments')
-  const [market, setMarket] = useState('ALL')
+  const [market, setMarket] = useLabMarket('ALL')
   const [status, setStatus] = useState('ALL')
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
@@ -166,7 +166,7 @@ export default function FactorResearch() {
     {error && <div role="alert" className="flex flex-wrap items-center gap-3 py-5 text-sm text-destructive">{error}<Button variant="outline" onClick={retry}><RefreshCw className="mr-2 h-4 w-4" />重试</Button></div>}
     {data && <div className="space-y-5 pt-4 tabular-nums">
       <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground"><span>{scanTimeInfo(data.generated_at).display}</span>
-        <Link className="underline" to="/lab/evolution">旧公式研究已留档 · 查看新的进化对照</Link><span>{modelConnection(data)}</span></div>
+        <Link className="underline" to={labLink('/lab/evolution', market)}>旧公式研究已留档 · 查看新的进化对照</Link><span>{modelConnection(data)}</span></div>
       <div className="flex flex-wrap gap-1 border-b" role="group" aria-label="因子研究视图">{[['experiments', '研究实验'], ['proposals', '研究提案'], ['universe', '数据与股票池'], ['features', '因子库']].map(([key, label]) => <button key={key} onClick={() => setTab(key)} aria-pressed={tab === key}
         className={`border-b-2 px-3 py-2 text-sm ${tab === key ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted-foreground'}`}>{label}</button>)}</div>
       {tab === 'experiments' && <>

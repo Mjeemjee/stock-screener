@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Download, RefreshCw } from 'lucide-react'
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import AppShell from '@/components/AppShell'
-import LabTabs from '@/components/LabTabs'
+import LabTabs, { useLabMarket, labLink } from '@/components/LabTabs'
 import { Button } from '@/components/ui/button'
 import { dataUrl } from '@/lib/dataSource'
 import { downloadJson } from '@/lib/research'
@@ -36,7 +36,7 @@ export default function LongHorizon() {
   const [data, setData] = useState<LongReport | null>(null)
   const [error, setError] = useState('')
   const [refresh, setRefresh] = useState(0)
-  const [market, setMarket] = useState('US')
+  const [market, setMarket] = useLabMarket('US')
   const [tab, setTab] = useState('forward')
   useEffect(() => {
     const abort = new AbortController()
@@ -75,7 +75,7 @@ export default function LongHorizon() {
           <p>{!data.policy.checkpoints.length ? '未设置固定检查点'
             : progress.nextCheckpoint === null ? '已走完固定检查点'
             : `距 ${progress.nextCheckpoint} 期检查点还差 ${progress.remaining} 期完整配对`}</p>
-          <Link to="/lab/ops" className="text-primary hover:underline">运维诊断 →</Link>
+          <Link to={labLink('/lab/ops', market)} className="text-primary hover:underline">运维诊断 →</Link>
         </div>
         {data.policy.checkpoints.length > 0 && <div role="progressbar" aria-label="完整配对检查点进度"
           aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress.progressPct)}

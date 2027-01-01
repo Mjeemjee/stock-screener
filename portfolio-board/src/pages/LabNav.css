@@ -1,0 +1,37 @@
+.research-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(16px, 2.3vw, 36px);
+  min-width: 0;
+  margin: -6px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.research-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--soft-ink);
+  min-height: 45px;
+  font-size: 14px;
+  font-weight: 520;
+  padding-inline: 2px;
+  position: relative;
+  transition: color .15s;
+}
+.research-tabs svg { flex-shrink: 0; width: 16px; height: 16px; stroke-width: 1.8; }
+.research-tabs a[aria-current] { color: var(--marine); font-weight: 650; }
+.research-tabs a[aria-current]::after {
+  position: absolute;
+  content: '';
+  inset: auto 0 -1px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 2px 2px 0 0;
+}
+.research-tabs a:hover { color: var(--marine); }
+.research-tabs a:focus-visible { outline: 2px solid var(--marine); outline-offset: -1px; }
+@media (max-width: 680px) {
+  .research-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin-bottom: 12px; }
+  .research-tabs a { justify-content: center; padding-inline: 0; font-size: clamp(12px,3.4vw,14px); }
+  .research-tabs svg { display: none; }
+}

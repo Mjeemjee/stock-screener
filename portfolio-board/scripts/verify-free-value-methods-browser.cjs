@@ -18,8 +18,8 @@ async function main() {
   try {
     await go('/methods')
     await page.getByRole('textbox', { name: '搜索人物或投资方法' }).waitFor()
-    await check('six methods, no historical-price preload', async () => {
-      assert.equal(await page.getByTestId('method-card').count(), 6)
+    await check('eight methods, no historical-price preload', async () => {
+      assert.equal(await page.getByTestId('method-card').count(), 8)
       assert.ok(!requests.some(url => /data\/history\//.test(url)))
       await noOverflow()
       await page.screenshot({ path: path.join(reports, 'methods-desktop-20261017.png'), fullPage: true })
@@ -27,10 +27,10 @@ async function main() {
     await check('search and capability conjunction, then clear', async () => {
       await page.getByRole('textbox', { name: '搜索人物或投资方法' }).fill('巴菲特')
       assert.equal(await page.getByTestId('method-card').count(), 1)
-      await page.getByLabel('工具能力').selectOption('backtest')
+      await page.getByRole('button', { name: /可回测简化版/ }).click()
       await page.getByText('没有符合当前条件的方法，请调整或清除筛选。').waitFor()
       await page.getByRole('button', { name: '清除筛选' }).click()
-      assert.equal(await page.getByTestId('method-card').count(), 6)
+      assert.equal(await page.getByTestId('method-card').count(), 8)
     })
     for (const width of [390, 320]) {
       await check(`method directory responsive at ${width}`, async () => {
@@ -50,6 +50,18 @@ async function main() {
         await page.getByText('暂无绑定的选股策略，不借用其他策略名单。').waitFor()
       })
     }
+    for (const id of ['low_vol_quality_trend', 'value_dividend_us']) {
+      await check('observation method opens only its own scan: ' + id, async () => {
+        await go('/methods/' + id)
+        const detail = page.getByTestId('method-detail')
+        await detail.waitFor()
+        const scan = detail.getByRole('link', { name: '查看此策略的最新扫描', exact: true })
+        assert.equal(await scan.getAttribute('href'), '#/?strategy=' + id)
+        assert.equal(await detail.getByRole('link', { name: '回测简化版', exact: true }).count(), 0)
+        await noOverflow()
+      })
+    }
+    await go('/methods/turtle-breakout-adapted')
     await check('method preset opens a single executable module and runs', async () => {
       await page.getByRole('link', { name: '回测简化版', exact: true }).click()
       await page.getByTestId('method-backtest-context').waitFor()
@@ -79,7 +91,7 @@ async function main() {
     const value = feed.strategies.find(s => s.meta.id === 'value_dividend_hk')
     await check('actual free HK results and CSV use their declared market-cap basis', async () => {
       assert.ok(value && value.hits.length > 0)
-      await page.getByRole('tab', { name: /低估值高股息/ }).click()
+      await page.getByRole('tab', { name: /低估值高股息.*港股/ }).click()
       assert.equal(await page.locator('tbody tr:visible').count(), value.hits.length)
       assert.ok(value.hits.every(h => h.code.startsWith('HK.') && h.market_cap_basis === 'hk_listed'))
       const downloadReady = page.waitForEvent('download')
@@ -104,7 +116,7 @@ async function main() {
       Object.assign(strategy.meta, { hit_count: 0, displayed_count: 0, execution_status: 'unavailable', data_note: '财务数据源暂不可用，稍后重试。' })
       await page.route('**/data/screener_results.json', route => route.fulfill({ json: failed }))
       await page.reload()
-      await page.getByRole('tab', { name: /低估值高股息/ }).click()
+      await page.getByLabel('切换选股策略').selectOption('value_dividend_hk')
       await page.getByText('财务数据源暂不可用，稍后重试。', { exact: true }).waitFor()
       assert.equal(await page.getByText('本期策略没有命中标的。', { exact: true }).count(), 0)
       await page.unroute('**/data/screener_results.json')

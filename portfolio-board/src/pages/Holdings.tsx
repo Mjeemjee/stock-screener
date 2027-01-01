@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { LockKeyhole, ArrowRight } from 'lucide-react'
+import { usingExternalData } from '@/lib/dataSource'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import AppShell from '@/components/AppShell'
@@ -26,6 +29,31 @@ function PnlText({ value, suffix = '' }: { value: number; suffix?: string }) {
 }
 
 export default function Holdings() {
+  const local = /^(?:localhost|127\.0\.0\.1|\[::1\]|(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)[\d.]+)$/.test(window.location.hostname)
+  const [readLocal, setReadLocal] = useState(false)
+  if (usingExternalData() || (local && readLocal)) {
+    return <ConnectedHoldings />
+  }
+  return <AppShell title="我的持仓">
+    <section className="mx-auto mt-5 max-w-2xl rounded-lg border bg-white px-6 py-8 sm:mt-12 sm:p-10">
+      <LockKeyhole aria-hidden="true" className="mb-5 text-primary" size={30} />
+      <h2 className="text-xl font-semibold">持仓仅在本机显示</h2>
+      <p className="mt-3 text-sm leading-7 text-muted-foreground">公开站只提供市场扫描和研究记录。你的账户余额、持股数量和盈亏不会随网站发布。</p>
+      <div className="mt-6 border-y py-5 text-sm leading-6">
+        <p className="font-semibold">在自己的设备上查看</p>
+        <p className="mt-2 text-muted-foreground">在装有富途 OpenD 的电脑上更新本机数据，再打开本机选股台。已配置私人数据源的设备会读取该来源。</p>
+        <Link to="/guide?chapter=private" className="mt-3 inline-flex items-center gap-1 text-primary hover:underline">查看数据源说明 <ArrowRight size={15}/></Link>
+      </div>
+      <div className="mt-6 flex flex-wrap gap-3">
+        {local && <Button onClick={() => setReadLocal(true)}>读取本机持仓</Button>}
+        <Button asChild variant={local ? 'outline' : 'default'}><Link to="/watchlist">查看自选</Link></Button>
+        <Button asChild variant="outline"><Link to="/">返回选股首页</Link></Button>
+      </div>
+    </section>
+  </AppShell>
+}
+
+function ConnectedHoldings() {
   const { loading, error, positions, rows, retry } = usePortfolio()
 
   if (loading || error || !positions)

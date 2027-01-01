@@ -94,7 +94,7 @@ async function main() {
       prospective: true, scheduled_entry_date: entry, scheduled_exit_date: exit, entry_date: entry, exit_date: exit,
       original_rank_known: true, baskets: { selected: basket(value), original: basket(1) }, benchmark_pct: 2, ...extras })
     const fixture = { ...payload, generated_at: '2026-11-20T22:00:00Z', evaluations: [row('missing', 20261102, 20261109, null), row('overlap', 20261103, 20261110, 50), row('next', 20261109, 20261116, -2)], summary: [] }
-    fixture.archives = fixture.evaluations.map((r, i) => ({ id: r.snapshot_id, strategy_version: 'fixture', provenance: 'prospective', frozen_at: `2026-10-${20 + i}T20:00:00Z`, candidate_count: 10, complete_candidates: true }))
+    fixture.archives = fixture.evaluations.map((r, i) => ({ id: r.snapshot_id, strategy_version: 'fixture', provenance: 'prospective', generated_at: `2026-10-${20 + i}T20:00:00Z`, frozen_at: `2026-10-${20 + i}T20:00:00Z`, candidate_count: 10, complete_candidates: true }))
     await check('missing scheduled window is preserved and cannot be replaced with the later winning overlap', async () => {
       await fixtureRoute(fixture)
       await page.getByTestId('actual-evidence').waitFor()
@@ -143,8 +143,9 @@ async function main() {
       await page.getByRole('link', { name: '查看股票与逐期跟踪' }).click()
       await page.getByRole('combobox', { name: '追踪持有期' }).waitFor()
       await openValidation()
+      const market = await page.locator('#validation-market').inputValue()
       await page.getByRole('link', { name: '查看因子研究的验收条件', exact: true }).click()
-      assert.match(page.url(), /#\/lab\/research$/)
+      assert.equal(new URL(page.url()).hash, '#/lab/research?market=' + market)
       await page.getByRole('navigation', { name: '实验室分类' }).waitFor()
     })
     assert.deepEqual(errors, [])

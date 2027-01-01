@@ -300,6 +300,21 @@ export function validateSnapshot(value) {
   return value
 }
 
+// Amounts in the comparison are taken from each case, never from a paper ledger.
+export function caseMeasures(card) {
+  const read = (cost, key) => {
+    const value = card.results.find(result => result.cost === cost)?.[key]
+    return card.status !== 'unknown' && Number.isFinite(value) ? value : null
+  }
+  const base = read('base', 'net_hkd')
+  const pressure = read('pressure', 'net_hkd')
+  return {
+    base, pressure,
+    difference: base === null || pressure === null ? null : (Math.round(pressure * 100) - Math.round(base * 100)) / 100,
+    drawdown: read('pressure', 'risk_pct'), annualized: read('pressure', 'cagr_pct')
+  }
+}
+
 if (typeof document !== 'undefined') {
   const find = id => document.getElementById(id)
   const element = (tag, value, className) => {
@@ -344,7 +359,7 @@ if (typeof document !== 'undefined') {
     } catch { /* The desk also works when browser storage is unavailable. */ }
   }
   const strategyGroups = [
-    ['paper', '纸面跟踪', '按实际日期记录的模拟账户'],
+    ['paper', '纸面记录', '按实际日期记录的模拟账户'],
     ['review', '历史复核', '已有历史结果，仍需核对资金、费用或后续表现'],
     ['unknown', '待补数据', '关键行情、资金或成交条件尚待核实'],
     ['closed', '已筛退', '固定规则未通过原有筛选条件']
@@ -384,15 +399,10 @@ if (typeof document !== 'undefined') {
     }
     renderNextCapture(snapshot.current_work?.capture_windows ?? [], now)
     const state = freshness(snapshot.updated_at, snapshot.activity.fresh_for_minutes)
-    const active = !failed && state === 'fresh' && snapshot.activity.active_at_snapshot
-    document.body.classList.toggle('is-active', active)
     if (failed) return
-    find('notice').classList.toggle('fresh', state === 'fresh')
-    find('notice').textContent = state === 'fresh'
-      ? '最新同步快照'
-      : state === 'stale' ? '快照超过 15 分钟 · 显示上次同步的结论'
-        : '同步时间暂无法确认 · 显示已保存的结论'
-    find('activity-tag').textContent = active ? '同步时进行中' : state === 'fresh' ? '阶段快照' : '上次同步阶段'
+    const notice = state === 'unknown' ? '封存时间待核对' : '历史研究已封存，不参与当前选股'
+    if (find('notice').textContent !== notice) find('notice').textContent = notice
+    find('activity-tag').textContent = '已封存'
   }
   function renderNextCapture(windows, now) {
     const strip = find('next-capture')
@@ -718,11 +728,19 @@ if (typeof document !== 'undefined') {
     }
   }
 
+  const stageOf = row => ['训练', '验证', '已见后段'].find(stage => row.split.includes(stage)) ?? row.split
+  function syncFactorDisclosure() {
+    const list = find('factor-list')
+    const allOpen = !list.querySelector('details:not([open])')
+    const button = find('factor-expand')
+    button.hidden = !list.querySelector('details')
+    button.textContent = allOpen ? '收起全部明细' : '展开全部明细'
+  }
   function renderFactors(data) {
     const research = data.factor_research
     find('factor-section').hidden = !research
     if (!research) return
-    find('factor-summary').textContent = research.note
+    find('factor-summary').textContent = research.note + ' 1万至3万港币账户净利与回撤均待验证。'
     const counts = new Map()
     for (const factor of research.items) counts.set(factor.status, (counts.get(factor.status) ?? 0) + 1)
     const overview = find('factor-overview')
@@ -748,10 +766,16 @@ if (typeof document !== 'undefined') {
     const list = find('factor-list')
     const open = new Set([...list.querySelectorAll('details[open]')].map(node => node.dataset.factor))
     const term = find('factor-search').value.toLowerCase().trim()
+    const stage = find('factor-stage').value
+    const matchesStage = row => stage === 'all' || stageOf(row) === stage
+    // One zero-centred scale across the whole batch, stable under filtering.
+    const allValues = research.items.flatMap(factor => factor.diagnostics.map(row => Math.abs(row.rank_ic)))
+    const extent = Math.max(.01, Math.ceil(Math.max(0, ...allValues) * 100) / 100)
     const items = research.items.filter(factor => (factorStatus === 'all' || factor.status === factorStatus) &&
+      (stage === 'all' || factor.diagnostics.some(matchesStage)) &&
       [factor.name, factor.conclusion, factor.formula, factor.status_label, factorGroups[factor.status] ?? ''].some(text => text.toLowerCase().includes(term)))
-    find('factor-count').textContent = `${factorGroups[factorStatus] ?? '全部因子'} · 显示 ${items.length} / ${research.items.length} 项`
-    find('factor-reset').hidden = factorStatus === 'all' && !term
+    find('factor-count').textContent = `${factorGroups[factorStatus] ?? '全部因子'} · ${items.length} / ${research.items.length} 项 · RankIC 刻度 ±${extent.toFixed(2)}`
+    find('factor-reset').hidden = factorStatus === 'all' && !term && stage === 'all'
     list.replaceChildren()
     if (!items.length) list.append(element('p', '没有匹配的因子。试试其他标的、指标或结论。', 'empty-state'))
     for (const factor of items) {
@@ -759,10 +783,23 @@ if (typeof document !== 'undefined') {
       article.dataset.factor = factor.id
       article.open = open.has(factor.id)
       const summary = element('summary')
-      const head = element('div', undefined, 'study-head')
-      head.append(element('h3', factor.name), element('span', factor.status_label, `badge ${factor.status === 'rejected' ? 'closed' : 'review'}`))
-      summary.append(head, element('p', factor.conclusion, 'factor-conclusion'),
-        element('span', '1万至3万港币账户净利与回撤均待验证', 'factor-account-note'), element('span', '检验明细', 'factor-detail-label'))
+      const head = element('div', undefined, 'factor-name')
+      head.append(element('h3', factor.name), element('span', factor.status_label, factor.status))
+      const marks = element('div', undefined, 'factor-marks')
+      for (const diagnostic of factor.diagnostics.filter(matchesStage)) {
+        const line = element('div', undefined, 'factor-mark')
+        const track = element('span', undefined, 'ic-axis')
+        track.setAttribute('aria-hidden', 'true')
+        const bar = element('i', undefined, diagnostic.rank_ic < 0 ? 'ic-left' : 'ic-right')
+        bar.style.width = Math.min(50, Math.abs(diagnostic.rank_ic) * 50 / extent) + '%'
+        track.append(bar)
+        const key = element('span', diagnostic.horizon + '日 ' + stageOf(diagnostic))
+        key.append(element('span', ' RankIC ', 'sr-only'))
+        line.append(key, track, element('span', (diagnostic.rank_ic > 0 ? '+' : '') + diagnostic.rank_ic.toFixed(5)))
+        line.title = diagnostic.split + ' · ' + diagnostic.period
+        marks.append(line)
+      }
+      summary.append(head, marks, element('p', factor.conclusion, 'factor-conclusion'), element('span', '明细', 'factor-detail-label'))
       article.append(summary, element('code', factor.formula, 'factor-formula'))
       const diagnostics = element('div', undefined, 'diagnostics')
       for (const row of factor.diagnostics) {
@@ -778,6 +815,7 @@ if (typeof document !== 'undefined') {
       article.append(diagnostics, element('p', factor.limitation, 'caption'), element('p', factor.next, 'next'))
       list.append(article)
     }
+    syncFactorDisclosure()
   }
   function renderEvidenceUpdates(data) {
     const updates = data.evidence_updates
@@ -920,6 +958,130 @@ if (typeof document !== 'undefined') {
       find('tip-continuation-rows').append(tr)
     }
   }
+  const principal = card => 'HK$' + card.capital_hkd.toLocaleString('zh-HK')
+  const periodKey = card => card.period.match(/\d{4}-\d{2}-\d{2}/g)?.join('/') ?? card.period
+  const originalTip = card => card.id === 'us-tip-history-A' && snapshot.tip_continuation?.status === 'accepted_rejected_B'
+  const caseLabel = card => {
+    if (originalTip(card)) return 'A 段已验收，B 段未通过'
+    if (card.id === 'us-sgov-carry' && snapshot.sgov_paper?.activated) {
+      return snapshot.sgov_paper.valuation_current === false ? '纸面估值待补' : '已有纸面记录'
+    }
+    return card.status_label
+  }
+  let comparePeerId = null
+  const comparison = find('compare-dialog')
+  const peerSelect = find('compare-peer')
+  function renderComparison() {
+    const left = snapshot.cards.find(card => card.id === selectedStrategy)
+    const right = snapshot.cards.find(card => card.id === peerSelect.value)
+    if (!left || !right || left === right) { comparison.close(); return }
+    comparePeerId = right.id
+    const mismatch = []
+    if (left.capital_hkd !== right.capital_hkd) mismatch.push('本金')
+    if (periodKey(left) !== periodKey(right)) mismatch.push('期间')
+    find('compare-limit').textContent = mismatch.length
+      ? '两个案例的' + mismatch.join('和') + '不同。净额仅供核对，不能据此排名或相加。'
+      : '本金与期间一致。交易规则、成交假设和费用仍须分别核对。'
+    find('compare-limit').classList.toggle('mismatch', mismatch.length > 0)
+    const table = element('table', undefined, 'compare-table')
+    const headers = table.createTHead().insertRow()
+    for (const name of ['历史口径', left.name, right.name]) {
+      const header = element('th', name)
+      header.scope = 'col'
+      headers.append(header)
+    }
+    const body = table.createTBody()
+    const cases = [left, right].map(card => ({ card, ...caseMeasures(card) }))
+    const amount = value => value === null ? '无法评估' : money(value)
+    const percent = value => value === null ? '未提供' : value.toFixed(2) + '%'
+    const rows = [
+      ['归档结论', ({card}) => caseLabel(card)],
+      ['历史期间', ({card}) => card.period],
+      ['初始本金', ({card}) => principal(card), 'number'],
+      ['基础净额 · HK$', item => amount(item.base), 'amount'],
+      ['历史压力净额 · HK$', item => amount(item.pressure), 'amount primary'],
+      ['压力减基础 · HK$', item => amount(item.difference), 'amount'],
+      ['压力报价回撤代理', item => percent(item.drawdown), 'number'],
+      ['压力历史复合年化', item => percent(item.annualized), 'number', cases.some(item => item.annualized !== null)],
+      ['核算依据', ({card}) => card.basis]
+    ]
+    for (const [label, display, className, visible] of rows) {
+      if (visible === false) continue
+      const row = body.insertRow()
+      const key = element('th', label)
+      key.scope = 'row'
+      row.append(key)
+      for (const item of cases) {
+        const cell = element('td', display(item), className)
+        if (className?.startsWith('amount')) {
+          if (cell.textContent.startsWith('+')) cell.classList.add('positive')
+          if (cell.textContent.startsWith('-')) cell.classList.add('negative')
+        }
+        row.append(cell)
+      }
+    }
+    find('compare-result').replaceChildren(table)
+  }
+  function openComparison(card) {
+    const options = snapshot.cards.filter(peer => peer.id !== card.id)
+    if (!options.length) return
+    // Prefer like-for-like dates and funding. Never choose a peer by its return.
+    const rank = peer => 4 * (periodKey(peer) === periodKey(card)) +
+      2 * (peer.capital_hkd === card.capital_hkd) + (strategyMetadata[peer.id]?.[1] === strategyMetadata[card.id]?.[1])
+    options.sort((a, b) => rank(b) - rank(a))
+    peerSelect.replaceChildren()
+    for (const peer of options) peerSelect.add(new Option(peer.name, peer.id))
+    if (options.some(peer => peer.id === comparePeerId)) peerSelect.value = comparePeerId
+    renderComparison()
+    comparison.showModal()
+    comparison.querySelector('.compare-body').scrollTop = 0
+  }
+  peerSelect.addEventListener('change', renderComparison)
+  find('compare-close').addEventListener('click', () => comparison.close())
+  comparison.addEventListener('click', event => {
+    if (event.target !== comparison) return
+    const rect = comparison.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) comparison.close()
+  })
+  function caseActions(card) {
+    const actions = element('div', undefined, 'case-actions')
+    const compare = element('button', '对比案例')
+    compare.id = 'compare-open'
+    compare.type = 'button'
+    compare.setAttribute('aria-haspopup', 'dialog')
+    compare.setAttribute('aria-controls', 'compare-dialog')
+    compare.hidden = snapshot.cards.length < 2
+    compare.addEventListener('click', () => openComparison(card))
+    const share = element('button', '复制链接')
+    share.type = 'button'
+    const status = element('span', undefined, 'copy-status')
+    status.setAttribute('role', 'status')
+    const fallback = element('input')
+    fallback.readOnly = true
+    fallback.hidden = true
+    fallback.setAttribute('aria-label', '手动复制案例链接')
+    let resetShare
+    share.addEventListener('click', async () => {
+      const url = new URL(location.href)
+      url.search = new URLSearchParams({case: card.id}).toString()
+      url.hash = 'case-detail'
+      clearTimeout(resetShare)
+      try {
+        await navigator.clipboard.writeText(url.href)
+        fallback.hidden = true
+        status.textContent = '链接已复制'
+        resetShare = setTimeout(() => { status.textContent = '' }, 2400)
+      } catch {
+        status.textContent = '请手动复制'
+        fallback.value = url.href
+        fallback.hidden = false
+        fallback.focus()
+        fallback.select()
+      }
+    })
+    actions.append(compare, share, status, fallback)
+    return actions
+  }
   function renderCards(data) {
     const root = find('cards')
     if (requestedCase !== null) {
@@ -957,7 +1119,7 @@ if (typeof document !== 'undefined') {
       (currentMarket === 'all' || market === currentMarket) &&
       (currentType === 'all' || type === currentType) &&
       (capitalSelect.value === 'all' || String(card.capital_hkd) === capitalSelect.value) &&
-      [card.name, card.conclusion, card.status_label, strategyTypes[type]].some(text => text.toLowerCase().includes(term)))
+      [card.name, card.conclusion, caseLabel(card), strategyTypes[type]].some(text => text.toLowerCase().includes(term)))
     const buttonBar = find('strategy-status')
     if (!buttonBar.children.length) {
       for (const [id, label] of [['all', '全部'], ...strategyGroups]) {
@@ -974,7 +1136,7 @@ if (typeof document !== 'undefined') {
       button.lastElementChild.textContent = id === 'all' ? filtered.length : filtered.filter(entry => entry.status === id).length
     }
     const displayed = filtered.filter(entry => strategyStatus === 'all' || entry.status === strategyStatus)
-    find('strategy-count').textContent = `${invalidCaseLink ? '链接中的策略未收录。' : ''}显示 ${displayed.length} / ${data.cards.length} 个策略账户案例`
+    find('strategy-count').textContent = `${invalidCaseLink ? '链接中的策略未收录。' : ''}显示 ${displayed.length} / ${data.cards.length} 个案例`
     const detail = find('case-detail')
     detail.replaceChildren()
     detail.hidden = !displayed.length
@@ -986,8 +1148,6 @@ if (typeof document !== 'undefined') {
       }
       rememberLibrary()
       find('results-section').classList.remove('mobile-reading')
-      find('strategy-paper-link').href = '#evidence-section'
-      find('strategy-paper-link').textContent = '打开纸面账本'
       root.append(element('p', '没有匹配的案例。试试其他条件，或重置筛选。', 'empty-state'))
       const reset = element('button', '清除所有筛选', 'empty-reset')
       reset.type = 'button'
@@ -1004,14 +1164,13 @@ if (typeof document !== 'undefined') {
       }
       const article = element('article', undefined, 'study')
       const head = element('div', undefined, 'study-head')
-      const originalA = card.id === 'us-tip-history-A' && data.tip_continuation?.status === 'accepted_rejected_B'
-      const paperLabel = card.id === 'us-sgov-carry' && status === 'paper'
-        ? (data.sgov_paper.valuation_current === false ? '纸面估值待补' : '纸面跟踪中') : card.status_label
+      const originalA = originalTip(card)
       const awaitingValuation = card.id === 'us-sgov-carry' && status === 'paper' && data.sgov_paper.valuation_current === false
-      head.append(element('h3', card.name), element('span', originalA ? 'A原验收记录 · 当时后段未检验' : paperLabel, `badge ${awaitingValuation ? 'unknown' : status}`))
+      head.append(element('h3', card.name), caseActions(card))
       const tags = element('p', undefined, 'strategy-tags')
-      tags.append(element('span', market === 'hk' ? '港股上市' : market === 'us' ? '美股上市' : '市场待分类'),
-        element('span', strategyTypes[type]), element('span', `HK$${new Intl.NumberFormat('zh-HK').format(card.capital_hkd)}`))
+      tags.append(element('span', caseLabel(card), `case-state ${awaitingValuation ? 'unknown' : status}`),
+        element('span', market === 'hk' ? '港股上市' : market === 'us' ? '美股上市' : '市场待分类'),
+        element('span', strategyTypes[type]), element('span', '本金 ' + principal(card)))
       const back = element('button', '返回策略列表', 'back-to-cases')
       back.type = 'button'
       back.addEventListener('click', () => {
@@ -1023,7 +1182,9 @@ if (typeof document !== 'undefined') {
       sectionTitle.append(element('small', '港币'))
       const comparison = element('div', undefined, 'cost-comparison')
       comparison.append(sectionTitle)
-      const limit = Math.max(0, ...card.results.map(result => Math.abs(result.net_hkd ?? 0)))
+      const amounts = card.results.map(result => result.net_hkd).filter(Number.isFinite)
+      const low = Math.min(0, ...amounts), high = Math.max(0, ...amounts)
+      const extent = high - low
       article.append(back, head, tags)
       let ledgerId, paperStatus
       if (card.id === 'nasdaq-monthly') {
@@ -1034,34 +1195,32 @@ if (typeof document !== 'undefined') {
         const observed = data.sgov_paper.accounts.map(account => account.last_observation).filter(Boolean).sort().at(-1)
         paperStatus = `${data.sgov_paper.valuation_current === false ? '本次估值未知' : '已启用纸面跟踪'} · 最近记录 ${observed ?? '待补'}`
       }
-      const paperLink = find('strategy-paper-link')
-      paperLink.href = ledgerId ? '#' + ledgerId : '#evidence-section'
       const symbol = card.name.split(' · ')[0]
-      paperLink.textContent = ledgerId ? `${symbol} 纸面账本` : '打开纸面账本'
       if (ledgerId) {
         const strip = element('div', undefined, awaitingValuation ? 'case-forward awaiting' : 'case-forward')
         const info = element('div')
-        info.append(element('strong', '前向纸面'), element('span', paperStatus))
+        info.append(element('strong', '纸面记录'), element('span', paperStatus))
         const link = element('a', `查看 ${symbol} 账本`)
         link.href = '#' + ledgerId
         strip.append(info, link)
         article.append(strip)
       }
-      article.append(element('p', `历史期间 · ${card.period}\n${card.basis}`, 'basis'), comparison)
+      article.append(element('p', `历史期间 · ${card.period}`, 'basis'), comparison)
       for (const result of card.results) {
         const row = element('div', undefined, 'result-row'), detail = element('div')
         row.append(element('span', result.cost === 'base' ? '基础' : '压力', 'cost-label'))
-        const tone = result.net_hkd === null ? '' : result.net_hkd >= 0 ? 'positive' : 'negative'
+        const tone = card.status === 'unknown' || !result.net_hkd ? '' : result.net_hkd > 0 ? 'positive' : 'negative'
         detail.append(element('span', card.status === 'unknown' ? '无法评估' : money(result.net_hkd), `money ${tone}`))
         if (result.risk_pct !== null) detail.append(element('span', `报价回撤代理 ${result.risk_pct.toFixed(2)}%`, 'risk'))
         if (result.cagr_pct !== null) detail.append(element('span', `历史日历复合年化 ${result.cagr_pct.toFixed(2)}%`, 'risk'))
         if (typeof result.closed_net_hkd === 'number') detail.append(element('span', `已闭合 ${money(result.closed_net_hkd)}`, 'risk'))
         if (typeof result.open_contribution_hkd === 'number') detail.append(element('span', `开放贡献 ${money(result.open_contribution_hkd)} · ${result.open_quantity}份`, 'risk'))
-        if (card.status !== 'unknown' && Number.isFinite(result.net_hkd) && limit) {
+        if (card.status !== 'unknown' && Number.isFinite(result.net_hkd) && extent) {
           const track = element('div', undefined, 'net-track')
           track.setAttribute('aria-hidden', 'true')
           const bar = element('i', undefined, tone)
-          bar.style.width = `${Math.abs(result.net_hkd) / limit * 50}%`
+          track.style.setProperty('--zero', `${-low / extent * 100}%`)
+          bar.style.width = `${Math.abs(result.net_hkd) / extent * 100}%`
           track.append(bar)
           row.append(detail, track)
         } else {
@@ -1069,16 +1228,17 @@ if (typeof document !== 'undefined') {
         }
         comparison.append(row)
       }
-      const base = card.results.find(result => result.cost === 'base')?.net_hkd
-      const pressure = card.results.find(result => result.cost === 'pressure')?.net_hkd
-      if (card.status !== 'unknown' && Number.isFinite(base) && Number.isFinite(pressure)) {
-        const cents = Math.round(pressure * 100) - Math.round(base * 100)
-        const amount = new Intl.NumberFormat('zh-HK', {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.abs(cents) / 100)
-        const note = cents === 0 ? '两种成本下净额相同' : `压力情景净额比基础情景${cents < 0 ? '少' : '多'} ${amount} 港币`
+      const { difference } = caseMeasures(card)
+      if (difference !== null) {
+        const amount = new Intl.NumberFormat('zh-HK', {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.abs(difference))
+        const note = difference === 0 ? '两种成本下净额相同' : `压力情景净额比基础情景${difference < 0 ? '少' : '多'} ${amount} 港币`
         comparison.append(element('p', note, 'cost-difference'))
       }
-      article.append(element('h4', '研究结论', 'detail-heading'), element('p', card.conclusion),
-        element('h4', '下一步', 'detail-heading'), element('p', originalA ? `原验收时记录：${card.next} 最新 B 段检验见历史账户曲线。` : card.next))
+      article.append(element('p', card.basis, 'basis assumptions'),
+        element('h4', '研究结论', 'detail-heading'), element('p', card.conclusion))
+      const next = element('details', undefined, 'case-next')
+      next.append(element('summary', '查看归档时的后续计划'), element('p', originalA ? `原验收时记录：${card.next} B 段检验见历史账户曲线。` : card.next))
+      article.append(next)
       detail.replaceChildren(article)
     }
     const ordered = []
@@ -1086,7 +1246,7 @@ if (typeof document !== 'undefined') {
     for (const [id, groupLabel] of strategyGroups) {
       const items = displayed.filter(entry => entry.status === id)
       if (!items.length) continue
-      root.append(element('h4', groupLabel, 'case-group-label'))
+      root.append(element('h4', id === 'paper' ? groupLabel + ' · 金额为历史测算，纸面结果见账本' : groupLabel, 'case-group-label'))
       for (const item of items) {
         ordered.push(item)
         const {card, market, type} = item
@@ -1099,7 +1259,8 @@ if (typeof document !== 'undefined') {
         identity.append(element('b', symbol), element('span', words.join(' · ')))
         const pressure = card.results.find(result => result.cost === 'pressure')?.net_hkd
         const known = card.status !== 'unknown' && Number.isFinite(pressure)
-        button.append(identity, element('span', known ? money(pressure) : '待补', 'case-amount'),
+        const tone = !known || pressure === 0 ? '' : pressure > 0 ? 'positive' : 'negative'
+        button.append(identity, element('span', known ? money(pressure) : '待补', 'case-amount ' + tone),
           element('small', `${marketLabel[market] ?? '市场待分类'} · ${strategyTypes[type]}`))
         button.addEventListener('click', () => {
           invalidCaseLink = false
@@ -1223,11 +1384,11 @@ if (typeof document !== 'undefined') {
   }
   function render(data) {
     snapshot = data
-    find('updated').textContent = `最近同步 ${dateText(data.updated_at)} HKT`
-    find('focus-title').textContent = data.activity.focus
-    find('activity-text').textContent = data.activity.text
+    find('updated').textContent = `快照 · ${dateText(data.updated_at)} HKT`
+    find('activity-text').textContent = data.activity.focus + '。' + data.activity.text
     const latest = data.current_work?.owners?.[0]
-    find('activity-summary').textContent = latest?.name ? `最近同步 · ${latest.name}` : '研究阶段以本次同步为准。'
+    find('focus-title').textContent = data.stages.find(stage => stage.status === 'active')?.name ?? '已记录的研究阶段'
+    find('activity-summary').textContent = latest?.name ? `最后一次同步 · ${latest.name}` : '研究阶段以归档记录为准。'
     const evidence = data.current_work?.stable_profitability_proven
     find('profit-proof').textContent = evidence === true ? '稳定盈利已证实' : evidence === false ? '稳定盈利尚未证实' : '盈利证据待同步'
     find('overview-signals').textContent = data.factor_research?.unique_new_signals ?? '—'
@@ -1274,7 +1435,7 @@ if (typeof document !== 'undefined') {
       const data = validateSnapshot(JSON.parse(body))
       const firstRender = snapshot === null
       failed = false; render(data); lastSnapshotText = body
-      if (firstRender && location.hash) requestAnimationFrame(() => {
+      if (firstRender) requestAnimationFrame(() => {
         landOnSection()
         try {
           if (sessionStorage.getItem(libraryKey + '/return') && location.hash === '#results-section') returnToSelection()
@@ -1288,16 +1449,51 @@ if (typeof document !== 'undefined') {
   }
   find('refresh').addEventListener('click', refresh)
   const ledgerIds = ['#paper-sgov', '#paper-03086', '#diversified-paper']
+  const sectionLinks = [...document.querySelectorAll('.masthead nav a')]
+  function selectSheet(target) {
+    const sheet = target?.closest('#main > section[id], #reports')
+    const selected = sheet?.id === 'reports' ? 'records' : sheet?.id ?? 'results-section'
+    for (const link of sectionLinks) {
+      const section = find(link.hash.slice(1))
+      const active = section.id === selected
+      section.classList.toggle('inactive-sheet', !active)
+      if (active) {
+        link.setAttribute('aria-current', 'location')
+        find('page-title').textContent = link.textContent
+        document.title = link.textContent + ' · 港美股选股台'
+      } else link.removeAttribute('aria-current')
+    }
+    find('reports').classList.toggle('inactive-sheet', selected !== 'records')
+    if (target === find('records')) find('reports').open = false
+    find('factor-note').hidden = !['records', 'factor-section'].includes(selected)
+    if (target?.closest('#history-view')) selectEvidenceView('history')
+    if (target?.closest('#paper-view')) selectEvidenceView('paper')
+    for (let parent = target?.closest('details'); parent; parent = parent.parentElement.closest('details')) parent.open = true
+    return sheet
+  }
+  function revealSelectedRow(row) {
+    if (matchMedia('(max-width: 760px)').matches) {
+      row.scrollIntoView({block: 'center', behavior: 'instant'})
+      return
+    }
+    const list = find('cards')
+    if (!list.contains(row)) return
+    const item = row.getBoundingClientRect(), viewport = list.getBoundingClientRect()
+    if (item.top < viewport.top + 26 || item.bottom > viewport.bottom) list.scrollTop += item.top - viewport.top - 26
+    if (viewport.top < 0 || viewport.top > innerHeight) window.scrollTo({top: 0, behavior: 'instant'})
+  }
   function returnToSelection() {
     find('results-section').classList.remove('mobile-reading')
     const row = find('cards').querySelector('[aria-pressed="true"]') ?? find('strategy-search')
     row.focus({preventScroll: true})
-    row.scrollIntoView({block: 'center', behavior: 'instant'})
+    revealSelectedRow(row)
   }
   function landOnSection(previousHash = '') {
     if (!snapshot) return
     const hash = location.hash
     const detail = hash === '#case-detail' && selectedStrategy !== null
+    const target = hash === '#case-detail' && !detail ? find('results-section') : find(hash.slice(1))
+    const sheet = selectSheet(target)
     const backToRow = detail && ledgerIds.includes(previousHash) && !explicitCaseReturn && !matchMedia('(max-width: 760px)').matches
     explicitCaseReturn = false
     find('results-section').classList.toggle('mobile-reading', detail)
@@ -1307,13 +1503,17 @@ if (typeof document !== 'undefined') {
       returnToSelection()
       return
     }
-    const target = hash === '#case-detail' && !detail ? find('results-section') : find(hash.slice(1))
-    if (!target) return
     if (detail || ledgerIds.includes(hash)) {
       target.tabIndex = -1
       target.focus({preventScroll: true})
     }
-    target.scrollIntoView({block: 'start', behavior: 'instant'})
+    if (!target || target === sheet || detail || target === find('main')) {
+      window.scrollTo({top: 0, behavior: 'instant'})
+      if (detail && !matchMedia('(max-width: 760px)').matches) {
+        const row = find('cards').querySelector('[aria-pressed="true"]')
+        if (row) revealSelectedRow(row)
+      }
+    } else target.scrollIntoView({block: 'start', behavior: 'instant'})
   }
   function followLocation() {
     if (location.href === lastDeskUrl) return
@@ -1346,26 +1546,44 @@ if (typeof document !== 'undefined') {
     const button = event.currentTarget
     button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'))
   })
-  const sectionLinks = [...document.querySelectorAll('.masthead nav a')]
-  const syncNavigation = () => {
-    const marker = document.querySelector('.masthead').getBoundingClientRect().bottom + 90
-    let active = sectionLinks[0]
-    for (const link of sectionLinks) {
-      const section = find(link.hash.slice(1))
-      if (section && !section.hidden && section.getBoundingClientRect().top <= marker) active = link
-    }
-    for (const link of sectionLinks) {
-      if (link === active) link.setAttribute('aria-current', 'location')
-      else link.removeAttribute('aria-current')
-    }
+  selectSheet(find(location.hash.slice(1)))
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        if (!target.clientWidth) continue
+        const scrollable = target.scrollWidth > target.clientWidth + 1
+        target.classList.toggle('wide-table', scrollable)
+        const firstCell = target.querySelector('tr > :first-child')
+        target.classList.toggle('pin-first', scrollable && firstCell?.offsetWidth <= target.clientWidth * .58)
+        target.tabIndex = scrollable ? 0 : -1
+      }
+    })
+    for (const table of document.querySelectorAll('.table-wrap')) observer.observe(table)
   }
-  window.addEventListener('scroll', syncNavigation, {passive: true})
-  syncNavigation()
+  find('results-section').addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || !['ArrowUp','ArrowDown'].includes(event.key)) return
+    if (matchMedia('(max-width: 760px)').matches || !event.target.matches('button[data-strategy], #case-detail')) return
+    const rows = [...find('cards').querySelectorAll('[data-strategy]')]
+    const current = rows.findIndex(row => row.dataset.strategy === (event.target.dataset.strategy ?? selectedStrategy))
+    const next = rows[current + (event.key === 'ArrowDown' ? 1 : -1)]
+    event.preventDefault()
+    if (!next) return
+    next.click()
+    next.focus({preventScroll: true})
+    revealSelectedRow(next)
+  })
   const resetRecords = () => { recordLimit = recordPageSize; renderRecords() }
   find('search').addEventListener('input', resetRecords)
   find('scope').addEventListener('change', resetRecords)
   find('more-records').addEventListener('click', () => { recordLimit += recordPageSize; renderRecords() })
   find('factor-search').addEventListener('input', () => { if (snapshot) renderFactors(snapshot) })
+  find('factor-stage').addEventListener('change', () => { if (snapshot) renderFactors(snapshot) })
+  find('factor-list').addEventListener('toggle', syncFactorDisclosure, true)
+  find('factor-expand').addEventListener('click', () => {
+    const expand = !!find('factor-list').querySelector('details:not([open])')
+    for (const item of find('factor-list').querySelectorAll('details')) item.open = expand
+    syncFactorDisclosure()
+  })
   find('factor-overview').addEventListener('click', event => {
     const group = event.target.closest('button')?.dataset.group
     if (!snapshot || !group) return
@@ -1374,6 +1592,7 @@ if (typeof document !== 'undefined') {
   })
   find('factor-reset').addEventListener('click', () => {
     factorStatus = 'all'
+    find('factor-stage').value = 'all'
     find('factor-search').value = ''
     renderFactors(snapshot)
     find('factor-search').focus()
@@ -1396,7 +1615,7 @@ if (typeof document !== 'undefined') {
     refreshStrategies()
   })
   for (const key of ['history', 'paper']) find(`${key}-tab`).addEventListener('click', () => selectEvidenceView(key))
-  setInterval(updateFreshness, 10000)
-  setInterval(() => { if (document.visibilityState === 'visible') refresh() }, 60000)
+  // Recalculate window labels when revisiting the archive instead of polling it.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFreshness() })
   refresh()
 }

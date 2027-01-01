@@ -2,6 +2,7 @@ import type { ScreenHit, ScreenerResults } from '../types/screener'
 
 export type MarketFilter = 'ALL' | 'US' | 'HK'
 export type SortKey = 'strategy' | 'code' | 'last_price' | 'change_rate' | 'circular_market_val' | 'factor_score'
+  | 'turnover' | 'pe_ttm_ratio' | 'pb_ratio' | 'dividend_ratio_ttm' | 'volatility_20d_pct' | 'drawdown_120d_pct' | 'off_52w_high_pct'
 export type SortDirection = 'asc' | 'desc'
 
 export function isFiniteNumber(value: unknown): value is number {
@@ -70,6 +71,7 @@ export function hitsToCsv(hits: ScreenHit[], strategyName: string, generatedAt: 
     'change_rate_pct', 'market_cap', 'turnover', 'factor_rank', 'factor_score',
     'factor_status', 'factor_as_of', 'reason', 'market_cap_basis', 'pe_ttm', 'pb',
     'dividend_yield_ttm_pct', 'fundamentals_source', 'fundamentals_fetched_at', 'report_period_end',
+    'quote_time', 'low_52w', 'high_52w', 'off_52w_high_pct', 'volatility_20d_pct', 'drawdown_120d_pct', 'risk_as_of',
   ]]
   for (const hit of hits) rows.push([
     strategyName, generatedAt, hit.code, hit.name, marketOf(hit.code), currencyOf(hit.code),
@@ -77,6 +79,8 @@ export function hitsToCsv(hits: ScreenHit[], strategyName: string, generatedAt: 
     hit.factor_rank, hit.factor_score, hit.factor_status, hit.factor_as_of, hit.reason,
     marketValueBasis(hit), hit.pe_ttm_ratio, hit.pb_ratio, hit.dividend_ratio_ttm,
     hit.fundamentals_source, hit.fundamentals_fetched_at, hit.fundamentals_report_date,
+    hit.quote_time, hit.lowest52weeks_price, hit.highest52weeks_price, hit.off_52w_high_pct,
+    hit.volatility_20d_pct, hit.drawdown_120d_pct, hit.risk_as_of,
   ])
   return '\uFEFF' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
