@@ -1,49 +1,62 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="港美个股及普通ETF的小资金研究：新因子有效性、条件历史账户、当前分工与真实日期纸面记录。">
-  <title>港美因子与账户研究 · 研究进展</title>
-  <link rel="stylesheet" href="progress.css?v=20261204-desk6">
-  <script type="module" src="progress.mjs?v=20261204-desk6"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#132c36">
+  <meta name="description" content="按市场和验证状态查找港美策略，比较历史成本和回撤，核对原始纸面记录、因子结论和证据来源。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132c36'/%3E%3Cpath d='M5 20l5-5v12H5zm8-7 5-5v19h-5zm8-4 5-5v23h-5z' fill='%2385e3cf'/%3E%3C/svg%3E" />
+  <title>策略库 · 港美股选股台</title>
+  <link rel="stylesheet" href="progress.css?v=20270101-library-2">
+  <script type="module" src="progress.mjs?v=20270101-library-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到研究内容</a>
   <header class="masthead">
-    <a class="brand" href="../"><i aria-hidden="true"></i>港美量化 <span>研究工作台</span></a>
+    <a class="brand" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 17.5 8 12v12H2zm9-6.3L17 6v18h-6zm9-4.5L26 1v23h-6z"/><path d="M1 8.6 7.6 3 12 5.8" stroke-width="2.2"/></svg>港美量化</a>
+    <a class="site-back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>返回选股台</a>
+    <p class="nav-caption">历史研究 · 已封存</p>
     <nav aria-label="页面导航">
-      <a href="#results-section">策略库</a><a href="#activity">研究进度</a><a href="#factor-section">因子结论</a><a href="#evidence-section">账户证据</a><a href="#records">研究档案</a>
+      <a href="#results-section" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>策略库</a>
+      <a href="#factor-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg>因子结论</a>
+      <a href="#evidence-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1 0-4h14M8 8h8m-8 4h5"/></svg>账户证据</a>
+      <a href="#activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h6m3-4v6l4 2"/></svg>研究进度</a>
+      <a href="#records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3Zm1 4v12h16V8m-11 4h6"/></svg>研究档案</a>
     </nav>
-    <a class="site-back" href="../">返回选股网站 <span aria-hidden="true">↗</span></a>
+    <div class="rail-reference"><a href="../#/tracking">查看当前追踪 <span aria-hidden="true">↗</span></a></div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
+    <noscript>浏览策略和账本需要启用 JavaScript，也可以<a href="progress.json" download>下载研究快照</a>。</noscript>
     <section class="heading" aria-labelledby="page-title">
-      <div><h1 id="page-title">港美策略研究台</h1></div>
-      <div class="sync"><div class="sync-meta"><p id="updated">正在读取同步时间</p><div id="notice" role="status" aria-live="polite" class="notice">正在读取研究快照…</div></div><button id="refresh" type="button"><span aria-hidden="true">↻</span> 刷新快照</button></div>
+      <h1 id="page-title">策略库</h1>
+      <div class="sync">
+        <div class="sync-meta"><p id="updated">正在读取归档时间</p><div id="notice" role="status" aria-live="polite" class="notice">正在读取研究快照…　<a href="" onclick="event.preventDefault(); window.location.reload()">重新加载页面</a></div></div>
+        <button id="refresh" type="button" aria-label="重新读取封存快照" title="重新读取封存快照"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 16-5l2 3M21 3v6h-6M21 13a9 9 0 0 1-16 5l-2-3M3 21v-6h6"/></svg></button>
+      </div>
     </section>
     <section id="results-section" hidden aria-labelledby="results-title">
-      <div class="section-heading"><h2 id="results-title">策略库</h2><a href="#evidence-section" id="strategy-paper-link">打开纸面账本 ↗</a></div>
+      <h2 id="results-title" class="sr-only">历史策略筛选</h2>
       <div class="strategy-controls">
+        <div class="desk-index">
+          <h3 id="status-title" class="sr-only">验证状态</h3>
+          <div id="strategy-status" class="strategy-status" role="group" aria-labelledby="status-title"></div>
+          <a href="#evidence-section" id="strategy-paper-link">纸面账本 <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="strategy-filters">
+          <label class="strategy-search-label"><span class="sr-only">查找策略</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="strategy-search" type="search" placeholder="搜索代码、名称或结论" autocomplete="off"></label>
           <button id="strategy-filter-toggle" type="button" aria-controls="strategy-extra-filters" aria-expanded="false">筛选条件</button>
           <div id="strategy-extra-filters">
           <label>市场<select id="strategy-market"><option value="all">全部市场</option><option value="hk">港股上市</option><option value="us">美股上市</option></select></label>
           <label>策略类型<select id="strategy-type"><option value="all">全部类型</option><option value="trend">趋势择时</option><option value="cash">现金管理</option><option value="hold">买入持有</option></select></label>
           <label>案例本金<select id="strategy-capital"><option value="all">全部本金</option><option value="10000">HK$10,000</option><option value="20000">HK$20,000</option><option value="30000">HK$30,000</option></select></label>
           </div>
-          <label class="strategy-search-label">查找策略<input id="strategy-search" type="search" placeholder="例如 03086、SGOV" autocomplete="off"></label>
           <button id="strategy-reset" type="button">重置筛选</button>
         </div>
       </div>
       <div class="strategy-desk">
-        <div class="desk-index">
-          <h3 id="status-title" class="desk-label">验证状态</h3>
-          <div id="strategy-status" class="strategy-status" role="group" aria-labelledby="status-title"></div>
-        </div>
         <div class="desk-list">
           <div class="desk-list-heading"><h3 id="case-list-title">策略案例</h3><span>历史压力净额 · HK$</span></div>
           <div id="cards" role="group" aria-labelledby="case-list-title"></div>
-          <p id="strategy-count" class="caption" role="status"></p>
+          <div class="case-list-footer"><p id="strategy-count" class="caption" role="status"></p><span>↑ ↓ 切换案例</span></div>
         </div>
         <div id="case-detail" class="desk-detail" role="region" aria-label="所选策略证据" tabindex="-1"></div>
       </div>
@@ -52,7 +65,7 @@
     <section id="activity" class="focus" hidden aria-labelledby="focus-title">
       <div class="overview-grid">
         <div class="overview-main">
-          <div class="focus-top"><p class="eyebrow">快照记录的研究阶段</p><span id="activity-tag" class="badge"></span></div>
+          <div class="focus-top"><p class="eyebrow">归档时的研究阶段</p><span id="activity-tag" class="badge"></span></div>
           <h2 id="focus-title"></h2><p id="activity-summary"></p>
           <ol id="stages" class="stages" aria-label="研究里程碑与未决证据"></ol>
           <section id="next-capture" class="next-capture" aria-labelledby="next-capture-title" hidden>
@@ -83,16 +96,29 @@
       </div>
       <details id="goal-summary" class="disclosure" hidden><summary>查看研究目标与验收状态</summary><p id="goal-status"></p><p id="goal-milestone"></p><p id="goal-evidence"></p></details>
       <div id="ipo-observation" hidden><div class="ipo-metrics"><div><span>样本首日中位涨跌</span><strong id="ipo-median"></strong></div><div><span>首日上涨只数</span><strong id="ipo-up"></strong></div><div><span>首日破发只数</span><strong id="ipo-broken"></strong></div></div><p id="ipo-observation-note" class="caption"></p></div>
-      <div class="queue-heading"><h3>最近研究更新</h3><a href="#records">查找研究记录 <span aria-hidden="true">↗</span></a></div>
+      <div class="queue-heading"><h3>归档前的更新</h3><a href="#records">查找研究记录 <span aria-hidden="true">↗</span></a></div>
       <ul id="work-owners" class="work-owners" aria-label="最近研究更新"></ul>
-      <details class="disclosure"><summary>查看本次同步说明</summary><p id="activity-text"></p></details>
+      <details class="disclosure"><summary>查看归档时的原始说明</summary><p id="activity-text"></p></details>
       <details id="work-archive" class="disclosure" hidden><summary>查看全部同步记录 <span id="work-more-count"></span></summary><ul id="work-more" class="work-owners"></ul><p id="work-note" class="caption"></p></details>
       <details id="capture-calendar" class="disclosure capture-calendar" hidden>
         <summary id="capture-title">纸面取证日程 · 香港时间</summary>
         <p class="caption">开放时段按设备时钟显示，取证结果以归档记录为准。</p><ol id="capture-windows"></ol>
       </details>
     </section>
-    <section id="factor-section" hidden aria-labelledby="factor-title"><div class="section-heading"><h2 id="factor-title">因子有效性</h2><a href="#records" id="archive-link">查看旧因子目录</a></div><div id="factor-overview" class="factor-overview" role="group" aria-label="本批因子验证结果"></div><p id="factor-summary" class="chart-note"></p><label class="factor-search">筛选因子<input id="factor-search" type="search" placeholder="名称、结论或公式" autocomplete="off"></label><div class="factor-filter-state"><p id="factor-count" class="caption" role="status"></p><button id="factor-reset" type="button" hidden>清除因子筛选</button></div><div id="factor-list" class="factor-list"></div><p id="factor-limits" class="caption"></p></section>
+    <section id="factor-section" hidden aria-labelledby="factor-title">
+      <div class="section-heading"><h2 id="factor-title">因子有效性</h2><a href="#records" id="archive-link">查看旧因子目录</a></div>
+      <div id="factor-overview" class="factor-overview" role="group" aria-label="本批因子验证结果"></div>
+      <p id="factor-summary" class="chart-note"></p>
+      <div class="factor-tools">
+        <label class="factor-search"><span class="sr-only">筛选因子</span><input id="factor-search" type="search" placeholder="搜索因子名称、结论或公式" autocomplete="off"></label>
+        <label>检验阶段<select id="factor-stage"><option value="all">全部阶段</option><option value="训练">训练</option><option value="验证">验证</option><option value="已见后段">已见后段</option></select></label>
+        <button id="factor-expand" type="button" aria-controls="factor-list">展开全部明细</button>
+      </div>
+      <div class="factor-filter-state"><p id="factor-count" class="caption" role="status"></p><button id="factor-reset" type="button" hidden>清除因子筛选</button></div>
+      <div class="factor-head" aria-hidden="true"><span>因子与结论状态</span><span>各期限 RankIC</span><span>原研究结论</span></div>
+      <div id="factor-list" class="factor-list"></div>
+      <p id="factor-limits" class="caption"></p>
+    </section>
     <section id="evidence-section" class="evidence" hidden aria-labelledby="evidence-title"><div class="section-heading"><h2 id="evidence-title">历史与前向分别看</h2><div role="group" aria-label="证据视图" class="segmented"><button id="history-tab" type="button" aria-pressed="true">历史账户曲线</button><button id="paper-tab" type="button" aria-pressed="false">纸面记录</button></div></div>
       <div id="history-view">
         <section id="tip-continuation" class="tip-history" hidden aria-labelledby="tip-continuation-title">
@@ -135,7 +161,7 @@
         </section>
         <p class="caption">这些假设账户的收益不相加为同一实投账户。系统不连接私人持仓，也不自动下单；没有新后台定时服务。</p></div>
     </section>
-    <details class="detail-library">
+    <details class="detail-library" id="reports">
       <summary>专题报告与数据来源</summary>
       <div class="library-body">
     <section id="portfolio-progress" class="portfolio-progress" hidden aria-labelledby="portfolio-title"><div class="section-heading"><h2 id="portfolio-title"></h2><span id="portfolio-badge" class="badge review">A段待独立验收</span></div><p id="portfolio-summary"></p><p id="portfolio-status" role="status"></p><p id="portfolio-limits" class="caption"></p><p id="portfolio-fee-boundary" class="caption"></p><p id="portfolio-separation-note" class="caption"></p><div id="portfolio-segment-table" class="table-wrap" hidden tabindex="0" aria-label="主3万账户分段对照，可横向滚动"><table><caption>主3万港币条件账户；A/B各自新本金，禁止相加；C单独连续核算</caption><thead><tr><th scope="col">阶段与期间</th><th scope="col">基础累计净额</th><th scope="col">压力累计净额</th><th scope="col">压力保守DD</th><th scope="col">压力负月</th></tr></thead><tbody id="portfolio-segment-rows"></tbody></table></div><details id="portfolio-capital-details" hidden><summary id="portfolio-capital-label">查看各本金的基础/压力情景</summary><div id="portfolio-table" class="table-wrap" hidden tabindex="0" aria-label="A段本金成本对照，可横向滚动"><table><caption>各段累计净额 / 港币；A/B各自新本金，C同一钱包连续；不可相加</caption><thead><tr><th scope="col">阶段</th><th scope="col">初始本金</th><th scope="col">基础净额</th><th scope="col">压力净额</th><th scope="col">压力报价保守回撤</th><th scope="col">压力负月</th></tr></thead><tbody id="portfolio-rows"></tbody></table></div></details><p id="portfolio-comparison"></p><p id="portfolio-payment" class="caption"></p><h3>A段账户曲线</h3><p id="portfolio-curve-note" class="caption"></p><a id="portfolio-chart-link" hidden target="_blank" rel="noopener" aria-label="打开A段三万港币压力情景历史净值大图"><img id="portfolio-chart" alt="固定60%SGOV、20%VTI、20%GLD组合A段3万港币压力情景，756个收盘和结算HKD净值点，含尾款至2024年1月4日；虚线为初始3万本金，非实际收入。" loading="lazy"></a></section>
@@ -255,7 +281,15 @@
       </div>
     </details>
     <section id="records" class="records" hidden aria-labelledby="records-title"><div class="section-heading"><h2 id="records-title">研究记录</h2><a href="progress.json" download="account-research-progress.json">下载本次快照 ↓</a></div><div class="filters"><label>查找记录<input id="search" type="search" placeholder="标的、版本、因子或结论" autocomplete="off"></label><label>资料范围<select id="scope"><option value="recent">近期研究</option><option value="all">全部记录</option><option value="archive">早期策略归档</option><option value="factor-archive">旧因子目录 · 2026-11-03</option></select></label><p id="record-count" role="status"></p></div><div id="record-list" class="record-list"></div><button id="more-records" class="more-records" type="button" hidden>显示更多记录</button><p class="caption">记录包含开发、来源核对和参考检验；同一策略的多个版本不增加独立样本。早期归档保留原结论日期，旧因子与本批新信号分别计数。记录总数不是独立因子、期限或经济试验数。</p></section>
-    <footer><p id="factor-note"></p><p>本页是研究快照。历史正收益不保证未来盈利；报价回撤只是一种风险估计。</p><a href="../">返回选股网站</a></footer>
+    <footer><p id="factor-note"></p><p>本页保留封存时的研究记录，历史正收益不保证未来盈利。</p><a href="../#/tracking">查看当前追踪 ↗</a></footer>
   </main>
+  <dialog id="compare-dialog" aria-labelledby="compare-title" aria-describedby="compare-limit">
+    <header><h2 id="compare-title">对比历史案例</h2><button type="button" id="compare-close" aria-label="关闭对比" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5"/></svg></button></header>
+    <div class="compare-body">
+      <label for="compare-peer">对照案例</label><select id="compare-peer"></select>
+      <p id="compare-limit" role="status"></p>
+      <div id="compare-result"></div>
+    </div>
+  </dialog>
 </body>
 </html>

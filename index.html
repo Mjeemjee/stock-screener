@@ -2,12 +2,25 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#132c36" />
+    <meta name="description" content="港美股选股台。浏览每日扫描名单，查看个股走势与入选依据，追踪策略的历史表现与验证记录。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132c36'/%3E%3Cpath d='M5 20l5-5v12H5zm8-7 5-5v19h-5zm8-4 5-5v23h-5z' fill='%2385e3cf'/%3E%3C/svg%3E" />
     <title>港美股选股台</title>
-    <script type="module" crossorigin src="./assets/index-wi0WwclX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BRw-HdMX.css">
+    <script type="module" crossorigin src="./assets/index-RbjDabSa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DQHdV5Gv.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <style>
+        .load-help { max-width: 440px; margin: 14vh auto; padding: 26px; font: 15px/1.85 system-ui,sans-serif; color: #132c36; animation: show-help .2s 4s both }
+        .load-help a { color: #086875 }
+        @keyframes show-help { from { visibility: hidden; opacity: 0 } to { visibility: visible; opacity: 1 } }
+      </style>
+      <div class="load-help" role="status"><strong>港美股选股台</strong>
+        <p>页面仍在加载。若长时间没有响应，请检查网络和浏览器的 JavaScript 设置，再刷新页面。</p>
+        <a href="" onclick="event.preventDefault(); window.location.reload()">重新加载</a>　<a href="./research-progress/#results-section">查看策略库</a>
+      </div>
+    </div>
   </body>
 </html>
