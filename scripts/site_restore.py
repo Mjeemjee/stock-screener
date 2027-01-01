@@ -478,6 +478,8 @@ def guard_against_loss(newer, selected, public=None):
             old, new = before.get("body"), site.load(target)["body"]
             if not isinstance(old, dict):
                 continue
+            from scripts.oversold_marks import preserve_marks
+            preserve_marks(old,new)
             for k in ("signals", "attempts", "observations"):
                 require(new[k][:len(old.get(k, []))] == old.get(k, []), "Fallback loses a forward record")
             for k in ("opens", "prices"):

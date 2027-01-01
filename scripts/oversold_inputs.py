@@ -167,6 +167,7 @@ class Quotes:
         self.names = {}
         self.series = {}
         self.charts = {}
+        self.events = {}
         self.issuers = None
         self.use_public_copy = use_public_copy
         self.public_copy = None
@@ -210,11 +211,11 @@ class Quotes:
             except (requests.RequestException, ValueError, TypeError, TimeoutError):
                 continue
 
-    def _one(self, item):
+    def _one(self, item, *, only=None):
         code, needed = item
         if not valid_code(code):
             return
-        for source in ("yahoo_adjusted", "tencent_qfq"):
+        for source in ((only,) if only else ("yahoo_adjusted", "tencent_qfq")):
             try:
                 chart = []
                 if source == "yahoo_adjusted":
@@ -234,14 +235,34 @@ class Quotes:
                     rows = tx_series(code, key, raw, self.through, chart=chart)
                 if not rows:
                     continue
+                from scripts.oversold_proof import events
+                try:
+                    proof=events(code,source,raw,None if source=="yahoo_adjusted" else key)
+                except (KeyError,IndexError,TypeError,ValueError,AttributeError,OverflowError,OSError):
+                    proof=None
+                if only:
+                    self.events[code,source]=proof
+                    return rows
                 existing = self.series.get(code, ("", {}))[1]
                 if len(needed & rows.keys()) > len(needed & existing.keys()):
+                    self.events[code,source]=proof
                     self.series[code] = (source, rows)
                     self.charts[code] = chart
                 if needed <= rows.keys():
                     break
             except (requests.RequestException, KeyError, IndexError, ValueError, TypeError, AttributeError, OverflowError, TimeoutError):
                 continue
+
+    def load_specific(self, providers):
+        """Try the provider used at entry without replacing the signal cache."""
+        def fetch(item):
+            (code,provider),dates=item
+            return (code,provider),self._one((code,dates),only=provider)
+        if not providers:
+            return {}
+        self._venues([code for code,source in providers if source=="tencent_qfq" and code not in self.names])
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            return {key:rows for key,rows in pool.map(fetch,providers.items()) if rows}
 
     def load(self, needs):
         todo = {k:set(v) for k,v in needs.items() if v and valid_code(k)

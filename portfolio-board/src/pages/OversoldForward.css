@@ -128,3 +128,11 @@
   .of-rail b { font-size: 11px; }
   .of-tools, .of-tools > div { gap: 7px; font-size: 12px; }
 }
+
+.of-page .of-review { border-radius: 0 8px 8px 0; }
+.of-review summary { font-weight: 650; line-height: 1.9; }
+.of-review summary span { margin-left: 12px; white-space: nowrap; font-size: 13px; color: var(--teal); }
+.of-review p, .of-review li { color: var(--copy); margin: 8px 0; }
+.of-review ul { padding-left: 18px; margin: 6px 0; }
+.of-review strong { color: var(--loss); display: inline-block; margin-inline-start: 6px; }
+@media(max-width: 485px) { .of-review summary span { display: block; margin-left: 16px; } }

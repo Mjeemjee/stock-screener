@@ -52,7 +52,13 @@ def run(mode, archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *,
             mode = "failed"
             note("美股没有通过本次扫描，超跌账户仅跟踪旧名单。")
     quotes = factory(through)
-    report = study.update(state,records,previous_ids,mode,quotes,clock,through)
+    from scripts.oversold_marks import legacy_report
+    prior_mark = legacy_report(previous,state,through)
+    report = study.update(state,records,previous_ids,mode,quotes,clock,through,legacy=prior_mark)
+    if prior_mark is not None:
+        note('本次沿用可与当日首次观察逐项核对的原始估值。')
+    if report.get('opening_checks'):
+        note(f"超跌模拟有 {len(report['opening_checks'])} 个区间的入场价差异需要复核。")
     verify(report)
     if (previous / study.FILE).is_file():
         old = study.read(previous / study.FILE)

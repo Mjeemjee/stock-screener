@@ -40,12 +40,30 @@ def codes(items):
 
 def verify(value):
     # Imported only for sites which actually contain the new report.
-    from scripts.oversold_forward import BOOKS, RULES, VERSION, schedules, sha, offset, first_open, closed_at, observed_risk
+    from scripts.oversold_forward import BOOKS, RULES, VERSION, schedules, sha, offset, first_open, closed_at, observed_risk, difference
     from scripts.oversold_inputs import PRICE_SOURCES
     from screener.tracking import instant
 
     fields(value, "schema version definition chain generated_at through start rules signals attempts closed_hashes "
-                  "accounts spy_pct observations risk" + (" index_prices" if value["spy_pct"] is not None else ""))
+                  "accounts spy_pct observations risk" + (" index_prices" if value["spy_pct"] is not None else "")
+                  + (" mark_digest opening_checks" if "mark_digest" in value else ""))
+    if "mark_digest" in value:
+        digest(value["mark_digest"])
+        require(type(value["opening_checks"]) is list)
+        seen=set()
+        for review in value["opening_checks"]:
+            fields(review,"code entry end initial current source final")
+            codes([review["code"]])
+            date_id(review["entry"])
+            date_id(review["end"])
+            number(review["initial"],True)
+            number(review["current"],True)
+            identifier=(review["code"],review["entry"],review["end"])
+            require(identifier not in seen and value["start"]<=review["entry"]<=review["end"]<=value["through"]
+                    and review["source"] in PRICE_SOURCES and type(review["final"]) is bool
+                    and min(review["initial"],review["current"])>0
+                    and abs(review["initial"]-review["current"])>.005)
+            seen.add(identifier)
     require(value["schema"]==1 and value["version"]==VERSION and value["rules"]==RULES and value["definition"]==sha(RULES))
     digest(value["chain"])
     timestamp(value["generated_at"])
@@ -164,15 +182,53 @@ def verify(value):
                     require(part["source"] in PRICE_SOURCES | {None})
                     for k in ("weight_pct","raw_entry","entry","exit","gross_pct"):
                         number(part[k])
+                    require(all(part[key] is None or part[key]>0 for key in ("raw_entry","entry","exit")))
+                    if part["gross_pct"] is None:
+                        require(part["exit"] is None and (day is None or part["code"] in position["missing"]))
+                    else:
+                        require(part["source"] and part["entry"] and part["exit"] and day is not None
+                                and part["code"] not in position["missing"])
+                        # Endpoints and percent are published with six decimals.
+                        lower = (part["exit"]-.00000051)/(part["entry"]+.00000051)
+                        upper = (part["exit"]+.00000051)/(part["entry"]-.00000051)
+                        require(100*(lower-1)-.00000051 <= part["gross_pct"] <= 100*(upper-1)+.00000051)
                     target = (100-count*10 if part["code"]=="US.SPY" else 10) if h==60 else 100/count
                     require(abs(part["weight_pct"]-target)<.00001)
+                require(position["missing"]==[leg["code"] for leg in legs if day is not None and leg["gross_pct"] is None])
                 if day is None or position["missing"]:
                     require(position["return_pct"] is None and position["fees"] is None)
                 else:
-                    gross=sum((1+leg["gross_pct"]/100)*leg["weight_pct"]/100 for leg in legs)
-                    require(abs(100*(gross*.9985/1.0015-1)-position["return_pct"])<.0005)
+                    gross=sum((1+leg["gross_pct"]/100)*leg["weight_pct"]/100 for leg in legs) / (sum(leg["weight_pct"] for leg in legs)/100)
+                    require(abs(100*(gross*.9985/1.0015-1)-position["return_pct"])<.00001)
+                    require(abs(15*(1+gross)/1.0015-position["fees"])<.00001)
+            expected_missing=set(p["portfolio"]["missing"]+p["original"]["missing"])
+            if day and p["spy_pct"] is None:
+                expected_missing.add("US.SPY")
+            require(p["missing"]==sorted(expected_missing))
+            require(p["gap_base"]==difference(p["portfolio"]["return_pct"],p["original"]["return_pct"])
+                    and p["gap_spy"]==difference(p["portfolio"]["return_pct"],p["spy_pct"]))
+            if p["spy_pct"] is not None:
+                require(p["spy_entry"] and p["spy_exit"] and p["spy_entry"]>0 and p["spy_exit"]>0
+                        and abs(100*(p["spy_exit"]/p["spy_entry"]-1)-p["spy_pct"])<.0005)
+            else:
+                require(p["spy_entry"] is None and p["spy_exit"] is None)
             if status=="closed":
                 require(p["gap_base"] is not None and p["gap_spy"] is not None)
+        # No intervening SPY or subsequent trades for this special case.
+        if len(periods)==1 and periods[0]["entry"]==value["start"] and periods[0]["as_of"]==value["through"]:
+            p=periods[0]
+            for name,side in (("normal","portfolio"),("matched","original"),("stress","portfolio")):
+                obj=book[name]
+                trade=p[side]
+                require(obj["missing"]==sorted(trade["missing"]))
+                if trade["return_pct"] is None:
+                    require(obj["balance"] is None)
+                    continue
+                fee=.003 if name=="stress" else .0015
+                weighted=sum((1+x["gross_pct"]/100)*x["weight_pct"]/100 for x in trade["legs"])
+                weighted /= sum(x["weight_pct"] for x in trade["legs"])/100
+                net=100*(weighted*(1-fee)/(1+fee)-1)
+                require(abs(obj["return_pct"]-net)<.00002 and abs(obj["fees"]-10000*fee*(1+weighted)/(1+fee))<.00002)
         completed=[r for r in periods if r["state"]=="closed"]
         require(book["completed"]==len(completed) and book["unknown"]==sum(r["state"]=="missing" for r in periods)
                 and book["beat_original"]==sum(r["gap_base"]>0 for r in completed)

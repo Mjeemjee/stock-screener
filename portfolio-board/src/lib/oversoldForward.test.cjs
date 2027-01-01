@@ -64,3 +64,41 @@ test('Missing inputs, no eligible stocks, a pending buy and the five-session bre
   r.through = p.eligible
   assert.equal(position(r, 'SM60W').state, '仅配置 SPY')
 })
+
+test('Opening checks deduplicate repeated legs and never promote a preliminary price to a trade', () => {
+  const { openingChecks, observationChanges } = mod.exports
+  const r=empty()
+  const row={ code:'US.TEST', raw_entry:64.05, entry:64.31, exit:57.95, source:'yahoo_adjusted' }
+  const rounded={...row, code:'US.PENNY', raw_entry:67.375, entry:67.38}
+  const p={ entry:20261221, as_of:20261231, state:'holding', portfolio:{legs:[row,rounded]}, original:{legs:[row]} }
+  r.accounts.B20.periods=[p]
+  r.accounts.B60.periods=[p]
+  assert.deepEqual(openingChecks(r), [{code:'US.TEST',entry:20261221,end:20261231,initial:64.05,
+    current:64.31,source:'yahoo_adjusted',final:false}])
+  p.state='closed'
+  assert.deepEqual(openingChecks(r),[])
+  r.opening_checks=[{code:'US.DUE',entry:20261218,end:20261231,initial:99,current:103,source:'tencent_qfq',final:true}]
+  assert.equal(openingChecks(r)[0].final,true)
+  r.opening_checks=[]
+  assert.deepEqual(openingChecks(r),[])
+  assert.deepEqual(observationChanges(r),[])
+  r.through=20261231
+  r.observations=[{day:r.through,SPY:null,S20:null,SM60:null,SM60W:null,B20:null,B60:null,B60W:null}]
+  r.accounts.B20.normal={...r.accounts.B20.normal,return_pct:1}
+  assert.deepEqual(observationChanges(r),[{key:'B20',before:null,now:1}])
+  r.through=20270104
+  assert.deepEqual(observationChanges(r),[])
+})
+
+test('A public price check needs a full receipt and cannot point beyond the statement', () => {
+  const r=empty()
+  r.mark_digest='f'.repeat(64)
+  assert.equal(isStudy(r),false)
+  r.opening_checks=[]
+  assert.ok(isStudy(r))
+  r.mark_digest='x'.repeat(64)
+  assert.equal(isStudy(r),false)
+  r.mark_digest='f'.repeat(64)
+  r.opening_checks=[{code:'US.TEST',entry:20261218,end:20261231,initial:99,current:91,final:true,source:'yahoo_adjusted'}]
+  assert.equal(isStudy(r),false)
+})

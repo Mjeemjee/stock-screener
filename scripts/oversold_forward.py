@@ -282,28 +282,10 @@ def pair(source, rows, a, b):
     return dict(source=source, entry=x, exit=y, ratio=y/x)
 
 
-def book_prices(state, quotes, required):
-    saved, opening = state["prices"], state["opens"]
-    needed = {}
-    for code,a,b in required:
-        if ref_key(code,a,b) not in saved:
-            needed.setdefault(code,set()).update([a,b])
-    quotes.load(needed)
-    now = {}
-    for (code,a,b),final in required.items():
-        key = ref_key(code,a,b)
-        if key in saved:
-            now[key] = saved[key]
-            continue
-        source, series = quotes.series.get(code,(None,{}))
-        if a in series:
-            opening.setdefault(ref_key(code,a,a), dict(source=source, value=series[a][0], raw=series[a][2]))
-        row = pair(source,series,a,b)
-        if row:
-            now[key] = row
-            if final:
-                saved[key] = row
-    return now
+def book_prices(state, quotes, required, through=None):
+    from scripts.oversold_marks import mark_prices
+    day = through if through is not None else max((b for _,_,b in required),default=None)
+    return mark_prices(state, quotes, required, day)
 
 
 def rebalance(stocks, index, weight, fee, initial=False):
@@ -463,7 +445,7 @@ def visible(signal):
 
 
 def validate_state(state, records):
-    require(set(state)==set(empty()) and state["schema"]==1 and state["definition"]==sha(RULES), "Study protocol mismatch")
+    require(set(state)-{"marks"}==set(empty()) and state["schema"]==1 and state["definition"]==sha(RULES), "Study protocol mismatch")
     by_id = {r["id"]:r for r in records}
     seen = set()
     last = instant(RULES["start"])
@@ -491,13 +473,23 @@ def validate_state(state, records):
                     chosen.append(e["code"])
             require(s[field]==(None if uncertain else chosen), "Forward ranking drift")
         last = decision
-    for k, v in state["prices"].items():
+    from scripts.oversold_marks import validate_marks, validate_pair, positive, verify_saved
+    for k, v in state["opens"].items():
         code,a,b = k.split(":")
+        require(valid_code(code) and a==b and str(offset(int(a),0))==a
+                and set(v)=={"source","raw","value"} and v["source"] in PRICE_SOURCES
+                and positive(v["value"]) and (v["raw"] is None or positive(v["raw"])),
+                "Invalid registered opening")
+    for k, v in state["prices"].items():
+        validate_pair(v)
+        code,a,b = k.split(":")
+        verify_saved(state,code,int(a),int(b),v)
         require(valid_code(code) and int(a)<=int(b) and v["source"] in PRICE_SOURCES and v["ratio"]>0
                 and math.isclose(v["exit"]/v["entry"],v["ratio"]), "Settlement changed")
     require(all(r["id"] in seen for r in state["attempts"] if r["status"]=="recorded"), "Lost decision")
     require(all(x["day"]<y["day"] for x,y in zip(state["observations"],state["observations"][1:])),
             "Duplicate or out-of-order portfolio day")
+    validate_marks(state)
     return True
 
 
@@ -521,6 +513,11 @@ def load_state(archive, previous, records):
         old_marks = old["closed_hashes"]
         require(all(k in state["prices"] and sha(state["prices"][k]) == h for k,h in old_marks.items()),
                 "Would remove or revise a closed quote pair")
+        if "mark_digest" in old and state["attempts"]==old["attempts"]:
+            from scripts.oversold_marks import verify_projection
+            require(state.get("marks") and state["marks"]["day"]==old["through"],
+                    "Missing paper valuation receipt")
+            verify_projection(state,old)
     return state
 
 
@@ -558,7 +555,7 @@ def create_report(state, through, as_of, available):
                 observations=marks, risk=observed_risk(marks,start,through), **summary)
 
 
-def update(state, records, previous_ids, mode, quotes, moment, through):
+def update(state, records, previous_ids, mode, quotes, moment, through, *, legacy=None):
     """Called after site settlement. The latest scan must actually be new to this run."""
     as_of = moment()
     require(mode in ("scan","settle","failed"), "Invalid run mode")
@@ -584,12 +581,20 @@ def update(state, records, previous_ids, mode, quotes, moment, through):
                 status = "rejected"
                 print("::warning::Unusable prospective oversold source:", type(exc).__name__)
     state["attempts"].append({"at":stamp(moment()), "status":status, "id":identifier, "through":through})
+    from scripts.oversold_marks import retain_legacy, checks, verify_projection
+    reuse = retain_legacy(state,legacy,through,moment)
+    if reuse is not None:
+        validate_state(state,records)
+        return reuse
     schedules0 = schedules(state["signals"])
     start = state["signals"][0]["entry"] if state["signals"] else None
     required = mark_requests(schedules0,start,through)
-    available = book_prices(state,quotes,required)
-    validate_state(state,records)
+    available = book_prices(state,quotes,required,through)
     report = create_report(state,through,moment(),available)
+    validate_state(state,records)
+    if "marks" in state:
+        report.update(mark_digest=sha(state["marks"]),opening_checks=checks(state["marks"]))
+        verify_projection(state,report)
     return report
 
 
@@ -608,7 +613,9 @@ def preserve(source, destination):
     state = data["body"]
     require(sha(state)==data["sha256"] and state["definition"]==sha(RULES), "Forward seal mismatch")
     if target.exists():
+        from scripts.oversold_marks import preserve_marks
         prior = read(target)["body"]
+        preserve_marks(prior,state)
         for k in ("signals","attempts","observations"):
             require(state[k][:len(prior[k])] == prior[k], "Forward state rollback")
         for k in ("prices","opens"):

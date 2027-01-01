@@ -41,7 +41,43 @@ export type Book = {
   completed: number; unknown: number; beat_original: number; beat_spy: number; beat_both: number
   horizon: number; wait: number
 }
+export type OpeningCheck = {
+  code: string; entry: number; end: number; initial: number; current: number
+  final: boolean; source: NonNullable<Leg['source']>
+}
+
+/** Older snapshots exposed the registered raw opening inside each leg only.
+ *  Show a difference as a question, never infer an unconfirmed loss or dividend. */
+export function openingChecks(r: Study): OpeningCheck[] {
+  if (r.opening_checks) return r.opening_checks
+  const found = new Map<string, OpeningCheck>()
+  for (const book of Object.values(r.accounts)) {
+    for (const p of book.periods) {
+      if (p.as_of === null || p.state === 'closed') continue
+      for (const leg of [...p.portfolio.legs, ...p.original.legs]) {
+        if (!leg.source || leg.raw_entry === null || leg.entry === null || leg.exit === null ||
+            Math.abs(leg.raw_entry - leg.entry) <= 0.00501) continue
+        found.set([leg.code, p.entry, p.as_of].join('/'), { code: leg.code, entry: p.entry,
+          end: p.as_of, source: leg.source, initial: leg.raw_entry, current: leg.entry, final: false })
+      }
+    }
+  }
+  return [...found.values()]
+}
+
+export function observationChanges(r: Study) {
+  const point = r.observations.at(-1)
+  if (!point || point.day !== r.through) return []
+  return (['S20', 'B20', 'SM60', 'B60', 'SM60W', 'B60W', 'SPY'] as const).flatMap(key => {
+    const before = point[key]
+    const now = key === 'SPY' ? r.spy_pct : r.accounts[key].normal.return_pct
+    if (before === now) return []
+    return [{ key, before, now }]
+  })
+}
+
 export type Study = {
+  mark_digest?: string; opening_checks?: OpeningCheck[]
   schema: number; version: string; through: number; start: Amount; generated_at: string
   signals: Signal[]; attempts: { at: string; status: Attempt; through: number }[]
   rules: { cost_bps: number; stress_bps: number; capital: number; paired_min: number }
@@ -64,7 +100,11 @@ function validTrade(t: Trade) {
   return money(t) && Array.isArray(t.legs) && t.legs.length > 0 && codes(t.legs.map(x => x.code)) &&
     t.legs.every(x => Number.isFinite(x.weight_pct) && x.weight_pct > 0 &&
       [x.raw_entry, x.entry, x.exit, x.gross_pct].every(amount) &&
-      [null, 'yahoo_adjusted', 'tencent_qfq'].includes(x.source)) &&
+      [null, 'yahoo_adjusted', 'tencent_qfq'].includes(x.source) &&
+      (x.gross_pct === null ? x.exit === null :
+        (x.entry !== null && x.exit !== null && x.entry > 0 && x.exit > 0 && !!x.source &&
+          100 * ((x.exit - 0.00000051) / (x.entry + 0.00000051) - 1) - 0.00000051 <= x.gross_pct &&
+          100 * ((x.exit + 0.00000051) / (x.entry - 0.00000051) - 1) + 0.00000051 >= x.gross_pct))) &&
     Math.abs(t.legs.reduce((n, x) => n + x.weight_pct, 0) - 100) < 0.001
 }
 
@@ -76,6 +116,15 @@ export function isStudy(value: unknown): value is Study {
         r.rules.paired_min !== 30 || !date(r.through) || !amount(r.spy_pct) ||
         !Array.isArray(r.attempts) || !r.attempts.every(a => stamp(a.at) && known(a.status, attempts) && date(a.through)) ||
         !Array.isArray(r.signals) || r.start !== (r.signals[0]?.entry ?? null) || !Array.isArray(r.observations)) return false
+    if (r.mark_digest !== undefined || r.opening_checks !== undefined) {
+      if (!r.mark_digest || !/^[a-f0-9]{64}$/.test(r.mark_digest) || !Array.isArray(r.opening_checks) ||
+          !r.opening_checks.every(c => codes([c.code]) && date(c.entry) && date(c.end) && r.start !== null &&
+            c.entry >= r.start && c.end >= c.entry && c.end <= r.through &&
+            Number.isFinite(c.initial) && Number.isFinite(c.current) && c.initial > 0 && c.current > 0 &&
+            Math.abs(c.initial - c.current) > 0.005 && typeof c.final === 'boolean' &&
+            ['yahoo_adjusted', 'tencent_qfq'].includes(c.source))) return false
+      if (new Set(r.opening_checks.map(c => [c.code, c.entry, c.end].join('/'))).size !== r.opening_checks.length) return false
+    }
     if (r.spy_pct !== null && (!r.index_prices || !Number.isFinite(r.index_prices.entry) ||
       r.index_prices.entry <= 0 || !Number.isFinite(r.index_prices.mark) || r.index_prices.mark <= 0 ||
       !['yahoo_adjusted', 'tencent_qfq'].includes(r.index_prices.source))) return false

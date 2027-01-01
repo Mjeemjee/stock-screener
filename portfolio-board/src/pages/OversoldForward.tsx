@@ -5,7 +5,7 @@ import AppShell from '@/components/AppShell'
 import { dataUrl } from '@/lib/dataSource'
 import { formatFetchError } from '@/lib/tracking'
 import {
-  attempts, day, isStudy, options, position, reasons, relative, signed, sources, variants,
+  attempts, day, isStudy, openingChecks, observationChanges, options, position, reasons, relative, signed, sources, variants,
   type Amount, type Book, type Candidate, type Key, type Leg, type Period, type Signal, type Study,
 } from '@/lib/oversoldForward'
 import './OversoldForward.css'
@@ -76,7 +76,7 @@ function TradeTable({ rows, title, p }: { rows: Leg[]; title: string; p: Period 
       <tbody>{rows.map(row => <tr key={row.code}>
         <th scope="row">{row.code === 'US.SPY' ? 'SPY' : <Link to={chart(row.code)}>{code(row.code)}</Link>}</th>
         <td>{Number(row.weight_pct.toFixed(2))}%</td>
-        <td>{px(row.entry)}{row.raw_entry !== null && row.entry !== row.raw_entry && <small>原价 {px(row.raw_entry)}</small>}</td>
+        <td>{px(row.entry)}{row.raw_entry !== null && row.entry !== row.raw_entry && <small>首次登记 {px(row.raw_entry)}</small>}</td>
         <td>{px(row.exit)}</td><td><Gain value={row.gross_pct} /></td>
         <td>{row.source ? row.source === 'yahoo_adjusted' ? 'Yahoo 复权' : '腾讯前复权' : '—'}</td>
       </tr>)}</tbody>
@@ -109,7 +109,7 @@ function Round({ p, name, wait }: { p: Period; name: string; wait: number }) {
     <TradeTable rows={p.portfolio.legs} title={name + ' · 模拟持仓'} p={p} />
     <details><summary>对照的原版买了哪些股票</summary>
       <TradeTable rows={p.original.legs} title="同日、同只数、同仓位的原版" p={p} /></details>
-    <p className="of-note">价格单位为美元。买卖价来自同一份复权行情，已考虑分红和拆股等调整。能查到未调整的买入价时，另列原价。点击股票代码可看个股记录。</p>
+    <p className="of-note">价格单位为美元。每只股票的买入价和卖出价取自同一份复权行情。首次登记的未调整价格另列。当天重跑只补缺价，换一天后才重新估值。点击代码可查看个股记录。</p>
   </div>
 }
 
@@ -189,7 +189,7 @@ function Balances({ r, id, baseline }: { r: Study; id: Candidate; baseline: Book
     <p className="of-note">估算余额已减去预计卖出费。预估金额随价格变化，只有真正模拟卖出时才记入已扣费用。</p>
     <p className="of-note">同日原版只替换名单，买入日、卖出日、只数和初始比例相同。自行轮换的原版按自己的名单接续，已经完整到期 {baseline.completed} 期。</p>
     <p className="of-note">模拟买卖每边扣 {(r.rules.cost_bps / 100).toFixed(2)}%，费用翻倍时每边扣 {(r.rules.stress_bps / 100).toFixed(2)}%。{id !== 'S20' && '连续持有的 SPY 只对增减部分收费。'}大盘对照使用含分红的 SPY，不另扣交易费。</p>
-    <p className="of-note">回撤是从此前最高余额跌下来的幅度。只用网站实际记录的开盘估值，可能低估中途跌幅。新版记录 {r.risk[id].observed} 天，缺 {r.risk[id].missing_days} 天。原版缺 {r.risk[v.base].missing_days} 天，SPY 缺 {r.risk.SPY.missing_days} 天。</p>
+    <p className="of-note">回撤是从此前最高余额跌下来的幅度。只用网站当天首次记录的开盘估值，缺少的日期不插值，可能低估中途跌幅。新版记录 {r.risk[id].observed} 天，缺 {r.risk[id].missing_days} 天。原版缺 {r.risk[v.base].missing_days} 天，SPY 缺 {r.risk.SPY.missing_days} 天。</p>
   </section>
 }
 
@@ -233,6 +233,31 @@ function History({ r }: { r: Study }) {
   </section>
 }
 
+function PriceReview({ r }: { r: Study }) {
+  const checks = openingChecks(r)
+  const changes = observationChanges(r)
+  const names = { S20: '20 日企稳', SM60: '60 日限仓', SM60W: '60 日限仓等 5 日',
+    B20: '原版 20 日', B60: '原版 60 日', B60W: '原版 60 日等 5 日', SPY: 'SPY' }
+  if (!checks.length && !changes.length) return null
+  return <details className="of-warn of-review">
+    <summary>{checks.length ? '有 ' + new Set(checks.map(c => c.code)).size + ' 只证券的买入价待核' : '本次补价与当日首次记录有差异'}
+      <span>查看原因和明细</span></summary>
+    {checks.length > 0 && <>
+      <p>同一次买入，后来查到的价格有差异。分红、拆股或行情修订都可能造成差异。
+        持有中先显示估值，到了卖出日仍核不清，相关整组成绩留空。</p>
+      <ul>{checks.map(c => <li key={[c.code, c.entry, c.end].join('/')}>
+        {c.code === 'US.SPY' ? 'SPY' : <Link to={chart(c.code)}>{code(c.code)}</Link>} · {day(c.entry)} 买入，首次登记 {px(c.initial)} 美元。
+        截至 {day(c.end)}，{c.source === 'tencent_qfq' ? '腾讯' : 'Yahoo'} 的买入日参考价为 {px(c.current)} 美元。
+        <strong>{c.final ? '已到期，等待核对' : '持有中，暂不计胜负'}</strong>
+      </li>)}</ul>
+    </>}
+    {changes.length > 0 && <>
+      <p>以下是同一天的两次记录。回撤保留最初观察，当前余额可以纳入后来补齐的价格。缺价显示为横线。</p>
+      <ul>{changes.map(c => <li key={c.key}>{names[c.key]}　首次 {signed(c.before)}，当前 {signed(c.now)}</li>)}</ul>
+    </>}
+  </details>
+}
+
 function Dashboard({ r }: { r: Study }) {
   const [id, select] = useState<Candidate>('S20')
   const last = r.attempts.at(-1)
@@ -253,6 +278,7 @@ function Dashboard({ r }: { r: Study }) {
       <div className="of-clock"><b>{when(r.generated_at)}</b><span>最近更新 · 香港时间</span></div>
     </div>
     {s?.source === 'nasdaq_directory' && <p className="of-origin">这份名单使用 Nasdaq 备用交易目录，覆盖范围较主表小。比较本期成绩时，两边使用同一批股票。</p>}
+    <PriceReview r={r} />
     <div className="of-lanes"><Allocation r={r} id="S20" onSelect={() => selectBook('S20')} />
       <Allocation r={r} id="SM60" onSelect={() => selectBook('SM60')} /></div>
     <p className="of-hint">每格代表起始资金的 10%。两套策略都用网站实际选出的新名单，交易日按美东日期显示。60 日组合另记到期后多等 5 个交易日的对照。</p>

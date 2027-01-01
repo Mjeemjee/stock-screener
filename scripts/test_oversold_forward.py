@@ -54,6 +54,7 @@ class FakeQuotes:
     def __init__(self, through=20261218, n=14):
         self.through = through
         self.series = {}
+        self.events = {}
         dates,prices,spy=bars(through)
         self.series[f.SPY]=("yahoo_adjusted",spy)
         for i,code in enumerate(observations(n)):
@@ -70,6 +71,7 @@ class FakeQuotes:
 
     def set(self, code, day, value):
         self.series.setdefault(code,("yahoo_adjusted",{}))[1][day]=(value,value,value)
+        self.events.setdefault((code,"yahoo_adjusted"),dict(blocked=set(),closes={},dividends={}))["closes"][day]=value
 
 
 class Signals(unittest.TestCase):
@@ -242,7 +244,8 @@ class Accounting(unittest.TestCase):
         if q is None:
             q=FakeQuotes()
             for code,a,b in need:
-                for day in (a,b):
+                days=f.calendar()[0]
+                for day in days[days.index(a):days.index(b)+1]:
                     q.set(code,day,100)
         return f.book_prices(state,q,need)
 
@@ -339,9 +342,13 @@ class Accounting(unittest.TestCase):
         p=f.book_prices(s,q,{(code,a,a):False})
         self.assertEqual(s["prices"],{})
         self.assertEqual(s["opens"][f.ref_key(code,a,a)]["raw"],100)
-        q.set(code,a,99)
+        q.series[code][1][a]=(99,99,100)  # Same raw opening, new adjustment scale.
         self.assertEqual(f.book_prices(s,q,{(code,a,b):True}),{})
+        for i in range(1,20):
+            q.set(code,f.offset(a,i),100)
         q.set(code,b,110)
+        self.assertEqual(f.book_prices(s,q,{(code,a,b):True}),{})  # Missing cash event.
+        q.events[code,"yahoo_adjusted"]["dividends"]={f.offset(a,1):1.}
         v=f.book_prices(s,q,{(code,a,b):True})
         q.set(code,b,10)
         self.assertEqual(f.book_prices(s,q,{(code,a,b):True}),v)
@@ -391,7 +398,8 @@ class DailyLifecycle(unittest.TestCase):
         day=f.offset(20261221,n)
         self.clock=session(day)
         for code in self.quotes.series:
-            self.quotes.set(code,day,100+n*(1 if code=="US.T10" else .1))
+            for i in range(n+1):
+                self.quotes.set(code,f.offset(20261221,i),100+i*(1 if code=="US.T10" else .1))
 
     def test_new_failed_and_settlement_never_add_old_lists(self):
         plan=self.execute("scan")
@@ -427,6 +435,177 @@ class DailyLifecycle(unittest.TestCase):
         with self.assertRaises(ValueError):f.preserve(self.prev,target)
         site_oversold.carry(self.prev,self.data)
         self.assertEqual(f.read(self.data/f.FILE),final)
+
+    def test_mark_replay_with_network_down_and_changed_feed(self):
+        self.execute("scan")
+        self.mark(0)
+        opened = self.execute("settle")
+        self.mark(1)
+        initial = self.execute("settle")
+        self.assertNotEqual(initial["mark_digest"], opened["mark_digest"])
+        self.quotes.series.clear()
+        with patch.object(self.quotes,"load",side_effect=AssertionError("must not query settled marks")):
+            repeated = self.execute("settle")
+        for field in ("mark_digest","observations","risk","accounts","index_prices","signals","closed_hashes"):
+            self.assertEqual(initial[field],repeated[field])
+        self.assertEqual(len(repeated["attempts"]),len(initial["attempts"])+1)
+        self.assertEqual(repeated["closed_hashes"],{})
+        self.mark(2)
+        self.assertNotEqual(repeated["mark_digest"],self.execute("settle")["mark_digest"])
+
+    def test_same_session_repairs_only_the_missing_pair(self):
+        self.execute("scan")
+        self.mark(0)
+        self.execute("settle")
+        self.mark(1)
+        q=self.quotes
+        held="US.T05"
+        del q.series[held][1][20261222]
+        broken=self.execute("settle")
+        self.assertIsNone(broken["accounts"]["S20"]["normal"]["balance"])
+        before=f.read(self.archive/f.STATE)["body"]["marks"]["pairs"]
+        q.series.clear()
+        q.set(held,20261221,100)
+        q.set(held,20261222,101)
+        q.set("US.T03",20261221,1)
+        q.set("US.T03",20261222,500)
+        with patch.object(q,"load") as fetch:
+            repaired=self.execute("failed")
+        fetch.assert_called_once_with({held:{20261221,20261222}})
+        after=f.read(self.archive/f.STATE)["body"]["marks"]["pairs"]
+        self.assertEqual(len(before)+1,len(after))
+        self.assertTrue(all(after[k]==v for k,v in before.items()))
+        self.assertEqual(repaired["observations"],broken["observations"])
+        self.assertIsNotNone(repaired["accounts"]["S20"]["normal"]["balance"])
+
+    def test_same_day_origin_and_later_decisions_are_independent(self):
+        from scripts.oversold_marks import legacy_report
+        self.execute("scan")
+        self.mark(0)
+        first=self.execute("settle")
+        first.pop("mark_digest")
+        first.pop("opening_checks")
+        write_json(self.prev/f.FILE,first)
+        state=f.read(self.archive/f.STATE)["body"]
+        state.pop("marks")
+        write_json(self.archive/f.STATE,f.seal(state))
+        self.assertEqual(legacy_report(self.prev,state,20261221),first)
+        self.quotes.series.clear()
+        with patch.object(self.quotes,"load",side_effect=AssertionError("legacy already complete")):
+            again=self.execute("settle")
+        self.assertEqual(again["accounts"],first["accounts"])
+        self.assertEqual(again["observations"],first["observations"])
+        self.assertEqual(len(again["attempts"]),len(first["attempts"])+1)
+        self.assertIsNone(legacy_report(self.prev,state,20261222))
+        self.assertIsNone(legacy_report(self.prev,{**state,"observations":[]},20261221))
+
+    def test_holiday_scan_can_append_an_order_without_repricing_original_accounts(self):
+        self.quotes=FakeQuotes()
+        self.quotes.filing=lambda *a:"warning_filing"
+        self.execute("scan")
+        self.mark(0)
+        first=self.execute("settle")
+        self.assertEqual(first["accounts"]["SM60"]["periods"],[])
+        self.assertFalse(first["signals"][0]["combo"])
+        for key in ("mark_digest","opening_checks"):
+            first.pop(key)
+        write_json(self.prev/f.FILE,first)
+        state=f.read(self.archive/f.STATE)["body"]
+        state.pop("marks")
+        write_json(self.archive/f.STATE,f.seal(state))
+        self.clock+=timedelta(minutes=3)
+        fresh=payload(self.clock)
+        for h in fresh["strategies"][0]["hits"]:
+            h["quote_time"]="2026-12-21 16:05:20"
+        self.r=freeze_snapshot(fresh,self.archive,frozen_at=self.clock)
+        self.quotes=FakeQuotes(20261221)
+        again=self.execute("scan")
+        self.assertEqual(len(again["signals"]),2)
+        self.assertEqual(again["signals"][:1],first["signals"])
+        self.assertEqual(again["observations"],first["observations"])
+        for key,b in first["accounts"].items():
+            after=again["accounts"][key]
+            for field in ("normal","stress","matched"):
+                self.assertEqual(b[field],after[field])
+            self.assertEqual(b["periods"],after["periods"][:len(b["periods"])])
+            self.assertEqual(len(after["log"]),2)
+        self.assertEqual(again["accounts"]["SM60"]["periods"][0]["state"],"planned")
+        self.assertEqual(again["accounts"]["SM60"]["periods"][0]["entry"],20261222)
+
+    def test_disputed_buy_is_not_a_sale_even_with_complete_alternate_quotes(self):
+        plan=self.execute("scan")
+        self.mark(0)
+        initial=self.execute("settle")
+        held="US.T05"
+        self.mark(1)
+        self.quotes.set(held,20261221,101)
+        marked=self.execute("settle")
+        self.assertEqual(marked["opening_checks"][0]["code"],held)
+        self.assertFalse(marked["opening_checks"][0]["final"])
+        self.mark(20)
+        self.quotes.set(held,20261221,101)
+        check=self.execute("settle")
+        key=f.ref_key(held,20261221,20270121)
+        self.assertNotIn(key,check["closed_hashes"])
+        self.assertIn(held,check["accounts"]["B20"]["normal"]["missing"])
+        self.assertEqual(check["accounts"]["B20"]["completed"],0)
+        self.assertEqual(check["signals"],plan["signals"])
+        self.assertEqual(check["observations"][0],initial["observations"][0])
+        self.assertTrue(check["opening_checks"][0]["final"])
+        self.assertIsNone(check["accounts"]["S20"]["periods"][0]["gap_base"])
+        self.quotes.series[held]=("tencent_qfq",self.quotes.series[held][1])
+        self.quotes.set(held,20261221,100)
+        self.assertNotIn(key,self.execute("settle")["closed_hashes"])
+        self.quotes.series[held]=("yahoo_adjusted",self.quotes.series[held][1])
+        lost=self.quotes.series[held][1].pop(20261222)
+        self.assertNotIn(key,self.execute("failed")["closed_hashes"])
+        self.quotes.series[held][1][20261222]=lost
+        fixed=self.execute("settle")
+        self.assertIn(key,fixed["closed_hashes"])
+        self.assertFalse(fixed["opening_checks"])
+        self.assertEqual(fixed["accounts"]["B20"]["completed"],1)
+        self.assertEqual(check["observations"],fixed["observations"])
+        self.quotes.set(held,20261221,12)
+        self.assertEqual(fixed["accounts"],self.execute("failed")["accounts"])
+
+    def test_private_receipt_and_public_legs_are_both_checked(self):
+        from scripts.oversold_marks import preserve_marks
+        self.execute("scan")
+        self.mark(0)
+        self.execute("settle")
+        self.mark(1)
+        baseline=self.execute("settle")
+        body=f.read(self.archive/f.STATE)["body"]
+        records=read_archives(self.archive)
+        for error in ("entry","fee","total","receipt","review","stress","matched","gap"):
+            bad=deepcopy(baseline)
+            acct=bad["accounts"]["B20"]
+            p=acct["periods"][0]
+            if error=="entry":p["portfolio"]["legs"][0]["entry"]+=.26
+            if error=="fee":p["original"]["fees"]+=1
+            if error=="gap":p["gap_base"]+=.02
+            if error in ("total","stress","matched"):
+                a=acct["normal" if error=="total" else error]
+                a["balance"]+=7
+                a["return_pct"]+=.07
+            if error=="receipt":bad["mark_digest"]="j"*64
+            if error=="review":bad["opening_checks"]=[dict(initial=23)]
+            with self.subTest(error=error), self.assertRaises(ValueError):
+                verify(bad)
+        bad=deepcopy(baseline)
+        bad["accounts"]["SM60W"]["normal"]["balance"]+=12
+        bad["accounts"]["SM60W"]["normal"]["return_pct"]+=.12
+        write_json(self.prev/f.FILE,bad)
+        with self.assertRaises(ValueError):f.load_state(self.archive,self.prev,records)
+        write_json(self.prev/f.FILE,baseline)
+        partial=deepcopy(body)
+        partial["marks"]["pairs"].pop(next(iter(partial["marks"]["pairs"])))
+        with self.assertRaises(ValueError):preserve_marks(body,partial)
+        write_json(self.archive/f.STATE,f.seal(partial))
+        with self.assertRaises(ValueError):f.load_state(self.archive,self.prev,records)
+        partial.pop("marks")
+        write_json(self.archive/f.STATE,f.seal(partial))
+        with self.assertRaises(ValueError):f.load_state(self.archive,self.prev,records)
 
     def test_missed_date_is_never_backfilled_as_fresh(self):
         self.clock=session(20261221)
@@ -516,6 +695,57 @@ class Providers(unittest.TestCase):
             q.load({f.SPY:{20261217,20261218}})
         self.assertEqual(q.series[f.SPY][0],"tencent_qfq")
         self.assertEqual([bar[1] for bar in q.charts[f.SPY]],[104,100])
+
+    def test_auditable_cash_events_and_tampering_do_not_turn_into_performance(self):
+        from scripts.test_site_cash import tape
+        from scripts import oversold_proof as proof, oversold_marks as marks
+        for code in ("US.TST","US.SPY"):
+            raw=tape(code,{1:.25,2:.50,4:.75})
+            if code=="US.SPY":
+                raw["meta"].update(instrumentType="ETF",exchangeName="PCX")
+            chart={"chart":{"result":[raw]}}
+            a,b=20261208,20261211
+            provider="yahoo_adjusted"
+            q=feeds.Quotes(b)
+            with patch.object(q,"_request",return_value=chart),patch.object(q,"_venues"):
+                q.load({code:{a,b}})
+            first=f.empty()
+            row=f.book_prices(first,q,{(code,a,b):True})[f.ref_key(code,a,b)]
+            self.assertEqual([x[-1] for x in row["evidence"]],[0,.5,0,.75])
+            self.assertTrue(marks.verify_saved(first,code,a,b,row) is None)
+            for col,v in ((0,20261210),(1,13.),(2,50.),(3,110.),(4,55.),(5,.51)):
+                bad=deepcopy(row)
+                bad["evidence"][1][col]=v
+                with self.assertRaises(ValueError):marks.verify_saved(first,code,a,b,bad)
+            self.assertEqual(q.series[code][0],provider)
+            del q.events[code,provider]["dividends"][20261209]
+            self.assertEqual(f.book_prices(f.empty(),q,{(code,a,b):True}),{})
+            q.events[code,provider]=proof.events(code,provider,chart)
+            q.events[code,provider]["blocked"].add(b)
+            self.assertEqual(f.book_prices(f.empty(),q,{(code,a,b):True}),{})
+
+    def test_original_provider_retry_and_rejected_unexplained_corporate_action(self):
+        from scripts import oversold_marks as marks
+        code,key,provider="US.TST","usTST.N","tencent_qfq"
+        tx={"data":{key:{"qt":{key:["","","TST.N"]},
+             "qfqday":[["2026-12-08",90,91,92,89,100],["2026-12-09",92,92,94,91,100]]}}}
+        a,b=20261208,20261209
+        q=feeds.Quotes(b)
+        q.names[code]=key
+        q.series[code]=("yahoo_adjusted",{a:(90,91,90),b:(92,92,92)})
+        state=f.empty()
+        state["opens"][f.ref_key(code,a,a)]={"source":provider,"value":90,"raw":None}
+        with patch.object(q,"_request",return_value=tx) as request:
+            tx["data"][key]["qfqday"][1].append({"FHcontent":"cash event"})
+            self.assertEqual(f.book_prices(state,q,{(code,a,b):True}),{})
+            tx["data"][key]["qfqday"][1].pop()
+            row=f.book_prices(state,q,{(code,a,b):True})[f.ref_key(code,a,b)]
+            self.assertEqual(request.call_count,2)
+        self.assertEqual(row["source"],provider)
+        self.assertEqual(q.series[code][0],"yahoo_adjusted")
+        self.assertEqual(row["evidence"],[[a,90.,91.],[b,92.,92.]])
+        marks.verify_saved(state,code,a,b,row)
+        self.assertNotIn(code,q.charts)
 
     def test_rejected_download_incomplete_directory_and_truncated_fallback(self):
         primary=Mock(side_effect=RuntimeError())
