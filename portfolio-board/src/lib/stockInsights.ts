@@ -1,3 +1,4 @@
+import { validDate } from './validation'
 import type { WatchItem } from '../hooks/useWatchlist'
 import type { ScreenHit, ScreenerResults } from '../types/screener'
 import type { Evaluation, TrackingData } from '../types/tracking'
@@ -20,7 +21,7 @@ export interface FundamentalMetric {
 }
 
 export interface HoldingHistory {
-  horizon: 5 | 20
+  horizon: 5 | 20 | 60
   appearances: number
   matured: number
   missingPrices: number
@@ -180,12 +181,12 @@ function stockHistory(code: string, data?: HistoryData | null) {
   const market = marketOf(code)
   const cohorts = new Map<string, { frozenAt: number; row: Evaluation }>()
   for (const row of data?.evaluations ?? []) {
-    if (row.market !== market || (row.horizon !== 5 && row.horizon !== 20)) continue
+    if (row.market !== market || ![5,20,60].includes(row.horizon)) continue
     const archive = archives.get(row.snapshot_id)
     if (archive?.provenance !== 'prospective' || row.prospective === false) continue
     const frozenAt = timestamp(archive.frozen_at)
     if (!Number.isFinite(frozenAt)) continue
-    const key = JSON.stringify([row.strategy_id, row.horizon, row.entry_date ?? row.scheduled_entry_date ?? row.snapshot_id])
+    const key = JSON.stringify([row.strategy_id, row.horizon, row.scheduled_entry_date ?? row.entry_date ?? row.snapshot_id])
     const existing = cohorts.get(key)
     if (!existing || frozenAt < existing.frozenAt ||
         (frozenAt === existing.frozenAt && row.snapshot_id < existing.row.snapshot_id)) {
@@ -197,22 +198,26 @@ function stockHistory(code: string, data?: HistoryData | null) {
     const holding = row.baskets.selected?.holdings.find(item => item.code === code)
     return holding ? [{ row, holding }] : []
   })
-  return ([5, 20] as const).map(horizon => {
+  return ([5, 20, 60] as const).map(horizon => {
     const observations = holdings.filter(({ row }) => row.horizon === horizon)
     type Observation = typeof observations[number]
-    function stats(items: Observation[]): HoldingHistory {
+    function stats(items: Observation[], strict = false): HoldingHistory & { dueMissing: number; pending: number; noTrade: number } {
       const net = items.flatMap(({ row, holding }) =>
         row.entry_date != null && row.exit_date != null && holding.status === 'matured' &&
         isFiniteNumber(holding.return_pct) ? [holding.return_pct] : [])
       const matured = net.length
+      const pending = items.filter(({row}) => row.exit_date == null).length
+      const noTrade = items.filter(({row,holding}) => row.exit_date != null && holding.status === 'no_trade' && holding.return_pct === 0).length
+      const dueMissing = items.length - matured - pending - noTrade
+      const usable = matured && (!strict || !dueMissing)
       return {
-        horizon, appearances: items.length, matured,
+        horizon, appearances: items.length, matured, dueMissing, pending, noTrade,
         missingPrices: items.filter(({ holding }) => holding.status === 'missing_entry' ||
           holding.status === 'missing_exit' || (holding.status === 'matured' && !isFiniteNumber(holding.return_pct))).length,
-        winRatePct: matured ? net.filter(value => value > 0).length / matured * 100 : null,
-        meanNetReturnPct: matured ? net.reduce((sum, value) => sum + value, 0) / matured : null,
-        worstNetReturnPct: matured ? net.reduce((min, value) => Math.min(min, value)) : null,
-        bestNetReturnPct: matured ? net.reduce((max, value) => Math.max(max, value)) : null,
+        winRatePct: usable ? net.filter(value => value > 0).length / matured * 100 : null,
+        meanNetReturnPct: usable ? net.reduce((sum, value) => sum + value, 0) / matured : null,
+        worstNetReturnPct: usable ? net.reduce((min, value) => Math.min(min, value)) : null,
+        bestNetReturnPct: usable ? net.reduce((max, value) => Math.max(max, value)) : null,
       }
     }
 
@@ -228,8 +233,18 @@ function stockHistory(code: string, data?: HistoryData | null) {
       byStart.set(start, entries)
     }
     const windows: Observation[] = []
-    for (const [start, entries] of byStart) {
+    const separated: Observation[] = []
+    let freeFrom = 0
+    let badSchedule = conflicts > 0
+    let disputed = 0
+    for (const [start, entries] of [...byStart].sort(([a],[b]) => a - b)) {
       const { row: first, holding: h } = entries[0]
+      // Reserve the whole scheduled holding interval BEFORE seeing prices.
+      // A disputed purchase cannot give a later overlapping winner the slot.
+      const end = first.scheduled_exit_date ?? first.exit_date
+      const reserve = start >= freeFrom
+      if (!validDate(start) || !validDate(end) || start >= end) badSchedule = true
+      else if (reserve) freeFrom = end
       if (entries.some(({row, holding}) =>
         row.entry_date !== first.entry_date || row.exit_date !== first.exit_date ||
         (row.entry_date != null && row.entry_date !== start) ||
@@ -238,11 +253,15 @@ function stockHistory(code: string, data?: HistoryData | null) {
         holding.status !== h.status || holding.entry_price !== h.entry_price ||
         holding.exit_price !== h.exit_price || !Object.is(holding.return_pct, h.return_pct))) {
         conflicts++
+        if (reserve) disputed++
+        if (entries.some(({row}) => (row.scheduled_exit_date ?? row.exit_date) !== end)) badSchedule = true
       } else {
         windows.push(entries[0])
+        if (reserve) separated.push(entries[0])
       }
     }
-    return { byStrategy: stats(observations), byOpening: stats(windows), conflicts }
+    return { byStrategy: stats(observations), byOpening: stats(windows), conflicts,
+      separated: badSchedule || disputed ? null : stats(separated, true) }
   })
 }
 
@@ -252,7 +271,11 @@ export function summarizeStockHistory(code: string, trackingData?: HistoryData |
   const history = stockHistory(canonicalCode, trackingData)
   return {
     ...stockSnapshot(canonicalCode, trackingData?.securities[canonicalCode], scan?.rows ?? []),
-    periods: history.map(p => p.byStrategy),
+    // Preserve the two original projections for existing consumers.
+    periods: history.filter(p => p.byStrategy.horizon !== 60).map(({ byStrategy }) => {
+      const { dueMissing: _due, pending: _pending, noTrade: _cash, ...period } = byStrategy
+      return period
+    }),
     windows: history,
   }
 }

@@ -17,8 +17,9 @@ CANDLE_FILE = re.compile(r"candles/(?:HK\.[0-9]{5}|US\.[A-Z0-9][A-Z0-9.\-]{0,29}
 
 
 def public_data_names(data):
-    return PUBLIC_DATA | {file.relative_to(data).as_posix() for file in (data / "candles").glob("*.json")
-                          if CANDLE_FILE.fullmatch(file.relative_to(data).as_posix())}
+    return PUBLIC_DATA | {file.relative_to(data).as_posix() for part in ("candles", "appearances")
+                          for file in (data / part).glob("*.json")
+                          if CANDLE_FILE.fullmatch("candles/" + file.name)}
 
 
 def verify_candles(file):
@@ -71,6 +72,13 @@ def verify(directory):
         return payload
     public_object("screener_results.json")
     tracking = public_object("tracking.json")
+    if "appearance_index" in tracking.get("history_refresh",{}) or (data / "appearances").exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.site_appearances import verify_files
+        try:
+            verify_files(data, tracking)
+        except (TypeError, KeyError, AttributeError, OSError, OverflowError) as exc:
+            raise ValueError("Malformed candidate history") from exc
     if "hygiene" in tracking.get("history_refresh",{}):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from scripts.site_hygiene import verify as verify_history

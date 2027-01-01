@@ -143,6 +143,8 @@ def verify_tracking(records, tracking, *, restoring=False):
     verify_summary(records, tracking["evaluations"], tracking["summary"])
     from scripts.site_events import verify_notes
     verify_notes(records,tracking,restoring=restoring)
+    from scripts.site_appearances import check_frozen
+    check_frozen(records,tracking)
 
 
 def verify_delivery(data_dir=DATA_DIR, archive_dir=ARCHIVE_DIR, report_path=None):
@@ -156,6 +158,8 @@ def verify_delivery(data_dir=DATA_DIR, archive_dir=ARCHIVE_DIR, report_path=None
         tracking = json.loads((Path(data_dir) / "tracking.json").read_text(encoding="utf-8-sig"))
         full = verify_candidates(record, current)
         verify_tracking(records, tracking)
+        from scripts.site_appearances import verify_files
+        verify_files(data_dir,tracking)
         result = delivery_report(records, record, full, current, tracking)
     except FileNotFoundError as exc:
         raise ValueError(f"Missing delivery file: {Path(exc.filename).name}") from exc

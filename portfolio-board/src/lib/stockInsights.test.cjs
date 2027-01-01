@@ -364,3 +364,60 @@ test('earliest frozen list still determines exposure before grouping by stock', 
   assert.equal(opened(c,b,a).conflicts,0)
   assert.equal(opened(b,a).byOpening.appearances,0)
 })
+
+const scheduled = (id, start, end, gain, status='matured', horizon=5, patch={}) =>
+  entry(id,'2026-10-01T10:00:00Z', hold(gain,status), {
+    horizon, scheduled_entry_date:start,scheduled_exit_date:end,entry_date:start,exit_date:status==='pending'?null:end,...patch,
+  })
+test('separated stock observations start with the earliest date and allow re-entry at the prior exit',() => {
+  const a=scheduled('a',20261005,20261012,2)
+  const b=scheduled('b',20261006,20261013,40)
+  const c=scheduled('c',20261012,20261019,-6)
+  const d=scheduled('d',20261013,20261020,60)
+  const e=scheduled('e',20261019,20261026,null,'pending')
+  const get=(...args)=>opened(...args).separated
+  const result=get(c,e,d,a,b)
+  assert.deepEqual([result.appearances,result.matured,result.meanNetReturnPct,result.winRatePct,result.pending],[3,2,-2,50,1])
+  assert.deepEqual(get(a,b,c,d,e),result)
+})
+test('missing planned entry reserves its full period without inviting a better later selection',() => {
+  const missing=scheduled('a',20261005,20261012,null,'missing_entry')
+  const overlap=scheduled('b',20261006,20261013,80)
+  const after=scheduled('c',20261012,20261019,4)
+  const {byOpening,separated}=opened(missing,overlap,after)
+  assert.equal(byOpening.matured,2)
+  assert.equal(separated.dueMissing,1)
+  assert.equal(separated.matured,1)
+  assert.equal(separated.appearances,2)
+  assert.equal(separated.meanNetReturnPct,null)
+  assert.equal(separated.winRatePct,null)
+  const waiting=scheduled('d',20261019,20261026,null,'missing_entry',5,{exit_date:null})
+  const other=opened(after,waiting).separated
+  assert.deepEqual([other.meanNetReturnPct,other.dueMissing,other.pending,other.missingPrices],[4,0,1,1])
+})
+test('a conflict cannot release the first period or invent a stock performance sample',() => {
+  const a=scheduled('a',20261005,20261012,5)
+  const b=scheduled('b',20261005,20261012,7,'matured',5,{strategy_id:'other'})
+  const c=scheduled('c',20261006,20261013,70)
+  assert.equal(opened(a,c,b).separated,null)
+  assert.equal(opened(c,b,a).conflicts,1)
+  assert.equal(opened(scheduled('e',20261005,20261005,5)).separated,null)
+})
+test('sixty day window is explicit with no settlement until a sale is observed',() => {
+  const old=scheduled('a',20261005,20270104,null,'pending',60)
+  const overlapping=scheduled('b',20261006,20270105,null,'pending',60)
+  const report=summarizeStockHistory(stockCode,track({},[old,overlapping]))
+  assert.deepEqual(report.windows.map(a=>a.byOpening.horizon),[5,20,60])
+  assert.equal(report.windows[2].byOpening.matured,0)
+  assert.equal(report.windows[2].byOpening.meanNetReturnPct,null)
+  assert.equal(report.windows[2].separated.pending,1)
+  assert.equal(report.windows[0].byOpening.appearances,0)
+  assert.equal(report.windows[2].separated.winRatePct,null)
+  const sold=scheduled('a',20261005,20270104,-1,'matured',60)
+  const result=summarizeStockHistory(stockCode,track({},[sold,overlapping])).windows[2]
+  assert.equal(result.separated.meanNetReturnPct,-1)
+  assert.equal(result.separated.winRatePct,0)
+  const cash=scheduled('a',20261005,20270104,0,'no_trade',60)
+  const pending=summarizeStockHistory(stockCode,track({},[cash,overlapping])).windows[2]
+  assert.deepEqual([pending.separated.noTrade,pending.separated.dueMissing,pending.separated.winRatePct],[1,0,null])
+})

@@ -64,6 +64,13 @@ export interface Appearance {
   factor_score?: number | null
 }
 
+export interface EarlierAppearances {
+  total: number
+  scans: number
+  imported: number
+  sha256: string
+}
+
 export interface TrackingData {
   schema_version: number
   generated_at: string
@@ -74,5 +81,5 @@ export interface TrackingData {
   summary: TrackingSummary[]
   securities: Record<string, Security>
   appearances: Record<string, Appearance[]>
-  history_refresh: { event_gaps?: {snapshot_id:string; strategy_id:string; horizon:number; code:string; first:number; filing:string}[]; entry_conflicts?: number; needed: number; fetched: number; failed: string[]; budget_excluded: number }
+  history_refresh: { appearance_index?: { version: 1; limit: 100; older: Record<string, EarlierAppearances> }; event_gaps?: {snapshot_id:string; strategy_id:string; horizon:number; code:string; first:number; filing:string}[]; entry_conflicts?: number; needed: number; fetched: number; failed: string[]; budget_excluded: number }
 }

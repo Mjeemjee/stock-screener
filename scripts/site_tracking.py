@@ -369,6 +369,8 @@ def add_diagnostics(data, result, records):
     from scripts.site_hygiene import record as record_history
     annotate(records,result)
     if "settled_through" in result:
+        from scripts.site_appearances import write as write_appearances
+        write_appearances(data,records,result)
         record_history(data/"history",result)
     elif "hygiene" in result["history_refresh"]:
         raise ValueError("Published history check without settlement dates")
@@ -468,7 +470,8 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
             repair(rows,old,records,sources,rules,archive,now,set(queue),cash_provider,get=us_provider)
     remaining = required_prices(rows, stocks, rules)
     failed = sorted(set(queue).intersection(remaining))
-    securities, appearances = {}, defaultdict(list)
+    from scripts.site_appearances import LIMIT as recent_limit
+    securities, appearances = {}, defaultdict(lambda: deque(maxlen=recent_limit))
     for r in records:
         for strategy in r["payload"]["strategies"]:
             for hit in strategy["hits"]:
@@ -492,7 +495,7 @@ def settle(archive=ARCHIVE_DIR, previous=PREVIOUS, data=DATA, *, new_scan=False,
             provenance=r["provenance"], strategy_version=r["strategy_version"], complete_candidates=r["complete_candidates"],
             candidate_count=sum(len(s["hits"]) for s in r["payload"]["strategies"])) for r in records],
         summary=summarize(rows, records), evaluations=rows, securities=securities,
-        appearances={code: items[-100:] for code, items in appearances.items()},
+        appearances={code: list(items) for code, items in appearances.items()},
         history_refresh=dict(needed=len(needs), fetched=len(queue)-len(failed), failed=failed,
                              budget_excluded=len(needs)-len(queue)))
     conflicts = sum("entry_conflict" in h for row in rows for basket in row["baskets"].values()
